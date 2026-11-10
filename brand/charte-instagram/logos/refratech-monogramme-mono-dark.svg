@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="374 77 526 473" role="img" aria-labelledby="rt-title" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="rt-title">Refratech monogram</title>
+  <style>
+    :root, svg { --color-primary: #FFFFFF; --color-accent: #FFFFFF; }
+    .rt-primary { fill: var(--color-primary, #FFFFFF); }
+    .rt-accent  { fill: var(--color-accent, #FFFFFF); }
+    [data-theme="dark"]       { --color-primary: #FFFFFF; --color-accent: #FFFFFF; }
+    [data-theme="mono"]       { --color-accent: var(--color-primary); }
+    [data-theme="mono-dark"]  { --color-primary: #FFFFFF; --color-accent: #FFFFFF; }
+  </style>
+  <defs>
+    <!-- Knockout: the teardrop envelope is subtracted from the R as true transparency -->
+    <mask id="rt-knockout" maskUnits="userSpaceOnUse" x="374" y="77" width="526" height="473">
+      <rect x="374" y="77" width="526" height="473" fill="#fff"/>
+      <path d="M527 160C527 280 608 330 608 445A112 112 0 0 1 384 445C384 352 470 262 527 160Z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <symbol id="brand-flame" viewBox="391 226 210 324">
+    <path class="rt-accent" fill="#FFFFFF" d="M496 540A95 95 0 0 1 401 445C401 395 420 355 446 325C440 350 444 375 456 396C454 335 470 280 502 236C512 285 538 345 540 396C552 378 556 352 548 330C576 360 591 400 591 445A95 95 0 0 1 496 540Z"/>
+  </symbol>
+
+  <symbol id="brand-monogram" viewBox="374 77 526 473">
+    <path class="rt-primary" fill="#FFFFFF" fill-rule="evenodd" mask="url(#rt-knockout)"
+      d="M443 87H700C790 87 853 145 853 222C853 282 818 330 765 352L890 535H760L637 355V535H443Z M616 163H702C741 163 770 191 770 225C770 259 741 287 702 287H701Z"/>
+    <use href="#brand-flame" x="391" y="226" width="210" height="324"/>
+  </symbol>
+
+  <use href="#brand-monogram" x="374" y="77" width="526" height="473"/>
+</svg>

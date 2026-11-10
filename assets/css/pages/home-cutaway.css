@@ -1,0 +1,166 @@
+/* ==========================================================================
+   HOME — INSIDE THE LINING: pinned scroll cutaway (assets/js/cutaway.js)
+   JS sets on .cutaway: --cw-draw (kiln line drawing 0..1), --cw-heat (hot face
+   0..1), --cw-progress (whole story 0..1).
+   ========================================================================== */
+.cutaway {
+  --cw-top: calc(var(--header-top-h) - 12px + var(--header-nav-h));   /* compact header height */
+  position: relative; height: 420vh;                                  /* scroll distance of the story */
+  background: var(--c-graphite-100); color: var(--c-text);             /* plain, slightly grey background — no grid pattern */
+}
+@media (max-width: 900px) { .cutaway { --cw-top: calc(var(--header-top-h) - 12px); } }
+.cutaway__sticky {
+  position: sticky; top: var(--cw-top); height: calc(100vh - var(--cw-top));
+  display: flex; align-items: center; overflow: hidden;
+}
+.cutaway__grid {
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center;
+}
+
+/* stage keeps the SVG viewBox ratio so HTML labels can be placed in % */
+.cutaway__stage {
+  position: relative; width: min(100%, calc((100vh - var(--cw-top) - 60px) * 1000 / 700));
+  aspect-ratio: 1000 / 700; margin-inline: auto;
+}
+.cutaway__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cutaway__labels { position: absolute; inset: 0; pointer-events: none; }
+
+/* kiln line drawing */
+.cw-ln {
+  fill: none; stroke: rgba(10,10,11,0.82); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--cw-draw, 1));
+}
+.cw-ln--dim { stroke: rgba(10,10,11,0.3); stroke-width: 1.5; }
+.cw-flame { mix-blend-mode: multiply; opacity: clamp(0, (var(--cw-draw, 1) - 0.6) * 2.5, 0.85); }
+/* realistic kiln rises slightly while it fades in (opacity is set by cutaway.js) */
+.cw-kiln > g { translate: 0 calc((1 - var(--cw-draw, 1)) * 24px); }
+.cw-focus {
+  fill: rgba(237, 28, 46,0.06); stroke: var(--c-red); stroke-width: 2; stroke-dasharray: 6 6;
+  opacity: clamp(0, (var(--cw-draw, 1) - 0.8) * 5, 1);
+  transform-box: fill-box; transform-origin: center; animation: cw-spin 12s linear infinite;
+}
+@keyframes cw-spin { to { transform: rotate(360deg); } }
+
+/* isometric layers */
+.cw-face { stroke: rgba(10,10,11,0.55); stroke-width: 1.2; stroke-linejoin: round; transition: stroke var(--dur-med); }
+.cw-layer { transition: opacity var(--dur-med) var(--ease-out); }
+.cw-layer.is-dim { opacity: 0.28; }
+.cw-layer.is-active .cw-face { stroke: var(--c-red); stroke-width: 2; }
+.cw-layer--shell    .cw-face--top { fill: #6b717b; } .cw-layer--shell    .cw-face--front { fill: #3a3f47; }
+.cw-layer--fiber    .cw-face--top { fill: #ece6da; } .cw-layer--fiber    .cw-face--front { fill: #cbc2ae; }
+.cw-layer--concrete .cw-face--top { fill: #a3a5aa; } .cw-layer--concrete .cw-face--front { fill: #75777d; }
+.cw-layer--brick    .cw-face--top { fill: #b4513c; } .cw-layer--brick    .cw-face--front { fill: #7d2c1f; }
+.cw-hot  { stroke: var(--c-red); stroke-width: 1.5; opacity: calc(0.35 + 0.65 * var(--cw-heat, 0.4)); }
+.cw-glow { mix-blend-mode: multiply; opacity: calc(var(--cw-heat, 0.4) * 0.85); }
+
+/* hotspots, leader lines, labels */
+.cw-leader { stroke: rgba(10,10,11,0.65); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.cw-hotspot { fill: var(--c-red); stroke: #fff; stroke-width: 2; }
+.cut-label {
+  position: absolute; transform: translate(-50%, -100%);
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 6px 12px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,0.92); border: 1px solid var(--c-border);
+  box-shadow: var(--sh-sm); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-head); font-size: var(--fs-sm); font-weight: 600; color: var(--c-black);
+  transition: border-color var(--dur-med), box-shadow var(--dur-med);
+}
+.cut-label__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-red); flex: none; }
+.cut-label.is-active { border-color: var(--c-red); box-shadow: 0 0 0 4px rgba(237, 28, 46,0.18), 0 10px 30px -10px var(--c-red-glow); }
+
+/* caption panel: one step visible at a time, swapping in place */
+.cutaway__panel { position: relative; }
+.cutaway__dots { display: flex; gap: 6px; margin-block-end: var(--sp-5); }
+.cutaway__dots i { display: block; width: 28px; height: 3px; border-radius: 2px; background: rgba(10,10,11,0.14); transition: background var(--dur-med); }
+.cutaway__dots i.is-active { background: var(--c-red); }
+.cutaway__steps { display: grid; }
+.cut-step {
+  grid-area: 1 / 1; opacity: 0; transform: translateY(24px); pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;            /* outgoing caption leaves quickly… */
+}
+.cut-step.is-active {
+  opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity 500ms var(--ease-out) 200ms, transform 600ms var(--ease-out) 200ms;   /* …then the new one arrives */
+}
+.cut-step__num { display: block; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm); color: var(--c-red); letter-spacing: var(--tracking-label); margin-block-end: var(--sp-2); }
+.cut-step__eyebrow { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--c-text-muted); margin-block-end: var(--sp-3); }
+.cut-step__title { font-size: var(--fs-xl); margin-block-end: var(--sp-3); }
+.cut-step__text { color: var(--c-text-muted); font-size: var(--fs-md); line-height: 1.6; }
+.cut-step[data-step="0"] .cut-step__text { color: var(--c-text); font-family: var(--font-head); font-size: var(--fs-lg); line-height: 1.4; }
+.cut-step__more {
+  display: inline-flex; align-items: center; gap: var(--sp-2); margin-block-start: var(--sp-5);
+  font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm); color: var(--c-black);
+  padding-block: 12px; border-block-end: 1px solid rgba(237, 28, 46,0.55);   /* ≥44px touch target */
+}
+.cut-step__more svg { width: 18px; height: 18px; color: var(--c-red); transition: transform var(--dur-med) var(--ease-out); }
+.cut-step__more:hover svg { transform: translateX(4px); }
+[dir="rtl"] .cut-step__more svg { transform: scaleX(-1); }
+
+.cutaway__progress { position: absolute; inset-inline: 0; inset-block-end: 0; height: 2px; background: rgba(10,10,11,0.09); }
+.cutaway__progress i { display: block; height: 100%; width: calc(var(--cw-progress, 0) * 100%); background: var(--c-red); }
+
+/* tablet: stage above, captions below */
+@media (max-width: 1023px) {
+  .cutaway__grid { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .cutaway__stage { width: min(100%, calc((100vh - var(--cw-top)) * 0.55 * 1000 / 700)); }
+  .cutaway__panel { max-width: 640px; margin-inline: auto; }
+  .cut-step__title { font-size: var(--fs-lg); }
+}
+
+/* phones keep the PINNED journey (no static fallback, only reduced-motion):
+   tighter scroll distance + full-bleed stage + compact captions so the whole
+   story fits the small pinned frame */
+@media (max-width: 767px) {
+  .cutaway { height: 320vh; }
+  .cutaway__stage { width: calc(100% + 40px); margin-inline: -20px; }
+  .cutaway__dots { margin-block-end: var(--sp-3); }
+  .cut-step__text { font-size: 0.95rem; line-height: 1.55; }
+  .cut-step[data-step="0"] .cut-step__text { font-size: var(--fs-md); }
+  .cut-step__title { font-size: var(--fs-lg); }
+  .cut-step__more { margin-block-start: var(--sp-4); }
+}
+
+/* account for mobile browser chrome (address bar) in the pinned frame height */
+@supports (height: 100dvh) {
+  .cutaway__sticky { height: calc(100dvh - var(--cw-top)); }
+}
+
+/* short screens (small laptops): tighter captions so the pinned frame never clips */
+@media (max-height: 760px) and (min-width: 768px) {
+  .cutaway__dots { margin-block-end: var(--sp-3); }
+  .cut-step__num { margin-block-end: var(--sp-1); }
+  .cut-step__title { font-size: var(--fs-lg); margin-block-end: var(--sp-2); }
+  .cut-step__text { font-size: var(--fs-sm); line-height: 1.55; }
+  .cut-step[data-step="0"] .cut-step__text { font-size: var(--fs-md); }
+  .cut-step__more { margin-block-start: var(--sp-3); }
+}
+
+/* phones / reduced motion: no pinning of the WHOLE story — instead the diagram
+   itself stays pinned while the five captions scroll beneath it, so the text
+   always names a layer the user can see at the top of the screen */
+.cutaway.is-static { height: auto; padding-block: var(--sp-section); }
+.cutaway.is-static .cutaway__sticky { position: static; height: auto; overflow: visible; }
+/* display:block (not grid): a sticky stage must cover the captions' scroll
+   range, which a one-cell grid row never lets happen */
+.cutaway.is-static .cutaway__grid { display: block; }
+.cutaway.is-static .cutaway__panel { margin-block-start: var(--sp-6); }
+.cutaway.is-static .cutaway__stage {
+  position: sticky; z-index: 2;
+  top: calc(var(--header-top-h) - 12px + 8px);
+  width: calc(100% + 40px); margin-inline: -20px;
+  aspect-ratio: 620 / 740;                 /* matches the static viewBox set by cutaway.js */
+  padding-block-end: var(--sp-3);
+  background: var(--c-graphite-100);      /* opaque: captions slide neatly UNDER it */
+  box-shadow: 0 14px 24px -16px rgba(10,10,11,0.28);
+}
+.cutaway.is-static .cut-step { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+.cutaway.is-static .cutaway__steps { gap: var(--sp-6); }
+.cutaway.is-static .cut-step + .cut-step { padding-block-start: var(--sp-6); border-block-start: 1px solid var(--c-border); }
+.cutaway.is-static .cutaway__dots,
+.cutaway.is-static .cutaway__progress { display: none; }
+@media (max-width: 767px) {
+  .cut-label { font-size: 0.72rem; padding: 5px 10px; gap: 5px; }
+  .cut-label__dot { width: 6px; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .cw-focus { animation: none; } }

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   REFRATECH — Instagram post system (1080 × 1080) · English + Arabic
+   "Flyer" frame: white header · photo hero with red-tinted 56° panel ·
+   dark band with red arrow ribbon · red icon tiles · dark contact footer.
+   Shared by every template. Edit tokens here, never per post.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=block");
+
+:root {
+  /* Official — declared in the supplied logo SVGs */
+  --rt-black: #0A0A0A;
+  --rt-red:   #E3000B;
+  --rt-white: #FFFFFF;
+
+  /* Recommended — extended palette (charter section B) */
+  --rt-red-deep:  #A30008;
+  --rt-red-glow:  #FF2A33;   /* red text on the tinted hero panel only */
+  --rt-graphite:  #16171A;
+  --rt-band:      #22252A;   /* engagement band + footer (flyer charcoal) */
+  --rt-steel:     #2A2C31;
+  --rt-concrete:  #5F6269;
+  --rt-line:      #D9DBDF;
+  --rt-offwhite:  #F4F4F2;
+
+  /* Type: Latin (English) + Arabic */
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-text:    "Inter", "Segoe UI", Arial, sans-serif;
+  --f-ar:      "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Frame (px at 1080). Per template: --hero-h and --cut-w set on .post */
+  --m: 72px;           /* side margins */
+  --g: 24px;           /* gutter */
+  --hdr: 140px;        /* white header */
+  --eng: 100px;        /* engagement band */
+  --foot: 124px;       /* contact footer */
+  --hero-h: 400px;
+  --cut-w: 470px;      /* width of the tinted panel at the top of the hero */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; background: #000; }
+
+.post {
+  position: relative; width: 1080px; height: 1080px; overflow: hidden;
+  font-family: var(--f-text); color: var(--rt-black); background: var(--rt-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Arabic: right-to-left text, block on the same left edge as English ---------- */
+.ar { font-family: var(--f-ar); direction: rtl; unicode-bidi: isolate; text-align: left; text-transform: none; letter-spacing: 0; }
+
+/* ---------- Type scale ---------- */
+.display { font: 800 120px/.88 var(--f-display); text-transform: uppercase; }
+.h1      { font: 800 84px/.92 var(--f-display); text-transform: uppercase; }
+.h3      { font: 700 30px/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .01em; }
+.h2-ar   { font: 700 38px/1.3 var(--f-ar); }
+.lead    { font: 500 23px/1.3 var(--f-text); }
+.lead-ar { font: 500 21px/1.5 var(--f-ar); }
+.hl      { color: var(--rt-red); }
+.ph      { opacity: .6; }   /* placeholder fields to fill in */
+
+/* ========== 1. HEADER — logo · divider · constant claim, corner tabs ========== */
+.hdr { position: absolute; left: 0; right: 0; top: 0; height: var(--hdr); display: flex; align-items: center; justify-content: center; gap: 32px; }
+.hdr img { height: 62px; display: block; }
+.hdr .div { width: 2px; height: 70px; background: var(--rt-black); }
+.hdr .claim { font: 700 30px/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.hdr .claim .ar { display: block; font: 700 25px/1.35 var(--f-ar); color: var(--rt-red); }
+.corner-l { position: absolute; left: 0; top: 0; width: 210px; height: 30px; background: var(--rt-black); clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
+.corner-r { position: absolute; right: 0; top: 0; width: 230px; height: 30px; background: var(--rt-red); clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ========== 2. HERO — photo right, red panel left cut at 56° (slope of the R leg: 122 across / 180 down) ========== */
+.hero { position: absolute; left: 0; right: 0; top: var(--hdr); height: var(--hero-h); overflow: hidden; }
+.hero .photo { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+.hero .panel { position: absolute; inset: 0;
+  clip-path: polygon(0 0, var(--cut-w) 0, calc(var(--cut-w) + var(--hero-h) * .678) 100%, 0 100%); }
+.hero .panel.tint  { background: linear-gradient(90deg, rgba(60,0,4,.93) 0%, rgba(120,0,6,.84) 60%, rgba(163,0,8,.74) 100%); }
+.hero .panel.solid { background: var(--rt-red); }
+.hero .txt { position: absolute; left: var(--m); top: 40px; width: 580px; color: #fff; }
+.hero .h1 { text-shadow: 0 2px 12px rgba(0,0,0,.3); }
+.hero .tint ~ .txt .hl { color: var(--rt-red-glow); }
+.hero .solid ~ .txt .hl { color: var(--rt-black); }
+.hero .h2-ar { margin-top: 6px; }
+.hero .line { width: 150px; height: 5px; background: #fff; margin: 16px 0 14px; }
+.hero .lead-ar { margin-top: 2px; }
+
+/* ========== 3. ENGAGEMENT BAND — red arrow ribbon + message ========== */
+.eng { position: absolute; left: 0; right: 0; top: calc(var(--hdr) + var(--hero-h)); height: var(--eng); background: var(--rt-band); display: flex; align-items: center; }
+.eng .rib { height: 72px; width: 360px; flex: none; background: var(--rt-red); color: #fff; display: flex; flex-direction: column; justify-content: center;
+            padding-left: var(--m); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
+.eng .rib b { font: 800 28px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
+.eng .rib .ar { font: 600 20px/1.3 var(--f-ar); }
+.eng .sep { width: 2px; height: 64px; background: rgba(255,255,255,.35); margin: 0 30px 0 28px; flex: none; }
+.eng .msg { color: #fff; font: 500 23px/1.3 var(--f-text); padding-right: 48px; }
+.eng .msg .ar { display: block; font: 500 21px/1.45 var(--f-ar); color: #d5d7db; }
+
+/* ========== 4. BODY — red square icon tiles ========== */
+.body { position: absolute; left: var(--m); right: var(--m); top: calc(var(--hdr) + var(--hero-h) + var(--eng) + 24px); bottom: calc(var(--foot) + 16px); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); gap: 24px 28px; }
+.tile { display: flex; gap: 22px; align-items: center; }
+.tiles.c3 .tile { flex-direction: column; align-items: flex-start; gap: 14px; }
+.sq { width: 92px; height: 92px; background: var(--rt-red); display: grid; place-items: center; flex: none; color: #fff; }
+.sq svg { width: 50px; height: 50px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sq.num { font: 800 46px/1 var(--f-display); }
+.tile p { font: 400 19px/1.3 var(--f-text); color: #3a3c41; margin-top: 4px; }
+.tile p.ar { font: 500 19px/1.45 var(--f-ar); margin-top: 0; }
+
+/* section label inside the body (e.g. OUR SECTORS) */
+.sec { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; font: 700 22px/1 var(--f-display); letter-spacing: .18em; text-transform: uppercase; }
+.sec .ar { font: 700 22px/1.3 var(--f-ar); color: var(--rt-red); }
+.sec::after { content: ""; flex: 1; height: 2px; background: var(--rt-line); align-self: center; }
+
+/* sector row (icon + EN + AR, separated by thin rules) */
+.sectors { display: grid; grid-template-columns: repeat(5, 1fr); }
+.sectors > div { display: flex; flex-direction: column; gap: 6px; padding: 4px 16px; border-left: 2px solid var(--rt-line); }
+.sectors > div:first-child { border-left: 0; padding-left: 0; }
+.sectors svg { width: 40px; height: 40px; stroke: var(--rt-red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sectors b { font: 700 24px/1.05 var(--f-display); text-transform: uppercase; }
+.sectors .ar { font: 500 19px/1.3 var(--f-ar); color: #3a3c41; }
+
+/* standards row (flyer "Références normatives") */
+.stds { display: flex; justify-content: space-between; align-items: center; }
+.stds span { font: 800 30px/1 var(--f-display); color: var(--rt-red); text-align: center; }
+.stds span small { display: block; font: 700 20px/1.1 var(--f-display); color: var(--rt-black); }
+
+/* ========== 5. FOOTER — contacts + red diagonal claim ========== */
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: var(--foot); background: var(--rt-band); color: #fff; }
+.foot .ct { position: absolute; left: 56px; top: 24px; display: grid; grid-template-columns: auto auto; gap: 16px 28px; }
+.foot .c { display: flex; gap: 10px; align-items: center; font: 500 18px/1 var(--f-text); }
+.foot .c i { width: 30px; height: 30px; border-radius: 50%; background: var(--rt-red); display: grid; place-items: center; flex: none; }
+.foot .c svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.foot .red { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; background: var(--rt-red);
+             clip-path: polygon(84px 0, 100% 0, 100% 100%, 0 100%); padding: 20px 28px 0 96px; }
+.foot .red b { display: block; font: 800 23px/1.02 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.foot .red .ar { display: block; font: 600 18px/1.4 var(--f-ar); margin-top: 4px; }

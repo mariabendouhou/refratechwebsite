@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products &amp; Services - REFRATECH SPA</title>
+  <meta name="description" content="We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="https://refratechalgerie.com/media/logo_1788029787_NV_LOGO_REFRATECH.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://refratechalgerie.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/pages/products-services.css">
+
+  <!-- JS flag + language/direction before first paint (avoids an LTR flash on Arabic pages) -->
+  <script>
+    (function (d) {
+      d.classList.add("js");
+      var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("rt-lang") || "en";
+      if (["en", "fr", "ar"].indexOf(l) < 0) l = "en";
+      d.lang = l; d.dir = l === "ar" ? "rtl" : "ltr";
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <!-- ================= SPLIT-SCREEN HERO ================= -->
+    <h1 class="sr-only">Products &amp; Services</h1>
+    <nav class="split" aria-label="Products &amp; Services">
+      <a class="split__half" href="#products">
+        <img src="https://refratechalgerie.com/media/img-beton.jpeg" alt="" fetchpriority="high">
+        <span class="split__content">
+          <span class="split__num" aria-hidden="true">01</span>
+          <span class="split__title">Our Products</span>
+          <span class="split__line" aria-hidden="true"></span>
+          <span class="split__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </span>
+      </a>
+      <a class="split__half" href="#services">
+        <img src="https://refratechalgerie.com/media/img-fibre.jpeg" alt="" fetchpriority="high">
+        <span class="split__content">
+          <span class="split__num" aria-hidden="true">02</span>
+          <span class="split__title">Our Services</span>
+          <span class="split__line" aria-hidden="true"></span>
+          <span class="split__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </span>
+      </a>
+    </nav>
+
+    <!-- ================= OUR PRODUCTS ================= -->
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="products-title">Our Products</h2>
+        </header>
+        <article class="product">
+          <div data-reveal="left">
+            <span class="product__tag" aria-hidden="true">01</span>
+            <h3 class="product__title">REFRACTORY CONCRETE</h3>
+            <p class="product__text">Our company stands out for its expertise in the production and supply of high quality refractory concretes, developed in accordance with the technical sheets and specific requirements of each client. We guarantee both the reliability of supply and the optimal performance of our products. Committed to meeting the most rigorous standards of the different industrial sectors, we select and distribute exclusively high-end refractory concretes, offering sustainable, efficient solutions that are perfectly adapted to our partners' needs. Our constant commitment to quality, consistency and customer satisfaction is the foundation of strong and lasting relationships, based on trust, reliability and technical excellence</p>
+          </div>
+          <!-- Live site shows the red shape graphic (media/mentag.jpg) here; using the site's own concrete photo (media/img-beton.jpeg) instead. -->
+          <figure class="product__media" data-reveal="right">
+            <img src="https://refratechalgerie.com/media/img-beton.jpeg" alt="REFRACTORY CONCRETE" loading="lazy">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= OUR SERVICES ================= -->
+    <section class="section section--alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="services-title">Our Services</h2>
+        </header>
+        <div class="services-grid">
+          <article class="svc" data-card data-reveal style="--reveal-delay:0ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779357240_co2.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">01</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>REDUCTION ON CO² EMISSIONS</h3>
+              <div class="svc__desc" data-card-text><p>At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy. Aware of the sector’s impact on global CO₂ emissions, we implement a rigorous technical approach aimed at reducing greenhouse gas emissions by optimizing the energy efficiency of our processes. Our refractory solutions are designed in accordance with the latest international standards in thermal performance, durability, and energy efficiency, thereby contributing to compliance with emerging global industrial decarbonization requirements.</p><p>🌍 Carbon Footprint reduction: Our advanced refractory materials help industries operate more efficiently, reducing energy consumption and emissions.</p><p>♻ Sustainable Materials: We prioritize recyclable and eco-friendly materials in our manufacturing processes.</p><p>🔬 Innovation for Tomorrow: Continuous research and development of cleaner technologies and processes.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:90ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779357485_606a0fb3-6eac-4dd7-a8e1-679ef2afda8c.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">02</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Installation of Refractory Bricks &amp; Refractory Concrete</h3>
+              <div class="svc__desc" data-card-text><p>Our company offers comprehensive refractory solutions, including installation of highquality refractory bricks and concrete. Leveraging proven technical expertise and strict quality standards, we ensure projects that combine performance, reliability, and longevity. By prioritizing durability and efficiency, we make certain that each project is executed according to the highest industry standards. Our goal is to provide customized solutions that deliver real added value and ensure the long-term sustainability of our clients’ installations.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:180ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779357719_26624a1b-36a6-49ce-9138-3406112cf059.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">03</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Ceramic Fiber Installation</h3>
+              <div class="svc__desc" data-card-text><p>Our company provides comprehensive refractory solutions, including installation of high-quality ceramic fiber materials. Combining technical expertise with rigorous quality control, we ensure efficient, reliable interventions that meet the highest industry standards. Designed to deliver durability and performance, our solutions are tailored to the specific needs of each client. We are committed to providing customized services that guarantee lasting added value and contribute to the optimization of your installations’ performance.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:0ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779358495_Drying.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">04</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>DRY OUT</h3>
+              <div class="svc__desc" data-card-text><p>Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards. This process allows precise control of temperature and drying time, ensuring safe commissioning, improved thermal performance, and extended service life of refractory installations. This service is part of our comprehensive offering, covering everything from technical studies and diagnostics to industrial refractory maintenance of high-temperature equipment.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:90ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779358648_0c6a2891-544e-4700-a8ef-9fb988823c49.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">05</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Mechanical &amp; Refractory Installation Works</h3>
+              <div class="svc__desc" data-card-text><p>Our company offers specialized maintenance services for refractory equipment and high-temperature installations, including repair, renovation, construction, and specialized mechanical maintenance. With our highly skilled teams and tailored solutions, we ensure optimal performance, reliability, and longevity of our clients’ equipment. This commitment to quality and operational rigor provides our clients with the confidence that their installations are in expert and professional hands.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:180ms">
+            <div class="svc__media"><img src="assets/img/solutions/study-800.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">06</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Technical Studies and Diagnostic Assessments</h3>
+              <div class="svc__desc" data-card-text><p>At REFRATECH, every project is subject to a rigorous technical study, from initial analysis to final validation, ensuring reliable and compliant solutions. Our multidisciplinary expertise allows us to anticipate risks and optimize performance, safety, and durability. Each study concludes with a detailed diagnostic to assess equipment condition and recommend corrective or preventive actions, delivering customized and sustainable solutions for improved industrial performance.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:0ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/img-ropework.jpeg" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">07</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Rope Access Works</h3>
+              <div class="svc__desc" data-card-text><p>Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards. This method allows efficient intervention in hard-to-reach areas without the need to erect long and costly scaffolding, enabling precise inspections to detect any structural defects, identify urgent issues, and determine what can be scheduled and organized for a future shutdown. We also perform repairs and maintenance by rope access in the concerned areas, ensuring safety, stability, time savings by avoiding scaffolding installation, and long-term durability of the facilities. Ideal for the construction and industrial sectors, particularly in mechanical maintenance and refractory works, this solution combines efficiency, speed, and cost-effectiveness while minimizing operational downtime.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:90ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/product_1779358770_49b9c7bd-c9cf-4f24-ae1c-b859967894b2.webp" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">08</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>Technical training programs</h3>
+              <div class="svc__desc" data-card-text><p>We provide free training programs for our clients, combining theory and practice to ensure best practices in handling concrete and refractory products. These sessions help prevent defects, improve performance, and extend the durability of installations, reflecting our commitment to quality, expertise, and long-term client success.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+          <article class="svc" data-card data-reveal style="--reveal-delay:180ms">
+            <div class="svc__media"><img src="https://refratechalgerie.com/media/Furniture.jpg" alt="" loading="lazy" data-card-img><span class="svc__num" aria-hidden="true">09</span></div>
+            <div class="svc__body">
+              <h3 class="svc__title" data-card-title>SUPPLY</h3>
+              <div class="svc__desc" data-card-text><p>We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements. Our products meet the highest industrial standards, ensuring reliable supply, consistent performance, and long-term durability. Quality, reliability, and customer satisfaction are at the core of our commitment, forming the basis of trusted and lasting partnerships.</p></div>
+              <button class="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared detail dialog, filled from the clicked card by main.js -->
+    <dialog class="detail" id="svc-dialog" aria-labelledby="svc-dialog-t">
+      <button class="detail__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="detail__media"><img src="" alt=""><h2 id="svc-dialog-t"></h2></div>
+      <div class="detail__body"></div>
+    </dialog>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/i18n/translations.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

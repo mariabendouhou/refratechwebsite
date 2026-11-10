@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Services - SARL REFRATECH</title>
+    <link rel="icon" href="media/favicon_1788029787_NV_LOGO_REFRATECH.webp">
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.7/swiper-bundle.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/products_services.css">
+</head>
+
+<body>
+
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
+<style>
+    :root {
+                    --site-font-family: Roboto;
+                    --site-base-font-size: 16px;
+                    --header-bg-color: #ffffff;
+                    --header-text-color: #111111;
+                    --header-nav-bg-color: #e53e3e;
+                    --header-nav-text-color: #ffffff;
+                    --header-nav-hover-bg-color: rgba(255,255,255,0.12);
+                    --footer-bg-color: #000000;
+                    --footer-heading-color: #e53e3e;
+                    --footer-text-color: #cbd5e0;
+                    --footer-accent-color: #e53e3e;
+            }
+</style>
+<header class="header">
+    <div class="header-content">
+        <div class="hamburger" id="hamburger"
+            style="translate: none; rotate: none; scale: none; transform: translate(-20px); opacity: 0;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo-grid">
+            <a href="/index" class="logo">
+                <img src="/media/logo_1788029787_NV_LOGO_REFRATECH.webp" alt="Refratech Logo" style="height: 8vh; width: auto;">
+            </a>
+            <div class="iso-header-logos"
+                style="display: flex; gap: 15px; align-items: center; margin-left: 20px; flex-shrink: 0;">
+                <img src="/media/iso_logo_1781795242_ISO_9001-2015.webp" alt="ISO 9001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso/certificat-iso-en-anglais-9001-2018-page-0001.jpg')"><img src="/media/iso_logo_1781795274_ISO_14001-2015.webp" alt="ISO 14001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso/certificat-iso-en-anglais-14001-2015-page-0001.jpg')"><img src="/media/iso_logo_1781795309_ISO_45001-2018.webp" alt="ISO 45001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso_cert_1779362701_WhatsApp_Image_2026-05-21_at_12.06.01.webp')"><img src="/media/iso_logo_1781795349_ISO_50001-2018.webp" alt="ISO 50001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso_cert_1779363071_WhatsApp_Image_2026-05-21_at_12.05.52.webp')">            </div>
+
+        </div>
+        <div class="header-buttons">
+            <button class="dropdown-btn" id="emailBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>
+                    E-mail                </span>
+                <div class="dropdown-content"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="contact-dropdown">
+                        <div class="contact-section">
+                            <h3>Département des Ventes Nationales</h3>
+                            <p><a href="mailto:commercial@refratechalgerie.com">commercial@refratechalgerie.com</a></p>
+                        </div>
+                        <div class="contact-section">
+                            <h3>Département des Ventes Internationales</h3>
+                            <p><a href="mailto:foreigntrade@refratechalgerie.com">foreigntrade@refratechalgerie.com</a></p>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <button class="dropdown-btn" id="phoneBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                    </path>
+                </svg>
+                <span>
+                    Téléphone                </span>
+                <div class="dropdown-content"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="contact-dropdown">
+                        <div class="contact-section">
+                            <h3>Département des Ventes Nationales</h3>
+                            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+                            <p><a href="tel:+21340477482">+213 (0) 40 47 74 82</a></p>
+                        </div>
+                        <div class="contact-section">
+                            <h3>Département des Ventes Internationales</h3>
+                            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <button class="dropdown-btn" id="langBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                </svg>
+                <span>
+                    Langue                </span>
+                <div class="dropdown-content language-dropdown"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="language-option" data-lang="en">English</div>
+                    <div class="language-option" data-lang="fr">Français</div>
+                    <div class="language-option" data-lang="ar">العربية</div>
+                </div>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation Section -->
+<section class="nav-section" style="display: block;">
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="/index">Accueil</a></li>
+            <li><a href="/aboutus">À propos</a></li>
+            <li><a href="/fields">INDUSTRIES</a></li>
+            <li><a href="/products&services">Produits & Services</a></li>
+            <li><a href="/projects">Projets</a></li>
+            <li><a href="/events">Événements</a></li>
+            <li><a href="/contactus">Contactez-nous</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Sidebar -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-links">
+        <li><a href="/index">Accueil</a></li>
+        <li><a href="/aboutus">À propos</a></li>
+        <li><a href="/fields">INDUSTRIES</a></li>
+        <li><a href="/products&services">Produits & Services</a></li>
+        <li><a href="/projects">Projets</a></li>
+        <li><a href="/events">Événements</a></li>
+        <li><a href="/contactus">Contactez-nous</a></li>
+    </ul>
+
+    <!-- Mobile Contact & Language Section -->
+    <div class="sidebar-extras">
+        <div class="sidebar-section">
+            <h4>E-mail</h4>
+            <p><a href="mailto:commercial@refratechalgerie.com">commercial@refratechalgerie.com</a></p>
+            <p><a href="mailto:foreigntrade@refratechalgerie.com">foreigntrade@refratechalgerie.com</a></p>
+        </div>
+        <div class="sidebar-section">
+            <h4>Téléphone</h4>
+            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+            <p><a href="tel:+21340477482">+213 (0) 40 47 74 82</a></p>
+            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+        </div>
+        <div class="sidebar-section">
+            <h4>Langue</h4>
+            <div class="sidebar-language-options">
+                <div class="sidebar-language-option" data-lang="en">🇺🇸 English</div>
+                <div class="sidebar-language-option" data-lang="fr">🇫🇷 Français</div>
+                <div class="sidebar-language-option" data-lang="ar">🇩🇿 العربية</div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="showSplitScreen()">← Accueil</button>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Split Screen -->
+        <div class="split-screen" id="splitScreen">
+            <section class="split-section products-section" onclick="showProducts()" aria-label="Products Section">
+                <div class="section-overlay"></div>
+                <div class="section-content">
+                    <h1 class="section-title">Nos Produits</h1>
+                </div>
+            </section>
+            <section class="split-section services-section" onclick="showServices()" aria-label="Services Section">
+                <div class="section-overlay"></div>
+                <div class="section-content">
+                    <h1 class="section-title">Nos Services</h1>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Content -->
+        <section class="content-section" id="productsContent">
+            <div class="products-content">
+                <h1 class="products-title">Nos Produits</h1>
+
+                                        <article class="product-item animate-fade-in">
+                            <div class="product-text">
+                                <h2 class="product-title">BÉTON RÉFRACTAIRE</h2>
+                                <p class="product-description">Notre entreprise se distingue par son expertise dans la production et la fourniture de bétons réfractaires de haute qualité, développés en conformité avec les fiches techniques et les exigences spécifiques de chaque client. Nous garantissons à la fois la fiabilité de l&#039;approvisionnement et la performance optimale de nos produits. Soucieux de répondre aux normes les plus rigoureuses des différents secteurs industriels, nous sélectionnons et distribuons exclusivement des bétons réfractaires haut de gamme, offrant des solutions durables, efficaces et parfaitement adaptées aux besoins de nos partenaires. Notre engagement constant envers la qualité, la cohérence et la satisfaction du client est le fondement de relations solides et durables, basées sur la confiance, la fiabilité et l&#039;excellence technique.</p>
+                            </div>
+                            <div class="product-image"><img src="media/mentag.jpg" alt="BÉTON RÉFRACTAIRE" loading="lazy"></div>
+                        </article>
+                                    </div>
+        </section>
+
+        <!-- Services Content -->
+        <section class="content-section" id="servicesContent">
+            <div class="service-content">
+                <h1 class="services-title">Nos Services</h1>
+
+                <div class="services-grid">
+                                                <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779357240_co2.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">RÉDUCTION DES ÉMISSIONS DE CO²</h3>
+                                    <p class="service-description">Chez SARL REFRATECH, la responsabilité environnementale est au cœur de notre stratégie industrielle. Conscients de l’impact du secteur sur les émissions mondiales de CO , nous mettons en œuvre une démarche technique rigoureuse visant à réduire les émissions de gaz à effet de serre en optimisant l’efficacité énergétique de nos procédés. Nos solutions réfractaires sont conçues conformément aux dernières normes internationales en matière de performance thermique, de durabilité et d’efficacité énergétique, contribuant ainsi à la conformité avec les exigences émergentes mondiales de décarbonation industrielle. 🌍🌍 Réduction de l’empreinte carbone : Nos matériaux réfractaires avancés aident les industries à fonctionner plus efficacement, en réduisant la consommation d’énergie et les émissions. ♻ Matériaux durables : Nous privilégions les matériaux recyclables et écologiques dans nos processus de fabrication. 🔬🔬 Innovation pour demain : Recherche et développement continus de technologies et procédés plus propres.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779357240_co2.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779357485_606a0fb3-6eac-4dd7-a8e1-679ef2afda8c.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Installation de briques réfractaires et béton réfractaire</h3>
+                                    <p class="service-description">Notre entreprise propose des solutions réfractaires complètes, y compris l&#039;installation de briques réfractaires de haute qualité et de béton. En nous appuyant sur une expertise technique éprouvée et des normes de qualité strictes, nous garantissons des projets qui allient performance, fiabilité et longévité. En privilégiant la durabilité et l&#039;efficacité, nous veillons à ce que chaque projet soit exécuté selon les normes les plus élevées de l&#039;industrie. Notre objectif est de fournir des solutions personnalisées qui offrent une réelle valeur ajoutée et assurent la durabilité à long terme des installations de nos clients.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779357485_606a0fb3-6eac-4dd7-a8e1-679ef2afda8c.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779357719_26624a1b-36a6-49ce-9138-3406112cf059.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Installation de fibre céramique</h3>
+                                    <p class="service-description">Notre société fournit des solutions réfractaires complètes, y compris la fourniture et l&#039;installation de matériaux en fibre céramique de haute qualité. Alliant l&#039;expertise technique à un contrôle qualité rigoureux, nous assurons des interventions efficaces et fiables qui répondent aux normes les plus élevées de l&#039;industrie. Conçues pour offrir durabilité et performance, nos solutions sont adaptées aux besoins spécifiques de chaque client. Nous nous engageons à fournir des services personnalisés qui garantissent une valeur ajoutée durable et contribuent à l&#039;optimisation de la performance de vos installations.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779357719_26624a1b-36a6-49ce-9138-3406112cf059.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779358495_Drying.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Séchage</h3>
+                                    <p class="service-description">Notre société dispose des capacités techniques pour effectuer le séchage de produits réfractaires conformément aux normes industrielles applicables. Ce processus permet un contrôle précis de la température et du temps de séchage, garantissant une mise en service sûre, des performances thermiques améliorées et une durée de vie prolongée des installations réfractaires. Ce service fait partie de notre offre complète, couvrant tout, des études techniques et diagnostics à la maintenance réfractaire industrielle des équipements haute température.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779358495_Drying.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779358648_0c6a2891-544e-4700-a8ef-9fb988823c49.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Travaux d&#039;installation mécanique et réfractaire</h3>
+                                    <p class="service-description">Notre entreprise offre des services d&#039;entretien spécialisés pour les équipements réfractaires et les installations à haute température, y compris la réparation, la rénovation, la construction et l&#039;entretien mécanique spécialisé. Avec nos équipes hautement qualifiées et nos solutions sur mesure, nous assurons une performance optimale, la fiabilité et la longévité de l&#039;équipement de nos clients. Cet engagement envers la qualité et la rigueur opérationnelle offre à nos clients la confiance que leurs installations sont entre des mains expertes et professionnelles.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779358648_0c6a2891-544e-4700-a8ef-9fb988823c49.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779357846_4726cbe0-d801-4f55-a17b-b6995c2fc1e8.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Etudes Techniques et Expertise Diagnostique</h3>
+                                    <p class="service-description">Chez REFRATECH, chaque projet fait l&#039;objet d&#039;une étude approfondie menée avec professionnalisme et rigueur technique. Nous portons une attention particulière à chaque détail, de la phase d&#039;analyse initiale à la validation finale des solutions, pour assurer la cohérence, la fiabilité et la conformité de nos recommandations. Grâce à une méthodologie d&#039;ingénierie rigoureuse et à l&#039;expertise de nos équipes pluridisciplinaires, nous anticipons les risques potentiels et optimisons la performance, la sécurité et la durabilité des installations. A l&#039;issue de chaque étude, notre équipe réalise un diagnostic complet et détaillé, permettant d&#039;évaluer l&#039;état réel des équipements, de valider les choix techniques et, si nécessaire, de proposer des actions correctives ou préventives appropriées. Cette approche intégrée, de l&#039;étude au diagnostic final, démontre l&#039;engagement de REFRATECH à fournir à ses clients des solutions personnalisées, fiables et durables, tout en assurant une amélioration continue de la performance industrielle.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779357846_4726cbe0-d801-4f55-a17b-b6995c2fc1e8.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/img-ropework.jpeg')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Travaux sur corde</h3>
+                                    <p class="service-description">Notre entreprise fournit des services spécialisés d&#039;accès par corde effectués par des techniciens certifiés formés selon les normes de sécurité les plus strictes. Cette méthode permet une intervention efficace dans les zones difficiles d&#039;accès sans avoir à ériger de longs et coûteux échafaudages, permettant des inspections précises pour détecter tout défaut structurel, identifier les problèmes urgents et déterminer ce qui peut être planifié et organisé pour un arrêt futur. Nous effectuons également des réparations et de la maintenance par accès par corde dans les zones concernées, garantissant sécurité, stabilité, gain de temps en évitant l&#039;installation d&#039;échafaudages, et durabilité à long terme des installations. Idéale pour les secteurs de la construction et de l&#039;industrie, en particulier dans la maintenance mécanique et les travaux réfractaires, cette solution combine efficacité, rapidité et rentabilité tout en minimisant les temps d&#039;arrêt opérationnels.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/img-ropework.jpeg"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/product_1779358770_49b9c7bd-c9cf-4f24-ae1c-b859967894b2.webp')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Programmes de formation technique</h3>
+                                    <p class="service-description">Notre société propose des programmes de formation gratuits à ses clients, spécifiquement conçus pour assurer la conformité aux normes industrielles les plus strictes et promouvoir les meilleures pratiques dans la manipulation des produits en béton réfractaires. Ces sessions combinent théorie et pratique, permettant aux participants d&#039;acquérir les compétences nécessaires pour prévenir la fissuration, la déformation et autres défauts structurels. En renforçant l&#039;expertise technique de nos partenaires, nous les aidons à optimiser la performance et la durabilité de leurs installations. Cette initiative reflète notre engagement continu envers la qualité des produits, le succès à long terme de nos clients et l&#039;excellence opérationnelle à chaque étape de nos collaborations.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/product_1779358770_49b9c7bd-c9cf-4f24-ae1c-b859967894b2.webp"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                                        <article class="service-card">
+                                <div class="service-image" style="background-image: url('media/Furniture.jpg')"></div>
+                                <div class="service-content">
+                                    <h3 class="service-card-title">Fourniture</h3>
+                                    <p class="service-description">Notre société fournit à ses clients une vaste gamme de produits réfractaires, soigneusement conçus pour résister aux températures extrêmes, aux environnements agressifs et aux processus industriels exigeants. En s&#039;appuyant sur des techniques de fabrication avancées et un contrôle qualité strict, nous veillons à ce que chaque produit offre une performance, une durabilité et une sécurité exceptionnelles.</p>
+                                    <button class="service-details-btn" onclick="showServiceDetails(this)" data-images='["media/Furniture.jpg"]'>Voir les détails</button>
+                                </div>
+                            </article>
+                                            </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Template -->
+    <div class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <button class="modal-close" aria-label="Close modal">✕</button>
+            <div class="modal-content">
+                <h2 class="modal-title"></h2>
+                <div class="modal-description"></div>
+            </div>
+            <div class="modal-media">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Slides will be injected here -->
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.7/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/products_services.js"></script>
+    <script src="js/header.js"></script>
+
+</body>
+
+</html>

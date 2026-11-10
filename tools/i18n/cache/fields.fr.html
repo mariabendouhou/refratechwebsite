@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Fields - SARL REFRATECH</title>
+    <link rel="icon" href="media/favicon_1788029787_NV_LOGO_REFRATECH.webp">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/fields.css">
+</head>
+
+<body>
+
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
+<style>
+    :root {
+                    --site-font-family: Roboto;
+                    --site-base-font-size: 16px;
+                    --header-bg-color: #ffffff;
+                    --header-text-color: #111111;
+                    --header-nav-bg-color: #e53e3e;
+                    --header-nav-text-color: #ffffff;
+                    --header-nav-hover-bg-color: rgba(255,255,255,0.12);
+                    --footer-bg-color: #000000;
+                    --footer-heading-color: #e53e3e;
+                    --footer-text-color: #cbd5e0;
+                    --footer-accent-color: #e53e3e;
+            }
+</style>
+<header class="header">
+    <div class="header-content">
+        <div class="hamburger" id="hamburger"
+            style="translate: none; rotate: none; scale: none; transform: translate(-20px); opacity: 0;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo-grid">
+            <a href="/index" class="logo">
+                <img src="/media/logo_1788029787_NV_LOGO_REFRATECH.webp" alt="Refratech Logo" style="height: 8vh; width: auto;">
+            </a>
+            <div class="iso-header-logos"
+                style="display: flex; gap: 15px; align-items: center; margin-left: 20px; flex-shrink: 0;">
+                <img src="/media/iso_logo_1781795242_ISO_9001-2015.webp" alt="ISO 9001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso/certificat-iso-en-anglais-9001-2018-page-0001.jpg')"><img src="/media/iso_logo_1781795274_ISO_14001-2015.webp" alt="ISO 14001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso/certificat-iso-en-anglais-14001-2015-page-0001.jpg')"><img src="/media/iso_logo_1781795309_ISO_45001-2018.webp" alt="ISO 45001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso_cert_1779362701_WhatsApp_Image_2026-05-21_at_12.06.01.webp')"><img src="/media/iso_logo_1781795349_ISO_50001-2018.webp" alt="ISO 50001" style="height: 5.5vh; width: auto; cursor: pointer; flex-shrink: 0; object-fit: contain;" onclick="openIsoModal('/media/iso_cert_1779363071_WhatsApp_Image_2026-05-21_at_12.05.52.webp')">            </div>
+
+        </div>
+        <div class="header-buttons">
+            <button class="dropdown-btn" id="emailBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>
+                    E-mail                </span>
+                <div class="dropdown-content"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="contact-dropdown">
+                        <div class="contact-section">
+                            <h3>Département des Ventes Nationales</h3>
+                            <p><a href="mailto:commercial@refratechalgerie.com">commercial@refratechalgerie.com</a></p>
+                        </div>
+                        <div class="contact-section">
+                            <h3>Département des Ventes Internationales</h3>
+                            <p><a href="mailto:foreigntrade@refratechalgerie.com">foreigntrade@refratechalgerie.com</a></p>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <button class="dropdown-btn" id="phoneBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                    </path>
+                </svg>
+                <span>
+                    Téléphone                </span>
+                <div class="dropdown-content"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="contact-dropdown">
+                        <div class="contact-section">
+                            <h3>Département des Ventes Nationales</h3>
+                            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+                            <p><a href="tel:+21340477482">+213 (0) 40 47 74 82</a></p>
+                        </div>
+                        <div class="contact-section">
+                            <h3>Département des Ventes Internationales</h3>
+                            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <button class="dropdown-btn" id="langBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                </svg>
+                <span>
+                    Langue                </span>
+                <div class="dropdown-content language-dropdown"
+                    style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate(0px, 10px); opacity: 0; visibility: hidden;">
+                    <div class="language-option" data-lang="en">English</div>
+                    <div class="language-option" data-lang="fr">Français</div>
+                    <div class="language-option" data-lang="ar">العربية</div>
+                </div>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation Section -->
+<section class="nav-section" style="display: block;">
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="/index">Accueil</a></li>
+            <li><a href="/aboutus">À propos</a></li>
+            <li><a href="/fields">INDUSTRIES</a></li>
+            <li><a href="/products&services">Produits & Services</a></li>
+            <li><a href="/projects">Projets</a></li>
+            <li><a href="/events">Événements</a></li>
+            <li><a href="/contactus">Contactez-nous</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Sidebar -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<nav class="sidebar" id="sidebar">
+    <ul class="sidebar-links">
+        <li><a href="/index">Accueil</a></li>
+        <li><a href="/aboutus">À propos</a></li>
+        <li><a href="/fields">INDUSTRIES</a></li>
+        <li><a href="/products&services">Produits & Services</a></li>
+        <li><a href="/projects">Projets</a></li>
+        <li><a href="/events">Événements</a></li>
+        <li><a href="/contactus">Contactez-nous</a></li>
+    </ul>
+
+    <!-- Mobile Contact & Language Section -->
+    <div class="sidebar-extras">
+        <div class="sidebar-section">
+            <h4>E-mail</h4>
+            <p><a href="mailto:commercial@refratechalgerie.com">commercial@refratechalgerie.com</a></p>
+            <p><a href="mailto:foreigntrade@refratechalgerie.com">foreigntrade@refratechalgerie.com</a></p>
+        </div>
+        <div class="sidebar-section">
+            <h4>Téléphone</h4>
+            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+            <p><a href="tel:+21340477482">+213 (0) 40 47 74 82</a></p>
+            <p><a href="tel:+213770318916">+213 (0) 770 31 89 16</a></p>
+        </div>
+        <div class="sidebar-section">
+            <h4>Langue</h4>
+            <div class="sidebar-language-options">
+                <div class="sidebar-language-option" data-lang="en">🇺🇸 English</div>
+                <div class="sidebar-language-option" data-lang="fr">🇫🇷 Français</div>
+                <div class="sidebar-language-option" data-lang="ar">🇩🇿 العربية</div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <section class="contact-hero">
+        <div class="contact-hero-container">
+            <h1>Nos domaines</h1>
+            <p>L'excellence dans chaque industrie</p>
+        </div>
+    </section>
+
+    <!-- Fields Section -->
+    <section class="content-section">
+                        <div id="cement"></div>
+                <div class="two-column">
+                                        
+                    <div class="column-content">
+                        <h3>Cimenteries</h3>
+                        <p>Les fours rotatifs jouent un rôle central dans la production de ciment et nécessitent des revêtements réfractaires hautement performants pour protéger les structures contre les températures extrêmes et les gaz corrosifs. Chaque zone du four fait l'objet d'une analyse très complexe et requiert une solution spécifique adaptée à ses contraintes thermiques et chimiques particulières, notamment dans la zone de frittage, qui est exposée à des températures très élevées et à un clinker agressif. Nos revêtements garantissent une isolation thermique optimale, favorisant une meilleure efficacité énergétique et une réduction des coûts d'exploitation. Leur résistance aux chocs thermiques et leur durabilité prolongée contribuent à minimiser les arrêts imprévus et assurent une production continue et fiable. Au-delà des fours, nos solutions réfractaires sont également appliquées aux cyclones, aux calcinateurs, aux chambres de fumée, aux conduits et aux refroidisseurs, contribuant ainsi à une production de ciment sûre, efficace et durable.</p>
+                        <a href="projects#cement" class="project-button">Voir les projets</a>
+                    </div>
+
+                                            <div class="column-image">
+                            <img src="media/RAFFINERIE.png" alt="Cimenteries">
+                        </div>
+                                    </div>
+                                <div id="oil"></div>
+                <div class="two-column">
+                                            <div class="column-image">
+                            <img src="media/CIMENTERIE.png" alt="Pétrole et Gaz">
+                        </div>
+                                        
+                    <div class="column-content">
+                        <h3>Pétrole et Gaz</h3>
+                        <p>Dans l'industrie du pétrole et du gaz, les revêtements réfractaires sont essentiels pour assurer la sécurité, la fiabilité et la performance des installations industrielles. Conçus pour résister à des températures extrêmes et variables, ils conservent leurs propriétés mécaniques et chimiques tout en protégeant les équipements de la corrosion causée par les hydrocarbures et les agents chimiques. Leur isolation thermique à haute efficacité aide à réduire les pertes d'énergie, à diminuer les émissions de CO2, et à améliorer l'efficacité globale du processus. En améliorant la sécurité opérationnelle et la durabilité des infrastructures, ces solutions réfractaires jouent un rôle stratégique dans la fiabilité, la longévité et les performances des installations pétrolières et gazières.</p>
+                        <a href="projects#oil" class="project-button">Voir les projets</a>
+                    </div>
+
+                                    </div>
+                                <div id="steel"></div>
+                <div class="two-column">
+                                        
+                    <div class="column-content">
+                        <h3>Sidérurgie</h3>
+                        <p>La production d'acier nécessite des conditions thermiques extrêmes, ce qui rend les revêtements réfractaires essentiels pour protéger les structures et les équipements exposés à de très hautes températures. Ces matériaux doivent conserver leurs propriétés mécaniques et chimiques malgré les variations thermiques importantes, assurant la sécurité, la fiabilité et la performance des installations. Les réfractaires offrent également une protection efficace contre la corrosion causée par les flux et autres composés utilisés lors du processus de fabrication de l'acier. Leur haute capacité isolante aide à retenir la chaleur dans les fours, réduisant ainsi les pertes d'énergie et améliorant l'efficacité globale de la production. Optimiser le temps de disponibilité opérationnel et réduire les coûts sont essentiels, et le rôle des réfractaires est un facteur clé pour y parvenir. Grâce à cette combinaison de durabilité, de résistance et d'efficacité énergétique, les solutions réfractaires sont une composante cruciale de la performance et de la longévité des installations sidérurgiques.</p>
+                        <a href="projects#steel" class="project-button">Voir les projets</a>
+                    </div>
+
+                                            <div class="column-image">
+                            <img src="media/RAFFINERIE.png" alt="Sidérurgie">
+                        </div>
+                                    </div>
+                                <div id="diverse"></div>
+                <div class="two-column">
+                                            <div class="column-image">
+                            <img src="media/CIMENTERIE.png" alt="Autres Industries">
+                        </div>
+                                        
+                    <div class="column-content">
+                        <h3>Autres Industries</h3>
+                        <p>Refratech déploie son expertise dans de nombreux secteurs industriels, dont l'aluminium, le gypse, l'ammoniac, les phosphates, la briqueterie, les laminoirs, la galvanisation, la fabrication de batteries, les incinérateurs, la production de câbles ainsi que les fonderies et céramiques. Grâce à une maîtrise totale des processus industriels d'assemblage et de maintenance, nous garantissons la fiabilité, la sécurité et les performances à long terme des installations. Par l'intermédiaire de son bureau d'études, Refratech conçoit et met en œuvre des solutions réfractaires sur-mesure, adaptées spécifiquement aux contraintes techniques et thermiques de chaque industrie et aux enjeux du client. Cette polyvalence fait de notre entreprise un partenaire de confiance, capable d'accompagner les clients dans les environnements industriels les plus exigeants.</p>
+                        <a href="projects#diverse" class="project-button">Voir les projets</a>
+                    </div>
+
+                                    </div>
+                    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+        <div class="footer-left">
+            <h3>SPA REFRATECH</h3>
+            <p>Fournisseur mondial de premier plan de produits, systèmes et solutions réfractaires de haute qualité. Nous nous engageons à l&#039;excellence dans tous les aspects de nos opérations, fournissant des solutions innovantes pour les environnements industriels les plus exigeants.</p>
+            <p>Notre expertise couvre la fibre céramique, les briques réfractaires, les solutions pour l&#039;industrie cimentière et les services mécaniques spécialisés, y compris les travaux sur corde et la maintenance.</p>
+            <div class="iso-footer-logos" style="display: flex; gap: 15px; margin-top: 20px; align-items: center; flex-wrap: wrap;">
+                <img src="media/iso_logo_1781795242_ISO_9001-2015.webp" alt="ISO 9001" style="height: 5vh; width: auto; cursor: pointer; filter: invert(1); mix-blend-mode: screen;" onclick="openIsoModal('media/iso/certificat-iso-en-anglais-9001-2018-page-0001.jpg')"><img src="media/iso_logo_1781795274_ISO_14001-2015.webp" alt="ISO 14001" style="height: 5vh; width: auto; cursor: pointer; filter: invert(1); mix-blend-mode: screen;" onclick="openIsoModal('media/iso/certificat-iso-en-anglais-14001-2015-page-0001.jpg')"><img src="media/iso_logo_1781795309_ISO_45001-2018.webp" alt="ISO 45001" style="height: 5vh; width: auto; cursor: pointer; filter: invert(1); mix-blend-mode: screen;" onclick="openIsoModal('media/iso_cert_1779362701_WhatsApp_Image_2026-05-21_at_12.06.01.webp')"><img src="media/iso_logo_1781795349_ISO_50001-2018.webp" alt="ISO 50001" style="height: 5vh; width: auto; cursor: pointer; filter: invert(1); mix-blend-mode: screen;" onclick="openIsoModal('media/iso_cert_1779363071_WhatsApp_Image_2026-05-21_at_12.05.52.webp')">            </div>
+        </div>
+        <div class="footer-right">
+            <h3>Informations de Contact</h3>
+            <div class="footer-contact">
+                <strong>Adresse:</strong>
+                Siège administratif Oran: Hai Ibn Rochd avenue les falaise Bordj B Bahia center lot n° 112 6éme étage, Oran                                    <br>Annex Alger : Petit Staoueli Groupe 687, 3ème étage Commune de Dely Ibrahim                
+                <strong>Téléphone:</strong>
+                <br><a href="tel:+213770318916">+213 (0) 770 31 89 16</a> (National)
+                <br><a href="tel:+21340477482">+213 (0) 40 47 74 82</a> (National)
+                <br><a href="tel:+213770318916">+213 (0) 770 31 89 16</a> (Inter-National)
+
+                <strong>E-mail:</strong>
+                <a href="mailto:commercial@refratechalgerie.com">commercial@refratechalgerie.com</a> / <a href="mailto:foreigntrade@refratechalgerie.com">foreigntrade@refratechalgerie.com</a>
+                <strong>Heures d'Ouverture:</strong>
+                Oran: Dimanche - Jeudi: 08:00 - 16:00 / Alger: Dimanche - Jeudi: 09:00 - 17:00                                     <br>Pour les questions urgentes en dehors des heures d&#039;ouverture, veuillez nous envoyer un e-mail et nous vous répondrons dès que possible.                            </div>
+        </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+        <p>© 2026 SPA REFRATECH. Tous droits réservés. | Développé par HicoSoft Studio.</p>
+    </div>
+</footer>
+
+<!-- ISO Certificate Modal -->
+<style>
+    .iso-modal {
+        display: none;
+        position: fixed;
+        z-index: 100000; /* Highest z-index */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.95);
+        backdrop-filter: blur(5px);
+        overflow: hidden;
+    }
+    .iso-modal-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none; /* Let clicks pass to background if not on image */
+    }
+    .iso-modal-content {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 90vw;
+        max-height: 90vh;
+        box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        border-radius: 4px;
+        pointer-events: auto; /* re-enable clicks */
+    }
+    .iso-modal-close {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: #fff;
+        font-size: 60px;
+        font-weight: 300;
+        cursor: pointer;
+        z-index: 100001;
+        line-height: 1;
+        transition: color 0.3s;
+    }
+    .iso-modal-close:hover {
+        color: #e53e3e;
+    }
+</style>
+<div id="isoModal" class="iso-modal" onclick="document.getElementById('isoModal').style.display='none'">
+    <span class="iso-modal-close">&times;</span>
+    <div class="iso-modal-container">
+        <img class="iso-modal-content" id="isoModalImg" onclick="event.stopPropagation()">
+    </div>
+</div>
+<script>
+    // Global function to open ISO modal
+    window.openIsoModal = function(src) {
+        const modal = document.getElementById('isoModal');
+        const img = document.getElementById('isoModalImg');
+        if(modal && img) {
+            img.src = src;
+            modal.style.display = 'block';
+        }
+    };
+    // Close on Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+           const modal = document.getElementById('isoModal');
+           if (modal) modal.style.display = 'none';
+        }
+    });
+</script>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.7/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/fields.js"></script>
+
+    <script src="js/header.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "refratech",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["C:/Users/maria/OneDrive/Desktop/refratechwebsite/tools/devserver.py"],
+      "port": 5173
+    }
+  ]
+}

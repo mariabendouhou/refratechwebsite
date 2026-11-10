@@ -1,0 +1,193 @@
+/* ==========================================================================
+   PROJECTS PAGE — sector filter + client logo cards + project dialog
+   ========================================================================== */
+
+/* ---------- Filter bar (sticky) ---------- */
+.filters {
+  position: sticky; z-index: 50;
+  inset-block-start: calc(var(--header-top-h) - 12px + var(--header-nav-h));
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-block-end: 1px solid var(--c-border);
+}
+@media (max-width: 900px) { .filters { inset-block-start: calc(var(--header-top-h) - 12px); } }
+.filters__list { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--sp-3); }
+.filters__list::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: var(--sp-2);
+  height: 42px; padding: 0 var(--sp-3) 0 var(--sp-4); border-radius: var(--r-pill);
+  border: 1px solid var(--c-border); background: var(--c-white);
+  font-family: var(--font-head); font-size: var(--fs-sm); font-weight: 500; color: var(--c-graphite-600);
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-med);
+}
+.chip img { width: 20px; height: 20px; object-fit: contain; transition: filter var(--dur-fast); }
+.chip__count {
+  min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--r-pill);
+  display: grid; place-items: center;
+  background: var(--c-graphite-100); color: var(--c-graphite-600);
+  font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.chip:hover { border-color: var(--c-red); color: var(--c-red-deep); }
+.chip[aria-pressed="true"] { background: var(--c-red); border-color: var(--c-red); color: #fff; box-shadow: var(--sh-glow); }
+.chip[aria-pressed="true"] img { filter: brightness(0) invert(1); }
+.chip[aria-pressed="true"] .chip__count { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* ---------- Sector groups ---------- */
+.projects { padding-block: var(--sp-8) var(--sp-section); }
+.sector + .sector { margin-block-start: var(--sp-8); }
+.sector[hidden] { display: none; }
+.sector__head {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-block-end: var(--sp-5); padding-block-end: var(--sp-4);
+  border-block-end: 1px solid var(--c-border);
+}
+.sector__icon { width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--c-red-soft); flex: none; }
+.sector__icon img { width: 30px; height: 30px; object-fit: contain; }
+.sector__title { font-size: var(--fs-xl); }
+.sector__count {
+  margin-inline-start: auto; font-family: var(--font-head); font-weight: 700;
+  font-size: var(--fs-xl); color: var(--c-red); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Client cards ---------- */
+.clients { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.clients > li { display: flex; min-width: 0; } /* card fills the row via flex stretch (Safari mis-sizes height:100% here) */
+.client {
+  position: relative; display: flex; flex-direction: column; width: 100%; flex: 1;
+  text-align: start; background: var(--c-white);
+  border: 1px solid var(--c-border); border-radius: var(--r-lg); overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med), border-color var(--dur-med);
+  animation: card-in 600ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.client__logo {
+  position: relative; display: block; aspect-ratio: 3 / 2; padding: var(--sp-5);
+  background: var(--c-white); border-block-end: 1px solid var(--c-border);
+}
+/* Logos are absolutely placed so their natural pixel size never feeds into the card
+   height: iOS Safari otherwise grows the box to the image's intrinsic height. */
+.client__logo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: inherit; box-sizing: border-box; object-fit: contain;
+  /* logos in their original colours */
+  transition: filter var(--dur-med), opacity var(--dur-med), transform var(--dur-med) var(--ease-out);
+}
+.client__body { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-4); flex: 1; }
+.client__name {
+  flex: 1; font-family: var(--font-head); font-weight: 600; font-size: 0.82rem;
+  line-height: 1.35; letter-spacing: 0.01em; color: var(--c-text);
+  /* Project titles: max 2 lines (ellipsis beyond), all cards keep a 2-line rhythm */
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+  min-height: calc(2 * 1.35em);
+}
+.client__arrow {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-graphite-100); color: var(--c-graphite-600);
+  transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-med) var(--ease-out);
+}
+.client__arrow svg { width: 16px; height: 16px; }
+[dir="rtl"] .client__arrow svg { transform: scaleX(-1); }
+.client__photos { /* small badge when the project has a photo gallery */
+  position: absolute; inset-block-start: var(--sp-3); inset-inline-end: var(--sp-3);
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-pill);
+  background: var(--c-black); color: #fff; font-size: 0.7rem; font-weight: 600;
+}
+.client__photos svg { width: 12px; height: 12px; }
+
+.client:hover, .client:focus-visible { transform: translateY(-4px); border-color: rgba(237, 28, 46,0.45); box-shadow: var(--sh-glow); }
+.client:hover .client__logo img, .client:focus-visible .client__logo img { filter: none; opacity: 1; transform: scale(1.04); }
+.client:hover .client__arrow, .client:focus-visible .client__arrow { background: var(--c-red); color: #fff; transform: rotate(-45deg); }
+
+@media (max-width: 520px) {
+  .clients { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
+  .client__logo { padding: var(--sp-3); }
+  .client__body { padding: var(--sp-3); }
+  .client__name { font-size: 0.74rem; }
+  .client__arrow { display: none; }
+}
+
+/* ---------- Project dialog ---------- */
+dialog.project {
+  width: min(94vw, 980px); max-height: 90vh; padding: 0; border: 0;
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-lg);
+  background: var(--c-white); color: var(--c-text);
+}
+dialog.project::backdrop { background: rgba(10,10,11,0.82); backdrop-filter: blur(6px); }
+dialog.project[open] { display: grid; grid-template-columns: 0.9fr 1.1fr; column-gap: var(--sp-8); animation: modal-in 420ms var(--ease-out); }
+/* Image viewer styled like the home page catalogue window: dark media pane,
+   sliding track, caption bar, prev/next round buttons + counter. */
+.project__media { display: flex; flex-direction: column; min-height: 0; background: #0b0b0c; }
+.project__media.is-single .project__controls { display: none; }
+.project__viewport { flex: 1; min-height: 0; overflow: hidden; }
+.project__track { display: flex; height: 100%; transition: transform 520ms var(--ease-out); }
+.project__slide { position: relative; flex: 0 0 100%; height: 100%; margin: 0; overflow: hidden; }
+.project__slide img { width: 100%; height: 100%; object-fit: cover; }
+.project__slide--logo { background: var(--c-white); }
+.project__slide--logo img { object-fit: contain; padding: var(--sp-4); } /* logo: never crop */
+.project__slide--certificate { background: #e9e8e4; }
+.project__slide--certificate img { object-fit: contain; padding: var(--sp-4) var(--sp-4) var(--sp-8); } /* scanned certificate: never crop */
+.project__slide figcaption {
+  position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  background: linear-gradient(0deg, rgba(10,10,11,0.85), transparent);
+  font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+}
+.project__slide figcaption::before { content: ""; width: 28px; height: 2px; background: var(--c-red); flex: none; }
+.project__controls {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-5);
+  padding: var(--sp-3); border-block-start: 1px solid rgba(255,255,255,0.08);
+}
+.project__nav {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #fff;
+  border: 1px solid rgba(255,255,255,0.18); transition: background var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-fast);
+}
+.project__nav:hover:not(:disabled) { background: var(--c-red); border-color: var(--c-red); }
+.project__nav:disabled { opacity: 0.3; cursor: default; }
+.project__nav svg { width: 20px; height: 20px; }
+[dir="rtl"] .project__nav svg { transform: scaleX(-1); }
+.project__status { min-width: 4.5ch; text-align: center; font-family: var(--font-head); font-size: var(--fs-sm); color: var(--c-text-inv-muted); font-variant-numeric: tabular-nums; direction: ltr; }
+@media (prefers-reduced-motion: reduce) { .project__track { transition: none; } }
+.project__main { padding: var(--sp-8) var(--sp-8); overflow-y: auto; position: relative; }
+.project__sector {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase;
+  color: var(--c-red); margin-block-end: var(--sp-3);
+}
+.project__sector img { width: 18px; height: 18px; }
+.project__name { font-size: var(--fs-lg); line-height: 1.25; margin-block-end: var(--sp-5); padding-inline-end: var(--sp-7); }
+.project__desc {
+  white-space: pre-line; color: var(--c-text-muted); font-size: var(--fs-sm); line-height: 1.7;
+  border-inline-start: 3px solid var(--c-red); padding-inline-start: var(--sp-4);
+}
+/* "Project overview" (catalogue texts, same as the home page client window) */
+.project__overview { margin-block-start: var(--sp-8); padding-block-start: var(--sp-6); border-block-start: 1px solid var(--c-border); }
+.project__overview[hidden] { display: none; }
+.project__eyebrow {
+  display: flex; align-items: center; gap: var(--sp-3); margin-block-end: var(--sp-4);
+  font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label);
+  text-transform: uppercase; color: var(--c-red);
+}
+.project__eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--c-red); flex: none; }
+.project__fields { display: grid; gap: var(--sp-1); }
+.project__label { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm); color: var(--c-text); }
+.project__label:not(:first-child) { margin-block-start: var(--sp-4); }
+.project__value { font-size: var(--fs-sm); line-height: 1.7; color: var(--c-text-muted); }
+dialog.project .detail__close { background: var(--c-graphite-100); color: var(--c-text); backdrop-filter: none; }
+dialog.project .detail__close:hover { background: var(--c-red); color: #fff; }
+
+@media (max-width: 760px) {
+  dialog.project { max-height: 90dvh; }
+  dialog.project[open] { grid-template-columns: 1fr; overflow-y: auto; }
+  .project__media, .project__main { overflow: visible; padding: 0; }
+  .project__media { grid-area: 1 / 1; }
+  .project__viewport { flex: none; aspect-ratio: 4 / 3; }
+  .project__main { grid-area: 2 / 1; padding: var(--sp-5); }
+  .project__name { padding-inline-end: 0; }
+  /* close button stays pinned to the top corner while the stacked dialog scrolls */
+  dialog.project .detail__close {
+    position: sticky; grid-area: 1 / 1; justify-self: end; align-self: start;
+    inset-block-start: var(--sp-3); margin: var(--sp-3); box-shadow: var(--sh-lg);
+  }
+}
