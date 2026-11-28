@@ -1,13 +1,13 @@
 # REFRATECH SPA — Next.js site
 
-Next.js (App Router, TypeScript, CSS Modules + global CSS) migration of the
-static REFRATECH site that lives at the repository root. It is a **technical
-migration, not a redesign**: markup, styles, translations, animations and
-interactions are carried over from the original, which stays untouched and
-remains the reference (`../index.html`, `../assets/**`).
+Next.js (App Router, TypeScript, global CSS) version of the REFRATECH site,
+exported as static files (`output: "export"` → `out/`) and published on
+Firebase Hosting (`../firebase.json`). It started as a migration of the former
+static HTML/CSS/JS site, which was removed on 2026-11-28 (kept in the Git
+branch `archive/static-site`).
 
 See [`docs/MIGRATION_ANALYSIS.md`](docs/MIGRATION_ANALYSIS.md) for the audit of
-the original and the migration decisions.
+the original and the migration decisions (historical).
 
 ## Requirements
 
@@ -16,19 +16,20 @@ the original and the migration decisions.
 
 ## Commands
 
-Run every command from the `web/` folder (the repository root is the original
-static site and has no `package.json`):
+Run every command from the `web/` folder:
 
 ```bash
 cd web
 npm install          # install dependencies
 npm run dev          # dev server on http://localhost:3000
-npm run build        # production build (all 24 pages pre-rendered)
-npm run start        # serve the production build (PORT / -p to change the port)
+npm run build        # static export to out/ (24 pages) + scripts/postbuild.mjs
 npm run lint         # ESLint (next/core-web-vitals + typescript)
 npm run typecheck    # tsc --noEmit
-node scripts/import-legacy-data.mjs   # re-import data + dictionaries from ../assets/js
 ```
+
+`scripts/postbuild.mjs` (run by `npm run build`) finishes `out/`: it writes the
+locale-free pages (`/`, `/about`, …) that send visitors to `/{language}/…`, and
+copies Next's nested prefetch files under the flat names the browser requests.
 
 ## Environment variables
 
@@ -49,7 +50,6 @@ src/
       layout.tsx              <html lang dir>, fonts, header, footer, site-wide effects, no-JS/hero-intro flag
       page.tsx                home
       about/ industries/ products-services/ projects/ events/ cv/ contact/
-  proxy.ts                    locale routing + redirects of the old URLs (/about.html?lang=fr → /fr/about)
   i18n/                       locales, cookie name, dictionaries (JSON) and the server-side translator
   content/                    site constants + data JSON imported from the static site
   services/
@@ -58,11 +58,12 @@ src/
   lib/                        metadata (canonical/hreflang/OG), site URL, view models, FLIP helper
   components/
     layout/                   header + language switcher, footer, dialogs, SiteEffects (reveal-on-scroll etc.)
-    home/                     hero fire (WebGL), cutaway, figures chart, partners strip + dialog, solutions explorer
+    home/                     hero fire (WebGL), cutaway, figures chart, partners strip (logos only), solutions explorer
     projects/ events/         sector browser + project dialog, events filters + lightbox
     forms/                    contact + CV form enhancers
   styles/                     global CSS + page CSS (scoped with :where(.page-x))
-public/assets, public/catalogue-ar   images, fonts and catalogue copied from the original
+public/assets                 images and fonts
+scripts/postbuild.mjs         language redirect pages + prefetch file names (after next build)
 ```
 
 Key points:
@@ -73,9 +74,11 @@ Key points:
 - **i18n.** Routes are `/{en|fr|ar}/…`; Arabic sets `dir="rtl"`. Metadata
   (title, description, canonical, hreflang, OG locale) is localized per page.
   The chosen language is remembered in the `rt-lang` cookie (the original used
-  localStorage); `/` redirects to the remembered language, else English.
-- **Legacy URLs** (`/index.html`, `/projects.html?lang=ar#oil`, …) redirect to
-  the new routes, keeping the hash on the client.
+  localStorage); `/` sends visitors to the remembered language, else English
+  (a small page written by `scripts/postbuild.mjs`).
+- **Legacy URLs** (`/index.html`, `/projects.html?lang=ar#oil`, …): Firebase's
+  `cleanUrls` 301s them to `/projects?lang=ar#oil`, whose page sends the visitor
+  to `/ar/projects#oil`. `/catalogue-ar/*` 301s to `/ar` (firebase.json).
 - **Canvas/WebGL effects** (`*-engine.js`) are the original scripts wrapped in
   start/stop functions, so their behaviour is identical. The hero fire intro
   still plays once per session (`sessionStorage` key `rt-hero-intro`) and is
@@ -99,24 +102,19 @@ strings stay in `src/i18n/dictionaries`.
 
 ## Deployment
 
-The build is a standard Next.js app with no Firebase dependency. Pages are
-pre-rendered; the only runtime code is `proxy.ts` (redirects), so it needs a
-host that runs Next.js:
-
-- **Node server / VPS / Docker:** `npm ci && npm run build && npm run start`
-  (behind a reverse proxy; set `PORT` as needed).
-- **Vercel, Netlify, Firebase App Hosting, Cloudflare (OpenNext), …:** import
-  the `web/` folder as the project root; default build settings work.
+`npm run build` produces a fully static site in `out/` (no server code).
+From the repository root, `firebase deploy --only hosting` builds it
+(predeploy) and publishes `web/out`. `../firebase.json` holds the clean URLs,
+the cache headers (`/_next/static` immutable, `/assets` 7 days, pages
+`no-cache`) and the redirects of the old URLs. Any static host works the same
+way if it serves `about.html` at `/about` and applies those redirects.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin before building.
 
 ## Known notes
 
-- Unknown URLs return Next's default 404 page (the original relied on
-  Firebase's default too). A branded, localized 404 for a dynamic `[locale]`
-  root layout requires Next's experimental `global-not-found`; left out on
-  purpose.
+- Unknown URLs return Next's default 404 page (`out/404.html`, served by
+  Firebase). A branded, localized 404 for a dynamic `[locale]` root layout
+  requires Next's experimental `global-not-found`; left out on purpose.
 - The hero intro's release timing depends on `requestAnimationFrame`; in a
   background tab it falls back to the 4 s safety timeout (same as the original).
-- `/fr/…` and `/ar/…` pages show the same English `<title>` wherever the
-  original did not translate it (e.g. Products & Services).

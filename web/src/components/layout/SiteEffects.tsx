@@ -29,7 +29,7 @@ export default function SiteEffects() {
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
-      if (/^\/(catalogue-ar|assets)\//.test(url.pathname)) return;      // static files: let the browser load them
+      if (/^\/assets\//.test(url.pathname)) return;      // static files: let the browser load them
       e.preventDefault();                                                  // next/link skips prevented clicks
       document.body.classList.add("is-leaving");
       clearTimeout(timer);

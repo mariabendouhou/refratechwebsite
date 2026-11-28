@@ -1,32 +1,77 @@
 {
   "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      ".firebaserc",
-      "**/.*",
-      "**/node_modules/**",
-      "tools/**",
-      "web/**",
-      "docs/**",
-      "README.md",
-      "**/__pycache__/**",
-      "**/*.py"
+    "public": "web/out",
+    "predeploy": [
+      "npm --prefix web run build"
     ],
-    "cleanUrls": false,
+    "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/catalogue-ar",
+        "destination": "/ar",
+        "type": 301
+      },
+      {
+        "source": "/catalogue-ar/**",
+        "destination": "/ar",
+        "type": 301
+      }
+    ],
     "headers": [
       {
-        "source": "**/*.@(webp|png|jpg|jpeg|svg|gif|ico)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        "source": "/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
       },
       {
-        "source": "**/*.@(css|js)",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
       },
       {
-        "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/@(en|fr|ar){,/**}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/@(index|about|industries|products-services|projects|events|cv|contact|404){,.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/@(sitemap.xml|robots.txt)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }

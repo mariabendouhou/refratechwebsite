@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { ROUTES, type PageKey } from "@/content/site";

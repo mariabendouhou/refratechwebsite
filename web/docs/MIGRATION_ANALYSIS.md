@@ -1,5 +1,10 @@
 # REFRATECH — Next.js migration analysis (phase 1 audit)
 
+> **Historical document (written during the migration).** Since 2026-11-28 the static site is removed
+> (kept in the Git branch `archive/static-site`), the app is a static export (`output: "export"`, no
+> `proxy.ts`), the Arabic catalogue is gone (`/catalogue-ar/*` → `/ar`) and old URLs are redirected by
+> Firebase Hosting + `scripts/postbuild.mjs`. See `../README.md` for the current setup.
+
 Source of truth: the static site at the repository root (`*.html`, `assets/`, `catalogue-ar/`).
 Target: the Next.js App Router app in `web/`. The original files are **not moved or edited**; they
 stay servable with `python tools/devserver.py` (launch config `refratech`, port 5173) for
