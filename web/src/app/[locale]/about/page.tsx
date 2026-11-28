@@ -296,7 +296,7 @@ export default async function AboutPage(props: LocaleParams) {
                   <span className="value-card__ico" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
-                  <span>{t("Expert Installation & Maintenance")}</span>
+                  <span>{t("Installation & Maintenance")}</span>
                 </li>
                 <li>
                   <span className="value-card__ico" aria-hidden="true">
@@ -308,7 +308,7 @@ export default async function AboutPage(props: LocaleParams) {
                   <span className="value-card__ico" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
-                  <span>{t("Energy Efficiency Solutions")}</span>
+                  <span>{t("Solutions to Improve Energy Efficiency")}</span>
                 </li>
               </ul>
             </article>
@@ -329,25 +329,25 @@ export default async function AboutPage(props: LocaleParams) {
                   <span className="value-card__ico" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
-                  <span>{t("Refratech Proven experience in critical industries")}</span>
-                </li>
-                <li>
-                  <span className="value-card__ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
-                  </span>
-                  <span>{t("Advanced technical expertise")}</span>
-                </li>
-                <li>
-                  <span className="value-card__ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
-                  </span>
-                  <span>{t("Turnkey project capabilities")}</span>
-                </li>
-                <li>
-                  <span className="value-card__ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
-                  </span>
                   <span>{t("Strong commitment to safety and sustainability")}</span>
+                </li>
+                <li>
+                  <span className="value-card__ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                  </span>
+                  <span>{t("Proven experience in critical industries")}</span>
+                </li>
+                <li>
+                  <span className="value-card__ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                  </span>
+                  <span>{t("Innovative technical solutions")}</span>
+                </li>
+                <li>
+                  <span className="value-card__ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                  </span>
+                  <span>{t("Turnkey project management capabilities")}</span>
                 </li>
               </ul>
             </article>
