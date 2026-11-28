@@ -73,12 +73,7 @@ export default async function ProductsServicesPage(props: LocaleParams) {
         <div className="container ind-hero__body">
           <p className="ind-hero__eyebrow">{t("Products & Services")}</p>
           <h1 className="ind-hero__title" id="page-title">{t("Refractory products and services")}</h1>
-          <p className="ind-hero__lead">{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>
-          <div className="ind-hero__actions">
-            <a className="btn ind-hero__cta" href="#products">{t("Our Products")}<Arrow /></a>
-            <a className="ind-hero__link" href="#services">{t("Our Services")}<Arrow /></a>
-          </div>
-        </div>
+          <p className="ind-hero__lead">{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
         <div className="ind-hero__bar">
           <div className="container">
             <nav className="ind-hero__selector" aria-label={t("Products & Services")}>
