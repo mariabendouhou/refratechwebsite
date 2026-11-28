@@ -16,6 +16,33 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* ---------- Header: fit the bar (measured, works for every language) ----------
+     If links + language + Contact Us are wider than the bar, shrink it in steps
+     (tighter spacing, smaller font, hide the certificate numbers) and only then
+     fall back to the burger menu, so the CTA is never pushed off-screen.
+     Re-checked on resize, font load and scroll state. */
+  const NAV_FIT_STEPS = ["nav-tight", "nav-tighter", "nav-nonums", "nav-collapsed"];
+  const fitNav = () => {
+    const bar = header && $(".nav-bar", header), list = header && $(".nav-list", header);
+    if (!bar || !list) return;
+    const over = () => bar.scrollWidth > bar.clientWidth + 1 || list.scrollWidth > list.clientWidth + 1;
+    header.classList.remove(...NAV_FIT_STEPS);
+    for (const step of NAV_FIT_STEPS) {          /* steps add up until the bar fits */
+      if (!over()) return;
+      header.classList.add(step);
+    }
+  };
+  let fitTimer = 0;
+  const queueFit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitNav, 60); };
+  fitNav();
+  window.addEventListener("resize", queueFit);
+  document.fonts?.ready.then(queueFit);
+  let wasScrolled = header?.classList.contains("is-scrolled");
+  window.addEventListener("scroll", () => {          /* compact bar = smaller sizes: re-check */
+    const now = header?.classList.contains("is-scrolled");
+    if (now !== wasScrolled) { wasScrolled = now; queueFit(); }
+  }, { passive: true });
+
   /* ---------- Dropdowns (E-mail / Phone / Language) ---------- */
   const closeAllDropdowns = except => {
     $$(".dd__btn").forEach(b => {

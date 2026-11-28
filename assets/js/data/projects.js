@@ -181,8 +181,54 @@ window.PROJECTS = [
     "descAr": "سيمينكام فوجيل (CIMENCAM)\nعمل\nالمداخن التالية\n• إزالة قوالب الوقود باستخدام مطرقة هوائية.\n• بناء الطوب في الأفران\n• تقطيع الطوب\n• أعمال القوالب وصب الفوهة (باستخدام الخرسانة AS 160 والفوهة)\n(مع خرسانة R25)\n• هدم الأنف\n• أعمال القوالب وصب طبقة الأنف\n• أعمال القوالب وصب الحلقة الاستنادية في اتجاه مجرى النهر\n• أعمال القوالب وصب العارضة الخاصة بباب التفتيش عند مدخل الفرن",
     "descFr": "CIMENCAM Vogel\nTravail\nPiles suivantes\n• Retirez les briquettes de combustible à l'aide d'un marteau pneumatique.\n• Briques de construction dans les fours\n• Couper des briques\n• Coffrage et coulée à la buse (avec béton AS 160 et buse)\n(avec béton R25)\n• Démolition du nez\n• Travail de moulage et moulage de la couche nasale\n• Coffrage et coulage de l'anneau de retenue en aval\n• Coffrage et coulage de la poutre pour la porte de visite à l'entrée du four",
     "descEn": "CIMENCAM Vogel\nWork\nNext stacks\n• Remove fuel briquettes using an air hammer.\n• Building bricks in kilns\n• Cutting bricks\n• Formwork and nozzle casting (using AS 160 concrete and nozzle)\n(with R25 concrete)\n• Demolition of the nose\n• Mold work and nose layer casting\n• Formwork and casting of the retaining ring downstream\n• Formwork and casting of the beam for the inspection door at the entrance to the furnace"
-   }
-  ]
+   },
+  
+    {
+     "name": "GICA",
+     "logo": "catalogue/logos/logos-gica.png",
+     "images": [],
+     "desc": "GROUPE GICA\nFourniture de béton réfractaire à haute teneur en alumine. Entretien du tunnel et du fond du silo n° 01 à la cimenterie de Chlef.",
+     "descAr": "مجموعة GICA\nتوريد خرسانة مقاومة للحرارة عالية الألومينا. صيانة النفق وقاع الصومعة رقم 01 بمصنع إسمنت الشلف.",
+     "descFr": "GROUPE GICA\nFourniture de béton réfractaire à haute teneur en alumine. Entretien du tunnel et du fond du silo n° 01 à la cimenterie de Chlef.",
+     "descEn": "GROUPE GICA\nFourniture de béton réfractaire à haute teneur en alumine. Entretien du tunnel et du fond du silo n° 01 à la cimenterie de Chlef.",
+    },
+    {
+     "name": "GICA Saïda",
+     "logo": "catalogue/logos/logos-gica.png",
+     "images": [],
+     "desc": "GROUPE GICA — SAÏDA\nFourniture de béton réfractaire.",
+     "descAr": "مجموعة GICA — سعيدة\nتوريد الخرسانة المقاومة للحرارة.",
+     "descFr": "GROUPE GICA — SAÏDA\nFourniture de béton réfractaire.",
+     "descEn": "GROUPE GICA — SAÏDA\nFourniture de béton réfractaire.",
+    },
+    {
+     "name": "GICA Adrar",
+     "logo": "catalogue/logos/logos-gica.png",
+     "images": [],
+     "desc": "GROUP ADRAR SCTA\nFourniture de matériaux réfractaires.",
+     "descAr": "GROUP ADRAR SCTA\nتوريد المواد المقاومة للحرارة.",
+     "descFr": "GROUP ADRAR SCTA\nFourniture de matériaux réfractaires.",
+     "descEn": "GROUP ADRAR SCTA\nFourniture de matériaux réfractaires.",
+    },
+    {
+     "name": "LafargeHolcim M’Sila",
+     "logo": "catalogue/logos/logos-lafargeholcim.svg",
+     "images": [],
+     "desc": "LafargeHolcim — M’SILA\nCoulage et vibration du béton réfractaire de la hotte de chauffe (Heating Hood). Maçonnerie réfractaire du four rotatif sur 46 mètres linéaires. Revêtements réfractaires de la glissière (Slide) et du cône d’entrée du four rotatif.",
+     "descAr": "لافارج هولسيم — المسيلة\nصب وخفق الخرسانة المقاومة للحرارة لغطاء التسخين. بناء الطوب الحراري للفرن الدوار على 46 متراً خطياً. بطانات حرارية للمزلق (الوادع) ولمخروط مدخل الفرن الدوار.",
+     "descFr": "LafargeHolcim — M’SILA\nCoulage et vibration du béton réfractaire de la hotte de chauffe (Heating Hood). Maçonnerie réfractaire du four rotatif sur 46 mètres linéaires. Revêtements réfractaires de la glissière (Slide) et du cône d’entrée du four rotatif.",
+     "descEn": "LafargeHolcim — M’SILA\nCoulage et vibration du béton réfractaire de la hotte de chauffe (Heating Hood). Maçonnerie réfractaire du four rotatif sur 46 mètres linéaires. Revêtements réfractaires de la glissière (Slide) et du cône d’entrée du four rotatif.",
+    },
+    {
+     "name": "Amouda Engineering",
+     "logo": "catalogue/logos/logos-amouda-engineering.svg",
+     "images": [],
+     "desc": "SARL AMOUDA INGENEERING — Cimenterie El-Beida\nMontage de bandes transporteuses et de deux lignes de palettiseurs. Travaux réfractaires de fumisterie, briquetage et bétonnage lors des arrêts du four.",
+     "descAr": "ش.ذ.م.م. أمودة إنجينيرينغ — مصنع إسمنت البيضاء\nتركيب السيور الناقلة وخطّي رافعات التكديس. أعمال المواد الحرارية: مداخن، بناء طوب، وصب خرسانة خلال توقفات الفرن.",
+     "descFr": "SARL AMOUDA INGENEERING — Cimenterie El-Beida\nMontage de bandes transporteuses et de deux lignes de palettiseurs. Travaux réfractaires de fumisterie, briquetage et bétonnage lors des arrêts du four.",
+     "descEn": "SARL AMOUDA INGENEERING — Cimenterie El-Beida\nMontage de bandes transporteuses et de deux lignes de palettiseurs. Travaux réfractaires de fumisterie, briquetage et bétonnage lors des arrêts du four.",
+    }
+   ]
  },
  {
   "id": "oil",
@@ -292,8 +338,27 @@ window.PROJECTS = [
     "descAr": "تجديد قاع الفرن (السول) لوحدة الفصل والكربنة بوضع ثلاث طبقات من المواد الحرارية. تجفيف البطانة الحرارية بطريقة مراقبة.",
     "descFr": "Renouveler le fond du four (sol) pour l'unité de séparation et de carbonisation en appliquant trois couches de matériaux réfractaires. Séchez la doublure thermique de manière contrôlée.",
     "descEn": "Renewing the bottom of the furnace (sol) for the separation and carbonization unit by applying three layers of refractory materials. Dry the thermal lining in a controlled manner."
-   }
-  ]
+   },
+  
+    {
+     "name": "Sonatrach GP1Z",
+     "logo": "catalogue/logos/logos-sonatrach.png",
+     "images": [],
+     "desc": "SONATRACH GP1Z\nFourniture du béton réfractaire.",
+     "descAr": "سوناطراك GP1Z\nتوريد الخرسانة المقاومة للحرارة.",
+     "descFr": "SONATRACH GP1Z\nFourniture du béton réfractaire.",
+     "descEn": "SONATRACH GP1Z\nFourniture du béton réfractaire.",
+    },
+    {
+     "name": "Sonatrach GP2Z",
+     "logo": "catalogue/logos/logos-sonatrach-gp2z.png",
+     "images": [],
+     "desc": "SONATRACH COMPLEXE GP2Z\nConception et réalisation de revêtements réfractaires. Installation et mise en œuvre de bétons réfractaires. Réparation et réhabilitation de chaudières industrielles. Travaux de maintenance des revêtements réfractaires.",
+     "descAr": "سوناطراك — مجمع GP2Z\nتصميم وتنفيذ البطانات الحرارية. تركيب وتأمين الخرسانات المقاومة للحرارة. إصلاح وإعادة تأهيل الغلايات الصناعية. أعمال صيانة البطانات الحرارية.",
+     "descFr": "SONATRACH COMPLEXE GP2Z\nConception et réalisation de revêtements réfractaires. Installation et mise en œuvre de bétons réfractaires. Réparation et réhabilitation de chaudières industrielles. Travaux de maintenance des revêtements réfractaires.",
+     "descEn": "SONATRACH COMPLEXE GP2Z\nConception et réalisation de revêtements réfractaires. Installation et mise en œuvre de bétons réfractaires. Réparation et réhabilitation de chaudières industrielles. Travaux de maintenance des revêtements réfractaires.",
+    }
+   ]
  },
  {
   "id": "steel",
@@ -615,8 +680,54 @@ window.PROJECTS = [
     "descAr": "جيبلاك (GYPLAC)\nتوريد الخرسانة المقاومة للحرارة",
     "descFr": "GYPLAC\nFourniture de béton réfractaire",
     "descEn": "GYPLAC\nSupply of refractory concrete"
-   }
-  ]
+   },
+  
+    {
+     "name": "Orsim",
+     "logo": "catalogue/logos/logos-orsim.png",
+     "images": [],
+     "desc": "",
+     "descAr": "",
+     "descFr": "",
+     "descEn": "",
+    },
+    {
+     "name": "IGBS",
+     "logo": "catalogue/logos/logos-igbs.png",
+     "images": [],
+     "desc": "",
+     "descAr": "",
+     "descFr": "",
+     "descEn": "",
+    },
+    {
+     "name": "EPPM",
+     "logo": "catalogue/logos/logos-eppm.png",
+     "images": [],
+     "desc": "EPPM\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+     "descAr": "EPPM\nتوريد المواد المقاومة للحرارة. تركيب البطانات الحرارية. دراسة وتصميم.",
+     "descFr": "EPPM\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+     "descEn": "EPPM\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+    },
+    {
+     "name": "SARL GALVATUBE",
+     "logo": "catalogue/logos/logos-galvatube.png",
+     "images": [],
+     "desc": "SARL GALVATUBE\nMaintenance et réparation de différents fours. Fourniture et réparation des revêtements réfractaires des fours et des cuves de zinc.",
+     "descAr": "ش.ذ.م.م. غالفاتوب (GALVATUBE)\nصيانة وإصلاح أفران مختلفة. توريد وإصلاح البطانات الحرارية للأفران وأحواض الزنك.",
+     "descFr": "SARL GALVATUBE\nMaintenance et réparation de différents fours. Fourniture et réparation des revêtements réfractaires des fours et des cuves de zinc.",
+     "descEn": "SARL GALVATUBE\nMaintenance et réparation de différents fours. Fourniture et réparation des revêtements réfractaires des fours et des cuves de zinc.",
+    },
+    {
+     "name": "ABY Industries",
+     "logo": "catalogue/logos/logos-aby-industries.svg",
+     "images": [],
+     "desc": "ABY INDUSTRIES\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+     "descAr": "شركة ABY للصناعات\nتوريد المواد المقاومة للحرارة. تركيب البطانات الحرارية. دراسة وتصميم.",
+     "descFr": "ABY INDUSTRIES\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+     "descEn": "ABY INDUSTRIES\nFourniture de matériaux réfractaires. Installation des revêtements réfractaires. Étude et conception.",
+    }
+   ]
  }
 ];
 
@@ -679,4 +790,17 @@ window.PROJECT_CATALOGUE = {
     "ALGAL+": "algal",
     "SARL TAOUAB": "taouab",
     "GYPLAC": "gyplac",
-  };
+  
+  "GICA": "gica",
+  "GICA Saïda": "gica-saida",
+  "GICA Adrar": "gica-adrar",
+  "LafargeHolcim M’Sila": "lafargeholcim-msila",
+  "Amouda Engineering": "amouda-engineering",
+  "Sonatrach GP1Z": "sonatrach-gp1z",
+  "Sonatrach GP2Z": "sonatrach-gp2z",
+  "Orsim": "orsim",
+  "IGBS": "igbs",
+  "EPPM": "eppm",
+  "SARL GALVATUBE": "galvatube",
+  "ABY Industries": "aby-industries"
+};

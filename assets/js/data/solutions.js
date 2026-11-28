@@ -277,7 +277,7 @@ window.SOLUTIONS = [
   "n": "05",
   "name": "Ceramic Fiber",
   "icon": "fiber",
-  "image": "https://refratechalgerie.com/media/img-fibre.jpeg",
+  "image": "assets/img/media/img-fibre.jpeg",
   "dialog": "sol-3",
   "en": {
    "lead": "Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures.",
@@ -344,7 +344,7 @@ window.SOLUTIONS = [
   "n": "06",
   "name": "Dry Out",
   "icon": "flame",
-  "image": "https://refratechalgerie.com/media/Drying.jpg",
+  "image": "assets/img/media/Drying.jpg",
   "dialog": "sol-9",
   "en": {
    "lead": "Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards.",
@@ -612,7 +612,7 @@ window.SOLUTIONS = [
   "n": "10",
   "name": "Rope Access Works",
   "icon": "rope",
-  "image": "https://refratechalgerie.com/media/img-ropework.jpeg",
+  "image": "assets/img/media/img-ropework.jpeg",
   "dialog": "sol-10",
   "en": {
    "lead": "Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards.",
@@ -679,7 +679,7 @@ window.SOLUTIONS = [
   "n": "11",
   "name": "Supply",
   "icon": "box",
-  "image": "https://refratechalgerie.com/media/Furniture.jpg",
+  "image": "assets/img/media/Furniture.jpg",
   "dialog": "sol-4",
   "en": {
    "lead": "We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements.",

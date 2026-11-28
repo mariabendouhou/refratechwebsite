@@ -13,11 +13,40 @@
   padding-block: clamp(4rem, 3rem + 4vw, 6.5rem) clamp(9rem, 7rem + 5vw, 11.5rem); /* room for the category panel */
 }
 .hero__media { position: absolute; inset: 0; z-index: -2; }
-.hero__media picture { display: block; width: 100%; height: 100%; }
-.hero__media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 68% center;
-  filter: contrast(1.0) saturate(1.0) brightness(1.06);
+/* Furnace ignition layers (hero-fire.js) — between the dark gradient (::before) and the copy */
+.hero__fire, .hero__sparks, .hero__glow, .hero__fire-video {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  width: 100%; height: 100%;
 }
+.hero__fire-video { inset: auto; object-fit: contain; opacity: 0; }
+/* furnace light: tuned in hero-fire.js (CONFIG.peak/ambient.glow); only opacity is animated */
+.hero__glow {
+  opacity: 0; will-change: opacity; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle var(--glow-r, 30vw) at var(--glow-x, 62%) var(--glow-y, 58%),
+      rgba(255, 150, 50, 0.34) 0%, rgba(240, 90, 30, 0.16) 38%, rgba(237, 28, 46, 0.05) 70%, rgba(237, 28, 46, 0) 100%),
+    radial-gradient(ellipse calc(var(--glow-r, 30vw) * 1.1) calc(var(--glow-r, 30vw) * 0.22) at var(--floor-x, 52%) var(--floor-y, 88%),
+      rgba(255, 120, 40, 0.20) 0%, rgba(255, 120, 40, 0) 100%);
+}
+.hero__glow.is-static { opacity: 0.45; }   /* prefers-reduced-motion: still light, no motion */
+
+/* Entrance: copy + industry cards wait for the ignition, then rise in (headline → text → buttons → cards).
+   html.hero-intro / .hero-intro-out are set by the <head> script and hero-fire.js. */
+.js.hero-intro .hero [data-reveal],
+.js.hero-intro .sectors__panel > li { opacity: 0; transform: translateY(24px); transition: none; }
+.js.hero-intro-out .hero [data-reveal],
+.js.hero-intro-out .sectors__panel > li {
+  opacity: 1; transform: none;
+  transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay: var(--intro-delay, 0ms);
+}
+.hero__title { --intro-delay: 40ms; }
+.hero__eco { --intro-delay: 140ms; }
+.hero__ctas { --intro-delay: 240ms; }
+.sectors__panel > li:nth-child(1) { --intro-delay: 300ms; }
+.sectors__panel > li:nth-child(2) { --intro-delay: 340ms; }
+.sectors__panel > li:nth-child(3) { --intro-delay: 380ms; }
+.sectors__panel > li:nth-child(4) { --intro-delay: 420ms; }
 /* readability: strong dark on the copy side (a little lighter), a light vignette top and bottom */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;

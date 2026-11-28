@@ -90,7 +90,9 @@
   /* ---- Image treatment (consistent across all photos) ---- */
   --img-ratio: 4 / 3;
   --img-overlay: linear-gradient(180deg, rgba(10,10,11,0) 30%, rgba(10,10,11,0.88) 100%);
-  --hero-overlay: linear-gradient(100deg, rgba(10,10,11,0.92) 0%, rgba(10,10,11,0.70) 45%, rgba(10,10,11,0.35) 100%);
+  /* light cover (client request): shade only behind the text side + bottom edge */
+  --hero-overlay: linear-gradient(0deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 45%),
+                  linear-gradient(100deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.42) 38%, rgba(10,10,11,0.08) 72%, rgba(10,10,11,0) 100%);
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

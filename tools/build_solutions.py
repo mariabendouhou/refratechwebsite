@@ -23,7 +23,7 @@ src = open(os.path.join(ROOT, "assets/js/i18n/translations.js"), encoding="utf-8
 mark = "|| {}, "
 T = json.loads(src[src.index(mark) + len(mark):src.rindex(");")])
 
-M = "https://refratechalgerie.com/media/"
+M = "assets/img/media/"  # local mirror of refratechalgerie.com/media/
 SERVICES = [  # (dialog, name, icon, image) — client-requested display order
     ("sol-11", "Inspection & Condition Assessment",       "thermo",   "assets/img/solutions/inspection.webp"),
     ("sol-6",  "Study",                                  "book",     "assets/img/solutions/study.webp"),

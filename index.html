@@ -6,12 +6,11 @@
   <title>REFRATECH SPA - Welcome to Refratech</title>
   <meta name="description" content="We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.">
   <meta name="theme-color" content="#0A0A0B">
-  <link rel="icon" href="https://refratechalgerie.com/media/logo_1788029787_NV_LOGO_REFRATECH.webp">
+  <link rel="icon" href="assets/img/media/logo_1788029787_NV_LOGO_REFRATECH.webp">
 
   <!-- Fonts: Space Grotesk (headings), Inter (body), IBM Plex Sans Arabic (RTL) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://refratechalgerie.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- First hero image loads eagerly for a fast LCP -->
@@ -33,6 +32,15 @@
       var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("rt-lang") || "en";
       if (["en", "fr", "ar"].indexOf(l) < 0) l = "en";
       d.lang = l; d.dir = l === "ar" ? "rtl" : "ltr";
+      /* Hero furnace ignition: hold the hero copy back for the entrance (once per session).
+         hero-fire.js releases it at 2.2 s; the timeout is a safety net if that script fails. */
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash &&
+            sessionStorage.getItem("rt-hero-intro") !== "1") {
+          d.classList.add("hero-intro");
+          setTimeout(function () { d.classList.remove("hero-intro"); }, 4000);
+        }
+      } catch (e) { /* storage blocked: no entrance */ }
     })(document.documentElement);
   </script>
 </head>
@@ -52,6 +60,10 @@
           <img src="assets/img/hero/furnace.webp" srcset="assets/img/hero/furnace-1100.webp 1100w, assets/img/hero/furnace.webp 1671w" sizes="100vw" alt="" width="1671" height="941" fetchpriority="high">
         </picture>
       </div>
+      <!-- Furnace ignition layers (assets/js/pages/hero-fire.js): WebGL flames + haze, CSS glow, canvas sparks -->
+      <canvas id="hero-fire" class="hero__fire" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__sparks" aria-hidden="true"></canvas>
 
       <div class="hero__layout">
         <div class="hero__content">
@@ -362,13 +374,13 @@
 
     <dialog class="detail" id="sol-3" aria-labelledby="sol-3-t">
       <button class="detail__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      <div class="detail__media"><img src="https://refratechalgerie.com/media/img-fibre.jpeg" alt="" loading="lazy"><h2 id="sol-3-t">Ceramic Fiber</h2></div>
+      <div class="detail__media"><img src="assets/img/media/img-fibre.jpeg" alt="" loading="lazy"><h2 id="sol-3-t">Ceramic Fiber</h2></div>
       <div class="detail__body"><p>Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures. They provide excellent thermal insulation while maintaining their performance in oxidizing, corrosive, or chemically aggressive environments. Thanks to these properties, ceramic fibers represent an ideal solution for industrial applications requiring energy efficiency, durability, and reliability.</p></div>
     </dialog>
 
     <dialog class="detail" id="sol-4" aria-labelledby="sol-4-t">
       <button class="detail__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      <div class="detail__media"><img src="https://refratechalgerie.com/media/Furniture.jpg" alt="" loading="lazy"><h2 id="sol-4-t">SUPPLY</h2></div>
+      <div class="detail__media"><img src="assets/img/media/Furniture.jpg" alt="" loading="lazy"><h2 id="sol-4-t">SUPPLY</h2></div>
       <div class="detail__body"><p>We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements. Our products meet the highest industrial standards, ensuring reliable supply, consistent performance, and long-term durability. Quality, reliability, and customer satisfaction are at the core of our commitment, forming the basis of trusted and lasting partnerships.</p></div>
     </dialog>
 
@@ -403,13 +415,13 @@
 
     <dialog class="detail" id="sol-9" aria-labelledby="sol-9-t">
       <button class="detail__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      <div class="detail__media"><img src="https://refratechalgerie.com/media/Drying.jpg" alt="" loading="lazy"><h2 id="sol-9-t">DRY OUT</h2></div>
+      <div class="detail__media"><img src="assets/img/media/Drying.jpg" alt="" loading="lazy"><h2 id="sol-9-t">DRY OUT</h2></div>
       <div class="detail__body"><p>Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards. This process allows precise control of temperature and drying time, ensuring safe commissioning, improved thermal performance, and extended service life of refractory installations. This service is part of our comprehensive offering, covering everything from technical studies and diagnostics to industrial refractory maintenance of high-temperature equipment.</p></div>
     </dialog>
 
     <dialog class="detail" id="sol-10" aria-labelledby="sol-10-t">
       <button class="detail__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      <div class="detail__media"><img src="https://refratechalgerie.com/media/img-ropework.jpeg" alt="" loading="lazy"><h2 id="sol-10-t">Rope Access Works</h2></div>
+      <div class="detail__media"><img src="assets/img/media/img-ropework.jpeg" alt="" loading="lazy"><h2 id="sol-10-t">Rope Access Works</h2></div>
       <div class="detail__body"><p>Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards. This method allows efficient intervention in hard-to-reach areas without the need to erect long and costly scaffolding, enabling precise inspections to detect any structural defects, identify urgent issues, and determine what can be scheduled and organized for a future shutdown. We also perform repairs and maintenance by rope access in the concerned areas, ensuring safety, stability, time savings by avoiding scaffolding installation, and long-term durability of the facilities. Ideal for the construction and industrial sectors, particularly in mechanical maintenance and refractory works, this solution combines efficiency, speed, and cost-effectiveness while minimizing operational downtime.</p></div>
     </dialog>
 
@@ -432,6 +444,7 @@
   <script src="assets/js/data/partners.js"></script>
   <script src="assets/js/pages/partners.js"></script>
   <script src="assets/js/cutaway.js"></script>
+  <script src="assets/js/pages/hero-fire.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

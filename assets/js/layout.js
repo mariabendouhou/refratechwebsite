@@ -3,12 +3,13 @@
    Every page has <div id="site-header"></div> and <div id="site-footer"></div>;
    this file fills them so the header/footer are edited in ONE place.
 
-   SITE  = all shared content (copied verbatim from refratechalgerie.com).
-   MEDIA = base URL for images. Currently hot-linked from the live site;
-           once files are copied into /assets/img/, set MEDIA to "assets/img/".
+   SITE  = all shared content.
+   MEDIA = base URL for images (paths below start with "media/...").
+           Images are hosted locally in /assets/img/media/ (mirror of the
+           old refratechalgerie.com/media/ tree).
    ========================================================================== */
 
-const MEDIA = "https://refratechalgerie.com/";
+const MEDIA = "assets/img/";
 
 /* Per-number certificate registry — declared BEFORE SITE so the standards
    lockups can reference their certificate files while SITE is initialised

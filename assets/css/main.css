@@ -127,7 +127,7 @@ a[href^="tel:"], a[href^="mailto:"] {
 .nav-bar {
   display: flex; align-items: center; gap: clamp(1rem, 0.2rem + 1.6vw, 1.75rem);
   height: var(--header-top-h);
-  max-width: 1600px; margin-inline: auto;
+  max-width: 1760px; margin-inline: auto;
   padding-inline: clamp(1rem, 0.4rem + 2vw, 2.4rem);
   transition: height var(--dur-med) var(--ease-out);
 }
@@ -317,7 +317,7 @@ body.menu-open { overflow: hidden; }
    (> 1024px). Space comes from, in order: smaller badges, link text and language
    button (globe only), then a compact bar for laptops, then long labels on two lines.
    ≤ 1024px: burger menu (logo + badges + CTA). */
-/* all widths (the bar stops growing at 1600px) */
+/* all widths (the bar stops growing at 1760px) */
 .site-header .iso-badges { gap: 6px; }
 .site-header .iso-badges img { height: 28px; }
 .dd__btn { padding: 0 var(--sp-3); }
@@ -336,10 +336,8 @@ body.menu-open { overflow: hidden; }
   .header-cta { padding: 0 14px; font-size: 0.8125rem; }
   .header-cta svg { display: none; }
 }
-@media (max-width: 1300px) {                             /* long labels ("Produits & Services") on two lines */
+@media (max-width: 1300px) {
   .site-header { --nav-fs: 0.9375rem; --nav-gap: 0.5rem; }
-  .nav-list a { white-space: normal; max-width: 7.5rem; text-align: center; line-height: 1.15; text-wrap: balance; }
-  .nav-list li { flex-shrink: 0; }                       /* never squeeze a label to three lines */
 }
 @media (max-width: 1100px) {
   .nav-bar { gap: var(--sp-2); padding-inline: var(--sp-3); }
@@ -364,6 +362,40 @@ body.menu-open { overflow: hidden; }
   .brand__logo img, .site-header.is-scrolled .brand__logo img { height: 24px; }
   .header-cta svg { display: none; }
 }
+
+/* Navbar fit — classes set by JS (main.js / SiteHeader.tsx) when the bar's
+   content is wider than the bar (long French labels, laptop widths):
+   1) nav-tight: compact sizes + tighter spacing (labels stay on one line);
+   2) nav-tighter: smaller link font + spacing;
+   3) nav-nonums: hide the certificate numbers beside the ISO/API/ASTM logos
+      (still shown in the footer and the burger menu);
+   4) nav-collapsed: still too wide →
+   links + language move into the burger menu. Contact Us always stays visible. */
+.site-header.nav-tight { --nav-gap: 0.55rem; }
+.site-header.nav-tight .nav-bar { gap: var(--sp-3); }
+.site-header.nav-tight .header-nav { gap: var(--sp-2); }
+.site-header.nav-tight .header-cta { padding: 0 14px; }
+.site-header.nav-tight .header-cta svg { display: none; }
+/* compact laptop sizes (as at ≤1540px) */
+.site-header.nav-tight { --nav-fs: 0.9375rem; --nav-pad: 5px; }
+.site-header.nav-tight .brand { gap: var(--sp-3); padding-inline-end: var(--sp-3); }
+.site-header.nav-tight .brand__logo img { height: 28px; }
+.site-header.nav-tight .iso-badges { gap: 4px; }
+.site-header.nav-tight .iso-badges img { height: 24px; }
+.site-header.nav-tight .dd__btn { height: 38px; padding: 0 10px; }
+.site-header.nav-tight .header-cta { font-size: 0.8125rem; }
+.site-header.nav-tighter { --nav-fs: 0.875rem; --nav-gap: 0.35rem; --nav-pad: 4px; }
+.site-header.nav-tighter .brand { gap: var(--sp-2); padding-inline-end: var(--sp-2); }
+.site-header.nav-tighter .nav-bar { gap: var(--sp-2); }
+.site-header.nav-tighter .dd__btn .chev { display: none; }
+.site-header.nav-nonums .brand .iso-badges .std-nums { display: none; }
+.site-header.nav-nonums .brand .iso-badges .std-lockup + .std-lockup { padding-inline-start: 8px; }
+.site-header.nav-collapsed .header-nav .nav-list,
+.site-header.nav-collapsed .header-nav .dd { display: none; }
+.site-header.nav-collapsed .header-nav { justify-content: flex-end; }
+.site-header.nav-collapsed .burger { display: inline-flex; }
+.site-header.nav-collapsed .header-cta svg { display: inline; }
+.header-cta { flex: none; }
 
 /* ==========================================================================
    FOOTER — minimal: brand + CTA · one line of links · contact strip ·
@@ -623,8 +655,9 @@ dialog.detail[open] {
    No orange glow or sparks (client request).
    ========================================================================== */
 .page-hero__media img {
-  filter: saturate(0.85) contrast(1.15) brightness(0.62);
+  filter: saturate(0.95) contrast(1.05) brightness(0.92);   /* near-natural photo (client: full dark cover was too dark) */
 }
+.page-hero__title, .page-hero__lead, .page-hero .breadcrumb { text-shadow: 0 2px 18px rgba(0,0,0,0.45); }
 
 /* Home "Business figures" (تطوير الأرقام التجارية): the photo cover was
    REMOVED by client request — light GREY background, drawn in CSS:
@@ -762,3 +795,16 @@ body.is-leaving { opacity: 0; transition: opacity 260ms ease; }
 .cert-modal__close svg { width: 20px; height: 20px; }
 .cert-modal[open] { animation: modal-in 380ms var(--ease-out); }
 @keyframes modal-in { from { opacity: 0; transform: scale(0.96) translateY(10px); } }
+
+/* Standards strip on phones (mobile menu + footer): ISO · API · ASTM stay on ONE
+   line. Logos, numbers and spacing scale with the screen width (vw) so the strip
+   always fits, instead of squeezing (numbers sliding over the next logo). */
+@media (max-width: 600px) {
+  .mobile-menu .iso-badges, .site-footer .iso-badges { flex-wrap: nowrap; gap: 0; max-width: 100%; }
+  .mobile-menu .iso-badges .std-lockup, .site-footer .iso-badges .std-lockup { flex: none; gap: clamp(4px, 1.3vw, 7px); }
+  .mobile-menu .iso-badges .std-lockup + .std-lockup,
+  .site-footer .iso-badges .std-lockup + .std-lockup { padding-inline-start: clamp(6px, 2vw, 11px); margin-inline-start: clamp(6px, 2vw, 11px); }
+  .mobile-menu .iso-badges .std-lockup > img,
+  .site-footer .footer-bottom .iso-badges .std-lockup > img { height: clamp(17px, 5.5vw, 30px); }
+  .mobile-menu .iso-badges .std-nums, .site-footer .iso-badges .std-nums { font-size: clamp(7.5px, 2.35vw, 11px); gap: 2px; }
+}

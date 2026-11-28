@@ -1,0 +1,50 @@
+import type { Metadata, Viewport } from "next";
+import { dirOf, locales } from "@/i18n/config";
+import { getLocale, navItems, pageHref, type LocaleParams } from "@/i18n/server";
+import { getTranslator } from "@/i18n/translate";
+import { FAVICON } from "@/content/site";
+import { metadataBase } from "@/lib/metadata";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import StandardsLockups from "@/components/layout/StandardsLockups";
+import CertificateDialog from "@/components/layout/CertificateDialog";
+import SiteEffects from "@/components/layout/SiteEffects";
+import { inter, plexArabic, spaceGrotesk } from "../fonts";
+import "@/styles/tokens.css";
+import "@/styles/main.css";
+
+export const metadata: Metadata = { metadataBase, icons: { icon: FAVICON } };
+export const viewport: Viewport = { themeColor: "#0A0A0B" };
+export const dynamicParams = false;
+export const generateStaticParams = () => locales.map(locale => ({ locale }));
+
+/* JS flag before first paint (enables the reveal animations, as on the static site). */
+/* JS flag before first paint (enables reveal animations) + the Home furnace
+   ignition gate, as in the static index.html <head>: hold the hero copy back for
+   the entrance once per session; hero-fire releases it at 2.2 s, the timeout is a
+   safety net. Client-side navigations to Home are gated by <HeroFire>. */
+const JS_FLAG = `(function(d){d.classList.add("js");try{if(/^\\/(en|fr|ar)\\/?$/.test(location.pathname)&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&sessionStorage.getItem("rt-hero-intro")!=="1"){d.classList.add("hero-intro");setTimeout(function(){d.classList.remove("hero-intro")},4000)}}catch(e){}})(document.documentElement)`;
+
+export default async function LocaleLayout({ children, params }: LocaleParams & { children: React.ReactNode }) {
+  const locale = await getLocale({ params });
+  const t = getTranslator(locale);
+  const nav = navItems(locale, t);
+  const lockups = <StandardsLockups t={t} />;
+  return (
+    <html lang={locale} dir={dirOf(locale)} className={`${inter.variable} ${spaceGrotesk.variable} ${plexArabic.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+      </head>
+      <body>
+        <SiteHeader locale={locale} nav={nav} lockups={lockups} labels={{
+          skip: t("Skip to content"), home: t("REFRATECH — Home"), main: t("Main"), mobile: t("Mobile"),
+          language: t("Language"), menu: t("Menu"), openMenu: t("Open menu"), closeMenu: t("Close menu"),
+        }} />
+        <CertificateDialog label={t("ISO certificate")} closeLabel={t("Close")} />
+        {children}
+        <SiteFooter t={t} nav={nav} homeHref={pageHref(locale, "home")} />
+        <SiteEffects />
+      </body>
+    </html>
+  );
+}

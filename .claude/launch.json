@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["C:/Users/maria/OneDrive/Desktop/refratechwebsite/tools/devserver.py"],
       "port": 5173
+    },
+    {
+      "name": "refratech-next",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/Users/maria/OneDrive/Desktop/refratechwebsite/web", "run", "dev", "--", "--port", "3000"],
+      "port": 3000
     }
   ]
 }

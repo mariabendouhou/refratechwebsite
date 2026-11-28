@@ -1385,7 +1385,7 @@ window.PARTNERS = [
    "slides": [
     {
      "kind": "site",
-     "src": "assets/img/catalogue/media/projects-biskria-ciment.webp",
+     "src": "assets/img/catalogue/media/projects-biskria-ciment-v2.webp",
      "alt": "Project completed for Biskria Ciment",
      "caption": "Project photo"
     }
@@ -1414,7 +1414,7 @@ window.PARTNERS = [
    "slides": [
     {
      "kind": "site",
-     "src": "assets/img/catalogue/media/projects-biskria-ciment.webp",
+     "src": "assets/img/catalogue/media/projects-biskria-ciment-v2.webp",
      "alt": "Projet réalisé pour Biskria Ciment",
      "caption": "Photo du projet"
     }
@@ -1443,7 +1443,7 @@ window.PARTNERS = [
    "slides": [
     {
      "kind": "site",
-     "src": "assets/img/catalogue/media/projects-biskria-ciment.webp",
+     "src": "assets/img/catalogue/media/projects-biskria-ciment-v2.webp",
      "alt": "مشروع منجز لصالح Biskria Ciment",
      "caption": "صورة المشروع"
     }

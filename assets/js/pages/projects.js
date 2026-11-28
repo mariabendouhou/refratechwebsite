@@ -14,6 +14,10 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const src = path => MEDIA + path; // MEDIA comes from layout.js
+  /* Cards use a 480px thumbnail (tools/make_logo_thumbs.py): the full logos are up to
+     1600px wide and 74 of them decode to ~300 MB, so phones left them blank. SVGs
+     stay as they are; the dialog keeps the full image. */
+  const thumb = path => /\.(webp|png|jpe?g)$/i.test(path) ? path.replace(/([^/]+)\.\w+$/, "thumbs/$1.webp") : path;
   const pageLang = ["en", "fr", "ar"].includes(window.RT_LANG) ? window.RT_LANG : "en";
   /* Localized project title (nameFr/nameEn when present); internal key stays p.name. */
   const displayName = p => (pageLang === "fr" && p.nameFr) ? p.nameFr : (pageLang === "en" && p.nameEn) ? p.nameEn : p.name;
@@ -42,7 +46,7 @@
           <li>
             <button class="client" type="button" data-sector="${s.id}" data-index="${i}" style="--i:${i % 12}" aria-haspopup="dialog">
               ${p.images.length ? `<span class="client__photos" aria-label="${p.images.length} photos">${CAMERA}${p.images.length}</span>` : ""}
-              <span class="client__logo"><img src="${src(p.logo)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${MEDIA}media/refratech.svg'"></span>
+              <span class="client__logo"><img src="${src(thumb(p.logo))}" data-full="${src(p.logo)}" alt="" loading="eager" onerror="if(this.dataset.full){this.src=this.dataset.full;this.dataset.full=''}else{this.onerror=null;this.src='${MEDIA}media/refratech.svg'}"></span>
               <span class="client__body"><span class="client__name">${esc(displayName(p))}</span><span class="client__arrow">${ARROW}</span></span>
             </button>
           </li>`).join("")}
@@ -126,6 +130,27 @@
     [...track.children].forEach((s, k) => s.setAttribute("aria-hidden", String(k !== pos)));
   };
 
+  /* Caption overlay sits on the bottom edge of the RENDERED picture (object-fit: contain
+     leaves a letterbox whose size depends on each image's aspect ratio). */
+  const placeCaption = fig => {
+    const img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
+    if (!cap || !img || !img.naturalWidth || !fig.clientWidth) return;
+    const cs = getComputedStyle(img);
+    const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+    const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+    const bw = img.clientWidth - pl - pr, bh = img.clientHeight - pt - pb;      // content box
+    const k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+    let w = img.naturalWidth * k, left = img.offsetLeft + pl + (bw - w) / 2;
+    const h = img.naturalHeight * k, top = img.offsetTop + pt + (bh - h) / 2;
+    if (w < 300) { left = 0; w = fig.clientWidth; }                             // very narrow scans: full width
+    fig.style.setProperty("--cap-l", Math.max(0, left).toFixed(1) + "px");
+    fig.style.setProperty("--cap-r", Math.max(0, fig.clientWidth - left - w).toFixed(1) + "px");
+    fig.style.setProperty("--cap-b", Math.max(0, fig.clientHeight - top - h).toFixed(1) + "px");
+  };
+  const placeCaptions = () => track.querySelectorAll(".project__slide").forEach(placeCaption);
+  track.addEventListener("load", e => { if (e.target.tagName === "IMG") placeCaption(e.target.closest(".project__slide")); }, true);
+  if ("ResizeObserver" in window) new ResizeObserver(placeCaptions).observe(dlg.querySelector(".project__viewport"));
+
   root.addEventListener("click", e => {
     const card = e.target.closest(".client");
     if (!card) return;
@@ -143,17 +168,20 @@
     dlg.querySelector(".project__desc").textContent = localizedDesc;
     showOverview(p.name);
 
-    const gallery = [{ url: src(p.logo), photo: false, alt: p.name }, ...p.images.map(u => ({ url: src(u), photo: true, alt: p.name }))];
     /* the home page's project-description window (data/partners.js) also carries
-       photos (site picture, catalogue pages) → append them all to this viewer. */
+       photos (site picture, catalogue pages) → they lead the viewer in the SAME
+       order as the home window, followed by the logo and the project photos. */
+    let gallery = [{ url: src(p.logo), photo: false, alt: p.name }, ...p.images.map(u => ({ url: src(u), photo: true, alt: p.name }))];
     const mapped = CATALOGUE[p.name] && (window.PARTNERS || []).find(x => x.slug === CATALOGUE[p.name]);
     const xs = mapped && (mapped[lang] || mapped.en);
+    const partnerSlides = [];
     if (xs) (xs.slides || []).forEach(sl => {
-      if (sl.kind !== "empty" && !gallery.some(g => g.url === sl.src)) gallery.push({ url: sl.src, photo: true, cert: sl.kind === "certificate" || sl.kind === "page", alt: sl.alt || p.name, caption: sl.caption || "" });
+      if (sl.kind !== "empty" && !gallery.some(g => g.url === sl.src)) partnerSlides.push({ url: sl.src, photo: true, cert: sl.kind === "certificate" || sl.kind === "page", alt: sl.alt || p.name, caption: sl.caption || "" });
     });
+    gallery = [...partnerSlides, ...gallery];
 
     track.innerHTML = gallery.map(g => `
-      <figure class="project__slide${g.photo ? (g.cert ? " project__slide--certificate" : "") : " project__slide--logo"}">
+      <figure class="project__slide${g.photo ? (g.cert ? " project__slide--certificate" : " project__slide--photo") : " project__slide--logo"}" style="--slide-image:url('${new URL(g.url, location.href).href}')">
         <img src="${g.url}" alt="${esc(g.alt || "")}" loading="lazy" decoding="async">
         ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
       </figure>`).join("");
@@ -161,6 +189,7 @@
     media.classList.toggle("is-single", slideTotal < 2);
     track.style.transition = "none"; go(0); track.offsetWidth; track.style.transition = "";
     dlg.showModal();
+    placeCaptions();
   });
   prev.addEventListener("click", () => go(pos - 1));
   next.addEventListener("click", () => go(pos + 1));

@@ -81,6 +81,12 @@
   box-shadow: var(--sh-md);
 }
 .frame__badges img { height: 30px; width: auto; }
+/* phones: the six badges would run past the photo, so the strip spans the
+   image width (inset both sides), wraps if needed and the logos get smaller */
+@media (max-width: 600px) {
+  .frame__badges { inset-inline: var(--sp-3); inset-block-end: var(--sp-3); flex-wrap: wrap; justify-content: center; gap: 6px var(--sp-2); padding: 6px var(--sp-2); }
+  .frame__badges img { height: 24px; }
+}
 
 @media (max-width: 900px) {
   .editorial, .editorial--reverse { grid-template-columns: 1fr; }
@@ -153,18 +159,14 @@
 .brand-value + .brand-value { border-inline-start: 2px solid rgba(237, 28, 46,0.45); }
 .brand-value__icon { flex: none; width: 52px; height: 52px; color: #16161A; }
 .brand-value__text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.brand-value__text strong { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; letter-spacing: 0.04em; line-height: 1.15; color: var(--c-black); }
+.brand-value__text strong { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; letter-spacing: 0.04em; line-height: 1.15; color: var(--c-black); text-transform: uppercase; }
 .brand-value__text span:last-child { color: var(--c-text-muted); font-size: 0.85rem; line-height: 1.42; }
 @media (max-width: 1024px) {
   .brand-values { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp-5); }
   .brand-value + .brand-value { border-inline-start: 0; }
-  .brand-value { border-block-start: 2px solid rgba(237, 28, 46,0.35); }
-  .brand-value:nth-child(-n+2) { border-block-start: 0; }
 }
 @media (max-width: 600px) {
   .brand-values { grid-template-columns: 1fr; }
-  .brand-value { border-block-start: 2px solid rgba(237, 28, 46,0.35); }
-  .brand-value:first-child { border-block-start: 0; }
 }
 
 /* ---------- Values ---------- */
@@ -197,3 +199,4 @@
 }
 .value-card__ico svg { width: 13px; height: 13px; stroke-width: 2.8; }
 @media (max-width: 960px) { .values { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
+

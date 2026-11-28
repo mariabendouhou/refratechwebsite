@@ -95,10 +95,17 @@ dialog.cat-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr)
 .cat-dialog__track { display: flex; height: 100%; transition: transform 520ms var(--ease-out); }
 .cat-slide { position: relative; flex: 0 0 100%; height: 100%; margin: 0; overflow: hidden; }
 .cat-slide img { width: 100%; height: 100%; object-fit: cover; }
+.cat-slide--site::before {
+  content: ""; position: absolute; z-index: 0; inset: -28px;
+  background: var(--slide-image, none) center / cover no-repeat;
+  filter: blur(24px) saturate(.8) brightness(.58);
+  transform: scale(1.07);
+}
+.cat-slide--site img { position: relative; z-index: 1; object-fit: contain; }
 .cat-slide--certificate { background: #e9e8e4; }
 .cat-slide--certificate img { object-fit: contain; padding: var(--sp-4) var(--sp-4) var(--sp-8); }   /* scanned page: never crop */
 .cat-slide figcaption {
-  position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; gap: var(--sp-3);
+  position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-3);
   padding: var(--sp-5) var(--sp-5) var(--sp-4);
   background: linear-gradient(0deg, rgba(10,10,11,0.85), transparent);
   font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;

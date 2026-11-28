@@ -6,16 +6,15 @@
   <title>Projects - REFRATECH SPA</title>
   <meta name="description" content="Leading the future of refractory solutions">
   <meta name="theme-color" content="#0A0A0B">
-  <link rel="icon" href="https://refratechalgerie.com/media/logo_1788029787_NV_LOGO_REFRATECH.webp">
+  <link rel="icon" href="assets/img/media/logo_1788029787_NV_LOGO_REFRATECH.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://refratechalgerie.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/pages/projects.css?v=20261024b">
+  <link rel="stylesheet" href="assets/css/pages/projects.css?v=20261123a">
 
   <!-- JS flag + language/direction before first paint (avoids an LTR flash on Arabic pages) -->
   <script>
@@ -36,7 +35,7 @@
     <!-- ================= PAGE HERO ================= -->
     <section class="page-hero" aria-labelledby="page-title">
       <div class="page-hero__media" data-parallax="0.2" aria-hidden="true">
-        <img src="https://refratechalgerie.com/media/img-fibre.jpeg" alt="" fetchpriority="high">
+        <img src="assets/img/media/img-fibre.jpeg" alt="" fetchpriority="high">
       </div>
       <div class="container">
         <nav aria-label="Breadcrumb" data-reveal>
@@ -67,11 +66,13 @@
         </div>
       </div>
       <div class="project__main">
-        <p class="project__sector"></p>
-        <h2 class="project__name" id="project-dialog-t"></h2>
-        <p class="project__desc"></p>
+        <div class="project__card project__intro">
+          <p class="project__sector"></p>
+          <h2 class="project__name" id="project-dialog-t"></h2>
+          <p class="project__desc"></p>
+        </div>
         <!-- Same "Project overview" as the home page client window (catalogue data, already in the page language) -->
-        <div class="project__overview" translate="no" hidden>
+        <div class="project__card project__overview" translate="no" hidden>
           <p class="project__eyebrow"></p>
           <div class="project__fields"></div>
         </div>
@@ -89,7 +90,7 @@
   <script src="assets/js/flip.js"></script>
   <script src="assets/js/data/projects.js"></script>
   <script src="assets/js/data/partners.js"></script>
-  <script src="assets/js/pages/projects.js?v=20261024b"></script>
+  <script src="assets/js/pages/projects.js?v=20261123a"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

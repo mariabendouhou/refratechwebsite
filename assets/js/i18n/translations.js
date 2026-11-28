@@ -1088,5 +1088,37 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "Mechanical & Thermal Installations": [
 "Installations mécaniques et thermiques",
 "التركيبات الميكانيكية والحرارية"
+],
+"All fields of application": [
+"Tous les domaines d'application",
+"جميع مجالات التطبيق"
+],
+"Industrial Applications": [
+"Applications industrielles",
+"التطبيقات الصناعية"
+],
+"High-performance refractory solutions for the most demanding industries.": [
+"Des solutions réfractaires haute performance pour les industries les plus exigeantes.",
+"حلول حرارية عالية الأداء لأكثر الصناعات تطلبًا."
+],
+"Refractory linings for rotary kilns, cyclones, calciners and coolers, engineered for extreme heat and aggressive clinker.": [
+"Revêtements réfractaires pour fours rotatifs, cyclones, calcinateurs et refroidisseurs, conçus pour la chaleur extrême et le clinker agressif.",
+"البطانات الحرارية للأفران الدوارة، السيكلونات، المكلسات والمبردات، مصممة لتحمل الحرارة الشديدة وتآكل الكلنكر."
+],
+"Linings that protect refineries and process units against extreme temperatures, hydrocarbon corrosion and energy losses.": [
+"Des revêtements qui protègent raffineries et unités de traitement contre les températures extrêmes, la corrosion par les hydrocarbures et les pertes d'énergie.",
+"البطانات تحمي المصافي و وحدات المعالجة من درجات الحرارة القصوى، تآكل المحروقات وفقدان الطاقة."
+],
+"Refractory solutions that keep heat in furnaces, resist fluxes and thermal shock, and keep steel production running.": [
+"Des solutions réfractaires qui conservent la chaleur des fours, résistent aux fondants et aux chocs thermiques, et assurent la continuité de la production d'acier.",
+"الحلول الحرارية تحافظ على حرارة الأفران، تقاوم المواد الصاهرة، الصدمات الحرارية وتضمن استمرارية إنتاج الصلب."
+],
+"Custom refractory engineering for aluminum, gypsum, fertilizers, brickworks, foundries, ceramics, incinerators and more.": [
+"Une ingénierie réfractaire sur mesure pour l'aluminium, le plâtre, les engrais, les briqueteries, les fonderies, la céramique, les incinérateurs et plus encore.",
+"الهندسة الحرارية حسب الطلب لصناعات الألومنيوم، الجبس، الأسمدة، الطوب، المسابك، السيراميك، المحارق وغيرها."
+],
+"Industries": [
+"Industries",
+"الصناعات"
 ]
 });

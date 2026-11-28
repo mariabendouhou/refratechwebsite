@@ -1,0 +1,604 @@
+[
+ {
+  "n": "01",
+  "name": "Inspection",
+  "icon": "thermo",
+  "image": "assets/img/solutions/inspection.webp",
+  "dialog": "sol-11",
+  "en": {
+   "lead": "REFRATECH inspects and detects the condition of furnaces and high-temperature equipment, combining thermal inspection through infrared technology with careful visual surveys.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "Thermal inspection",
+     "text": "Infrared and visual surveys of furnaces and high-temperature equipment."
+    },
+    {
+     "icon": "search",
+     "title": "Red spot detection",
+     "text": "Hot spots, overheating and cracks detected and mapped."
+    },
+    {
+     "icon": "chart",
+     "title": "Analysis and reporting",
+     "text": "Condition assessment backed by data analysis and clear reports."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "REFRATECH inspecte et détecte l'état des fours et des équipements à haute température, en combinant l'inspection thermique par infrarouge et des contrôles visuels attentifs.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "Inspection thermique",
+     "text": "Contrôles infrarouge et visuel des fours et équipements à haute température."
+    },
+    {
+     "icon": "search",
+     "title": "Détection des points rouges",
+     "text": "Points chauds, surchauffes et fissures détectés et localisés."
+    },
+    {
+     "icon": "chart",
+     "title": "Analyse et rapports",
+     "text": "Évaluation de l'état des équipements ; analyse des données et rapports clairs."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "تُجري REFRATECH فحصاً للكشف عن حالة الأفران والمعدات ذات درجات الحرارة العالية، بدمج الفحص الحراري بالأشعة تحت الحمراء مع الفحص البصري الدقيق.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "فحص حراري",
+     "text": "فحص حراري (بالأشعة تحت الحمراء) وبصري للأفران والمعدات ذات درجات الحرارة العالية."
+    },
+    {
+     "icon": "search",
+     "title": "رصد النقطة الحمراء",
+     "text": "رصد البقع الحمراء، السخونة الزائدة والتشققات."
+    },
+    {
+     "icon": "chart",
+     "title": "تحليل البيانات والتقارير",
+     "text": "تحليل البيانات وإعداد التقارير وتقييم حالة المعدات."
+    }
+   ]
+  }
+ },
+ {
+  "n": "02",
+  "name": "Study",
+  "icon": "book",
+  "image": "assets/img/solutions/study.webp",
+  "dialog": "sol-6",
+  "en": {
+   "lead": "At REFRATECH, every project is subject to a rigorous technical study, from initial analysis to final validation, ensuring reliable and compliant solutions.",
+   "points": [
+    {
+     "icon": "search",
+     "title": "Rigorous analysis",
+     "text": "Every detail checked, from initial analysis to final validation."
+    },
+    {
+     "icon": "shield",
+     "title": "Risk anticipation",
+     "text": "Multidisciplinary expertise to optimise performance and safety."
+    },
+    {
+     "icon": "clipboard",
+     "title": "Detailed diagnostic",
+     "text": "Equipment assessed, with corrective or preventive actions."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Chez REFRATECH, chaque projet fait l'objet d'une étude approfondie menée avec professionnalisme et rigueur technique.",
+   "points": [
+    {
+     "icon": "search",
+     "title": "Analyse rigoureuse",
+     "text": "Chaque détail vérifié, de l'analyse initiale à la validation finale."
+    },
+    {
+     "icon": "shield",
+     "title": "Anticipation des risques",
+     "text": "Une expertise pluridisciplinaire pour optimiser performance et sécurité."
+    },
+    {
+     "icon": "clipboard",
+     "title": "Diagnostic détaillé",
+     "text": "État des équipements évalué, avec actions correctives ou préventives."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "في شركة ريفراتيك، يخضع كل مشروع لدراسة شاملة تُجرى باحترافية ودقة فنية عالية.",
+   "points": [
+    {
+     "icon": "search",
+     "title": "تحليل دقيق",
+     "text": "التحقق من كل تفصيل، من التحليل الأولي حتى التحقق النهائي."
+    },
+    {
+     "icon": "shield",
+     "title": "توقع المخاطر",
+     "text": "خبرة متعددة التخصصات لتحسين الأداء والسلامة."
+    },
+    {
+     "icon": "clipboard",
+     "title": "تشخيص مفصل",
+     "text": "تقييم حالة المعدات مع اقتراح إجراءات تصحيحية أو وقائية."
+    }
+   ]
+  }
+ },
+ {
+  "n": "03",
+  "name": "Supply",
+  "icon": "box",
+  "image": "assets/img/media/Furniture.jpg",
+  "dialog": "sol-4",
+  "en": {
+   "lead": "We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements.",
+   "points": [
+    {
+     "icon": "check",
+     "title": "Strict quality control",
+     "text": "Products built to the highest industrial standards."
+    },
+    {
+     "icon": "box",
+     "title": "Reliable supply",
+     "text": "Consistent performance and long-term durability."
+    },
+    {
+     "icon": "people",
+     "title": "Lasting partnerships",
+     "text": "Quality, reliability and customer satisfaction at our core."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Notre société fournit à ses clients une vaste gamme de produits réfractaires, soigneusement conçus pour résister aux températures extrêmes, aux environnements agressifs et aux processus industriels exigeants.",
+   "points": [
+    {
+     "icon": "check",
+     "title": "Contrôle qualité strict",
+     "text": "Des produits conformes aux normes industrielles les plus exigeantes."
+    },
+    {
+     "icon": "box",
+     "title": "Approvisionnement fiable",
+     "text": "Performance constante et durabilité à long terme."
+    },
+    {
+     "icon": "people",
+     "title": "Partenariats durables",
+     "text": "Qualité, fiabilité et satisfaction client au cœur de notre engagement."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "تُقدّم شركتنا لعملائها مجموعة واسعة من منتجات المقاومة للحرارة، المصممة بعناية لتحمّل درجات الحرارة القصوى، البيئات القاسية، العمليات الصناعية الشاقة.",
+   "points": [
+    {
+     "icon": "check",
+     "title": "مراقبة جودة صارمة",
+     "text": "منتجات مطابقة لأعلى المعايير الصناعية."
+    },
+    {
+     "icon": "box",
+     "title": "توريد موثوق",
+     "text": "أداء ثابت ومتانة على المدى الطويل."
+    },
+    {
+     "icon": "people",
+     "title": "شراكات دائمة",
+     "text": "الجودة والموثوقية ورضا العملاء في صميم التزامنا."
+    }
+   ]
+  }
+ },
+ {
+  "n": "04",
+  "name": "Installation",
+  "icon": "wall",
+  "image": "assets/img/solutions/refractory-brickwork.webp",
+  "dialog": "",
+  "en": {
+   "lead": "Installation of refractory concrete, refractory bricks and ceramic fibre by our qualified teams, to the most demanding industry standards.",
+   "points": []
+  },
+  "fr": {
+   "lead": "Installation de béton réfractaire, de briques réfractaires et de fibre céramique par nos équipes qualifiées, selon les normes industrielles les plus exigeantes.",
+   "points": []
+  },
+  "ar": {
+   "lead": "تركيب الخرسانة المقاومة للحرارة والطوب الحراري وألياف السيراميك من قِبل فرقنا المؤهلة، وفق أكثر المعايير الصناعية صرامة.",
+   "points": []
+  },
+  "items": [
+   {
+    "name": "Refractory Concrete",
+    "icon": "bricks",
+    "image": "assets/img/solutions/refractory-concrete.webp",
+    "dialog": "sol-1",
+    "en": {
+     "lead": "Our company provides high-quality refractory concrete solutions perfectly tailored to each client’s specific needs."
+    },
+    "fr": {
+     "lead": "Notre société fournit des solutions de béton réfractaire de haute qualité parfaitement adaptées aux besoins spécifiques de chaque client."
+    },
+    "ar": {
+     "lead": "تُقدّم شركتنا حلولاً عالية الجودة من الخرسانة المقاومة للحرارة، مصممة خصيصاً لتلبية الاحتياجات المحددة لكل عميل."
+    }
+   },
+   {
+    "name": "Refractory Brickwork",
+    "icon": "wall",
+    "image": "assets/img/solutions/refractory-brickwork.webp",
+    "dialog": "sol-2",
+    "en": {
+     "lead": "Installing refractory bricks requires a thorough study of the chemical, mechanical, and thermal constraints, as well as proper surface preparation to ensure stability."
+    },
+    "fr": {
+     "lead": "L'installation de briques réfractaires nécessite une étude approfondie des contraintes chimiques, mécaniques et thermiques, ainsi qu'une préparation de surface adéquate pour assurer la stabilité."
+    },
+    "ar": {
+     "lead": "يتطلب تركيب الطوب الحراري تحليلاً دقيقاً للإجهادات الكيميائية ,الميكانيكية والحرارية، فضلاً عن تحضير السطح بشكل صحيح لضمان استقراره."
+    }
+   },
+   {
+    "name": "Ceramic Fiber",
+    "icon": "fiber",
+    "image": "assets/img/media/img-fibre.jpeg",
+    "dialog": "sol-3",
+    "en": {
+     "lead": "Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures."
+    },
+    "fr": {
+     "lead": "Les fibres céramiques réfractaires (FCR), composées principalement d'alumine et de silicates, se distinguent par leur légèreté, leur stabilité thermique et leur résistance exceptionnelle aux hautes températures."
+    },
+    "ar": {
+     "lead": "تتميز الألياف الخزفية المقاومة للحرارة، والمكونة أساسًا من الألومينا والسيليكات، بخفتها وثباتها الحراري ومقاومتها الاستثنائية لدرجات الحرارة العالية."
+    }
+   }
+  ]
+ },
+ {
+  "n": "05",
+  "name": "Dry Out",
+  "icon": "flame",
+  "image": "assets/img/media/Drying.jpg",
+  "dialog": "sol-9",
+  "en": {
+   "lead": "Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "Controlled drying",
+     "text": "Precise control of temperature and drying time."
+    },
+    {
+     "icon": "shield",
+     "title": "Safe commissioning",
+     "text": "Better thermal performance and longer service life."
+    },
+    {
+     "icon": "layers",
+     "title": "Complete offer",
+     "text": "From studies and diagnostics to refractory maintenance."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Notre société dispose des capacités techniques pour effectuer le séchage de produits réfractaires conformément aux normes industrielles applicables.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "Séchage contrôlé",
+     "text": "Contrôle précis de la température et du temps de séchage."
+    },
+    {
+     "icon": "shield",
+     "title": "Mise en service sûre",
+     "text": "Performances thermiques améliorées et durée de vie prolongée."
+    },
+    {
+     "icon": "layers",
+     "title": "Offre complète",
+     "text": "Des études et diagnostics à la maintenance réfractaire."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "تتمتع شركتنا بالإمكانيات التقنية اللازمة لتجفيف المنتجات الحرارية وفقًا لمعايير الصناعة المعتمدة.",
+   "points": [
+    {
+     "icon": "thermo",
+     "title": "تجفيف مُتحكم به",
+     "text": "تحكم دقيق في درجة الحرارة ومدة التجفيف."
+    },
+    {
+     "icon": "shield",
+     "title": "تشغيل آمن",
+     "text": "أداء حراري أفضل وعمر خدمة أطول."
+    },
+    {
+     "icon": "layers",
+     "title": "خدمات شاملة",
+     "text": "من الدراسات والتشخيص إلى صيانة المواد الحرارية."
+    }
+   ]
+  }
+ },
+ {
+  "n": "06",
+  "name": "Training",
+  "icon": "people",
+  "image": "assets/img/solutions/training.webp",
+  "dialog": "sol-7",
+  "en": {
+   "lead": "We provide free training programs for our clients, combining theory and practice to ensure best practices in handling concrete and refractory products.",
+   "points": [
+    {
+     "icon": "people",
+     "title": "Free programs",
+     "text": "Training for our clients, combining theory and practice."
+    },
+    {
+     "icon": "shield",
+     "title": "Defect prevention",
+     "text": "Best practices that prevent defects in installations."
+    },
+    {
+     "icon": "chart",
+     "title": "Lasting performance",
+     "text": "Improved performance and durability of installations."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Notre société propose des programmes de formation gratuits à ses clients, spécifiquement conçus pour assurer la conformité aux normes industrielles les plus strictes et promouvoir les meilleures pratiques dans la manipulation des produits en béton réfractaires.",
+   "points": [
+    {
+     "icon": "people",
+     "title": "Programmes gratuits",
+     "text": "Des formations pour nos clients, alliant théorie et pratique."
+    },
+    {
+     "icon": "shield",
+     "title": "Prévention des défauts",
+     "text": "Les compétences pour prévenir fissuration, déformation et autres défauts."
+    },
+    {
+     "icon": "chart",
+     "title": "Performance durable",
+     "text": "Performance et durabilité des installations améliorées."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "قدم شركتنا برامج تدريبية مجانية لعملائها، مصممة خصيصاً لضمان الامتثال لأدق معايير الصناعة ,تعزيز أفضل الممارسات في التعامل مع المنتجات الخرسانية. المواد الحرارية.",
+   "points": [
+    {
+     "icon": "people",
+     "title": "برامج مجانية",
+     "text": "تدريب لعملائنا يجمع بين النظرية والتطبيق."
+    },
+    {
+     "icon": "shield",
+     "title": "الوقاية من العيوب",
+     "text": "مهارات لمنع التشققات والتشوهات وغيرها من العيوب."
+    },
+    {
+     "icon": "chart",
+     "title": "أداء مستدام",
+     "text": "تحسين أداء المنشآت ومتانتها."
+    }
+   ]
+  }
+ },
+ {
+  "n": "07",
+  "name": "Mechanical Installations & Maintenance",
+  "icon": "wrench",
+  "image": "assets/img/solutions/mechanical-maintenance.webp",
+  "dialog": "sol-8",
+  "en": {
+   "lead": "Our company has highly qualified teams specializing in the maintenance and installation of refractory and mechanical equipment.",
+   "points": [
+    {
+     "icon": "wrench",
+     "title": "Repair & construction",
+     "text": "Repair, renovation and new builds to the most demanding standards."
+    },
+    {
+     "icon": "gear",
+     "title": "Tailor-made solutions",
+     "text": "Recognised expertise adapted to each client’s needs."
+    },
+    {
+     "icon": "calendar",
+     "title": "Preventive maintenance",
+     "text": "Reliability and longevity, including high-temperature equipment."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Notre société dispose d'équipes hautement qualifiées spécialisées dans la maintenance et l'installation de matériel réfractaire et mécanique.",
+   "points": [
+    {
+     "icon": "wrench",
+     "title": "Réparation et construction",
+     "text": "Réparation, rénovation et nouvelles installations selon les normes les plus exigeantes."
+    },
+    {
+     "icon": "gear",
+     "title": "Solutions sur mesure",
+     "text": "Une expertise reconnue adaptée aux besoins de chaque client."
+    },
+    {
+     "icon": "calendar",
+     "title": "Maintenance préventive",
+     "text": "Fiabilité et longévité, y compris des équipements haute température."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "تضم شركتنا فرقًا مؤهلة تأهيلاً عاليًا متخصصة في صيانة , تركيب المعدات الحرارية والميكانيكية.",
+   "points": [
+    {
+     "icon": "wrench",
+     "title": "الإصلاح والإنشاء",
+     "text": "إصلاح وتجديد وإنشاء منشآت جديدة وفق أعلى المعايير."
+    },
+    {
+     "icon": "gear",
+     "title": "حلول مصممة خصيصاً",
+     "text": "خبرة فنية متميزة تلبي احتياجات كل عميل."
+    },
+    {
+     "icon": "calendar",
+     "title": "صيانة وقائية",
+     "text": "موثوقية وعمر أطول للمعدات، بما فيها العاملة في درجات حرارة عالية."
+    }
+   ]
+  }
+ },
+ {
+  "n": "08",
+  "name": "Reduction on CO² Emissions",
+  "icon": "co2",
+  "image": "assets/img/solutions/co2-reduction.webp",
+  "dialog": "sol-5",
+  "en": {
+   "lead": "At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy.",
+   "points": [
+    {
+     "icon": "trend",
+     "title": "Carbon Footprint reduction",
+     "text": "Efficient materials that cut energy use and emissions."
+    },
+    {
+     "icon": "recycle",
+     "title": "Sustainable Materials",
+     "text": "Recyclable, eco-friendly materials in our processes."
+    },
+    {
+     "icon": "bulb",
+     "title": "Innovation for Tomorrow",
+     "text": "Ongoing R&D into cleaner technologies."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Chez REFRATECH SPA, la responsabilité environnementale est au cœur de notre stratégie industrielle.",
+   "points": [
+    {
+     "icon": "trend",
+     "title": "Réduction de l’empreinte carbone",
+     "text": "Des matériaux performants qui réduisent la consommation d’énergie et les émissions."
+    },
+    {
+     "icon": "recycle",
+     "title": "Matériaux durables",
+     "text": "Matériaux recyclables et écologiques dans nos processus."
+    },
+    {
+     "icon": "bulb",
+     "title": "Innovation pour demain",
+     "text": "R&D continue vers des technologies plus propres."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "في REFRATECH SPA، تعتبر المسؤولية البيئية في صميم استراتيجيتنا الصناعية.",
+   "points": [
+    {
+     "icon": "trend",
+     "title": "تقليل البصمة الكربونية",
+     "text": "مواد فعالة تقلل استهلاك الطاقة والانبعاثات."
+    },
+    {
+     "icon": "recycle",
+     "title": "مواد مستدامة",
+     "text": "مواد قابلة لإعادة التدوير وصديقة للبيئة في عملياتنا."
+    },
+    {
+     "icon": "bulb",
+     "title": "ابتكار من أجل الغد",
+     "text": "بحث وتطوير مستمر لتقنيات أنظف."
+    }
+   ]
+  }
+ },
+ {
+  "n": "09",
+  "name": "Rope Access Works",
+  "icon": "rope",
+  "image": "assets/img/media/img-ropework.jpeg",
+  "dialog": "sol-10",
+  "en": {
+   "lead": "Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards.",
+   "points": [
+    {
+     "icon": "hardhat",
+     "title": "Certified technicians",
+     "text": "Trained to the strictest safety standards."
+    },
+    {
+     "icon": "clock",
+     "title": "No scaffolding",
+     "text": "Hard-to-reach areas accessed quickly, saving time and cost."
+    },
+    {
+     "icon": "search",
+     "title": "Precise inspections",
+     "text": "Detect defects and plan work for the next shutdown."
+    }
+   ]
+  },
+  "fr": {
+   "lead": "Notre entreprise fournit des services spécialisés d'accès par corde effectués par des techniciens certifiés formés selon les normes de sécurité les plus strictes.",
+   "points": [
+    {
+     "icon": "hardhat",
+     "title": "Techniciens certifiés",
+     "text": "Formés selon les normes de sécurité les plus strictes."
+    },
+    {
+     "icon": "clock",
+     "title": "Sans échafaudage",
+     "text": "Accès rapide aux zones difficiles, avec gain de temps et de coûts."
+    },
+    {
+     "icon": "search",
+     "title": "Inspections précises",
+     "text": "Détecter les défauts et planifier les travaux du prochain arrêt."
+    }
+   ]
+  },
+  "ar": {
+   "lead": "تُقدّم شركة ريفراتك خدمات الوصول بالحبال، موفرةً تدخلات آمنة وسريعة وفعّالة في المناطق التي يصعب الوصول إليها.",
+   "points": [
+    {
+     "icon": "hardhat",
+     "title": "فنيون معتمدون",
+     "text": "مدرّبون وفقًا لأعلى معايير السلامة."
+    },
+    {
+     "icon": "clock",
+     "title": "دون سقالات",
+     "text": "وصول سريع إلى المناطق الصعبة مع توفير الوقت والتكلفة."
+    },
+    {
+     "icon": "search",
+     "title": "فحوصات دقيقة",
+     "text": "كشف العيوب وتخطيط الأعمال للإغلاق القادم."
+    }
+   ]
+  }
+ }
+]

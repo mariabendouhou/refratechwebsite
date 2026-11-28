@@ -102,13 +102,23 @@
       : x.fields.length
       ? x.fields.map(f => `<span class="cat-dialog__label">${esc(f.label)}</span><span class="cat-dialog__value"${f.lang ? ` lang="${f.lang}"` : ""}${f.dir ? ` dir="${f.dir}"` : ""}>${esc(f.value)}</span>`).join("")
       : esc(x.plain || "");
-    track.innerHTML = x.slides.map(s => s.kind === "empty"
+    /* Photos from the Projects page (data/projects.js "images") — the same
+       photos the project description window shows on the Projects page,
+       now also in this window. */
+    const pname = NAME_BY_SLUG[slug];
+    const proj = pname && (window.PROJECTS || []).flatMap(sec => sec.projects).find(pr => pr.name === pname);
+    const photoCaption = { en: "Project photo · REFRATECH", fr: "Photo du projet · REFRATECH", ar: "صورة المشروع · REFRATECH" }[lang];
+    const slides = x.slides.filter(s => s.kind !== "empty" || !proj || !proj.images.length);
+    if (proj && proj.images.length) {
+      proj.images.forEach(u => slides.push({ kind: "site", src: MEDIA + u, alt: proj.name, caption: photoCaption }));
+    }
+    track.innerHTML = slides.map(s => s.kind === "empty"
       ? `<p class="cat-slide cat-slide--empty">${esc(s.text)}</p>`
-      : `<figure class="cat-slide cat-slide--${s.kind}">
+      : `<figure class="cat-slide cat-slide--${s.kind}" style="--slide-image:url('${new URL(s.src, location.href).href}')">
            <img src="${s.src}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
            <figcaption>${esc(s.caption)}</figcaption>
          </figure>`).join("");
-    total = x.slides.filter(s => s.kind !== "empty").length;
+    total = slides.filter(s => s.kind !== "empty").length;
     dlg.classList.toggle("is-empty", !total);
     track.style.transition = "none"; go(0); track.offsetWidth; track.style.transition = "";
     dlg.showModal();
