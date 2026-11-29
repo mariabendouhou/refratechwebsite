@@ -157,12 +157,33 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
-                <div className="field span-2">
+                {/* Subject: quote request or another subject; "Other subject" reveals a text field (ContactForm) */}
+                <div className="field field--static span-2">
                   {" "}
-                  <input className="field__control" id="subject" name="subject" type="text" placeholder=" " required aria-describedby="subject-err" />
+                  <select className="field__control" id="topic" name="topic" required aria-describedby="topic-err">
+                    <option value="">{t("Select a subject")}</option>
+                    <option value="quote">{t("Quote request")}</option>
+                    <option value="other">{t("Other subject")}</option>
+                  </select>
+                  {" "}
+                  <label className="field__label" htmlFor="topic">
+                    {t("Subject ")}
+                    <span className="req">{t("*")}</span>
+                  </label>
+                  {" "}
+                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4M12 16h.01" />
+                  </svg>
+                  <p className="field__error" id="topic-err" aria-live="polite" />
+                </div>
+                <div className="field span-2" id="subject-field" hidden>
+                  {" "}
+                  <input className="field__control" id="subject" name="subject" type="text" placeholder=" " aria-describedby="subject-err" />
                   {" "}
                   <label className="field__label" htmlFor="subject">
-                    {t("Subject ")}
+                    {t("Specify the subject")}
                     <span className="req">{t("*")}</span>
                   </label>
                   {" "}

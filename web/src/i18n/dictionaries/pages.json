@@ -1138,5 +1138,21 @@
  "Technical Study": [
   "Étude technique",
   "الدراسة الفنية"
+ ],
+ "Select a subject": [
+  "Sélectionnez un sujet",
+  "اختر الموضوع"
+ ],
+ "Quote request": [
+  "Demande de devis",
+  "طلب عرض سعر"
+ ],
+ "Other subject": [
+  "Autre sujet",
+  "موضوع آخر"
+ ],
+ "Specify the subject": [
+  "Précisez le sujet",
+  "حدد الموضوع"
  ]
 }

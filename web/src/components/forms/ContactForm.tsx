@@ -22,6 +22,7 @@ export default function ContactForm({ msg, fallbackEmail }: { msg: ContactMessag
     const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(".field__control")];
 
     const check = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      if (el.closest<HTMLElement>(".field")?.hidden) return "";   // the "Other subject" text while "Quote request" is chosen
       const v = el.value.trim();
       if (el.required && !v) return msg.required;
       if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return msg.email;
@@ -41,6 +42,23 @@ export default function ContactForm({ msg, fallbackEmail }: { msg: ContactMessag
 
     const offs: (() => void)[] = [];
     const on = (el: EventTarget, ev: string, fn: EventListener) => { el.addEventListener(ev, fn); offs.push(() => el.removeEventListener(ev, fn)); };
+    /* Subject: "Other subject" reveals a required text field; "Quote request" needs nothing more */
+    const topic = form.elements.namedItem("topic") as HTMLSelectElement | null;
+    const subjectField = document.getElementById("subject-field");
+    const subjectInput = subjectField?.querySelector<HTMLInputElement>(".field__control") ?? null;
+    const syncTopic = () => {
+      if (!topic || !subjectField || !subjectInput) return;
+      const other = topic.value === "other";
+      subjectField.hidden = !other;
+      subjectInput.required = other;
+      if (!other) {
+        delete subjectInput.dataset.touched;
+        subjectField.classList.remove("is-valid", "is-invalid");
+        subjectInput.removeAttribute("aria-invalid");
+      }
+    };
+    if (topic) { syncTopic(); on(topic, "change", syncTopic); }
+
     fields.forEach(el => {
       on(el, "blur", () => { el.dataset.touched = "1"; paint(el); });
       on(el, "input", () => { if (el.dataset.touched) paint(el); });
@@ -62,7 +80,10 @@ export default function ContactForm({ msg, fallbackEmail }: { msg: ContactMessag
         const industryEl = sel("industry"), productEl = sel("product");
         const industry = industryEl && industryEl.selectedIndex > 0 ? industryEl.options[industryEl.selectedIndex].text : "";
         const product = productEl && productEl.selectedIndex > 0 ? productEl.options[productEl.selectedIndex].text : "";
-        const subjectBase = product ? `Quote request — ${product}` : String(data.get("subject") || "");
+        const topicText = topic && topic.selectedIndex > 0 ? topic.options[topic.selectedIndex].text : "";
+        const subjectBase = topic?.value === "other"
+          ? String(data.get("subject") || "")
+          : [topicText, product].filter(Boolean).join(" — ");
         const lines = [
           `${data.get("firstName")} ${data.get("lastName")}`,
           data.get("email"),
@@ -82,6 +103,7 @@ export default function ContactForm({ msg, fallbackEmail }: { msg: ContactMessag
         await submitForm("contact", data);
         status.textContent = msg.sent; status.dataset.state = "ok";
         form.reset();
+        syncTopic();
         fields.forEach(el => { delete el.dataset.touched; el.closest(".field")!.classList.remove("is-valid", "is-invalid"); });
       } catch {
         status.textContent = msg.failed; status.dataset.state = "error";
