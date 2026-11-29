@@ -391,7 +391,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/solutions/refractory-concrete-800.webp" alt="" loading="lazy" width={800} height={500} />
+          <Image src="/assets/img/solutions/refractory-concrete-gunning-800.webp" alt="" loading="lazy" width={800} height={500} />
           <h2 id="sol-1-t">{t("Refractory Concrete")}</h2>
         </div>
         <div className="detail__body">
@@ -455,7 +455,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/solutions/co2-reduction-800.webp" alt="" loading="lazy" width={800} height={878} />
+          <Image src="/assets/img/solutions/co2-emissions-800.webp" alt="" loading="lazy" width={800} height={600} />
           <h2 id="sol-5-t">{t("REDUCTION ON CO² EMISSIONS")}</h2>
         </div>
         <div className="detail__body">
@@ -480,7 +480,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/solutions/study-800.webp" alt="" loading="lazy" width={800} height={500} />
+          <Image src="/assets/img/solutions/technical-study-800.webp" alt="" loading="lazy" width={800} height={635} />
           <h2 id="sol-6-t">{t("STUDY")}</h2>
         </div>
         <div className="detail__body">
@@ -496,7 +496,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/solutions/training-800.webp" alt="" loading="lazy" width={800} height={370} />
+          <Image src="/assets/img/solutions/formation-800.webp" alt="" loading="lazy" width={800} height={370} />
           <h2 id="sol-7-t">{t("TRAINING")}</h2>
         </div>
         <div className="detail__body">
@@ -528,7 +528,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/media/Drying.jpg" alt="" loading="lazy" width={1000} height={666} />
+          <Image src="/assets/img/solutions/dry-out-800.webp" alt="" loading="lazy" width={800} height={533} />
           <h2 id="sol-9-t">{t("DRY OUT")}</h2>
         </div>
         <div className="detail__body">

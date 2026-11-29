@@ -19,6 +19,8 @@
 }
 :where(.page-products) .ind-hero__tab:hover svg { transform: translateY(-3px); }
 :where(.page-products) .ind-hero__tab:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+/* hero photo: the products sit on its right side, so crop from there and keep them in view */
+:where(.page-products) .ind-hero__img { object-position: 75% center; }
 :where(.page-products) .ind-hero__title { max-width: 18ch; }
 :where(.page-products) .ind-hero__lead { max-width: 46ch; }
 @media (max-width: 960px) {

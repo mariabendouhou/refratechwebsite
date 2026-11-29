@@ -18,7 +18,7 @@ export default async function AboutPage(props: LocaleParams) {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero" aria-labelledby="page-title">
         <div className="page-hero__media" data-parallax="0.2" aria-hidden="true">
-          <Image src="/assets/img/hero/refinery.webp" alt="" fetchPriority="high" width={1920} height={1049} loading="eager" />
+          <Image src="/assets/img/hero/about-engineer.webp" alt="" fetchPriority="high" width={1536} height={1024} loading="eager" />
         </div>
         <div className="container">
           <nav aria-label={t("Breadcrumb")} data-reveal="">
@@ -80,7 +80,7 @@ export default async function AboutPage(props: LocaleParams) {
           <div className="editorial__media" data-reveal="left">
             <figure className="frame frame--bracket">
               <div className="frame__img">
-                <Image src="/assets/img/media/about2.jpeg" alt={t("Our Strength")} loading="lazy" width={1080} height={720} />
+                <Image src="/assets/img/media/about-strength.webp" alt={t("Our Strength")} loading="lazy" width={1116} height={1409} />
               </div>
             </figure>
           </div>

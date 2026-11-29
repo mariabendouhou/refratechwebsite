@@ -70,7 +70,7 @@
   "n": "02",
   "name": "Study",
   "icon": "book",
-  "image": "assets/img/solutions/study.webp",
+  "image": "assets/img/solutions/technical-study.webp",
   "dialog": "sol-6",
   "en": {
    "lead": "At REFRATECH, every project is subject to a rigorous technical study, from initial analysis to final validation, ensuring reliable and compliant solutions.",
@@ -204,7 +204,7 @@
   "n": "04",
   "name": "Installation",
   "icon": "wall",
-  "image": "assets/img/solutions/refractory-brickwork.webp",
+  "image": "assets/img/solutions/installation.webp",
   "dialog": "",
   "en": {
    "lead": "Installation of refractory concrete, refractory bricks and ceramic fibre by our qualified teams, to the most demanding industry standards.",
@@ -222,7 +222,7 @@
    {
     "name": "Refractory Concrete",
     "icon": "bricks",
-    "image": "assets/img/solutions/refractory-concrete.webp",
+    "image": "assets/img/solutions/refractory-concrete-gunning.webp",
     "dialog": "sol-1",
     "en": {
      "lead": "Our company provides high-quality refractory concrete solutions perfectly tailored to each client’s specific needs."
@@ -270,7 +270,7 @@
   "n": "05",
   "name": "Dry Out",
   "icon": "flame",
-  "image": "assets/img/media/Drying.jpg",
+  "image": "assets/img/solutions/dry-out.webp",
   "dialog": "sol-9",
   "en": {
    "lead": "Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards.",
@@ -337,7 +337,7 @@
   "n": "06",
   "name": "Training",
   "icon": "people",
-  "image": "assets/img/solutions/training.webp",
+  "image": "assets/img/solutions/formation.webp",
   "dialog": "sol-7",
   "en": {
    "lead": "We provide free training programs for our clients, combining theory and practice to ensure best practices in handling concrete and refractory products.",
@@ -471,7 +471,7 @@
   "n": "08",
   "name": "Reduction on CO² Emissions",
   "icon": "co2",
-  "image": "assets/img/solutions/co2-reduction.webp",
+  "image": "assets/img/solutions/co2-emissions.webp",
   "dialog": "sol-5",
   "en": {
    "lead": "At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy.",
