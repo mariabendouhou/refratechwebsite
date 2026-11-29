@@ -89,12 +89,17 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
       <nav className="filters" aria-label={labels.filterAria}>
         <div className="container filters__list" id="project-filters" ref={chipsRef}>
           <button className="chip" type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => onChip("all")}>
-            {labels.all} <span className="chip__count">{total}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+            </svg>
+            <span className="chip__text">{labels.all} <span className="chip__count">{total}</span></span>
           </button>
           {sectors.map(s => (
             <button key={s.id} className="chip" type="button" data-filter={s.id} aria-pressed={filter === s.id} onClick={() => onChip(s.id)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
-              <img src={s.icon} alt="" />{s.title} <span className="chip__count">{s.projects.length}</span>
+              <img src={s.icon} alt="" />
+              <span className="chip__text">{s.title} <span className="chip__count">{s.projects.length}</span></span>
             </button>
           ))}
         </div>

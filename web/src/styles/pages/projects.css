@@ -5,36 +5,94 @@
    PROJECTS PAGE — sector filter + client logo cards + project dialog
    ========================================================================== */
 
-/* ---------- Filter bar (sticky) ---------- */
+/* ---------- Sector selector: same look as the Industries hero selector ----------
+   A dark glass bar laid over the bottom of the page hero, equal-width tabs with a
+   white icon above the label, the active sector in the red gradient. */
+:where(.page-projects) { --fbar-h: 132px; }
+:where(.page-projects) .page-hero { padding-block-end: calc(var(--sp-8) + var(--fbar-h)); }
 :where(.page-projects) .filters {
-  position: sticky; z-index: 50;
-  inset-block-start: calc(var(--header-top-h) - 12px + var(--header-nav-h));
-  background: rgba(255,255,255,0.86);
-  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-block-end: 1px solid var(--c-border);
+  position: relative; z-index: 2; margin-block-start: calc(-1 * var(--fbar-h));
+  background: linear-gradient(180deg, rgba(10,10,11,0.42), rgba(10,10,11,0.62));
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border-block-start: 1px solid rgba(255,255,255,0.14);
+  animation: fbar-rise 1000ms var(--ease-out) 300ms both;
 }
-@media (max-width: 900px) { :where(.page-projects) .filters { inset-block-start: calc(var(--header-top-h) - 12px); } }
-:where(.page-projects) .filters__list { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--sp-3); }
-:where(.page-projects) .filters__list::-webkit-scrollbar { display: none; }
+@keyframes fbar-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+:where(.page-projects) .filters__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 :where(.page-projects) .chip {
-  flex: none; display: inline-flex; align-items: center; gap: var(--sp-2);
-  height: 42px; padding: 0 var(--sp-3) 0 var(--sp-4); border-radius: var(--r-pill);
-  border: 1px solid var(--c-border); background: var(--c-white);
-  font-family: var(--font-head); font-size: var(--fs-sm); font-weight: 500; color: var(--c-graphite-600);
-  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-med);
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--sp-3);
+  min-height: var(--fbar-h); padding: var(--sp-5) var(--sp-3) var(--sp-4); text-align: center;   /* icons on one line even when a label wraps */
+  font-family: var(--font-head); font-size: var(--fs-md); font-weight: 500; line-height: 1.2; letter-spacing: 0.01em;
+  color: rgba(255,255,255,0.82); background: transparent; cursor: pointer;
+  transition: background var(--dur-med) var(--ease-out), color var(--dur-med);
 }
-:where(.page-projects) .chip img { width: 20px; height: 20px; object-fit: contain; transition: filter var(--dur-fast); }
+:where(.page-projects) .chip img, :where(.page-projects) .chip > svg {
+  width: 48px; height: 48px; object-fit: contain; flex: none; color: #fff;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+:where(.page-projects) .chip img { filter: brightness(0) invert(1); }   /* existing red icons, shown white */
+:where(.page-projects) .chip__text { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-2); }
 :where(.page-projects) .chip__count {
-  min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--r-pill);
-  display: grid; place-items: center;
-  background: var(--c-graphite-100); color: var(--c-graphite-600);
+  min-width: 26px; height: 22px; padding: 0 7px; border-radius: var(--r-pill);
+  display: inline-grid; place-items: center;
+  background: rgba(255,255,255,0.14); color: #fff;
   font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums;
-  transition: background var(--dur-fast), color var(--dur-fast);
 }
-:where(.page-projects) .chip:hover { border-color: var(--c-red); color: var(--c-red-deep); }
-:where(.page-projects) .chip[aria-pressed="true"] { background: var(--c-red); border-color: var(--c-red); color: #fff; box-shadow: var(--sh-glow); }
-:where(.page-projects) .chip[aria-pressed="true"] img { filter: brightness(0) invert(1); }
-:where(.page-projects) .chip[aria-pressed="true"] .chip__count { background: rgba(255,255,255,0.22); color: #fff; }
+/* soft fading separators */
+:where(.page-projects) .chip + .chip::after {
+  content: ""; position: absolute; inset-inline-start: -1px; inset-block: 22%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.28), transparent);
+}
+/* red line on hover */
+:where(.page-projects) .chip::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: -1px; height: 2px;
+  background: var(--c-red); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+[dir="rtl"] :where(.page-projects) .chip::before { transform-origin: right; }
+:where(.page-projects) .chip:hover { background: rgba(255,255,255,0.06); color: #fff; }
+:where(.page-projects) .chip:hover::before { transform: scaleX(1); }
+:where(.page-projects) .chip:hover img, :where(.page-projects) .chip:hover > svg { transform: translateY(-3px); }
+:where(.page-projects) .chip:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+/* selected sector */
+:where(.page-projects) .chip[aria-pressed="true"] {
+  color: #fff; font-weight: 600;
+  background: linear-gradient(180deg, #F43546 0%, var(--c-red) 45%, var(--c-red-deep) 100%);
+  box-shadow: inset 0 -4px 0 #FF5562, inset 0 1px 0 rgba(255,255,255,0.25), 0 -12px 40px -12px rgba(237,28,46,0.6);
+}
+:where(.page-projects) .chip[aria-pressed="true"]::before { transform: scaleX(0); }
+:where(.page-projects) .chip[aria-pressed="true"]::after,
+:where(.page-projects) .chip[aria-pressed="true"] + .chip::after { background: none; }
+:where(.page-projects) .chip[aria-pressed="true"] img, :where(.page-projects) .chip[aria-pressed="true"] > svg { transform: translateY(-4px) scale(1.06); }
+:where(.page-projects) .chip[aria-pressed="true"] .chip__count { background: rgba(255,255,255,0.24); }
+
+@media (max-width: 960px) {
+  :where(.page-projects) { --fbar-h: 112px; }
+  :where(.page-projects) .chip { font-size: var(--fs-sm); }
+  :where(.page-projects) .chip img, :where(.page-projects) .chip > svg { width: 38px; height: 38px; }
+}
+/* mobile: compact 2-column selector under the hero ("All" across the top), no sideways scroll */
+@media (max-width: 640px) {
+  :where(.page-projects) { --fbar-h: 0px; }
+  :where(.page-projects) .filters { background: var(--c-black); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :where(.page-projects) .filters__list {
+    grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    padding-inline: 0; background: rgba(255,255,255,0.16);
+  }
+  :where(.page-projects) .chip {
+    flex-direction: row; justify-content: flex-start; text-align: start;
+    min-height: 60px; padding: var(--sp-3) var(--sp-4); gap: var(--sp-3); align-items: center;
+    background: rgb(20,20,22);
+  }
+  :where(.page-projects) .chip:first-child { grid-column: 1 / -1; }
+  :where(.page-projects) .chip__text { justify-content: flex-start; }
+  :where(.page-projects) .chip + .chip::after { display: none; }
+  :where(.page-projects) .chip img, :where(.page-projects) .chip > svg { width: 28px; height: 28px; }
+  :where(.page-projects) .chip[aria-pressed="true"] { box-shadow: inset 0 -3px 0 #FF5562; }
+  :where(.page-projects) .chip[aria-pressed="true"] img, :where(.page-projects) .chip[aria-pressed="true"] > svg,
+  :where(.page-projects) .chip:hover img, :where(.page-projects) .chip:hover > svg { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { :where(.page-projects) .filters { animation: none; } }
 
 /* ---------- Sector groups ---------- */
 :where(.page-projects) .projects { padding-block: var(--sp-8) var(--sp-section); }
