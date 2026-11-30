@@ -512,7 +512,7 @@ export default async function HomePage(props: LocaleParams) {
         </button>
         {" "}
         <div className="detail__media">
-          <Image src="/assets/img/solutions/mechanical-maintenance-800.webp" alt="" loading="lazy" width={800} height={500} />
+          <Image src="/assets/img/solutions/mechanical-works-800.webp" alt="" loading="lazy" width={800} height={501} />
           <h2 id="sol-8-t">{t("Mechanical Installations & MAINTENANCE")}</h2>
         </div>
         <div className="detail__body">
