@@ -41,7 +41,7 @@ export default async function AboutPage(props: LocaleParams) {
             <h2 className="section-title" id="story-title" data-reveal="">{t("Our Story")}</h2>
             <ol className="timeline" data-timeline="">
               <li data-reveal="">
-                {t("Founded in 2018, REFRATECH has established itself as a reliable industrial partner in the Algerian market. Officially recognized in 2021 as an innovative startup by the Algerian Ministry of Startups, the company has built a strong reputation based on technical expertise, innovation, and sustainability in its operations.")}
+                {t("Founded in 2018, REFRATECH has gradually established itself as a trusted industrial partner in the Algerian market. Drawing on its technical expertise and its commitment to innovation and sustainability, the company supports its clients in their industrial projects by offering reliable, high-performance solutions tailored to the requirements of each sector.")}
               </li>
               <li data-reveal="">
                 {t("REFRATECH is certified to ISO 9001, ISO 14001, ISO 45001, and ISO 50001 standards, reflecting its commitment to quality, environmental responsibility, occupational health and safety, and energy efficiency.")}
