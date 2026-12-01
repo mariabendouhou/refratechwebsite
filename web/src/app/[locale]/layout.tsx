@@ -30,14 +30,14 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   const locale = await getLocale({ params });
   const t = getTranslator(locale);
   const nav = navItems(locale, t);
-  const lockups = <StandardsLockups t={t} />;
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${inter.variable} ${spaceGrotesk.variable} ${plexArabic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
       <body>
-        <SiteHeader locale={locale} nav={nav} lockups={lockups} labels={{
+        <SiteHeader locale={locale} nav={nav} headerLockups={<StandardsLockups t={t} place="header" />}
+          menuLockups={<StandardsLockups t={t} place="menu" />} labels={{
           skip: t("Skip to content"), home: t("REFRATECH — Home"), main: t("Main"), mobile: t("Mobile"),
           language: t("Language"), menu: t("Menu"), openMenu: t("Open menu"), closeMenu: t("Close menu"),
         }} />

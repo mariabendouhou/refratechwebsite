@@ -232,3 +232,23 @@ Phase 0 started on the recommended defaults below. Each can still be changed bef
   - **Scope:** 8 pages × EN/FR/AR, widths 1920, 1440, 1024, 960, 768, 640, 390 and 360, all 7 states.
   - **Result:** 168 captures. The only differences were the known timing noise above, and `main` compared with itself reproduced them.
   - **Not yet covered:** the full width list (every breakpoint ± 1 px) and screenshot comparison (`--shots`). Run both before opening the Phase 1 PR.
+
+## 10. Phase 1 notes (site shell) and conversion rules for later phases
+
+Converted: `SiteHeader` (bar, language menu, burger, mobile menu, skip link), `StandardsLockups`, `CertificateDialog`, `SiteFooter`. Removed from `main.css`: the skip link, the header/menu/footer sections, the certificate lightbox and the ≤600px lockup rules. Kept in `legacy`: `body.menu-open`, the `modal-in` keyframes (other dialogs use them), reduced motion.
+
+- **Hook classes kept:** `.site-header`, `.is-scrolled` and the `nav-*` fit steps (the `header-scrolled:` and `nav-*:` variants match them), `.nav-bar` and `.nav-list` (measured by the fit check), `.iso-num` (CertificateDialog listens for it). Every other shell class name is gone.
+- **`StandardsLockups` takes `place`** (`header` / `menu` / `footer`): the old CSS styled it by its ancestor, so the layout now renders one copy per place.
+- **Rules that keep the output identical** (each one was a real difference while converting):
+  - **Variant order is the cascade.** Tailwind sorts by variant registration order, so breakpoints are declared widest first, and the state variants (`header-scrolled`, `nav-tight` …) after them. A state rule that beat a media rule in the old CSS (higher specificity) beats it here by order. Where the old CSS listed both (`@media … { .x, .site-header.is-scrolled .x }`), write both (`lte-1540:h-7 lte-1540:header-scrolled:h-7`).
+  - **`hover:` is redefined as plain `&:hover`**. Tailwind's own wraps it in `@media (hover: hover)`, which drops hover styles on touch screens.
+  - **Specificity still counts inside `utilities`:** `hover:`, `aria-*:`, `not-first:` and `group-*:` are one class higher than custom variants (`:where`). Check every pair of rules that set the same property.
+  - **Write shadows, filters and transforms as properties** (`[box-shadow:…]`, `[filter:…]`, `[transform:…]`). `shadow-*`, `blur-*`, `scale-*` and `rotate-*` compose several variables, so the computed value differs from the old one.
+  - **Borders:** use `[border:1px_solid_…]`, not `border-*`. The `border-*` utilities force `border-style: solid`, and `border-x-red` reads as `border-x` + `red`, not the colour `x-red`.
+  - **Transitions:** write the shorthand as one property (`[transition:…]`). If a delay changes per item, use the longhands, because a `transition-delay` utility sorts before the shorthand.
+  - Weights `font-normal|medium|semibold|bold` were added to `@theme` (there is no default theme).
+  - **Mirror the production build, not the source.** The harness compares the minified output, and the old CSS minifier changed two things that the source does not show:
+    - It rewrites `button { background: none }` to `background: 0 0`. Old rules that set a button's background with the `background:` shorthand also reset its position, so convert them to `[background:…]`, not `bg-*`.
+    - **Known bug, kept on purpose:** where a rule had `backdrop-filter` followed by `-webkit-backdrop-filter`, only the `-webkit-` one survived, so Chrome shows no blur (8 rules in the live build: header bar, Events filters, Home hero buttons, chart, cutaway labels and figure stats, Projects gallery nav and status). The header keeps `[-webkit-backdrop-filter:…]` so the migration stays identical. Restoring the blur is a separate, visible fix.
+  - **A rule on all descendants stays on all descendants.** `.site-header :focus-visible` became `[&_:focus-visible]:` on the bar (the harness forces the state on every element), and the number buttons outrank it with `[&.iso-num:focus-visible]:`, as `.iso-badges .iso-num:focus-visible` did.
+- **Harness changes:** `<script>`, `<template>`, `<style>` and `<link>` are skipped, because Next splits its inline RSC payload into more script tags as the markup grows. The menu state finds the burger and the language button by `aria-controls`, since their class names are gone.

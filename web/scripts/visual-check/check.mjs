@@ -136,7 +136,9 @@ function collectInPage({ detail, pins }) {
       for (const [p, v] of Object.entries(decl)) if (el.style.getPropertyValue(p)) el.style.setProperty(p, v);
     }
   }
-  const els = [document.documentElement, document.body, ...document.body.querySelectorAll("*")];
+  /* rendered elements only: Next splits its inline RSC payload into more or fewer
+     <script> tags when the markup grows, which is not a visual change */
+  const els = [document.documentElement, document.body, ...document.body.querySelectorAll("*")].filter(el => !["SCRIPT", "TEMPLATE", "STYLE", "LINK"].includes(el.tagName));
   const props = [...getComputedStyle(document.body)].filter(p => !p.startsWith("--"));
   const read = (el, pseudo) => {
     const cs = getComputedStyle(el, pseudo);
@@ -153,7 +155,9 @@ function collectInPage({ detail, pins }) {
 }
 /* A readable path for the report: tag#id.class > … (last 4 levels). */
 function pathInPage(i) {
-  const els = [document.documentElement, document.body, ...document.body.querySelectorAll("*")];
+  /* rendered elements only: Next splits its inline RSC payload into more or fewer
+     <script> tags when the markup grows, which is not a visual change */
+  const els = [document.documentElement, document.body, ...document.body.querySelectorAll("*")].filter(el => !["SCRIPT", "TEMPLATE", "STYLE", "LINK"].includes(el.tagName));
   const parts = [];
   for (let el = els[i]; el && el !== document.documentElement && parts.length < 4; el = el.parentElement) {
     const cls = typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : "";
@@ -182,9 +186,10 @@ const ACTIONS = {
   hover: async page => forcePseudo(page, "hover"),
   focus: async page => forcePseudo(page, "focus-visible"),
   menu: async page => {
-    const burger = page.locator(".burger");
+    /* attribute selectors: the shell class names are gone after Phase 1 */
+    const burger = page.locator("[aria-controls=\"mobile-menu\"]");
     if (await burger.isVisible()) { await burger.click(); await sleep(500); }
-    else { await page.locator(".dd--lang .dd__btn").click(); await sleep(300); }
+    else { await page.locator("[aria-controls=\"dd-lang\"]").click(); await sleep(300); }
   },
 };
 

@@ -28,8 +28,8 @@ function loadLanguage(code: Locale) {
   window.location.assign(`/${code}${rest}${window.location.search}${window.location.hash}`);
 }
 
-export default function SiteHeader({ locale, nav, labels, lockups }: {
-  locale: Locale; nav: NavItem[]; labels: HeaderLabels; lockups: React.ReactNode;
+export default function SiteHeader({ locale, nav, labels, headerLockups, menuLockups }: {
+  locale: Locale; nav: NavItem[]; labels: HeaderLabels; headerLockups: React.ReactNode; menuLockups: React.ReactNode;
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -116,61 +116,107 @@ export default function SiteHeader({ locale, nav, labels, lockups }: {
     setMenuOpen(false);
     if (code !== locale) loadLanguage(code);
   };
-  const langButtons = LANGUAGES.map(l => (
-    <button key={l.code} type="button" data-lang={l.code} lang={l.code} dir={l.dir} translate="no"
+  const langButtons = (className: string) => LANGUAGES.map(l => (
+    <button key={l.code} type="button" className={className} data-lang={l.code} lang={l.code} dir={l.dir} translate="no"
       aria-current={l.code === locale ? "true" : "false"} onClick={() => switchTo(l.code)}>{l.label}</button>
   ));
 
+  /* The bar's own classes stay as hooks: .site-header / .is-scrolled / nav-* drive the
+     header-scrolled and nav-* variants (globals.css), .nav-bar / .nav-list the fit check. */
   return (
     <>
-      <a className="skip-link" href="#main">{labels.skip}</a>
-      <header ref={headerRef} className={"site-header" + (scrolled ? " is-scrolled" : "") + fit} id="top">
-        <div className="nav-bar">
-          <div className="brand">
-            <Link className="brand__logo" href={`/${locale}`} aria-label={labels.home}>
+      <a className="absolute start-4 top-[-100px] z-[999] bg-red text-[#fff] py-2 px-4 rounded-sm font-semibold focus:top-4" href="#main">{labels.skip}</a>
+      <header ref={headerRef} id="top" className={"site-header" + (scrolled ? " is-scrolled" : "") + fit + " " + HEADER}>
+        <div className="nav-bar flex items-center gap-[clamp(1rem,0.2rem+1.6vw,1.75rem)] h-header max-w-[1760px] mx-auto px-[clamp(1rem,0.4rem+2vw,2.4rem)] [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[calc(var(--header-top-h)-12px)] lte-1540:gap-3 lte-1540:px-4 lte-1100:gap-2 lte-1100:px-3 nav-tight:gap-3 nav-tighter:gap-2">
+          <div className="flex items-center flex-none gap-[clamp(0.9rem,0.3rem+1.2vw,1.5rem)] pe-[clamp(0.9rem,0.3rem+1.2vw,1.5rem)] [border-inline-end:1px_solid_var(--x-line)] lte-1540:gap-3 lte-1540:pe-3 lte-1100:gap-2 lte-1100:pe-2 lte-640:pe-0 lte-640:[border-inline-end:0] nav-tight:gap-3 nav-tight:pe-3 nav-tighter:gap-2 nav-tighter:pe-2">
+            <Link className="block rounded-[4px]" href={`/${locale}`} aria-label={labels.home}>
               {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
-              <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={181} height={36} />
+              <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={181} height={36}
+                className="h-[34px] w-auto [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[30px] lte-1540:h-7 lte-1540:header-scrolled:h-7 lte-380:h-6 lte-380:header-scrolled:h-6 nav-tight:h-7" />
             </Link>
-            {lockups}
+            {headerLockups}
           </div>
 
-          <nav className="header-nav" aria-label={labels.main}>
-            <ul className="nav-list">
-              {links.map(n => <li key={n.href}><Link href={n.href} aria-current={isCurrent(n.href)}>{n.label}</Link></li>)}
+          <nav className="flex items-center flex-1 min-w-0 h-full gap-4 lte-1540:gap-2 lte-1024:justify-end nav-tight:gap-2 nav-collapsed:justify-end" aria-label={labels.main}>
+            <ul className="nav-list flex items-center justify-center flex-1 h-full gap-(--nav-gap) lte-1024:hidden nav-collapsed:hidden">
+              {links.map(n => <li key={n.href} className="h-full"><Link href={n.href} aria-current={isCurrent(n.href)} className={NAV_LINK}>{n.label}</Link></li>)}
             </ul>
-            <div className="dd dd--lang" ref={langRef}>
-              <button className="dd__btn" type="button" aria-expanded={langOpen} aria-controls="dd-lang" aria-label={labels.language}
+            <div className="relative lte-1024:hidden nav-collapsed:hidden" ref={langRef}>
+              <button type="button" aria-expanded={langOpen} aria-controls="dd-lang" aria-label={labels.language}
+                className="group inline-flex items-center gap-2 h-[42px] py-0 px-3 rounded-pill [border:1px_solid_rgba(255,255,255,0.16)] text-sm font-medium text-[rgba(255,255,255,0.86)] whitespace-nowrap [transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast)] hover:[background:rgba(255,255,255,0.06)] hover:[border-color:rgba(255,255,255,0.32)] hover:text-x-white aria-expanded:[background:rgba(255,255,255,0.06)] aria-expanded:[border-color:rgba(255,255,255,0.32)] aria-expanded:text-x-white lte-1540:h-[38px] lte-1540:px-[10px] nav-tight:h-[38px] nav-tight:px-[10px]"
                 onClick={() => setLangOpen(o => !o)}>
-                <IconGlobe /><span className="dd__label" lang={cur.code} translate="no">{curName}</span><IconChev />
+                <IconGlobe className="size-[18px] flex-none" />
+                <span className="hidden" lang={cur.code} translate="no">{curName}</span>
+                <IconChev className="size-3 flex-none opacity-70 [transition:transform_var(--dur-fast)] group-aria-expanded:[transform:rotate(180deg)] lte-1100:hidden nav-tighter:hidden" />
               </button>
-              <div className={"dd__menu" + (langOpen ? " is-open" : "")} id="dd-lang">{langButtons}</div>
+              <div id="dd-lang" className={"absolute end-0 top-[calc(100%+10px)] z-60 min-w-[190px] p-2 bg-x-charcoal [border:1px_solid_var(--x-line)] rounded-md [box-shadow:0_24px_50px_-12px_rgba(0,0,0,0.7)] [transition:opacity_var(--dur-fast),transform_var(--dur-fast),visibility_var(--dur-fast)] "
+                + (langOpen ? "opacity-100 visible [transform:none]" : "opacity-0 invisible [transform:translateY(-6px)]")}>
+                {langButtons("flex w-full items-center gap-3 py-2 px-3 rounded-sm text-sm text-start text-[rgba(255,255,255,0.82)] hover:[background:rgba(255,255,255,0.06)] hover:text-x-white aria-[current=true]:text-x-white aria-[current=true]:font-semibold aria-[current=true]:[background:rgba(243,22,43,0.14)]")}
+              </div>
             </div>
-            <ul className="nav-cta">
-              <li><Link className="btn btn--sm header-cta" href={cta.href} aria-current={isCurrent(cta.href)}>{cta.label} <IconArrow /></Link></li>
+            <ul className="flex gap-3 items-center">
+              {/* .btn / .btn--sm are still legacy (shared buttons, phase 2): the utilities override them */}
+              <li><Link href={cta.href} aria-current={isCurrent(cta.href)} className="btn btn--sm flex-none [--btn-bg:var(--x-red)] min-h-[46px] py-0 px-4 whitespace-nowrap font-text text-sm tracking-[0] [box-shadow:0_8px_22px_-10px_rgba(243,22,43,0.7)] hover:[--btn-bg:var(--x-red-deep)] hover:[box-shadow:0_10px_26px_-10px_rgba(243,22,43,0.85)] hover:[transform:none] aria-[current=page]:[--btn-bg:var(--x-red-deep)] lte-1540:px-[14px] lte-1540:text-[0.8125rem] lte-1024:min-h-[42px] lte-640:px-3 lte-640:min-h-10 header-scrolled:min-h-10 nav-tight:px-[14px] nav-tight:text-[0.8125rem]">
+                {cta.label} <IconArrow className="lte-1540:hidden lte-1024:inline lte-380:hidden nav-tight:hidden nav-collapsed:inline" />
+              </Link></li>
             </ul>
           </nav>
 
-          <button ref={burgerRef} className="burger" type="button" aria-label={labels.openMenu} aria-expanded={menuOpen}
-            aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}><span /></button>
+          <button ref={burgerRef} type="button" aria-label={labels.openMenu} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}
+            className="hidden flex-none size-11 rounded-md items-center justify-center [border:1px_solid_rgba(255,255,255,0.14)] hover:[background:rgba(255,255,255,0.06)] lte-1024:inline-flex nav-collapsed:inline-flex">
+            <span className="relative block w-5 h-0.5 bg-x-white rounded-[2px] before:absolute before:start-0 before:top-[-6px] before:block before:w-5 before:h-0.5 before:bg-x-white before:rounded-[2px] after:absolute after:start-0 after:top-[6px] after:block after:w-5 after:h-0.5 after:bg-x-white after:rounded-[2px]" />
+          </button>
         </div>
       </header>
 
-      <div className={"mobile-menu" + (menuOpen ? " is-open" : "")} id="mobile-menu" role="dialog" aria-modal="true" aria-label={labels.menu}>
-        <div className="mobile-menu__top">
+      <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={labels.menu}
+        className={"fixed inset-0 z-(--z-menu) flex flex-col pt-6 px-gutter pb-12 overflow-y-auto bg-x-black text-text-inv "
+          + (menuOpen
+            ? "visible [clip-path:circle(150%_at_calc(100%_-_44px)_32px)] rtl:[clip-path:circle(150%_at_44px_32px)] [transition:clip-path_600ms_var(--ease-out),visibility_0s]"
+            : "invisible [clip-path:circle(0%_at_calc(100%_-_44px)_32px)] rtl:[clip-path:circle(0%_at_44px_32px)] [transition:clip-path_600ms_var(--ease-out),visibility_0s_linear_600ms]")}>
+        <div className="flex justify-between items-center mb-12">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
-          <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={161} height={32} />
-          <button ref={closeRef} className="mobile-menu__close" type="button" aria-label={labels.closeMenu} onClick={() => setMenuOpen(false)}><IconClose /></button>
+          <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={161} height={32} className="h-8 w-auto" />
+          <button ref={closeRef} type="button" aria-label={labels.closeMenu} onClick={() => setMenuOpen(false)}
+            className="size-11 rounded-[50%] grid place-items-center [border:1px_solid_var(--c-border-inv)]"><IconClose className="size-5" /></button>
         </div>
         <nav aria-label={labels.mobile}>
           <ul>
-            {nav.map((n, i) => <li key={n.href}><Link href={n.href} aria-current={isCurrent(n.href)}><small>0{i + 1}</small>{n.label}</Link></li>)}
+            {nav.map((n, i) => (
+              <li key={n.href}><Link href={n.href} aria-current={isCurrent(n.href)}
+                className={MENU_LINK + (menuOpen ? "opacity-100 [transform:none] " + (MENU_LINK_DELAYS[i] ?? NO_DELAY) : "opacity-0 [transform:translateY(16px)] " + NO_DELAY)}>
+                <small className="text-xs text-x-red font-text">0{i + 1}</small>{n.label}
+              </Link></li>
+            ))}
           </ul>
         </nav>
-        <div className="mobile-menu__meta">
-          <div><h3>{labels.language}</h3><div className="mobile-menu__langs">{langButtons}</div></div>
-          {lockups}
+        <div className="mt-12 grid gap-6 text-sm text-text-inv-muted">
+          <div>
+            <h3 className="text-xs uppercase tracking-caps text-x-red mb-2">{labels.language}</h3>
+            <div className="flex gap-2 flex-wrap">
+              {langButtons("min-h-11 py-2 px-4 [border:1px_solid_var(--c-border-inv)] rounded-pill text-text-inv aria-[current=true]:[border-color:var(--x-red)] aria-[current=true]:text-x-red")}
+            </div>
+          </div>
+          {menuLockups}
         </div>
       </div>
     </>
   );
 }
+
+/* Dark bar. Link size and spacing (--nav-fs / --nav-gap / --nav-pad) shrink with the
+   width and with the nav-tight / nav-tighter fit steps.
+   The blur is -webkit- only on purpose: that is what the production build of the old
+   CSS shipped (its minifier dropped the standard property), so Chrome shows no blur.
+   Restoring it is a visible change, left out of the migration. */
+const HEADER = "sticky top-0 z-(--z-header) bg-[rgba(8,11,14,0.94)] [-webkit-backdrop-filter:saturate(160%)_blur(14px)] [border-block-end:1px_solid_var(--x-line)] text-x-gray [&_:focus-visible]:outline-x-white [transition:box-shadow_var(--dur-med),background_var(--dur-med)] [--nav-fs:1rem] [--nav-gap:1.1rem] [--nav-pad:6px] header-scrolled:bg-[rgba(8,11,14,0.97)] header-scrolled:[box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.7)] lte-1540:[--nav-fs:0.9375rem] lte-1540:[--nav-gap:0.8rem] lte-1540:[--nav-pad:5px] lte-1300:[--nav-gap:0.5rem] lte-1100:[--nav-fs:0.875rem] lte-1100:[--nav-gap:0.35rem] lte-1100:[--nav-pad:4px] nav-tight:[--nav-fs:0.9375rem] nav-tight:[--nav-gap:0.55rem] nav-tight:[--nav-pad:5px] nav-tighter:[--nav-fs:0.875rem] nav-tighter:[--nav-gap:0.35rem] nav-tighter:[--nav-pad:4px]";
+
+/* Desktop link: short red underline, half on hover, full on the current page. */
+const NAV_LINK = "relative inline-flex items-center h-full px-(--nav-pad) whitespace-nowrap font-text text-(length:--nav-fs) font-medium text-[rgba(255,255,255,0.78)] [transition:color_var(--dur-fast)] hover:text-x-white aria-[current=page]:text-x-white aria-[current=page]:font-semibold after:absolute after:inset-x-(--nav-pad) after:bottom-[18px] after:h-0.5 after:bg-x-red after:rounded-[2px] after:[transform:scaleX(0)] after:[transition:transform_var(--dur-med)_var(--ease-out)] hover:after:[transform:scaleX(0.5)] aria-[current=page]:after:[transform:scaleX(1)] header-scrolled:after:bottom-[14px]";
+
+/* Mobile menu link; when the menu opens the links rise in one after another. */
+const MENU_LINK = "flex items-baseline gap-4 py-3 [border-block-end:1px_solid_var(--c-border-inv)] font-heading text-xl font-medium [transition-property:color,opacity,transform] [transition-duration:var(--dur-fast),var(--dur-med),var(--dur-med)] [transition-timing-function:ease,var(--ease-out),var(--ease-out)] [transition-behavior:normal,normal,normal] hover:text-x-red aria-[current=page]:text-x-red ";
+/* one delay per transition, as the old shorthand computed it; the open-menu delay is a single value */
+const NO_DELAY = "[transition-delay:0s,0s,0s]";
+const MENU_LINK_DELAYS = ["[transition-delay:120ms]", "[transition-delay:160ms]", "[transition-delay:200ms]", "[transition-delay:240ms]",
+  "[transition-delay:280ms]", "[transition-delay:320ms]", "[transition-delay:360ms]"];
