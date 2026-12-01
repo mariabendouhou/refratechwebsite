@@ -8,7 +8,8 @@ import type { PartnerField } from "@/types/content";
 
 export type GallerySlide = { url: string; type: "photo" | "certificate" | "logo"; alt: string; caption: string };
 export type ProjectView = {
-  name: string; logo: string; logoFull: string; photos: number; photosLabel: string; desc: string;
+  name: string; year: string; kind: string; summary: string;
+  logo: string; logoFull: string; photos: number; photosLabel: string; desc: string;
   gallery: GallerySlide[];
   overview: { eyebrow: string; fields: PartnerField[]; plain: string } | null;
 };
@@ -130,7 +131,19 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
                           else if (step === "full") { im.dataset.fallback = "1"; im.src = labels.fallbackLogo; }
                         }} />
                     </span>
-                    <span className="client__body"><span className="client__name">{p.name}</span><span className="client__arrow"><IconArrow /></span></span>
+                    <span className="client__body">
+                      <span className="client__text">
+                        {(p.year || p.kind) && (
+                          <span className="client__meta">
+                            {p.year && <span className="client__year">{p.year}</span>}
+                            {p.kind && <span className="client__kind">{p.kind}</span>}
+                          </span>
+                        )}
+                        <span className="client__name">{p.name}</span>
+                        {p.summary && <span className="client__summary">{p.summary}</span>}
+                      </span>
+                      <span className="client__arrow"><IconArrow /></span>
+                    </span>
                   </button>
                 </li>
               ))}
@@ -227,6 +240,12 @@ function ProjectDialog({ dlgRef, open, labels }: {
           {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
           <p className="project__sector">{s && <><img src={s.icon} alt="" />{s.title}</>}</p>
           <h2 className="project__name" id="project-dialog-t">{p?.name}</h2>
+          {p && (p.year || p.kind) && (
+            <p className="client__meta project__meta">
+              {p.year && <span className="client__year">{p.year}</span>}
+              {p.kind && <span className="client__kind">{p.kind}</span>}
+            </p>
+          )}
           <p className="project__desc">{p?.desc}</p>
         </div>
         {/* Same "Project overview" as the home page client window (catalogue data, already in the page language) */}

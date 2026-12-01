@@ -147,6 +147,23 @@
   overflow: hidden; overflow-wrap: anywhere;
   min-height: calc(2 * 1.35em);
 }
+/* one card per intervention: year + kind of work, client, one-line summary */
+:where(.page-projects) .client__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+:where(.page-projects) .client__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+:where(.page-projects) .client__year {
+  padding: 1px 8px; border-radius: var(--r-pill); background: var(--c-red); color: #fff;
+  font-family: var(--font-head); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
+}
+:where(.page-projects) .client__kind {
+  font-family: var(--font-head); font-size: 0.66rem; font-weight: 600; letter-spacing: var(--tracking-label);
+  text-transform: uppercase; color: var(--c-graphite-600);
+}
+:where(.page-projects) .client__summary {
+  font-size: 0.75rem; line-height: 1.4; color: var(--c-graphite-600);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+:where(.page-projects) .client__text .client__name { flex: none; }
+:where(.page-projects) .project__meta { margin-block: calc(-1 * var(--sp-2)) var(--sp-3); }
 :where(.page-projects) .client__arrow {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: var(--c-graphite-100); color: var(--c-graphite-600);

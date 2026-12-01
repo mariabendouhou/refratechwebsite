@@ -1,8 +1,15 @@
 /* Content types (shape of the static site's data files; ready to map to a future API). */
 import type { Locale } from "@/i18n/config";
 
+/** One card = one intervention for one client (several cards per client, never grouped). */
 export type Project = {
   name: string;
+  /** Year of the intervention ("" / absent when the source gives none). */
+  year?: string;
+  /** Kinds of work in this intervention, in source order. */
+  kinds?: ("supply" | "refractory" | "maintenance")[];
+  /** Former client-card name, used to find the catalogue overview (projects.json "catalogue"). */
+  ref?: string;
   nameFr?: string;
   nameEn?: string;
   logo: string;
