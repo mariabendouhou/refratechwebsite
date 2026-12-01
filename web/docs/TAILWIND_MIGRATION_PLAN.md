@@ -1,0 +1,234 @@
+# CSS → Tailwind migration plan
+
+Goal: replace the hand-written CSS in `src/styles/` with Tailwind utilities, one page at a time,
+with **no visible change**: same pixels, same hover and focus states, same animations, in EN, FR and AR (RTL), at every width.
+
+Status: Phase 0 (setup and comparison check) is in progress on branch `feat/tailwind-phase-0`, started 2026-12-01. No page has been migrated yet.
+
+---
+
+## 1. What exists today
+
+| File | Lines | Used by |
+| --- | ---: | --- |
+| `styles/tokens.css` | 138 | every page (design tokens on `:root`, RTL font switch) |
+| `styles/main.css` | 813 | every page: reset, container/section, buttons, header + nav-fit, mobile menu, footer, stat cards, page hero, detail dialog, photo covers, scroll reveal, reduced motion |
+| `pages/home.css` | 387 | Home |
+| `pages/home-cutaway.css` | 169 | Home (kiln cutaway, driven by `cutaway-engine.js`) |
+| `pages/partners.css` | 52 | Home |
+| `pages/solutions.css` | 286 | Home (solutions explorer) |
+| `pages/about.css` | 205 | About |
+| `pages/industries.css` | 260 | Industries **and** Products & Services |
+| `pages/products-services.css` | 108 | Products & Services |
+| `pages/projects.css` | 321 | Projects |
+| `pages/events.css` | 165 | Events |
+| `pages/contact.css` | 161 | Contact **and** CV |
+| `pages/cv.css` | 179 | CV |
+| **Total** | **3,244** (208 KB) | 8 pages × 3 locales = 24 built pages |
+
+How it is written (this sets what the migration has to handle):
+
+- **Page scoping.** Every page rule is wrapped in `:where(.page-x)`, which has zero specificity. `<main>` carries `page-home`, `page-about` and so on, so page CSS can't leak across client-side navigations. Utilities make this scoping unnecessary.
+- **Tokens.** There are about 1,470 `var(--…)` references and about 365 literal colours (`#fff`, `rgba(…)`).
+  The tokens: two brand palettes (`--c-*` and the 2026 `--x-*`), a 4 px spacing scale (`--sp-1…9`, `--sp-section`), fluid `clamp()` type sizes, radii, shadows, easing and durations, z-indexes, and header heights.
+- **Logical properties everywhere** (`margin-inline`, `inset-inline-start`, `border-start-end-radius`). RTL works through `dir`, plus about 60 `[dir="rtl"]` overrides.
+- **26 different `max-width` breakpoints**, from 380 px to 1540 px, plus 2 `max-height` queries and 10 `prefers-reduced-motion` blocks.
+  They don't match Tailwind's mobile-first scale.
+- **Styling driven by state classes and attributes that JS sets:**
+  - on `<html>`: `.js`, `.hero-intro`
+  - on `<body>`: `.menu-open`, `.is-leaving`
+  - on the header: `.is-scrolled` and the nav-fit steps `.nav-tight`, `.nav-tighter`, `.nav-nonums`, `.nav-collapsed`
+  - on elements: `.is-open`, `.is-visible`, `.is-active`, `.is-invalid`, `.is-valid`, `.has-file`, `.is-drag`, `.is-drawn`, `.is-static`, `.is-flipping`, `.is-still` (22 different classes)
+  - attributes: `[aria-pressed]`, `[aria-expanded]`, `[data-*]`
+  - CSS variables set from JS or inline: `--progress`, `--i`, `--reveal-delay`, `--marquee-dur`, `--cap-*`
+- **JS that looks elements up by class name**, so those names must survive:
+  - `ContactForm` and `CvForm`: `.field`, `.field__error`, `.upload*`, `.form-card`, `.cv-done`
+  - `cutaway-engine.js`: `.cutaway__stage`, `.cutaway__labels`, `.cut-step`, `.cutaway__dots i`, `.cut-label`
+  - `SiteEffects`: `.detail__media`, `.detail__body`
+- **Markup not written in JSX:**
+  - SVG icon strings injected with `dangerouslySetInnerHTML` (`SX_ICONS`)
+  - HTML copied into the services dialog with `innerHTML`
+  - labels created by `cutaway-engine.js`
+
+  These can only be styled from a parent, through `[&_svg]:` or `[&_.x]:` variants.
+- About 145 `::before`/`::after` rules (decorative underlines, corner brackets, overlays) and about 20 `@keyframes`.
+
+## 2. The rule that makes "100% identical" checkable
+
+**Each migration PR changes only `className` values and deletes CSS. It changes no DOM structure.** No element is added, removed, re-ordered or re-tagged, and no attribute other than `class` changes.
+
+Because the DOM stays the same, every element can be matched one-to-one before and after. That allows the check below to compare computed styles exactly, not only to eyeball screenshots.
+Wrapping existing markup in a React component (`<Button>`, `<PageHero>`) is allowed as long as the rendered HTML stays the same.
+
+## 3. Proof harness (built first, before touching any CSS)
+
+A Playwright script, `web/scripts/visual-check/`, kept as a dev-only tool:
+
+1. **Baseline.** Build the current `main` (`npm run build`), serve `out/`, then record:
+   - **Computed styles:** for every element and its `::before`/`::after`, `getComputedStyle` with all properties. That includes `transition`, `animation-*`, `transform`, logical properties and custom properties. The output is keyed by DOM path.
+   - **Full-page screenshots.** The WebGL and canvas areas (hero fire, figures chart canvas) are masked.
+2. **Compare.** Run the same capture on the migration branch. The result must be **zero computed-style differences** and **zero pixel differences**. The report lists element, property, before and after.
+3. **Matrix:**
+   - **Pages:** 8 pages × `en` / `fr` / `ar`.
+   - **Widths:** every breakpoint value exactly, and that value + 1 px:
+     `380 420 480 520 560 600 640 720 760 767 860 900 960 1023 1024 1100 1199 1300 1540`
+     Exact values catch `<=` versus `<` mistakes. Add 360 and 1600, and heights 700 and 900 for the `max-height` queries.
+   - **States**, each captured on its own:
+     - after all reveals have run (scroll to the end, wait)
+     - no-JS render (JS disabled), `hero-intro` active, `prefers-reduced-motion`
+     - header scrolled, each nav-fit step, dropdown open, mobile menu open
+     - every dialog open: certificate, detail, services card, project gallery (photo, certificate and logo slides), event lightbox
+     - each chip filter selected: partners, projects, events; Industries scroll-spy on each section
+     - forms: empty, invalid, valid, file attached, drag-over, CV sent
+     - cutaway steps 0–4, chart drawn
+     - `:hover`, `:focus-visible` and `:active` forced on every link, button and card, through CDP `CSS.forcePseudoState`
+4. **Run it.**
+   - **Fast mode:** the page being migrated, all locales and widths. Use it while working.
+   - **Full mode:** everything. It must pass before each PR.
+
+   Paste the report summary into the PR.
+
+**How to run it (Phase 0 implementation: `scripts/visual-check/check.mjs`)**
+
+```bash
+# once, on an up-to-date main: build the baseline and keep a copy (git-ignored)
+npm run build && rm -rf .visual-baseline && mkdir .visual-baseline && cp -r out .visual-baseline/out
+# on the migration branch
+npm run build
+npm run visual-check -- --pages events            # fast mode: one page, all locales, widths, states
+npm run visual-check                              # full mode: everything (long: run in the background)
+npm run visual-check -- --cand .visual-baseline/out --pages home   # noise check: baseline against itself
+```
+
+- **Browser:** the locally installed Chrome is used (`--browser msedge` for Edge); `playwright-core` downloads no browser.
+- **Output:** the report goes to `.visual-check/report.txt` (git-ignored). Exit code 0 means identical.
+- **How it keeps captures deterministic:**
+  - It skips the Home furnace intro.
+  - It scrolls through each page so every reveal and the chart fire.
+  - It finishes transitions and finite animations, and pauses infinite ones at 0.
+  - A difference is re-read twice after a pause, to filter out layout that is still moving, before it is reported.
+- **Known blind spots:**
+  - The hero glow's `opacity` is driven by a script, so it is pinned on both sides, but only while a script sets it inline.
+  - Canvas and WebGL pixels aren't compared: they are masked in screenshots.
+  - Custom properties (`--*`) aren't compared directly; their effect shows in the properties that use them.
+  - The once-per-session hero intro state isn't captured.
+- **Known timing noise:** these differences also appear when `main` is compared with itself. Re-run the capture before treating one as real:
+  - the header's fit-to-width step (`nav-tight` / `nav-tighter`, measured by `SiteHeader` while fonts load)
+  - the auto margins of `.container` in the Home figures and cutaway sections
+  - the Industries hero panel's `max-width`
+  - the `margin-top` of the solutions explorer's `.sx-sub__more`
+
+  A real CSS change shows on every run and in every locale.
+- **Planned additions:** states for dialogs, chips, forms, scroll-spy and cutaway steps (§3 point 3). Each is added in the PR of the page that owns it.
+
+## 4. Tailwind setup (Phase 0, no visual change)
+
+- **Version: Tailwind v4** with `@tailwindcss/postcss`, the standard Next 16 setup.
+  It needs Safari 16.4+, Chrome 111+ or Firefox 128+. The site already uses `:has()`, so the floor is already modern. **Decision needed**, see §8.
+- **Don't load Preflight.** Its reset differs from ours (borders, headings, buttons, `img`). Import only the theme and utilities layers, and keep our own reset:
+
+  ```css
+  @layer theme, base, legacy, components, utilities;
+  @import "tailwindcss/theme.css" layer(theme);
+  @import "tailwindcss/utilities.css" layer(utilities);
+  ```
+
+- **Put all existing CSS in `@layer legacy`.** Do this by wrapping each file's contents in `@layer legacy { … }`; no rule changes.
+  Unlayered CSS always beats layered utilities, so this step is required before any utility can take effect. The order inside the layer stays the same, so the legacy rules behave exactly as before. The harness proves it: Phase 0 must report zero differences.
+- **`@theme` copies the tokens exactly.** Clear the default palette, font sizes, shadows and so on (`--color-*: initial` and similar), so only brand values exist:
+  - **Colours:** `--color-red`, `--color-red-deep`, `--color-graphite-900…100`, `--color-x-black`, … (both palettes, same hex and rgba values).
+  - **Type:**
+    - `--text-xs … --text-hero` with the same `clamp()` values.
+    - **No line-height is bundled with them.** Tailwind's default font-size utilities also set line-height and ours don't. Phase 0 checks this with the harness.
+    - Fonts: `--font-head` and `--font-body`. The RTL font switch stays as variables on `[dir=rtl]`.
+  - **Spacing:** keep Tailwind's `--spacing: 0.25rem`. Our scale maps exactly:
+
+    | Token | `sp-1` | `sp-2` | `sp-3` | `sp-4` | `sp-5` | `sp-6` | `sp-7` | `sp-8` | `sp-9` |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | Utility number | `1` | `2` | `3` | `4` | `6` | `8` | `12` | `16` | `24` |
+
+    `--spacing-section` (the clamp), `--spacing-gutter` and `--container-site` are custom.
+  - **Other tokens:** radius (`sm`, `md`, `lg`, `pill`), shadows (`sm`, `md`, `lg`, `glow`), `--ease-out`, the durations, and the `--animate-*` and `@keyframes` (identical to today).
+- **Breakpoints are explicit custom variants with the exact media queries:**
+  `@custom-variant max-960 (@media (max-width: 960px));` and so on, one per query in use.
+  Don't use `max-[960px]:`, because Tailwind v4 writes that as `(width < 960px)`, which differs at exactly 960 px.
+- **State variants:**
+  - `@custom-variant js (:where(.js) &)` and `hero-intro`, `menu-open`, `leaving`
+  - nav-fit: `nav-tight`, `nav-tighter`, `nav-nonums`, `nav-collapsed`, `scrolled`
+  - `motion-reduce` is built in
+  - element states: `group-[.is-open]`, `in-[.is-invalid]`, `aria-pressed:`, `rtl:`
+- **Exact values only:**
+  - Write literal colours as arbitrary values, for example `bg-[rgba(255,255,255,0.06)]`.
+    **Never** use the `/opacity` modifier (`bg-white/6`), because it compiles to `color-mix()` in oklab and can be off by a shade.
+  - Logical utilities only, matching today's CSS: `ms/me`, `ps/pe`, `start/end`, `border-s/e`, `rounded-s/e`, `text-start`. Never `ml`, `mr`, `left` or `right`, which would break Arabic.
+- **Conflicts.** Two utilities for the same property on one element have no source order to settle them, unlike today's cascade.
+  Wherever the old CSS relied on a later or more specific rule to override another (`.btn` then `.btn--sm`, page rules over `main.css`), write mutually exclusive classes, or add `tailwind-merge` in a `cn()` helper for the variant props of shared components.
+
+## 5. What remains as CSS at the end
+
+A single `src/app/globals.css`, about 250 lines, holding only what Tailwind can't express as classes:
+
+- the layer order, imports and `@theme` tokens
+- the base reset from `main.css` (body, headings, `[hidden]`, `:focus-visible`, `tel:`/`mailto:` LTR)
+- `@keyframes` and the custom variants
+
+**All of `styles/` is deleted.** No component or page CSS remains, and every component is styled with utilities in its JSX.
+
+## 6. Order of work (one PR each, harness green before the next)
+
+Order: shared pieces first, then pages from least to most risky. Each page PR converts the page's `page.tsx` and its components, then deletes that page's CSS file.
+
+| Phase | Scope | CSS removed | Main risks |
+| --- | --- | --- | --- |
+| **0. Setup + harness** | Tailwind installed, legacy layer, `@theme`, variants, baseline captured | none | layer move must give 0 differences; font-size line-height check |
+| **1. Site shell** | `SiteHeader` (nav-fit steps, dropdowns, language switch, mobile menu), `SiteFooter`, `CertificateDialog`, `StandardsLockups`, skip link, base reset | header, menu and footer sections of `main.css` (about 450 lines) | nav-fit classes measured by JS; `menu-open` on body; every page is affected, so run the full matrix |
+| **2. Shared building blocks** | `Container`, `Section`, `SectionHead`, `Button`, `StatCards`, `PageHero`, `DetailDialog`, `PhotoCover`, reveal (`data-reveal`, `is-visible`, split title, image open), as React components rendering the same HTML; swapped on all pages in one go | rest of `main.css` | reveal states plus `js` and no-JS; `[dir=rtl]` arrow flips; `::after` title underline |
+| **3. Events** (pilot page) | `events/page.tsx`, `EventsBrowser` | `events.css` | FLIP `is-flipping`, `--i` stagger, lightbox thumbnails |
+| **4. Contact** | `contact/page.tsx`, `ContactForm` | none yet (`contact.css` also serves CV) | form state classes toggled by JS; keep `.field`, `.field__error` as hook classes |
+| **5. CV** | `cv/page.tsx`, `CvForm` | `contact.css`, `cv.css` | upload drop zone (`has-file`, `is-drag`); `cv-done` built by JS |
+| **6. About** | `about/page.tsx` | `about.css` | timeline `--progress`/`is-reached`, counters, parallax |
+| **7. Projects** | `projects/page.tsx`, `ProjectsBrowser` | `projects.css` | gallery dialog, `--cap-*` caption placement, sector chips |
+| **8. Industries** | `industries/page.tsx`, `IndustriesHero` | none yet (shared with P&S) | sticky scroll-spy chips; `max-height` queries |
+| **9. Products & Services** | `products-services/page.tsx` | `industries.css`, `products-services.css` | `:has()` rule; `SX_ICONS` SVGs styled from the parent; card-detail `innerHTML` |
+| **10. Home** | `page.tsx`, `HeroFire`, `PartnersStrip`, `FiguresChart`, `Cutaway`, `SolutionsExplorer` (could be 2 PRs: hero + partners + chart, then cutaway + solutions) | `home.css`, `home-cutaway.css`, `partners.css`, `solutions.css` (894 lines) | hero intro gate; `cutaway-engine.js` creates elements with class names (put utilities in its strings, and make sure Tailwind scans that file); marquee `--marquee-dur` |
+| **11. Clean-up** | delete `styles/`, the `legacy` layer, `types/css.d.ts` if no longer needed, and the `page-*` scope classes; update `README.md` | everything left | final full-matrix run; compare CSS bundle size |
+
+## 7. Checklist for each page PR
+
+1. Branch from the latest `main`. Run the harness in fast mode on the page: the baseline must be clean.
+2. Convert class by class. Keep the class names that JS looks up as unstyled hooks (listed in §1).
+3. Delete the CSS rules or file for the page. Search for each class to confirm no other page uses it.
+4. Run the harness in fast mode until it shows 0 differences. Then run full mode, `npm run lint`, `npm run typecheck` and `npm run build`.
+5. Check by hand in the browser in EN and AR. This covers what the harness can't see: animation timing between frames, and the WebGL hero.
+6. Open a PR with the harness summary. It merges only after review.
+
+## 8. Decisions
+
+Phase 0 started on the recommended defaults below. Each can still be changed before Phase 1.
+
+1. **Tailwind v4** (4.3), with a browser floor of Safari 16.4+, Chrome 111+ and Firefox 128+.
+   If older browsers matter, switch to Tailwind v3.4. Same plan, `tailwind.config` in place of `@theme`.
+2. **Hook classes stay.** The class names that JS relies on are kept as unstyled hooks, so no script changes are needed.
+3. **The one `globals.css`** described in §5 stays. Still to confirm: does this count as "no CSS"?
+
+## 9. Phase 0 notes (what was set up)
+
+- `src/app/globals.css`:
+  - layer order `theme, base, legacy, components, utilities`
+  - Tailwind utilities only: no Preflight, no default theme
+  - `@theme inline` tokens that point at the `tokens.css` variables, so `tokens.css` stays the source of truth
+  - the exact breakpoint variants (`lte-960:` …) and the page-state variants (`js:`, `menu-open:`, `nav-tight:` …)
+
+  It is imported first in `app/[locale]/layout.tsx`.
+- **Theme names differ from token names** where they would collide, because a theme variable can't reference itself:
+  `font-heading` (`--font-head`), `font-text` (`--font-body`), `tracking-caps` (`--tracking-label`), `ease-brand` (`--ease-out`).
+- **Legacy files wrapped:** every file in `src/styles/` is wrapped in `@layer legacy { … }` with no rule changed.
+- **Tailwind scans `src/` only.** Ordinary words in the code generate harmless utilities (`.grid`, `.hidden`, …). Only one real class of the site collided, `container`, and its utility is disabled with `@source not inline("container")`. Re-check for collisions if a page introduces a class named like a Tailwind utility.
+- **Verified:**
+  - `text-sm` and the other sizes compile to `font-size` only, with no line-height.
+  - `lte-960:` compiles to `@media (max-width: 960px)`.
+  - In the built CSS, `legacy` comes before `utilities`. Tailwind's own `properties` fallback layer sits below everything and only applies in old Safari and Firefox.
+- **Comparison against `main` (2026-12-01):**
+  - **Scope:** 8 pages × EN/FR/AR, widths 1920, 1440, 1024, 960, 768, 640, 390 and 360, all 7 states.
+  - **Result:** 168 captures. The only differences were the known timing noise above, and `main` compared with itself reproduced them.
+  - **Not yet covered:** the full width list (every breakpoint ± 1 px) and screenshot comparison (`--shots`). Run both before opening the Phase 1 PR.

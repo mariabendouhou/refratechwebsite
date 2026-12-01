@@ -10,6 +10,7 @@ import StandardsLockups from "@/components/layout/StandardsLockups";
 import CertificateDialog from "@/components/layout/CertificateDialog";
 import SiteEffects from "@/components/layout/SiteEffects";
 import { inter, plexArabic, spaceGrotesk } from "../fonts";
+import "../globals.css";
 import "@/styles/tokens.css";
 import "@/styles/main.css";
 

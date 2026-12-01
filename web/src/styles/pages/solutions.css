@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/solutions.css — every selector is wrapped in :where(.page-home)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -284,3 +288,5 @@
 @media (prefers-reduced-motion: reduce) {
   :where(.page-home) .sx__sub, :where(.page-home) .sx__sub .sx-sub__item, :where(.page-home) .sx-card__sub, :where(.page-home) .sx-card__sub .sx-sub__item, :where(.page-home) .sx__chev { transition: none !important; transform: none !important; }
 }
+
+} /* @layer legacy */

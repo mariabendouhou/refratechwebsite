@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/events.css — every selector is wrapped in :where(.page-events)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -163,3 +167,5 @@
   :where(.page-events) .lb__close { background: rgba(10,10,11,0.6); backdrop-filter: blur(6px); }
   :where(.page-events) .lb__nav { width: 40px; height: 40px; }
 }
+
+} /* @layer legacy */

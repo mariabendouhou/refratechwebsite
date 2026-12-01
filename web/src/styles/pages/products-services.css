@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* ==========================================================================
    PRODUCTS & SERVICES PAGE
    - Hero: the Industries .ind-hero styles (styles/pages/industries.css is
@@ -106,3 +110,5 @@
 
 @media (max-width: 1024px) { :where(.page-products) .services-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { :where(.page-products) .services-grid { grid-template-columns: 1fr; } }
+
+} /* @layer legacy */

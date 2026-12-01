@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* ==========================================================================
    REFRATECH — DESIGN TOKENS
    Single source of truth for colors, type, spacing, radius, shadows, motion.
@@ -136,3 +140,5 @@
   --font-head: var(--font-ar);
   --tracking-label: 0;
 }
+
+} /* @layer legacy */

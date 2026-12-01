@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/home.css — every selector is wrapped in :where(.page-home)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -385,3 +389,5 @@ html[lang="ar"] :where(.page-home) .hero-btn[data-cat="fr"]:hover { background: 
 @media (max-width: 760px)  { :where(.page-home) .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; } :where(.page-home) .bento__item--lg { grid-row: span 1; } }
 @media (max-width: 480px)  { :where(.page-home) .bento { grid-template-columns: 1fr; } :where(.page-home) .bento__item--lg { grid-column: span 1; } }
 
+
+} /* @layer legacy */

@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* ==========================================================================
    REFRATECH — SHARED STYLES
    Base, layout utilities, buttons, header, mobile menu, footer, reveal FX.
@@ -811,3 +815,5 @@ body.is-leaving { opacity: 0; transition: opacity 260ms ease; }
   .site-footer .footer-bottom .iso-badges .std-lockup > img { height: clamp(17px, 5.5vw, 30px); }
   .mobile-menu .iso-badges .std-nums, .site-footer .iso-badges .std-nums { font-size: clamp(7.5px, 2.35vw, 11px); gap: 2px; }
 }
+
+} /* @layer legacy */

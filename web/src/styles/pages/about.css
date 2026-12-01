@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/about.css — every selector is wrapped in :where(.page-about)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -203,3 +207,5 @@
 :where(.page-about) .value-card__ico svg { width: 13px; height: 13px; stroke-width: 2.8; }
 @media (max-width: 960px) { :where(.page-about) .values { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
 
+
+} /* @layer legacy */

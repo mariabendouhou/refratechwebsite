@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/contact.css — every selector is wrapped in :where(.page-contact, .page-cv)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -159,3 +163,5 @@
 :where(.page-contact, .page-cv) .form-status:empty { display: none; }
 :where(.page-contact, .page-cv) .form-status[data-state="ok"]    { color: var(--c-success); }
 :where(.page-contact, .page-cv) .form-status[data-state="error"] { color: var(--c-error); }
+
+} /* @layer legacy */

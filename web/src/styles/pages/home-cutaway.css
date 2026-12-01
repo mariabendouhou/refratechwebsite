@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/home-cutaway.css — every selector is wrapped in :where(.page-home)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -167,3 +171,5 @@
   :where(.page-home) .cut-label__dot { width: 6px; height: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { :where(.page-home) .cw-focus { animation: none; } }
+
+} /* @layer legacy */

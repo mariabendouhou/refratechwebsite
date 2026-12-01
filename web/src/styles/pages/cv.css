@@ -1,3 +1,7 @@
+/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
+   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
+@layer legacy {
+
 /* Scoped copy of assets/css/pages/cv.css — every selector is wrapped in :where(.page-cv)
    (zero specificity) so page styles cannot leak across client-side navigations.
    Rules are otherwise unchanged. */
@@ -177,3 +181,5 @@
   :where(.page-cv) .choice__options { display: grid; grid-template-columns: 1fr 1fr; }
   :where(.page-cv) .choice__pill span { justify-content: center; width: 100%; }
 }
+
+} /* @layer legacy */
