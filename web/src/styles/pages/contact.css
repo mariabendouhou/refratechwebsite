@@ -159,3 +159,13 @@
 :where(.page-contact, .page-cv) .form-status:empty { display: none; }
 :where(.page-contact, .page-cv) .form-status[data-state="ok"]    { color: var(--c-success); }
 :where(.page-contact, .page-cv) .form-status[data-state="error"] { color: var(--c-error); }
+
+/* Google Maps placeholder until cookies are accepted (ConsentMap.tsx) */
+:where(.page-contact, .page-cv) .map-consent {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--sp-3); padding: var(--sp-5); text-align: center;
+  background: var(--c-offwhite);
+  background-image: radial-gradient(rgba(10, 10, 11, 0.07) 1px, transparent 1px); background-size: 18px 18px;
+}
+:where(.page-contact, .page-cv) .map-consent__icon { width: 36px; height: 36px; color: var(--c-red); }
+:where(.page-contact, .page-cv) .map-consent__text { max-width: 380px; font-size: var(--fs-sm); color: var(--c-text-muted); line-height: 1.55; }

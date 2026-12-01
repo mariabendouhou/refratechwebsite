@@ -4,10 +4,11 @@ import { IconArrow, SOCIAL_ICONS } from "@/components/ui/icons";
 import type { T } from "@/i18n/translate";
 import type { NavItem } from "./SiteHeader";
 import StandardsLockups from "./StandardsLockups";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 /* Minimal footer: brand + CTA · one line of links · contact strip · bottom bar
    (ported from layout.js renderFooter). Server component. */
-export default function SiteFooter({ t, nav, homeHref }: { t: T; nav: NavItem[]; homeHref: string }) {
+export default function SiteFooter({ t, nav, homeHref, cookiesHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string }) {
   const phones = [...new Map(PHONES.map(p => [p.tel, p])).values()];   // same number listed twice (national / international)
   const contact = nav[nav.length - 1];
   return (
@@ -45,6 +46,10 @@ export default function SiteFooter({ t, nav, homeHref }: { t: T; nav: NavItem[];
 
         <div className="footer-bottom">
           <p className="footer-copy">{t(FOOTER.copyright)}</p>
+          <ul className="footer-legal">
+            <li><Link href={cookiesHref}>{t("Cookie policy")}</Link></li>
+            <li><CookieSettingsButton label={t("Cookie settings")} /></li>
+          </ul>
           <StandardsLockups t={t} />
           <ul className="footer-social">
             {SOCIAL.map(x => (

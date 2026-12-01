@@ -36,10 +36,10 @@ export const LOGO_HORIZONTAL = "/assets/img/brand/refratech-horizontal-on-dark.s
 export const FAVICON = MEDIA + "media/logo_1788029787_NV_LOGO_REFRATECH.webp";
 
 /** Route slugs (old file name → path). "" = home. */
-export type PageKey = "home" | "about" | "industries" | "products-services" | "projects" | "events" | "cv" | "contact";
+export type PageKey = "home" | "about" | "industries" | "products-services" | "projects" | "events" | "cv" | "contact" | "cookies";
 export const ROUTES: Record<PageKey, string> = {
   home: "", about: "/about", industries: "/industries", "products-services": "/products-services",
-  projects: "/projects", events: "/events", cv: "/cv", contact: "/contact",
+  projects: "/projects", events: "/events", cv: "/cv", contact: "/contact", cookies: "/cookies",
 };
 
 /** Main navigation; the last item is the red "Contact Us" CTA. */
