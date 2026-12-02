@@ -6,8 +6,8 @@ import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/forms/ContactForm";
 import { FALLBACK_EMAIL } from "@/content/site";
-import "@/styles/pages/contact.css";
 import { CONTAINER, SECTION_HEAD, SECTION_TITLE, PAGE_HERO_OVERLAP, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
+import * as F from "@/components/forms/classes";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "contact", "REFRATECH SPA - Contact Us", "Get in touch with our team of experts. We're here to help you with all your refractory needs and industrial solutions.");
@@ -37,96 +37,96 @@ export default async function ContactPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= FORM + INFO CARDS ================= */}
-      <section className="contact" aria-label={t("Contact")}>
-        <div className={CONTAINER + " contact__grid"}>
+      <section className={F.CONTACT_SECTION} aria-label={t("Contact")}>
+        <div className={CONTAINER + " " + F.CONTACT_GRID}>
           {/* ---------- Form ---------- */}
-          <div className="form-card" data-reveal="">
-            <h2 className="form-card__title">{t("Send Us a Message")}</h2>
-            <p className="form-card__intro">
+          <div className={F.FORM_CARD} data-reveal="">
+            <h2 className={F.FORM_CARD_TITLE}>{t("Send Us a Message")}</h2>
+            <p className={F.FORM_CARD_INTRO}>
               {t("Fill out the form below and we'll get back to you as soon as possible. Our team is ready to assist you with any questions about our products and services.")}
             </p>
             <form id="contactForm" noValidate>
-              <div className="form-grid">
-                <div className="field">
+              <div className={F.FORM_GRID}>
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="firstName" name="firstName" type="text" placeholder=" " required autoComplete="given-name" aria-describedby="firstName-err" />
+                  <input className={F.INPUT} id="firstName" name="firstName" type="text" placeholder=" " required autoComplete="given-name" aria-describedby="firstName-err" />
                   {" "}
-                  <label className="field__label" htmlFor="firstName">
+                  <label className={F.LABEL} htmlFor="firstName">
                     {t("First Name ")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="firstName-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="firstName-err" aria-live="polite" />
                 </div>
-                <div className="field">
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="lastName" name="lastName" type="text" placeholder=" " required autoComplete="family-name" aria-describedby="lastName-err" />
+                  <input className={F.INPUT} id="lastName" name="lastName" type="text" placeholder=" " required autoComplete="family-name" aria-describedby="lastName-err" />
                   {" "}
-                  <label className="field__label" htmlFor="lastName">
+                  <label className={F.LABEL} htmlFor="lastName">
                     {t("Last Name ")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="lastName-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="lastName-err" aria-live="polite" />
                 </div>
-                <div className="field">
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="email" name="email" type="email" placeholder=" " required autoComplete="email" aria-describedby="email-err" />
+                  <input className={F.INPUT} id="email" name="email" type="email" placeholder=" " required autoComplete="email" aria-describedby="email-err" />
                   {" "}
-                  <label className="field__label" htmlFor="email">
+                  <label className={F.LABEL} htmlFor="email">
                     {t("Email Address ")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="email-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="email-err" aria-live="polite" />
                 </div>
-                <div className="field">
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="phone" name="phone" type="tel" placeholder=" " autoComplete="tel" aria-describedby="phone-err" />
+                  <input className={F.INPUT} id="phone" name="phone" type="tel" placeholder=" " autoComplete="tel" aria-describedby="phone-err" />
                   {" "}
-                  <label className="field__label" htmlFor="phone">{t("Phone Number")}</label>
+                  <label className={F.LABEL} htmlFor="phone">{t("Phone Number")}</label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="phone-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="phone-err" aria-live="polite" />
                 </div>
-                <div className="field">
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="company" name="company" type="text" placeholder=" " autoComplete="organization" />
+                  <input className={F.INPUT} id="company" name="company" type="text" placeholder=" " autoComplete="organization" />
                   {" "}
-                  <label className="field__label" htmlFor="company">{t("Company Name")}</label>
+                  <label className={F.LABEL} htmlFor="company">{t("Company Name")}</label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
-                <div className="field">
+                <div className={F.FIELD}>
                   {" "}
-                  <input className="field__control" id="position" name="position" type="text" placeholder=" " autoComplete="organization-title" />
+                  <input className={F.INPUT} id="position" name="position" type="text" placeholder=" " autoComplete="organization-title" />
                   {" "}
-                  <label className="field__label" htmlFor="position">{t("Position")}</label>
+                  <label className={F.LABEL} htmlFor="position">{t("Position")}</label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
-                <div className="field field--static span-2">
+                <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
-                  <select className="field__control" id="product" name="product">
+                  <select className={F.SELECT} id="product" name="product">
                     <option value="">{t("Select a product or service")}</option>
                     <option value="refractory-concrete">{t("Refractory Concrete")}</option>
                     <option value="refractory-brickwork">{t("Refractory Brickwork")}</option>
@@ -140,13 +140,13 @@ export default async function ContactPage(props: LocaleParams) {
                     <option value="other">{t("Other")}</option>
                   </select>
                   {" "}
-                  <label className="field__label" htmlFor="product">{t("Product / Service")}</label>
+                  <label className={F.LABEL_STATIC} htmlFor="product">{t("Product / Service")}</label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
-                <div className="field field--static span-2">
+                <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
-                  <select className="field__control" id="industry" name="industry">
+                  <select className={F.SELECT} id="industry" name="industry">
                     <option value="">{t("Select your industry")}</option>
                     <option value="cement">{t("Cement plant")}</option>
                     <option value="steel">{t("Steel industry")}</option>
@@ -154,80 +154,80 @@ export default async function ContactPage(props: LocaleParams) {
                     <option value="other">{t("Other industries")}</option>
                   </select>
                   {" "}
-                  <label className="field__label" htmlFor="industry">{t("Industry")}</label>
+                  <label className={F.LABEL_STATIC} htmlFor="industry">{t("Industry")}</label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
                 {/* Subject: quote request or another subject; "Other subject" reveals a text field (ContactForm) */}
-                <div className="field field--static span-2">
+                <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
-                  <select className="field__control" id="topic" name="topic" required aria-describedby="topic-err">
+                  <select className={F.SELECT} id="topic" name="topic" required aria-describedby="topic-err">
                     <option value="">{t("Select a subject")}</option>
                     <option value="quote">{t("Quote request")}</option>
                     <option value="other">{t("Other subject")}</option>
                   </select>
                   {" "}
-                  <label className="field__label" htmlFor="topic">
+                  <label className={F.LABEL_STATIC} htmlFor="topic">
                     {t("Subject ")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="topic-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="topic-err" aria-live="polite" />
                 </div>
-                <div className="field span-2" id="subject-field" hidden>
+                <div className={F.FIELD + " " + F.SPAN_2} id="subject-field" hidden>
                   {" "}
-                  <input className="field__control" id="subject" name="subject" type="text" placeholder=" " aria-describedby="subject-err" />
+                  <input className={F.INPUT} id="subject" name="subject" type="text" placeholder=" " aria-describedby="subject-err" />
                   {" "}
-                  <label className="field__label" htmlFor="subject">
+                  <label className={F.LABEL} htmlFor="subject">
                     {t("Specify the subject")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="subject-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="subject-err" aria-live="polite" />
                 </div>
-                <div className="field field--static span-2">
+                <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
-                  <textarea className="field__control" id="message" name="message" rows={5} placeholder={t("Please provide details about your inquiry...")} required aria-describedby="message-err" />
+                  <textarea className={F.TEXTAREA} id="message" name="message" rows={5} placeholder={t("Please provide details about your inquiry...")} required aria-describedby="message-err" />
                   {" "}
-                  <label className="field__label" htmlFor="message">
+                  <label className={F.LABEL_STATIC} htmlFor="message">
                     {t("Message ")}
-                    <span className="req">{t("*")}</span>
+                    <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className="field__icon field__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className="field__icon field__icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
-                  <p className="field__error" id="message-err" aria-live="polite" />
+                  <p className={F.FIELD_ERROR} id="message-err" aria-live="polite" />
                 </div>
               </div>
-              <div className="form-actions">
+              <div className={F.FORM_ACTIONS}>
                 {" "}
-                <button className="btn" type="submit">
+                <button className={F.SUBMIT} type="submit">
                   {t("Send Message ")}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
                 {" "}
-                <p className="form-status" id="form-status" role="status" />
+                <p className={F.FORM_STATUS} id="form-status" role="status" />
               </div>
             </form>
           </div>
           {/* ---------- Info cards ---------- */}
-          <div className="info-stack">
-            <article className="info-card" data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+          <div className={F.INFO_STACK}>
+            <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
               {" "}
-              <span className="info-card__icon" aria-hidden="true">
+              <span className={F.INFO_ICON} aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
@@ -235,7 +235,7 @@ export default async function ContactPage(props: LocaleParams) {
               </span>
               {" "}
               <div>
-                <h2 className="info-card__title">{t("Our Location")}</h2>
+                <h2 className={F.INFO_TITLE}>{t("Our Location")}</h2>
                 <p><strong>{t("REFRATECH SPA")}</strong></p>
                 <address style={{ fontStyle: "normal" }}>
                   <p>
@@ -245,18 +245,18 @@ export default async function ContactPage(props: LocaleParams) {
                 </address>
               </div>
             </article>
-            <article className="info-card" data-reveal="" style={{ "--reveal-delay": "160ms" }}>
+            <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
               {" "}
-              <span className="info-card__icon" aria-hidden="true">
+              <span className={F.INFO_ICON} aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
                 </svg>
               </span>
               {" "}
               <div>
-                <h2 className="info-card__title">{t("National Sales Department")}</h2>
+                <h2 className={F.INFO_TITLE}>{t("National Sales Department")}</h2>
                 {" "}
-                <span className="info-card__label">{t("Phone:")}</span>
+                <span className={F.INFO_LABEL}>{t("Phone:")}</span>
                 {" "}
                 <p>
                   <a href="tel:+213770318916">{t("+213 (0) 770 31 89 16")}</a>
@@ -264,16 +264,16 @@ export default async function ContactPage(props: LocaleParams) {
                   <a href="tel:+21340477482">{t("+213 (0) 40 47 74 82")}</a>
                 </p>
                 {" "}
-                <span className="info-card__label">{t("E-mail:")}</span>
+                <span className={F.INFO_LABEL}>{t("E-mail:")}</span>
                 {" "}
                 <p>
                   <a href="mailto:commercial@refratechalgerie.com">{t("commercial@refratechalgerie.com")}</a>
                 </p>
               </div>
             </article>
-            <article className="info-card" data-reveal="" style={{ "--reveal-delay": "240ms" }}>
+            <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "240ms" }}>
               {" "}
-              <span className="info-card__icon" aria-hidden="true">
+              <span className={F.INFO_ICON} aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -281,22 +281,22 @@ export default async function ContactPage(props: LocaleParams) {
               </span>
               {" "}
               <div>
-                <h2 className="info-card__title">{t("International Sales Department")}</h2>
+                <h2 className={F.INFO_TITLE}>{t("International Sales Department")}</h2>
                 {" "}
-                <span className="info-card__label">{t("Phone:")}</span>
+                <span className={F.INFO_LABEL}>{t("Phone:")}</span>
                 {" "}
                 <p><a href="tel:+213770318916">{t("+213 (0) 770 31 89 16")}</a></p>
                 {" "}
-                <span className="info-card__label">{t("E-mail:")}</span>
+                <span className={F.INFO_LABEL}>{t("E-mail:")}</span>
                 {" "}
                 <p>
                   <a href="mailto:foreigntrade@refratechalgerie.com">{t("foreigntrade@refratechalgerie.com")}</a>
                 </p>
               </div>
             </article>
-            <article className="info-card" data-reveal="" style={{ "--reveal-delay": "320ms" }}>
+            <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "320ms" }}>
               {" "}
-              <span className="info-card__icon" aria-hidden="true">
+              <span className={F.INFO_ICON} aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
@@ -304,7 +304,7 @@ export default async function ContactPage(props: LocaleParams) {
               </span>
               {" "}
               <div>
-                <h2 className="info-card__title">{t("Business Hours")}</h2>
+                <h2 className={F.INFO_TITLE}>{t("Business Hours")}</h2>
                 {/* Same text as the live site, shown on two lines (split at " / ") */}
                 <p>
                   <strong>{t("Oran:")}</strong>
@@ -320,9 +320,9 @@ export default async function ContactPage(props: LocaleParams) {
               </div>
             </article>
             {" "}
-            <Link className="info-card info-card--cta" href={`/${locale}/cv`} data-reveal="" style={{ "--reveal-delay": "400ms" }}>
+            <Link className={F.INFO_CARD_CTA} href={`/${locale}/cv`} data-reveal="" style={{ "--reveal-delay": "400ms" }}>
               {" "}
-              <span className="info-card__icon" aria-hidden="true">
+              <span className={F.INFO_ICON} aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <rect x="3" y="7" width="18" height="13" rx="2" />
                   <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
@@ -330,12 +330,12 @@ export default async function ContactPage(props: LocaleParams) {
               </span>
               {" "}
               <div>
-                <h2 className="info-card__title">{t("Join our team")}</h2>
+                <h2 className={F.INFO_TITLE}>{t("Join our team")}</h2>
                 <p>{t("Looking for a career in refractory engineering? Send us your CV.")}</p>
                 {" "}
-                <span className="info-card__more">
+                <span className={F.INFO_MORE}>
                   {t("Submit Your CV ")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  <svg className={F.INFO_MORE_ARROW} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </span>
                 {" "}
               </div>
@@ -345,20 +345,20 @@ export default async function ContactPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= MAPS ================= */}
-      <section className="maps-section" aria-labelledby="maps-title">
+      <section className={F.MAPS_SECTION} aria-labelledby="maps-title">
         <div className={CONTAINER}>
           <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="maps-title">{t("Interactive Map")}</h2></header>
-          <div className="maps">
-            <article className="map-card" data-reveal="">
-              <div className="map-card__frame">
+          <div className={F.MAPS}>
+            <article className={F.MAP_CARD} data-reveal="">
+              <div className={F.MAP_FRAME}>
                 {" "}
-                <iframe title={t("Map — Headquarters in Oran")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.62947932286!2d-0.6284485241627499!3d35.71073447257785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89c51f8ce567%3A0x201910549ced8b69!2ssarl%20RefraTech!5e0!3m2!1sfr!2sdz!4v1756392547440!5m2!1sfr!2sdz" />
+                <iframe className={F.MAP_IFRAME} title={t("Map — Headquarters in Oran")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.62947932286!2d-0.6284485241627499!3d35.71073447257785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89c51f8ce567%3A0x201910549ced8b69!2ssarl%20RefraTech!5e0!3m2!1sfr!2sdz!4v1756392547440!5m2!1sfr!2sdz" />
                 {" "}
               </div>
-              <div className="map-card__bar">
-                <div className="map-card__place">
+              <div className={F.MAP_BAR}>
+                <div className={F.MAP_PLACE}>
                   {" "}
-                  <span className="map-card__pin" aria-hidden="true">
+                  <span className={F.MAP_PIN} aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
@@ -366,30 +366,30 @@ export default async function ContactPage(props: LocaleParams) {
                   </span>
                   {" "}
                   <div>
-                    <h3 className="map-card__name">{t("Headquarters in Oran")}</h3>
-                    <p className="map-card__addr">
+                    <h3 className={F.MAP_NAME}>{t("Headquarters in Oran")}</h3>
+                    <p className={F.MAP_ADDR}>
                       {t("Hai Ibn Rochd, Avenue des Falaise, Bordj B Bahia Center, Lot No. 112, 6th Floor, Oran")}
                     </p>
                   </div>
                 </div>
                 {" "}
-                <a className="btn btn--sm" href="https://maps.app.goo.gl/t8LqsvANhMg3Anqv8" target="_blank" rel="noopener">
+                <a className={F.MAP_BTN} href="https://maps.app.goo.gl/t8LqsvANhMg3Anqv8" target="_blank" rel="noopener">
                   {t("View Larger Map ")}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                 </a>
                 {" "}
               </div>
             </article>
-            <article className="map-card" data-reveal="" style={{ "--reveal-delay": "120ms" }}>
-              <div className="map-card__frame">
+            <article className={F.MAP_CARD} data-reveal="" style={{ "--reveal-delay": "120ms" }}>
+              <div className={F.MAP_FRAME}>
                 {" "}
-                <iframe title={t("Map — Annex Algiers")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.717155024935!2d2.9543975!3d36.753359700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb1023636867b%3A0x7ac91dd8299fed2f!2sRefratech%20Alg%C3%A9rie!5e0!3m2!1sen!2sdz!4v1780498894523!5m2!1sen!2sdz" />
+                <iframe className={F.MAP_IFRAME} title={t("Map — Annex Algiers")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.717155024935!2d2.9543975!3d36.753359700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb1023636867b%3A0x7ac91dd8299fed2f!2sRefratech%20Alg%C3%A9rie!5e0!3m2!1sen!2sdz!4v1780498894523!5m2!1sen!2sdz" />
                 {" "}
               </div>
-              <div className="map-card__bar">
-                <div className="map-card__place">
+              <div className={F.MAP_BAR}>
+                <div className={F.MAP_PLACE}>
                   {" "}
-                  <span className="map-card__pin" aria-hidden="true">
+                  <span className={F.MAP_PIN} aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
@@ -397,12 +397,12 @@ export default async function ContactPage(props: LocaleParams) {
                   </span>
                   {" "}
                   <div>
-                    <h3 className="map-card__name">{t("Annex Algiers")}</h3>
-                    <p className="map-card__addr">{t("Petit Staoueli, Group 687, 3rd Floor, Dely Ibrahim")}</p>
+                    <h3 className={F.MAP_NAME}>{t("Annex Algiers")}</h3>
+                    <p className={F.MAP_ADDR}>{t("Petit Staoueli, Group 687, 3rd Floor, Dely Ibrahim")}</p>
                   </div>
                 </div>
                 {" "}
-                <a className="btn btn--sm" href="https://maps.app.goo.gl/nx1qapp3NpvCz44c7" target="_blank" rel="noopener">
+                <a className={F.MAP_BTN} href="https://maps.app.goo.gl/nx1qapp3NpvCz44c7" target="_blank" rel="noopener">
                   {t("View Larger Map ")}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                 </a>
