@@ -284,3 +284,13 @@ Contact and CV are all utilities; `contact.css` and `cv.css` are deleted. Shared
 - **Reveal cards:** info and map cards carry `data-reveal`, whose transition and transform outranked theirs; their own transition and hover lift are `no-js:` only.
 - **Hooks kept:** `field`, `field__control`, `field__error`, `form-card`, `upload`, `upload__zone`, `upload__file`, `upload__name`, `upload__size`, `upload__remove`.
 - **Checked:** Contact and CV × EN/FR/AR at every width and state (0 differences; one `nojs` margin reading flaked once and not on two reruns). The harness does not reach form states, so a separate comparison (not kept) set invalid, valid, filled, focused, invalid+focused, hovered, busy, status, checked, invalid+checked, drag, drag+invalid, chosen file and success states on both builds in EN and AR: 0 differences.
+
+## 14. Phase 6 notes (About)
+
+About is all utilities; `about.css` is deleted. Class strings sit at the bottom of the page file.
+
+- **Reveal interplay:** the impact and value cards carry `data-reveal`, so their transition and hover lift are `no-js:` only (as for the Contact cards). The framed photo's zoom transition is `no-js:` too: with JS, the photo-wipe reveal on `.frame__img img` sets it.
+- **Timeline:** the rail and its fill are the list's `before:` / `after:` (`--progress` from SiteEffects); each step's node is the item's `before:`, red once SiteEffects adds `is-reached`.
+- **Dropped:** `.frame::before` (an offset outline that `frame--bracket` always hid). The harness reports it as "pseudo-element removed"; nothing rendered changes.
+- **Hooks kept:** `frame__img` (photo-wipe reveal), `data-timeline`.
+- **Checked:** About × EN/FR/AR at every width and state: the only differences are the two hidden `frame::before` pseudos.
