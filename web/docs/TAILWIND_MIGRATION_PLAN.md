@@ -294,3 +294,13 @@ About is all utilities; `about.css` is deleted. Class strings sit at the bottom 
 - **Dropped:** `.frame::before` (an offset outline that `frame--bracket` always hid). The harness reports it as "pseudo-element removed"; nothing rendered changes.
 - **Hooks kept:** `frame__img` (photo-wipe reveal), `data-timeline`.
 - **Checked:** About × EN/FR/AR at every width and state: the only differences are the two hidden `frame::before` pseudos.
+
+## 15. Phase 7 notes (Projects)
+
+Projects is all utilities; `projects.css` is deleted. Class strings sit at the bottom of `ProjectsBrowser.tsx`; the filter bar height (`--fbar-h`) is set on `<main>`.
+
+- **Pseudo-element trap:** every `after:` / `before:` utility also emits `content: var(--tw-content)` (empty string by default), so it creates the pseudo on any element it reaches. Put pseudo utilities only on selectors that already have content. The chip separator is written as `[&:not([aria-pressed=true])+&:not([aria-pressed=true])]:after:…`, not as a base rule plus an override, or the first chip gets an extra `::after` and grows 2px.
+- **`background: none` → `[background:0_0]`:** the old minifier wrote `background:none` as `background:0 0`, which also sets the position to `0px 0px`. Keep that output so computed styles match.
+- **Keyframes in `globals.css`:** `fbar-rise`, `client-in`; the grain texture is the `--grain` data URL there too.
+- **Hooks kept:** `sector__head`, `client`, `project__slide` (used by the gallery script).
+- **Checked:** Projects × EN/FR/AR at every width and state: no differences (one sub-pixel title width at 860px did not reproduce on a re-run).

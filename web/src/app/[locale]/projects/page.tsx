@@ -8,7 +8,6 @@ import { MEDIA } from "@/content/site";
 import { getPartners, getProjectCatalogueMap, getProjectSectors } from "@/services/content";
 import { buildSectorViews } from "@/lib/project-views";
 import ProjectsBrowser from "@/components/projects/ProjectsBrowser";
-import "@/styles/pages/projects.css";
 import { CONTAINER, PAGE_HERO_BASE, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
@@ -20,8 +19,8 @@ export default async function ProjectsPage(props: LocaleParams) {
   const t = getTranslator(locale, ["pages", "data"]);
   const sectors = buildSectorViews(await getProjectSectors(), await getPartners(), await getProjectCatalogueMap(), locale, t);
   return (
-    <main id="main" className="page-projects">
-      {/* ================= PAGE HERO ================= */}
+    <main id="main" className="page-projects [--fbar-h:132px] lte-960:[--fbar-h:112px] lte-640:[--fbar-h:0px]">
+      {/* ================= PAGE HERO (bottom padding leaves room for the sector bar, --fbar-h) ================= */}
       <section className={PAGE_HERO_BASE + " pb-[calc(var(--sp-8)+var(--fbar-h))]"} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
           <Image className={PAGE_HERO_IMG} src="/assets/img/media/img-fibre.jpeg" alt="" fetchPriority="high" width={1080} height={720} loading="eager" />
