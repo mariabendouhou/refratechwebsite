@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion } from "@/lib/flip";
+import * as C from "./home-classes";
 
 /* ==========================================================================
    "Business figures development" bar chart (port of the chart in main.js).
@@ -49,30 +50,30 @@ export default function FiguresChart() {
   }, []);
 
   return (
-    <div className="chart" id="figures-chart" data-reveal="zoom" ref={chart}>
-      <div className="chart__axis" aria-hidden="true">{TICKS.slice().reverse().map(t => <span key={t}>{t}</span>)}</div>
-      <div className="chart__plot" ref={plot}>
-        <div className="chart__grid" aria-hidden="true">{TICKS.map(t => <i key={t} />)}</div>
-        <div className="chart__bars">
+    <div className={C.CHART} id="figures-chart" data-reveal="zoom" ref={chart}>
+      <div className={C.CHART_AXIS} aria-hidden="true">{TICKS.slice().reverse().map(t => <span key={t}>{t}</span>)}</div>
+      <div className={C.CHART_PLOT} ref={plot}>
+        <div className={C.CHART_GRID} aria-hidden="true">{TICKS.map(t => <i key={t} />)}</div>
+        <div className={C.CHART_BARS}>
           {DATA.map((v, i) => {
             let growth = null;
             if (i > 0) {
               const pct = ((v - DATA[i - 1]) / DATA[i - 1] * 100).toFixed(1);
               const up = parseFloat(pct) >= 0;
-              growth = <span className={`bar__growth ${up ? "is-up" : "is-down"}`}>{(up ? "+" : "") + pct + "%"}</span>;
+              growth = <span className={up ? C.BAR_GROWTH_UP : C.BAR_GROWTH_DOWN}>{(up ? "+" : "") + pct + "%"}</span>;
             }
             return (
-              <div key={i} className="bar" style={{ "--h": `${(v / MAX) * 100}%`, "--i": i }}>
-                <div className="bar__col" role="img" aria-label={`${YEARS[i]}: ${v}`}>{growth}</div>
-                <span className="bar__year">{YEARS[i]}</span>
+              <div key={i} className={C.BAR} style={{ "--h": `${(v / MAX) * 100}%`, "--i": i }}>
+                <div className={C.BAR_COL} role="img" aria-label={`${YEARS[i]}: ${v}`}>{growth}</div>
+                <span className={C.BAR_YEAR}>{YEARS[i]}</span>
               </div>
             );
           })}
         </div>
-        <svg className="chart__trend" aria-hidden="true" viewBox={trend ? `0 0 ${trend.w} ${trend.h}` : undefined}>
+        <svg className={C.CHART_TREND} aria-hidden="true" viewBox={trend ? `0 0 ${trend.w} ${trend.h}` : undefined}>
           {trend && <>
-            <polyline className="chart__line" pathLength={1} points={trend.pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")} />
-            {trend.pts.map(([x, y], i) => <circle key={i} className="chart__point" cx={x.toFixed(1)} cy={y.toFixed(1)} r="4.5" style={{ "--i": i }} />)}
+            <polyline className={C.CHART_LINE} pathLength={1} points={trend.pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")} />
+            {trend.pts.map(([x, y], i) => <circle key={i} className={C.CHART_POINT} cx={x.toFixed(1)} cy={y.toFixed(1)} r="4.5" style={{ "--i": i }} />)}
           </>}
         </svg>
       </div>

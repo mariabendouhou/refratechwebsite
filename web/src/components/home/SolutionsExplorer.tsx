@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { reducedMotion } from "@/lib/flip";
 import { SX_ICONS } from "./solution-icons";
 import { CONTAINER, SECTION_TITLE_BASE } from "@/components/ui/shared";
+import * as C from "./home-classes";
 
 export type SolutionSubView = { name: string; icon: string; image: string; dialog: string; lead: string };
 export type SolutionView = { n: string; name: string; icon: string; image: string; dialog: string; lead: string; items?: SolutionSubView[] };
@@ -27,26 +28,27 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 const Chevron = () => (
-  <svg className="sx__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  <svg className={C.SX_CHEV} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 );
 const Cross = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
 );
 
 /** The grouped solutions (photo + title + short text + "View Details"), shared by the desktop panel and the phone card. */
-function SubItems({ items, more, cls }: { items: SolutionSubView[]; more: string; cls: string }) {
+function SubItems({ items, more, cls, v, open }: { items: SolutionSubView[]; more: string; cls: string; v: keyof typeof C.SUB; open: boolean }) {
+  const S = C.SUB[v];
   return (
     <ul className={cls}>
       {items.map((x, k) => (
-        <li key={x.dialog} className="sx-sub__item" style={{ "--k": k }}>
-          <div className="sx-sub__media">
+        <li key={x.dialog} className={S.item + (open ? S.open : "")} style={{ "--k": k }}>
+          <div className={C.SUB_MEDIA + " " + S.media}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small photo, cropped by CSS */}
             <img src={x.image} alt="" loading="lazy" decoding="async" />
           </div>
-          <div className="sx-sub__body">
-            <h4 className="sx-sub__title"><Icon k={x.icon} cls="sx-sub__icon" />{x.name}</h4>
-            <p className="sx-sub__lead">{x.lead}</p>
-            <button className="sx-sub__more" type="button" data-dialog={x.dialog} aria-haspopup="dialog">{more}<Arrow /></button>
+          <div className={C.SUB_BODY + " " + S.body}>
+            <h4 className={C.SUB_TITLE + " " + S.title}><Icon k={x.icon} cls={C.SUB_ICON} />{x.name}</h4>
+            <p className={C.SUB_LEAD + " " + S.lead}>{x.lead}</p>
+            <button className={C.SUB_MORE + " " + S.more} type="button" data-dialog={x.dialog} aria-haspopup="dialog">{more}<Arrow /></button>
           </div>
         </li>
       ))}
@@ -121,13 +123,13 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
   const d = data[shown];
   const group = data[active].items ? data[active] : null;
   return (
-    <section className="sx" id="solutions" aria-labelledby="solutions-title" data-sx="" ref={root} style={{ "--sx-count": data.length }}>
-      <div className={CONTAINER + " sx__head"} data-reveal=""><h2 className={SECTION_TITLE_BASE + " text-(color:--sx-ink) after:bg-(--sx-red)"} id="solutions-title">{title}</h2></div>
+    <section className={C.SX} id="solutions" aria-labelledby="solutions-title" data-sx="" ref={root} style={{ "--sx-count": data.length }}>
+      <div className={CONTAINER + " " + C.SX_HEAD} data-reveal=""><h2 className={SECTION_TITLE_BASE + " text-(color:--sx-ink) after:bg-(--sx-red)"} id="solutions-title">{title}</h2></div>
       {/* desktop / tablet: 2-column frame */}
-      <div className="sx__track" translate="no">
-        <div className={CONTAINER + " sx__grid"}>
-          <nav className="sx__list-wrap" aria-label={title}>
-            <div className="sx__list" onKeyDown={e => {
+      <div className={C.SX_TRACK} translate="no">
+        <div className={CONTAINER + " " + C.SX_GRID}>
+          <nav className={C.SX_LIST_WRAP} aria-label={title}>
+            <div className={C.SX_LIST} onKeyDown={e => {
               // ↑/↓ inside the list moves between rows (Tab still leaves the list)
               if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
               const i = rows.current.indexOf(document.activeElement as HTMLButtonElement); if (i < 0) return;
@@ -136,85 +138,85 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
               rows.current[n]?.focus(); show(n);
             }}>
               {data.map((s, i) => (
-                <button key={i} className="sx__row" type="button" data-i={i} aria-current={i === active}
+                <button key={i} className={C.SX_ROW} type="button" data-i={i} aria-current={i === active}
                   ref={el => { rows.current[i] = el; }} onClick={() => show(i)}>
-                  <span className="sx__num">{s.n}</span><Icon k={s.icon} cls="sx__icon" />
-                  <span className="sx__name">{s.name}</span><Icon k="arrow" cls="sx__go" />
+                  <span className={C.SX_NUM}>{s.n}</span><Icon k={s.icon} cls={C.SX_ICON} />
+                  <span className={C.SX_NAME}>{s.name}</span><Icon k="arrow" cls={C.SX_GO} />
                 </button>
               ))}
             </div>
           </nav>
-          <div className={"sx__stage" + (swapping ? " is-swapping" : "") + (subOpen ? " has-sub" : "")}>
+          <div className={C.SX_STAGE}>
             {/* eslint-disable-next-line @next/next/no-img-element -- crossfade layers whose src is swapped imperatively */}
-            <img className="sx__img is-front" src="/assets/img/solutions/inspection.webp" alt="" decoding="async" ref={layerA} />
+            <img className={C.SX_IMG + " is-front"} src="/assets/img/solutions/inspection.webp" alt="" decoding="async" ref={layerA} />
             {/* eslint-disable-next-line @next/next/no-img-element -- crossfade layer */}
-            <img className="sx__img" alt="" decoding="async" ref={layerB} />
-            <div className="sx__content" aria-live="polite" inert={subOpen}>
-              <span className="sx__n">{d.n}</span>
-              <h3 className="sx__title">{d.name}</h3>
-              <p className="sx__lead">{d.lead}</p>
+            <img className={C.SX_IMG} alt="" decoding="async" ref={layerB} />
+            <div className={C.SX_CONTENT + (subOpen ? C.SX_CONTENT_HIDDEN : swapping ? C.SX_CONTENT_SWAPPING : "")} aria-live="polite" inert={subOpen}>
+              <span className={C.SX_N}>{d.n}</span>
+              <h3 className={C.SX_TITLE}>{d.name}</h3>
+              <p className={C.SX_LEAD}>{d.lead}</p>
               {d.items ? (
-                <button className="btn sx__more sx__toggle" type="button" ref={subToggle} aria-expanded={subOpen} aria-controls="sx-sub"
+                <button className={C.SX_MORE} type="button" ref={subToggle} aria-expanded={subOpen} aria-controls="sx-sub"
                   onClick={() => (subOpen ? closeSub(false) : openSub())}>
                   {labels.expand + " "}
                   <Chevron />
                 </button>
               ) : (
-                <button className="btn sx__more" type="button" data-dialog={d.dialog} aria-haspopup="dialog">
+                <button className={C.SX_MORE} type="button" data-dialog={d.dialog} aria-haspopup="dialog">
                   {more + " "}
                   <Arrow />
                 </button>
               )}
-              <div className="sx__dots">
+              <div className={C.SX_DOTS}>
                 {data.map((s, i) => (
-                  <button key={i} className="sx__dot" type="button" data-i={i} aria-label={s.n} aria-current={i === active} onClick={() => show(i)} />
+                  <button key={i} className={C.SX_DOT} type="button" data-i={i} aria-label={s.n} aria-current={i === active} onClick={() => show(i)} />
                 ))}
               </div>
             </div>
             {/* sub-items panel (Installation): slides up over the photo */}
             {group && (
-              <div className={"sx__sub" + (subOpen ? " is-open" : "")} id="sx-sub" role="region" aria-label={labels.group}
+              <div className={subOpen ? C.SX_SUB_OPEN : C.SX_SUB} id="sx-sub" role="region" aria-label={labels.group}
                 inert={!subOpen} onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); closeSub(true); } }}>
-                <div className="sx__sub-head">
-                  <p className="sx__sub-title"><span>{group.n}</span>{group.name}</p>
-                  <button className="sx__sub-close" type="button" ref={subClose} onClick={() => closeSub(true)}>
+                <div className={C.SX_SUB_HEAD}>
+                  <p className={C.SX_SUB_TITLE}><span>{group.n}</span>{group.name}</p>
+                  <button className={C.SX_SUB_CLOSE} type="button" ref={subClose} onClick={() => closeSub(true)}>
                     {labels.close}<Cross />
                   </button>
                 </div>
-                <SubItems items={group.items!} more={more} cls="sx__sub-list" />
+                <SubItems items={group.items!} more={more} cls={C.SX_SUB_LIST} v="panel" open={subOpen} />
               </div>
             )}
           </div>
         </div>
       </div>
       {/* phones: the services as stacked cards */}
-      <div className={CONTAINER + " sx__cards"} translate="no">
+      <div className={CONTAINER + " " + C.SX_CARDS} translate="no">
         {data.map((s, i) => (
-          <article key={i} className={"sx-card" + (cardOpen === i ? " is-open" : "")}>
-            <div className="sx-card__media">
+          <article key={i} className={C.SX_CARD}>
+            <div className={C.SX_CARD_MEDIA}>
               {/* eslint-disable-next-line @next/next/no-img-element -- card photo, cropped by CSS */}
               <img src={s.image} alt="" loading="lazy" decoding="async" />
-              <span className="sx-card__n">{s.n}</span>
+              <span className={C.SX_CARD_N}>{s.n}</span>
             </div>
-            <div className="sx-card__body">
-              <h3 className="sx-card__title"><Icon k={s.icon} cls="sx-card__icon" />{s.name}</h3>
-              <p className="sx-card__lead">{s.lead}</p>
+            <div className={C.SX_CARD_BODY}>
+              <h3 className={C.SX_CARD_TITLE}><Icon k={s.icon} cls={C.SX_CARD_ICON} />{s.name}</h3>
+              <p className={C.SX_CARD_LEAD}>{s.lead}</p>
               {s.items ? (
-                <button className="btn btn--sm sx-card__more sx__toggle" type="button" aria-expanded={cardOpen === i} aria-controls={`sx-card-sub-${i}`}
+                <button className={C.SX_CARD_MORE} type="button" aria-expanded={cardOpen === i} aria-controls={`sx-card-sub-${i}`}
                   onClick={() => setCardOpen(o => (o === i ? null : i))}>
                   {cardOpen === i ? labels.close : labels.expand}
                   <Chevron />
                 </button>
               ) : (
-                <button className="btn btn--sm sx-card__more" type="button" data-dialog={s.dialog} aria-haspopup="dialog">
+                <button className={C.SX_CARD_MORE} type="button" data-dialog={s.dialog} aria-haspopup="dialog">
                   {more} <Icon k="arrow" />
                 </button>
               )}
             </div>
             {s.items && (
-              <div className={"sx-card__sub" + (cardOpen === i ? " is-open" : "")} id={`sx-card-sub-${i}`} role="region" aria-label={labels.group} inert={cardOpen !== i}>
-                <div className="sx-card__sub-inner">
-                  <SubItems items={s.items} more={more} cls="sx-card__sub-list" />
+              <div className={cardOpen === i ? C.SX_CARD_SUB_OPEN : C.SX_CARD_SUB} id={`sx-card-sub-${i}`} role="region" aria-label={labels.group} inert={cardOpen !== i}>
+                <div className={C.SX_CARD_SUB_INNER}>
+                  <SubItems items={s.items} more={more} cls={C.SX_CARD_SUB_LIST} v="card" open={cardOpen === i} />
                 </div>
               </div>
             )}

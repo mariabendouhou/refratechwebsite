@@ -11,11 +11,8 @@ import Cutaway from "@/components/home/Cutaway";
 import SolutionsExplorer from "@/components/home/SolutionsExplorer";
 import { getPartnerLabels, getPartners, getSolutions } from "@/services/content";
 import { buildPartnerViews } from "@/lib/project-views";
-import "@/styles/pages/home.css";
-import "@/styles/pages/home-cutaway.css";
-import "@/styles/pages/partners.css";
-import "@/styles/pages/solutions.css";
 import { CONTAINER, SECTION, SECTION_HEAD_CENTER, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
+import * as C from "@/components/home/home-classes";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "home", "REFRATECH SPA - Welcome to Refratech", "We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.");
@@ -26,13 +23,15 @@ export default async function HomePage(props: LocaleParams) {
   const t = getTranslator(locale);
   const [partnerList, partnerLabels, solutions] = await Promise.all([getPartners(), getPartnerLabels(locale), getSolutions()]);
   const partners = buildPartnerViews(partnerList, partnerLabels.sectors, locale);
+  /* the red catalogue button: the visitor's language (French for Arabic visitors) */
+  const catBtn = (cat: string) => (cat === (locale === "en" ? "en" : "fr") ? C.HERO_BTN_PRIMARY : C.HERO_BTN);
   return (
     <main id="main" className="page-home">
       {/* ================= HERO (2026 redesign) =================
          ONE fixed photo (client-supplied furnace, assets/img/hero/) — no slider.
          Copy sits on the dark left side of the photo in every language. */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__media" aria-hidden="true">
+      <section className={C.HERO} aria-labelledby="hero-title">
+        <div className={C.HERO_MEDIA} aria-hidden="true">
           <picture>
             <source media="(max-width: 760px)" srcSet="/assets/img/hero/furnace-phone.webp" />
             <img src="/assets/img/hero/furnace.webp" srcSet="/assets/img/hero/furnace-1100.webp 1100w, /assets/img/hero/furnace.webp 1671w" sizes="100vw" alt="" width="1671" height="941" fetchPriority="high" />
@@ -41,38 +40,38 @@ export default async function HomePage(props: LocaleParams) {
         {" "}
         {/* Furnace ignition layers (assets/js/pages/hero-fire.js): WebGL flames + haze, CSS glow, canvas sparks */}
         {" "}
-        <canvas id="hero-fire" className="hero__fire" aria-hidden="true" />
+        <canvas id="hero-fire" className={C.HERO_LAYER} aria-hidden="true" />
         {" "}
-        <div className="hero__glow" aria-hidden="true" />
+        <div className={C.HERO_GLOW} aria-hidden="true" />
         {" "}
-        <canvas className="hero__sparks" aria-hidden="true" />
+        <canvas className={"hero__sparks " + C.HERO_LAYER} aria-hidden="true" />
         <HeroFire />
         {" "}
-        <div className="hero__layout">
-          <div className="hero__content">
-            <p className="hero__eyebrow" lang="fr" dir="ltr" translate="no" data-reveal="">{"EXCELLENCE INDUSTRIELLE · REFRATECH SPA"}</p>
-            <h1 className="hero__title" id="hero-title" data-reveal="" style={{ "--reveal-delay": "120ms" }}>
+        <div className={C.HERO_LAYOUT}>
+          <div className={C.HERO_CONTENT}>
+            <p className={C.HERO_EYEBROW} lang="fr" dir="ltr" translate="no" data-reveal="">{"EXCELLENCE INDUSTRIELLE · REFRATECH SPA"}</p>
+            <h1 className={C.HERO_TITLE} id="hero-title" data-reveal="" style={{ "--reveal-delay": "120ms" }}>
               {" "}
-              <span className="hero__line">{t("Thermal & Industrial Solutions")}</span>
+              <span className={C.HERO_LINE}>{t("Thermal & Industrial Solutions")}</span>
               {" "}
-              <span className="hero__line hero__line--accent">{t("to International Standards")}</span>
+              <span className={C.HERO_LINE_ACCENT}>{t("to International Standards")}</span>
               {" "}
             </h1>
-            <div className="hero__eco" data-reveal="" style={{ "--reveal-delay": "260ms" }}>
-              <svg className="hero__leaf" viewBox="0 0 32 32" aria-hidden="true">
+            <div className={C.HERO_ECO} data-reveal="" style={{ "--reveal-delay": "260ms" }}>
+              <svg className={C.HERO_LEAF} viewBox="0 0 32 32" aria-hidden="true">
                 <path d="M16 29V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
                 <path d="M16 21C10 21 5 17 4 10c6 0 11 3 12 11z" fill="currentColor" />
                 <path d="M16 18c1-7 6-11 12-11-1 7-5 11-12 11z" fill="currentColor" opacity=".8" />
                 <path d="M16 15c-2-4-2-8 0-12 2 4 2 8 0 12z" fill="currentColor" />
               </svg>
-              <p className="hero__lead">
+              <p className={C.HERO_LEAD}>
                 {t("We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.")}
               </p>
             </div>
-            {/* Catalogue buttons (EN + FR). The one in the visitor's language is the red, primary one; Arabic visitors get the French one (CSS: html[lang]). */}
-            <div className="hero__ctas" data-reveal="" style={{ "--reveal-delay": "380ms" }}>
+            {/* Catalogue buttons (EN + FR). The one in the visitor's language is the red, primary one; Arabic visitors get the French one (catBtn). */}
+            <div className={C.HERO_CTAS} data-reveal="" style={{ "--reveal-delay": "380ms" }}>
               {" "}
-              <a className="hero-btn" data-cat="en" href="https://online.fliphtml5.com/refratechalgerie/zkqc/" target="_blank" rel="noopener noreferrer">
+              <a className={catBtn("en")} data-cat="en" href="https://online.fliphtml5.com/refratechalgerie/zkqc/" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" />
                   <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
@@ -82,7 +81,7 @@ export default async function HomePage(props: LocaleParams) {
                 {" "}
               </a>
               {" "}
-              <a className="hero-btn" data-cat="fr" href="https://online.fliphtml5.com/refratechalgerie/aevc/" target="_blank" rel="noopener noreferrer">
+              <a className={catBtn("fr")} data-cat="fr" href="https://online.fliphtml5.com/refratechalgerie/aevc/" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" />
                   <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
@@ -98,13 +97,13 @@ export default async function HomePage(props: LocaleParams) {
       </section>
       {/* ================= FLOATING INDUSTRY PANEL (overlaps the hero's lower edge) =================
          Icons drawn in the style of the approved reference (red + black on a pale-red disc). */}
-      <nav className="sectors" aria-label={t("Industries")}>
-        <ul className="sectors__panel">
-          <li>
+      <nav className={C.SECTORS} aria-label={t("Industries")}>
+        <ul className={C.SECTORS_PANEL}>
+          <li className={C.SECTOR_LI + " " + C.SECTOR_DELAYS[0]}>
             {" "}
-            <Link className="sector" href={`/${locale}/industries#cement`}>
+            <Link className={C.SECTOR} href={`/${locale}/industries#cement`}>
               {" "}
-              <span className="sector__icon" aria-hidden="true">
+              <span className={C.SECTOR_ICON} aria-hidden="true">
                 <svg viewBox="0 0 48 48" stroke="#1B1F24" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
                   <path d="M9 7h5v6H9z" fill="#F3162B" />
                   <path d="M7 13h9v28H7z" fill="#F3162B" />
@@ -116,16 +115,16 @@ export default async function HomePage(props: LocaleParams) {
                 </svg>
               </span>
               {" "}
-              <span className="sector__label">{t("Cement Plants")}</span>
+              <span className={C.SECTOR_LABEL}>{t("Cement Plants")}</span>
               {" "}
             </Link>
             {" "}
           </li>
-          <li>
+          <li className={C.SECTOR_LI + " " + C.SECTOR_DELAYS[1]}>
             {" "}
-            <Link className="sector" href={`/${locale}/industries#oil`}>
+            <Link className={C.SECTOR} href={`/${locale}/industries#oil`}>
               {" "}
-              <span className="sector__icon" aria-hidden="true">
+              <span className={C.SECTOR_ICON} aria-hidden="true">
                 <svg viewBox="0 0 48 48" stroke="#1B1F24" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
                   <path d="M24 3c2 2.5 2.6 4.2 1.6 6-.5.9-1.4 1.4-1.6 1.4s-1.4-.5-1.8-1.5C21.4 7.2 22 5.5 24 3z" fill="#F3162B" />
                   <path d="M20.5 41V15a3.5 3.5 0 0 1 7 0v26z" fill="#F3162B" />
@@ -137,16 +136,16 @@ export default async function HomePage(props: LocaleParams) {
                 </svg>
               </span>
               {" "}
-              <span className="sector__label">{t("Oil & Gas")}</span>
+              <span className={C.SECTOR_LABEL}>{t("Oil & Gas")}</span>
               {" "}
             </Link>
             {" "}
           </li>
-          <li>
+          <li className={C.SECTOR_LI + " " + C.SECTOR_DELAYS[2]}>
             {" "}
-            <Link className="sector" href={`/${locale}/industries#steel`}>
+            <Link className={C.SECTOR} href={`/${locale}/industries#steel`}>
               {" "}
-              <span className="sector__icon" aria-hidden="true">
+              <span className={C.SECTOR_ICON} aria-hidden="true">
                 <svg viewBox="2 6 44 42" stroke="#1B1F24" strokeWidth="1.6" strokeLinejoin="round">
                   <path d="M18 28l16-12v12L18 40z" fill="#A70D1D" />
                   <path d="M18 40h6l16-12h-6z" fill="#F3162B" />
@@ -157,16 +156,16 @@ export default async function HomePage(props: LocaleParams) {
                 </svg>
               </span>
               {" "}
-              <span className="sector__label">{t("Steel Industry")}</span>
+              <span className={C.SECTOR_LABEL}>{t("Steel Industry")}</span>
               {" "}
             </Link>
             {" "}
           </li>
-          <li>
+          <li className={C.SECTOR_LI + " " + C.SECTOR_DELAYS[3]}>
             {" "}
-            <Link className="sector" href={`/${locale}/industries#diverse`}>
+            <Link className={C.SECTOR} href={`/${locale}/industries#diverse`}>
               {" "}
-              <span className="sector__icon" aria-hidden="true">
+              <span className={C.SECTOR_ICON} aria-hidden="true">
                 <svg viewBox="0 0 48 48" stroke="#1B1F24" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
                   <path d="M30 17V8h5v9M37 17v-6h5v30" fill="none" />
                   <path d="M30 8h5v13h-5zM37 11h5v30h-5z" fill="#F3162B" />
@@ -178,7 +177,7 @@ export default async function HomePage(props: LocaleParams) {
                 </svg>
               </span>
               {" "}
-              <span className="sector__label">{t("Divers industries")}</span>
+              <span className={C.SECTOR_LABEL}>{t("Divers industries")}</span>
               {" "}
             </Link>
             {" "}
@@ -189,15 +188,15 @@ export default async function HomePage(props: LocaleParams) {
          Reference display only: sector chips filter the strip, logos are not clickable. */}
       <PartnersStrip partners={partners.views} chips={partners.chips} label={t("Partners")} />
       {/* ================= BUSINESS FIGURES ================= */}
-      <section className={SECTION + " figures"} aria-labelledby="figures-title">
-        {/* background is pure CSS on .figures (multi-layer gradient, see main.css) */}
-        <div className={"container " + CONTAINER}>
+      <section className={SECTION + " " + C.FIGURES} aria-labelledby="figures-title">
+        {/* background: multi-layer gradient in C.FIGURES (home-classes.ts) */}
+        <div className={"container " + CONTAINER + " " + C.FIGURES_INNER}>
           <header className={SECTION_HEAD_CENTER} data-reveal=""><h2 className={SECTION_TITLE + " after:mx-auto"} id="figures-title">{t("Business figures development")}</h2></header>
           <FiguresChart />
-          <div className="stats stats--light">
-            <div className="stat" data-reveal="" style={{ "--reveal-delay": "0ms" }}>
+          <div className={C.STATS}>
+            <div className={C.STAT} data-reveal="" style={{ "--reveal-delay": "0ms" }}>
               {/* medal: gradient disc + white star + ribbon */}
-              <svg className="stat__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <svg className={C.STAT_ICON} viewBox="0 0 48 48" aria-hidden="true">
                 <defs>
                   <linearGradient id="stat-g1" x1="14" y1="6" x2="34" y2="28" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#FF5A66" />
@@ -210,14 +209,14 @@ export default async function HomePage(props: LocaleParams) {
                 <path d="M24 10.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff" />
               </svg>
               {" "}
-              <span className="stat__value" data-count="9" data-suffix="+">{t("9+")}</span>
+              <span className={C.STAT_VALUE} data-count="9" data-suffix="+">{t("9+")}</span>
               {" "}
-              <span className="stat__label">{t("Years of Excellence")}</span>
+              <span className={C.STAT_LABEL}>{t("Years of Excellence")}</span>
               {" "}
             </div>
-            <div className="stat" data-reveal="" style={{ "--reveal-delay": "100ms" }}>
+            <div className={C.STAT} data-reveal="" style={{ "--reveal-delay": "100ms" }}>
               {/* factory: tinted back skyline + gradient front with white windows */}
-              <svg className="stat__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <svg className={C.STAT_ICON} viewBox="0 0 48 48" aria-hidden="true">
                 <defs>
                   <linearGradient id="stat-g2" x1="24" y1="10" x2="42" y2="38" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#FF5A66" />
@@ -235,14 +234,14 @@ export default async function HomePage(props: LocaleParams) {
                 <rect x="6" y="38" width="36" height="2.6" rx="1.3" fill="#ED1C2E" opacity=".25" />
               </svg>
               {" "}
-              <span className="stat__value" data-count="370" data-suffix="+">{t("370+")}</span>
+              <span className={C.STAT_VALUE} data-count="370" data-suffix="+">{t("370+")}</span>
               {" "}
-              <span className="stat__label">{t("Projects Completed")}</span>
+              <span className={C.STAT_LABEL}>{t("Projects Completed")}</span>
               {" "}
             </div>
-            <div className="stat" data-reveal="" style={{ "--reveal-delay": "200ms" }}>
+            <div className={C.STAT} data-reveal="" style={{ "--reveal-delay": "200ms" }}>
               {/* leaf: gradient leaf + white midrib + CO2 puffs */}
-              <svg className="stat__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <svg className={C.STAT_ICON} viewBox="0 0 48 48" aria-hidden="true">
                 <defs>
                   <linearGradient id="stat-g3" x1="12" y1="32" x2="36" y2="8" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#C8101F" />
@@ -256,12 +255,12 @@ export default async function HomePage(props: LocaleParams) {
                 <path d="M13 32C19 24 28 16.5 35 9.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none" opacity=".85" />
               </svg>
               {" "}
-              <span className="stat__value stat__value--text">{t("Lowering CO₂ emissions")}</span>
+              <span className={C.STAT_VALUE_TEXT}>{t("Lowering CO₂ emissions")}</span>
               {" "}
             </div>
-            <div className="stat" data-reveal="" style={{ "--reveal-delay": "300ms" }}>
+            <div className={C.STAT} data-reveal="" style={{ "--reveal-delay": "300ms" }}>
               {/* seal badge: gradient rosette + white check */}
-              <svg className="stat__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <svg className={C.STAT_ICON} viewBox="0 0 48 48" aria-hidden="true">
                 <defs>
                   <linearGradient id="stat-g4" x1="10" y1="6" x2="38" y2="36" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#FF5A66" />
@@ -272,9 +271,9 @@ export default async function HomePage(props: LocaleParams) {
                 <path d="M17.5 20.5l4.5 4.5 9-9" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
               </svg>
               {" "}
-              <span className="stat__value" data-count="99" data-suffix="%">{t("99%")}</span>
+              <span className={C.STAT_VALUE} data-count="99" data-suffix="%">{t("99%")}</span>
               {" "}
-              <span className="stat__label">{t("Client Satisfaction")}</span>
+              <span className={C.STAT_LABEL}>{t("Client Satisfaction")}</span>
               {" "}
             </div>
           </div>
@@ -283,85 +282,85 @@ export default async function HomePage(props: LocaleParams) {
       {/* ================= INSIDE THE LINING — scroll cutaway (assets/js/cutaway.js) =================
          Layer order is set in cutaway.js (LAYERS) — PENDING ENGINEERING REVIEW BY REFRATECH.
          Captions are the first sentences of existing texts (Industries, Our Solutions). */}
-      <section className="cutaway" data-cutaway="" aria-label={t("Cement Plants")}>
+      <section className={C.CUTAWAY} data-cutaway="" aria-label={t("Cement Plants")}>
         <Cutaway labels={Object.fromEntries(["Ceramic Fiber", "Refractory Concrete", "Refractory Brickwork"].map(k => [k, t(k)]))} />
-        <div className="cutaway__sticky">
-          <div className={CONTAINER + " cutaway__grid"}>
-            <div className="cutaway__stage"><div className="cutaway__labels" /></div>
-            <div className="cutaway__panel">
-              <div className="cutaway__dots" aria-hidden="true">
+        <div className={C.CUTAWAY_STICKY}>
+          <div className={CONTAINER + " " + C.CUTAWAY_GRID}>
+            <div className={C.CUTAWAY_STAGE}><div className={C.CUTAWAY_LABELS} /></div>
+            <div className={C.CUTAWAY_PANEL}>
+              <div className={C.CUTAWAY_DOTS} aria-hidden="true">
                 <i />
                 <i />
                 <i />
                 <i />
                 <i />
               </div>
-              <ol className="cutaway__steps">
-                <li className="cut-step" data-step="0">
+              <ol className={C.CUTAWAY_STEPS}>
+                <li className={C.CUT_STEP} data-step="0">
                   {" "}
-                  <span className="cut-step__num" aria-hidden="true">{t("01")}</span>
+                  <span className={C.CUT_STEP_NUM} aria-hidden="true">{t("01")}</span>
                   {" "}
-                  <span className="cut-step__eyebrow">{t("Cement Plants")}</span>
+                  <span className={C.CUT_STEP_EYEBROW}>{t("Cement Plants")}</span>
                   {" "}
-                  <p className="cut-step__text">
+                  <p className={C.CUT_STEP_INTRO}>
                     {t("Rotary kilns play a central role in cement production and require high-performance refractory linings to protect structures from extreme temperatures and corrosive gases.")}
                   </p>
                 </li>
-                <li className="cut-step" data-step="1">
+                <li className={C.CUT_STEP} data-step="1">
                   {" "}
-                  <span className="cut-step__num" aria-hidden="true">{t("02")}</span>
+                  <span className={C.CUT_STEP_NUM} aria-hidden="true">{t("02")}</span>
                   {" "}
-                  <h3 className="cut-step__title">{t("Ceramic Fiber")}</h3>
-                  <p className="cut-step__text">
+                  <h3 className={C.CUT_STEP_TITLE}>{t("Ceramic Fiber")}</h3>
+                  <p className={C.CUT_STEP_TEXT}>
                     {t("Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures.")}
                   </p>
                   {" "}
-                  <button className="cut-step__more" type="button" data-dialog="sol-3" aria-haspopup="dialog">
+                  <button className={C.CUT_STEP_MORE} type="button" data-dialog="sol-3" aria-haspopup="dialog">
                     {t("View Details ")}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
                   {" "}
                 </li>
-                <li className="cut-step" data-step="2">
+                <li className={C.CUT_STEP} data-step="2">
                   {" "}
-                  <span className="cut-step__num" aria-hidden="true">{t("03")}</span>
+                  <span className={C.CUT_STEP_NUM} aria-hidden="true">{t("03")}</span>
                   {" "}
-                  <h3 className="cut-step__title">{t("Refractory Concrete")}</h3>
-                  <p className="cut-step__text">
+                  <h3 className={C.CUT_STEP_TITLE}>{t("Refractory Concrete")}</h3>
+                  <p className={C.CUT_STEP_TEXT}>
                     {t("Our company provides high-quality refractory concrete solutions perfectly tailored to each client’s specific needs.")}
                   </p>
                   {" "}
-                  <button className="cut-step__more" type="button" data-dialog="sol-1" aria-haspopup="dialog">
+                  <button className={C.CUT_STEP_MORE} type="button" data-dialog="sol-1" aria-haspopup="dialog">
                     {t("View Details ")}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
                   {" "}
                 </li>
-                <li className="cut-step" data-step="3">
+                <li className={C.CUT_STEP} data-step="3">
                   {" "}
-                  <span className="cut-step__num" aria-hidden="true">{t("04")}</span>
+                  <span className={C.CUT_STEP_NUM} aria-hidden="true">{t("04")}</span>
                   {" "}
-                  <h3 className="cut-step__title">{t("Refractory Brickwork")}</h3>
-                  <p className="cut-step__text">
+                  <h3 className={C.CUT_STEP_TITLE}>{t("Refractory Brickwork")}</h3>
+                  <p className={C.CUT_STEP_TEXT}>
                     {t("Installing refractory bricks requires a thorough study of the chemical, mechanical, and thermal constraints, as well as proper surface preparation to ensure stability.")}
                   </p>
                   {" "}
-                  <button className="cut-step__more" type="button" data-dialog="sol-2" aria-haspopup="dialog">
+                  <button className={C.CUT_STEP_MORE} type="button" data-dialog="sol-2" aria-haspopup="dialog">
                     {t("View Details ")}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
                   {" "}
                 </li>
-                <li className="cut-step" data-step="4">
+                <li className={C.CUT_STEP} data-step="4">
                   {" "}
-                  <span className="cut-step__num" aria-hidden="true">{t("05")}</span>
+                  <span className={C.CUT_STEP_NUM} aria-hidden="true">{t("05")}</span>
                   {" "}
-                  <h3 className="cut-step__title">{t("REDUCTION ON CO² EMISSIONS")}</h3>
-                  <p className="cut-step__text">
+                  <h3 className={C.CUT_STEP_TITLE}>{t("REDUCTION ON CO² EMISSIONS")}</h3>
+                  <p className={C.CUT_STEP_TEXT}>
                     {t("At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy.")}
                   </p>
                   {" "}
-                  <button className="cut-step__more" type="button" data-dialog="sol-5" aria-haspopup="dialog">
+                  <button className={C.CUT_STEP_MORE} type="button" data-dialog="sol-5" aria-haspopup="dialog">
                     {t("View Details ")}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
@@ -370,11 +369,11 @@ export default async function HomePage(props: LocaleParams) {
               </ol>
             </div>
           </div>
-          <div className="cutaway__progress" aria-hidden="true"><i /></div>
+          <div className={C.CUTAWAY_PROGRESS} aria-hidden="true"><i /></div>
         </div>
       </section>
       {/* ================= OUR SOLUTIONS — service explorer =================
-         content/data/solutions.json + styles/pages/solutions.css.
+         content/data/solutions.json + components/home/home-classes.ts.
          Desktop: click a service in the list (or a dot) to show it; the page scrolls normally.
          Phones: stacked cards. "View Details" opens the popups below (#sol-1 … #sol-11, sol-11 = Inspection).
          "Installation" groups Refractory Concrete (sol-1), Refractory Brickwork (sol-2) and Ceramic Fiber (sol-3):

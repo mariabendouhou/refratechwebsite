@@ -93,99 +93,13 @@ a[href^="tel:"], a[href^="mailto:"] {
    Kept here: the body scroll lock the menu sets (SiteHeader toggles body.menu-open). */
 body.menu-open { overflow: hidden; }
 
-/* ==========================================================================
-   STAT CARDS (animated counters) — dark by default, .stats--light on white
-   ========================================================================== */
-.stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4);
-  margin-block-start: var(--sp-6);
-}
-.stat {
-  position: relative; overflow: hidden;
-  padding: var(--sp-6) var(--sp-5);
-  border: 1px solid var(--c-border-inv); border-radius: var(--r-lg);
-  background: rgba(255,255,255,0.025);
-  transition: border-color var(--dur-med), box-shadow var(--dur-med), transform var(--dur-med) var(--ease-out);
-}
-.stat::before { /* red corner glow on hover */
-  content: ""; position: absolute; inset-inline-end: -60px; inset-block-start: -60px;
-  width: 160px; height: 160px; border-radius: 50%;
-  background: radial-gradient(circle, var(--c-red-glow), transparent 70%);
-  opacity: 0; transition: opacity var(--dur-med);
-}
-.stat:hover { border-color: rgba(237, 28, 46,0.5); transform: translateY(-4px); box-shadow: 0 20px 50px -20px var(--c-red-glow); }
-.stat:hover::before { opacity: 1; }
-.stat__value {
-  display: block; font-family: var(--font-head); font-weight: 700;
-  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); line-height: 1; color: var(--c-red);
-  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
-}
-.stat__value--text { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.15; letter-spacing: -0.01em; }
-.stat__label { display: block; margin-block-start: var(--sp-3); color: var(--c-text-inv-muted); font-size: var(--fs-sm); }
-.stat__icon { width: 28px; height: 28px; color: var(--c-red); margin-block-end: var(--sp-4); opacity: 0.9; }
-
-@media (max-width: 960px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 420px) { .stats { grid-template-columns: 1fr; } }
-/* phone: centre the icon + value + label inside each card */
-@media (max-width: 767px) {
-  .stat { text-align: center; }
-  .stat__icon { display: block; margin-inline: auto; }
-}
-.stats--light .stat { background: var(--c-white); border-color: var(--c-border); box-shadow: var(--sh-sm); }
-.stats--light .stat:hover { border-color: rgba(237, 28, 46,0.45); box-shadow: var(--sh-glow); }
-.stats--light .stat__label { color: var(--c-text-muted); }
-.stats--light .stat__value--text { color: var(--c-red); }
-
-/* "تطوير الأرقام التجارية": frosted-glass stat cards — the grey gradient and
-   red halos glow through a blurred pane */
-.figures .stat {
-  background: rgba(255, 255, 255, 0.35);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 32px rgba(10, 10, 11, 0.08);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-}
-.figures .stat:hover {
-  background: rgba(255, 255, 255, 0.60);
-  border-color: rgba(237, 28, 46, 0.50);
-}
-/* larger icon artwork in the figures cards (no badge frame — client request) */
-.figures .stat__icon {
-  width: 38px; height: 38px; margin-block-end: var(--sp-3);
-}
+/* Stat cards and the Home "Business figures" band: class strings in
+   components/home/home-classes.ts (phase 10). */
 
 /* Page hero, breadcrumb, detail dialog and the photo cover filter: class strings in
    components/ui/shared.ts (phase 2). The photo's slow zoom stays a shared keyframe. */
 @keyframes kenburns-soft { from { transform: scale(1.1); } to { transform: scale(1); } }
 
-/* Home "Business figures" (تطوير الأرقام التجارية): the photo cover was
-   REMOVED by client request — light GREY background, drawn in CSS:
-   soft grey + subtle brand-red halos + faint industrial blueprint grid */
-.figures {
-  color: var(--c-text);                   /* was section--dark: light theme now */
-  background:
-    /* soft light sheen for depth */
-    linear-gradient(118deg, rgba(255, 255, 255, 0.55) 0%, transparent 34%, transparent 72%, rgba(255, 255, 255, 0.35) 100%),
-    /* base: warm light grey */
-    linear-gradient(180deg, #EDEDEF 0%, #E6E6E9 55%, #DFDFE3 100%);
-}
-/* vignette keeps the centre calmer so the chart and stats read first */
-.figures::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(10, 10, 11, 0.10) 100%);
-}
-/* colour lights BEHIND the frosted-glass cards — the backdrop blur needs
-   something to blur, so the glass visibly "smokes" these glows */
-/* colour lights BEHIND the frosted-glass cards — the backdrop blur needs
-   something to blur, so the glass visibly "smokes" these glows
-   (red orbs removed by client request; only neutral lights remain) */
-.figures::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(360px 260px at 66% 34%,  rgba(48, 61, 82, 0.28),  transparent 70%),
-    radial-gradient(260px 200px at 8%  18%,  rgba(255, 255, 255, 0.35), transparent 70%);
-}
-.figures > .container { position: relative; z-index: 1; } /* content paints above the vignette */
 
 
 /* ==========================================================================
@@ -257,10 +171,7 @@ body.is-leaving { opacity: 0; transition: opacity 260ms ease; }
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
-  }
+  /* the *, ::before, ::after kill switch is in globals.css, outside the layers (phase 10) */
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 

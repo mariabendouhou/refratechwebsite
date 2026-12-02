@@ -135,6 +135,7 @@
 @custom-variant js (&:where(.js *));
 @custom-variant no-js (&:where(html:not(.js) *));
 @custom-variant hero-intro (&:where(.hero-intro *));
+@custom-variant hero-intro-out (&:where(.hero-intro-out *));
 @custom-variant menu-open (&:where(.menu-open, .menu-open *));
 @custom-variant leaving (&:where(.is-leaving, .is-leaving *));
 @custom-variant header-scrolled (&:where(.site-header.is-scrolled, .site-header.is-scrolled *));
@@ -161,8 +162,79 @@
    if the animation is skipped), frosted-glass grain of the dialog viewer. */
 @keyframes fbar-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes client-in { from { transform: translateY(16px) scale(0.98); } }
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .57  0 0 0 0 .6  0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* Industries / Products hero: selected-industry panel swap, text entrance. */
 @keyframes ind-hero-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes ind-hero-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .57  0 0 0 0 .6  0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Home: partner logo marquee (the list is rendered twice: -50% is one full list plus half the gap). */
+@keyframes marquee     { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+@keyframes marquee-rtl { to { transform: translateX(calc(50% + var(--gap) / 2)); } }
+
+/* Home: elements the scripts create themselves, so they cannot carry utilities.
+   - The furnace fire video (hero-fire-engine.js sets its opacity and blend mode).
+   - The "Inside the lining" diagram (cutaway-engine.js): its SVG and the HTML labels.
+     The engine sets --cw-draw / --cw-heat on the section and is-active / is-dim on the layers.
+   Only the -webkit- blur on the labels, as the old build (plan §10). */
+@layer components {
+  .hero__fire-video { position: absolute; inset: auto; z-index: -1; pointer-events: none; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+
+  .cutaway__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* kiln line drawing */
+  .cw-ln {
+    fill: none; stroke: rgba(10,10,11,0.82); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--cw-draw, 1));
+  }
+  .cw-ln--dim { stroke: rgba(10,10,11,0.3); stroke-width: 1.5; }
+  .cw-flame { mix-blend-mode: multiply; opacity: clamp(0, (var(--cw-draw, 1) - 0.6) * 2.5, 0.85); }
+  /* realistic kiln rises slightly while it fades in (opacity is set by the engine) */
+  .cw-kiln > g { translate: 0 calc((1 - var(--cw-draw, 1)) * 24px); }
+  .cw-focus {
+    fill: rgba(237, 28, 46,0.06); stroke: var(--c-red); stroke-width: 2; stroke-dasharray: 6 6;
+    opacity: clamp(0, (var(--cw-draw, 1) - 0.8) * 5, 1);
+    transform-box: fill-box; transform-origin: center; animation: cw-spin 12s linear infinite;
+  }
+  /* isometric layers */
+  .cw-face { stroke: rgba(10,10,11,0.55); stroke-width: 1.2; stroke-linejoin: round; transition: stroke var(--dur-med); }
+  .cw-layer { transition: opacity var(--dur-med) var(--ease-out); }
+  .cw-layer.is-dim { opacity: 0.28; }
+  .cw-layer.is-active .cw-face { stroke: var(--c-red); stroke-width: 2; }
+  .cw-layer--shell    .cw-face--top { fill: #6b717b; } .cw-layer--shell    .cw-face--front { fill: #3a3f47; }
+  .cw-layer--fiber    .cw-face--top { fill: #ece6da; } .cw-layer--fiber    .cw-face--front { fill: #cbc2ae; }
+  .cw-layer--concrete .cw-face--top { fill: #a3a5aa; } .cw-layer--concrete .cw-face--front { fill: #75777d; }
+  .cw-layer--brick    .cw-face--top { fill: #b4513c; } .cw-layer--brick    .cw-face--front { fill: #7d2c1f; }
+  .cw-hot  { stroke: var(--c-red); stroke-width: 1.5; opacity: calc(0.35 + 0.65 * var(--cw-heat, 0.4)); }
+  .cw-glow { mix-blend-mode: multiply; opacity: calc(var(--cw-heat, 0.4) * 0.85); }
+  /* hotspots, leader lines, labels */
+  .cw-leader { stroke: rgba(10,10,11,0.65); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .cw-hotspot { fill: var(--c-red); stroke: #fff; stroke-width: 2; }
+  .cut-label {
+    position: absolute; transform: translate(-50%, -100%);
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 6px 12px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.92); border: 1px solid var(--c-border);
+    box-shadow: var(--sh-sm); -webkit-backdrop-filter: blur(6px);
+    font-family: var(--font-head); font-size: var(--fs-sm); font-weight: 600; color: var(--c-black);
+    transition: border-color var(--dur-med), box-shadow var(--dur-med);
+  }
+  .cut-label__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-red); flex: none; }
+  .cut-label.is-active { border-color: var(--c-red); box-shadow: 0 0 0 4px rgba(237, 28, 46,0.18), 0 10px 30px -10px var(--c-red-glow); }
+  @media (max-width: 767px) {
+    .cut-label { font-size: 0.72rem; padding: 5px 10px; gap: 5px; }
+    .cut-label__dot { width: 6px; height: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cw-focus { animation: none; } }
+}
+@keyframes cw-spin { to { transform: rotate(360deg); } }
+
+/* Reduced motion: kill all non-essential animation. Outside the layers on purpose: an
+   !important declaration in an EARLIER layer wins, so in `legacy` this rule beat the
+   utilities' own `transition: none !important` (Home solutions explorer), which in the old
+   single stylesheet won by specificity. Unlayered, every layered !important outranks it. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+  }
+}

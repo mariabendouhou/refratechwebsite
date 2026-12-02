@@ -191,7 +191,7 @@ export function startHeroFire(heroEl) {
   let overlay = null;                          // CSS gradient stops of .hero::before (for the shader)
   let personPath = null;
 
-  const OVERLAYS = {                           // mirrors .hero::before in home.css
+  const OVERLAYS = {                           // mirrors the hero ::before gradient (HERO in home-classes.ts)
     desktop: { hx: [0, 0.32, 0.58, 0.80], ha: [0.72, 0.52, 0.22, 0.02], vx: [0, 0.22, 0.70, 1], va: [0.30, 0, 0, 0.50] },
     tablet:  { hx: [0, 0.45, 0.75, 1.00], ha: [0.94, 0.82, 0.45, 0.25], vx: [0, 0.25, 0.65, 1], va: [0.40, 0, 0, 0.70] },
     phone:   { hx: [0, 0.33, 0.66, 1.00], ha: [0, 0, 0, 0],             vx: [0, 0.30, 0.60, 1], va: [0.55, 0.55, 0.85, 0.96] },
