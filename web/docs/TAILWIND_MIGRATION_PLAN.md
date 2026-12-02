@@ -304,3 +304,13 @@ Projects is all utilities; `projects.css` is deleted. Class strings sit at the b
 - **Keyframes in `globals.css`:** `fbar-rise`, `client-in`; the grain texture is the `--grain` data URL there too.
 - **Hooks kept:** `sector__head`, `client`, `project__slide` (used by the gallery script).
 - **Checked:** Projects × EN/FR/AR at every width and state: no differences (one sub-pixel title width at 860px did not reproduce on a re-run).
+
+## 16. Phase 8 notes (Industries, and the hero shared with Products & Services)
+
+The full-photo hero with its selector bar is all utilities; `industries.css` is deleted and the hero block left `products-services.css`. Both pages use the class strings in `src/components/industries/hero-classes.ts` (`*_PRODUCTS` variants for the Products & Services crop, width and anchor tabs).
+
+- **Competing rules:** where old rules competed, the winner is kept by specificity: the selected tab (`[&&[aria-selected=true]]`) outranks its hover and the separator before it.
+- **Shorthand resets in a media query:** a Tailwind variant always sorts after the base utility, so a shorthand reset inside `lte-640:` wins where the old file's later base rule used to. Under 640px the old `border-inline-start: 0` lost its colour to the later `border-inline-start-color: transparent`; the utilities set only the width and style (`[border-inline-start-width:0]`, `[border-inline-start-style:none]`) so the colour stays transparent.
+- **Keyframes in `globals.css`:** `ind-hero-in`, `ind-hero-rise`.
+- **Hooks kept:** `is-active` on the photos and big numbers (set by the hero script), `aria-selected` on the tabs.
+- **Checked:** Industries and Products & Services × EN/FR/AR at every width and state: no differences except Arabic `ch` widths (title, lead, panel) that move in both directions between runs (the Arabic web font loading late), so a timing flake, not a change.

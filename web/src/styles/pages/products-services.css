@@ -4,39 +4,13 @@
 
 /* ==========================================================================
    PRODUCTS & SERVICES PAGE
-   - Hero: the Industries .ind-hero styles (styles/pages/industries.css is
-     scoped to .page-industries AND .page-products); only the two-tab selector
-     and its line icons are adjusted here.
+   - Hero: utility classes (components/industries/hero-classes.ts).
    - Below the hero: the original page structure (Our Products block +
      Our Services card grid with the shared details dialog), rules unchanged
      from assets/css/pages/products-services.css.
    Every selector is wrapped in :where(.page-products) (zero specificity) so
    page styles cannot leak across client-side navigations.
    ========================================================================== */
-
-/* ---------- Hero adjustments: 2 anchor tabs, SVG line icons ---------- */
-:where(.page-products) .ind-hero__selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-:where(.page-products) .ind-hero__tab { text-decoration: none; }
-:where(.page-products) .ind-hero__tab svg {
-  width: 56px; height: 56px; color: #fff; flex: none;
-  transition: transform var(--dur-med) var(--ease-out);
-}
-:where(.page-products) .ind-hero__tab:hover svg { transform: translateY(-3px); }
-:where(.page-products) .ind-hero__tab:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
-/* hero photo: the products sit on its right side, so crop from there and keep them in view */
-:where(.page-products) .ind-hero__img { object-position: 75% center; }
-:where(.page-products) .ind-hero__title { max-width: 18ch; }
-:where(.page-products) .ind-hero__lead { max-width: 46ch; }
-@media (max-width: 960px) {
-  :where(.page-products) .ind-hero__tab svg { width: 44px; height: 44px; }
-}
-@media (min-width: 641px) and (max-height: 860px) {
-  :where(.page-products) .ind-hero__tab svg { width: 42px; height: 42px; }
-}
-@media (max-width: 640px) {
-  :where(.page-products) .ind-hero__tab svg { width: 28px; height: 28px; }
-  :where(.page-products) .ind-hero { min-height: 0; }
-}
 
 /* ---------- Our Products ---------- */
 :where(.page-products) #products, :where(.page-products) #services { scroll-margin-top: 40px; }

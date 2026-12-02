@@ -3,7 +3,6 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import IndustriesHero from "@/components/industries/IndustriesHero";
-import "@/styles/pages/industries.css";
 
 /* The four industries — same photos and icons as the detailed sections below. */
 const INDUSTRIES = [

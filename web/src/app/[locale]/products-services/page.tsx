@@ -4,13 +4,13 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import { SX_ICONS } from "@/components/home/solution-icons";
-import "@/styles/pages/industries.css";
 import "@/styles/pages/products-services.css";
 import { CONTAINER, SECTION, SECTION_ALT, SECTION_HEAD, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
+import * as H from "@/components/industries/hero-classes";
 
 /* ==========================================================================
    PRODUCTS & SERVICES
-   - Hero: same design as the Industries page (.ind-hero full photo + selector bar).
+   - Hero: same design as the Industries page (full photo + selector bar, components/industries/hero-classes).
    - Below: the original structure — "Our Products" block, then the "Our Services"
      card grid; "View Details" fills the shared #svc-dialog (SiteEffects).
    Texts are the existing ones (English source, translated by t()).
@@ -65,21 +65,21 @@ export default async function ProductsServicesPage(props: LocaleParams) {
   const t = getTranslator(locale);
   return (
     <main id="main" className="page-products">
-      {/* ================= HERO (same component styles as Industries: .ind-hero) ================= */}
-      <section className="ind-hero" aria-labelledby="page-title">
-        <div className="ind-hero__media" aria-hidden="true">
+      {/* ================= HERO (same classes as the Industries hero) ================= */}
+      <section className={H.HERO} aria-labelledby="page-title">
+        <div className={H.HERO_MEDIA} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed hero photo */}
-          <img className="ind-hero__img is-active" src="/assets/img/hero/products-services.webp" alt="" sizes="100vw" fetchPriority="high" decoding="async" />
+          <img className={H.HERO_IMG_PRODUCTS} src="/assets/img/hero/products-services.webp" alt="" sizes="100vw" fetchPriority="high" decoding="async" />
         </div>
-        <div className={CONTAINER + " ind-hero__body"}>
-          <p className="ind-hero__eyebrow">{t("Products & Services")}</p>
-          <h1 className="ind-hero__title" id="page-title">{t("Refractory products and services")}</h1>
-          <p className="ind-hero__lead">{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
-        <div className="ind-hero__bar">
+        <div className={CONTAINER + " " + H.BODY}>
+          <p className={H.EYEBROW}>{t("Products & Services")}</p>
+          <h1 className={H.TITLE_PRODUCTS} id="page-title">{t("Refractory products and services")}</h1>
+          <p className={H.LEAD_PRODUCTS}>{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
+        <div className={H.BAR}>
           <div className={CONTAINER + " lte-640:px-0"}>
-            <nav className="ind-hero__selector" aria-label={t("Products & Services")}>
-              <a className="ind-hero__tab" href="#products"><Icon k="box" /><span>{t("Our Products")}</span></a>
-              <a className="ind-hero__tab" href="#services"><Icon k="wrench" /><span>{t("Our Services")}</span></a>
+            <nav className={H.SELECTOR_PRODUCTS} aria-label={t("Products & Services")}>
+              <a className={H.TAB_PRODUCTS} href="#products"><Icon k="box" /><span>{t("Our Products")}</span></a>
+              <a className={H.TAB_PRODUCTS} href="#services"><Icon k="wrench" /><span>{t("Our Services")}</span></a>
             </nav>
           </div>
         </div>
