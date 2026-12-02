@@ -21,7 +21,6 @@
   display: block; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm);
   color: var(--c-red); letter-spacing: var(--tracking-label); margin-block-end: var(--sp-3);
 }
-:where(.page-about) .editorial .section-title { margin-block-end: var(--sp-6); }
 
 /* ---------- Timeline: paragraphs on a vertical rail that fills on scroll ---------- */
 :where(.page-about) .timeline { position: relative; padding-inline-start: var(--sp-7); }

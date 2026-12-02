@@ -5,6 +5,7 @@ import { IconArrow, IconArrowBack, IconCamera, IconClose } from "@/components/ui
 import { useSlider } from "@/components/ui/useSlider";
 import { leave, play, snap } from "@/lib/flip";
 import type { PartnerField } from "@/types/content";
+import { CONTAINER, DETAIL_CLOSE_BASE } from "@/components/ui/shared";
 
 export type GallerySlide = { url: string; type: "photo" | "certificate" | "logo"; alt: string; caption: string };
 export type ProjectView = {
@@ -87,7 +88,7 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
   return (
     <>
       <nav className="filters" aria-label={labels.filterAria}>
-        <div className="container filters__list" id="project-filters" ref={chipsRef}>
+        <div className={CONTAINER + " filters__list lte-640:px-0"} id="project-filters" ref={chipsRef}>
           <button className="chip" type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => onChip("all")}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
               <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
@@ -105,7 +106,7 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
         </div>
       </nav>
 
-      <div className="container projects" id="project-groups" aria-live="polite" ref={rootRef}>
+      <div className={CONTAINER + " projects"} id="project-groups" aria-live="polite" ref={rootRef}>
         {sectors.map(s => (
           <section key={s.id} className="sector" id={`sector-${s.id}`} data-sector={s.id} aria-labelledby={`sector-${s.id}-t`}
             hidden={filter !== "all" && filter !== s.id}>
@@ -200,7 +201,7 @@ function ProjectDialog({ dlgRef, open, labels }: {
   return (
     <dialog className="project" id="project-dialog" aria-labelledby="project-dialog-t" ref={dlgRef} onKeyDown={slider.onKeyDown}
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-      <button className="detail__close" type="button" aria-label={labels.close} onClick={() => dlgRef.current?.close()}><IconClose /></button>
+      <button className={DETAIL_CLOSE_BASE + " [background:rgba(11,11,12,0.55)] lte-760:sticky lte-760:[grid-area:1_/_1] lte-760:[justify-self:end] lte-760:[align-self:start] lte-760:top-3 lte-760:m-3 lte-760:[box-shadow:var(--sh-lg)]"} type="button" aria-label={labels.close} onClick={() => dlgRef.current?.close()}><IconClose /></button>
       <div className={"project__media" + (gallery.length < 2 ? " is-single" : "")}>
         <div className="project__viewport" ref={viewportRef}>
           <div className="project__track" ref={trackRef} style={{ transform: slider.transform(pos) }} {...slider.touch}

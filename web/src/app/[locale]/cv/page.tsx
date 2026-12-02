@@ -9,6 +9,7 @@ import { getWilayas } from "@/services/content";
 import { FALLBACK_EMAIL } from "@/content/site";
 import "@/styles/pages/contact.css";
 import "@/styles/pages/cv.css";
+import { CONTAINER, PAGE_HERO_OVERLAP, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "cv", "REFRATECH SPA - Submit Your CV", "Join the REFRATECH team. Submit your CV and our HR team will contact you when a position matches your profile.");
@@ -22,26 +23,26 @@ export default async function CvPage(props: LocaleParams) {
   return (
     <main id="main" className="page-cv">
       {/* ================= PAGE HERO ================= */}
-      <section className="page-hero page-hero--overlap" aria-labelledby="page-title">
-        <div className="page-hero__media" data-parallax="0.2" aria-hidden="true">
-          <Image src="/assets/img/solutions/study.webp" alt="" fetchPriority="high" width={1920} height={1200} loading="eager" />
+      <section className={PAGE_HERO_OVERLAP} aria-labelledby="page-title">
+        <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
+          <Image className={PAGE_HERO_IMG} src="/assets/img/solutions/study.webp" alt="" fetchPriority="high" width={1920} height={1200} loading="eager" />
         </div>
-        <div className="container">
+        <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">
-            <ol className="breadcrumb">
+            <ol className={BREADCRUMB}>
               <li><Link href={`/${locale}`}>{t("Home")}</Link></li>
               <li aria-current="page">{t("Careers")}</li>
             </ol>
           </nav>
-          <h1 className="page-hero__title" id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Submit Your CV")}</h1>
-          <p className="page-hero__lead" data-reveal="" style={{ "--reveal-delay": "160ms" }}>
+          <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Submit Your CV")}</h1>
+          <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
             {t("Join a team of experts shaping the future of refractory solutions in Algeria and beyond.")}
           </p>
         </div>
       </section>
       {/* ================= FORM + SIDE PANEL ================= */}
       <section className="contact cv" aria-label={t("Application")}>
-        <div className="container contact__grid cv__grid">
+        <div className={CONTAINER + " contact__grid cv__grid"}>
           {/* ---------- Form ---------- */}
           <div className="form-card">
             <h2 className="form-card__title">{t("Application Form")}</h2>

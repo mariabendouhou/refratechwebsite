@@ -4,6 +4,7 @@ import { IconArrow, SOCIAL_ICONS } from "@/components/ui/icons";
 import type { T } from "@/i18n/translate";
 import type { NavItem } from "./SiteHeader";
 import StandardsLockups from "./StandardsLockups";
+import { CONTAINER } from "@/components/ui/shared";
 
 /* Minimal footer: brand + CTA · one line of links · contact strip · bottom bar
    (ported from layout.js renderFooter). Server component.
@@ -13,7 +14,7 @@ export default function SiteFooter({ t, nav, homeHref }: { t: T; nav: NavItem[];
   const contact = nav[nav.length - 1];
   return (
     <footer className="relative overflow-hidden bg-x-black text-[rgba(255,255,255,0.72)] pt-[clamp(3rem,2rem+3vw,4.5rem)] pb-6 text-sm leading-[1.7] before:absolute before:inset-x-0 before:top-0 before:h-px before:[background:linear-gradient(90deg,transparent,var(--x-red)_50%,transparent)] before:opacity-70 after:absolute after:top-[-220px] after:start-[calc(50%_-_360px)] after:w-[720px] after:h-[320px] after:rounded-[50%] after:[background:radial-gradient(closest-side,rgba(243,22,43,0.14),transparent)] after:pointer-events-none">
-      <div className="container relative z-1">
+      <div className={CONTAINER + " relative z-1"}>
         <div className="flex items-center justify-between gap-y-6 gap-x-12 flex-wrap lte-640:flex-col lte-640:items-start">
           <div className="flex items-center gap-6 flex-wrap lte-640:flex-col lte-640:items-start lte-640:gap-3">
             <Link className="block rounded-[4px]" href={homeHref} aria-label={t("REFRATECH — Home")}>

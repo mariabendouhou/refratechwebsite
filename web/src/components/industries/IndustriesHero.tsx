@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
+import { CONTAINER } from "@/components/ui/shared";
 
 /* ==========================================================================
    Industries hero — full-width photo + interactive industry selector.
@@ -101,7 +102,7 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
         ))}
       </div>
 
-      <div className="container ind-hero__body">
+      <div className={CONTAINER + " ind-hero__body"}>
         <p className="ind-hero__eyebrow">{eyebrow}</p>
         <h1 className="ind-hero__title" id="page-title">{title}</h1>
         <p className="ind-hero__lead">{lead}</p>
@@ -129,7 +130,7 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
       </div>
 
       <div className="ind-hero__bar">
-        <div className="container">
+        <div className={CONTAINER + " lte-640:px-0"}>
           <div className="ind-hero__selector" role="tablist" aria-label={selectorLabel}>
             {industries.map((ind, i) => (
               <button

@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/forms/ContactForm";
 import { FALLBACK_EMAIL } from "@/content/site";
 import "@/styles/pages/contact.css";
+import { CONTAINER, SECTION_HEAD, SECTION_TITLE, PAGE_HERO_OVERLAP, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "contact", "REFRATECH SPA - Contact Us", "Get in touch with our team of experts. We're here to help you with all your refractory needs and industrial solutions.");
@@ -18,26 +19,26 @@ export default async function ContactPage(props: LocaleParams) {
   return (
     <main id="main" className="page-contact">
       {/* ================= PAGE HERO ================= */}
-      <section className="page-hero page-hero--overlap" aria-labelledby="page-title">
-        <div className="page-hero__media" data-parallax="0.2" aria-hidden="true">
-          <Image src="/assets/img/media/product_1779357485_606a0fb3-6eac-4dd7-a8e1-679ef2afda8c.webp" alt="" fetchPriority="high" width={1080} height={720} loading="eager" />
+      <section className={PAGE_HERO_OVERLAP} aria-labelledby="page-title">
+        <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
+          <Image className={PAGE_HERO_IMG} src="/assets/img/media/product_1779357485_606a0fb3-6eac-4dd7-a8e1-679ef2afda8c.webp" alt="" fetchPriority="high" width={1080} height={720} loading="eager" />
         </div>
-        <div className="container">
+        <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">
-            <ol className="breadcrumb">
+            <ol className={BREADCRUMB}>
               <li><Link href={`/${locale}`}>{t("Home")}</Link></li>
               <li aria-current="page">{t("Contact Us")}</li>
             </ol>
           </nav>
-          <h1 className="page-hero__title" id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Contact Us")}</h1>
-          <p className="page-hero__lead" data-reveal="" style={{ "--reveal-delay": "160ms" }}>
+          <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Contact Us")}</h1>
+          <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
             {t("Get in touch with our team of experts. We're here to help you with all your refractory needs and industrial solutions.")}
           </p>
         </div>
       </section>
       {/* ================= FORM + INFO CARDS ================= */}
       <section className="contact" aria-label={t("Contact")}>
-        <div className="container contact__grid">
+        <div className={CONTAINER + " contact__grid"}>
           {/* ---------- Form ---------- */}
           <div className="form-card" data-reveal="">
             <h2 className="form-card__title">{t("Send Us a Message")}</h2>
@@ -345,8 +346,8 @@ export default async function ContactPage(props: LocaleParams) {
       </section>
       {/* ================= MAPS ================= */}
       <section className="maps-section" aria-labelledby="maps-title">
-        <div className="container">
-          <header className="section-head" data-reveal=""><h2 className="section-title" id="maps-title">{t("Interactive Map")}</h2></header>
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="maps-title">{t("Interactive Map")}</h2></header>
           <div className="maps">
             <article className="map-card" data-reveal="">
               <div className="map-card__frame">

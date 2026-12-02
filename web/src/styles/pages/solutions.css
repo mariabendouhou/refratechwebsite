@@ -31,8 +31,6 @@
 
 /* ---------- head: title ---------- */
 :where(.page-home) .sx__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap; margin-block-end: var(--sp-6); }
-:where(.page-home) .sx__head .section-title { color: var(--sx-ink); }
-:where(.page-home) .sx__head .section-title::after { background: var(--sx-red); }
 
 /* ---------- 2-column frame (desktop / tablet) — the "Key points" column was removed ---------- */
 :where(.page-home) .sx__track { position: relative; z-index: 1; }

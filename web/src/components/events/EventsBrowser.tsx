@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconArrow, IconCalendar, IconCamera, IconPin } from "@/components/ui/icons";
 import { leave, play, reducedMotion, snap } from "@/lib/flip";
+import { CONTAINER } from "@/components/ui/shared";
 
 export type EventView = {
   idx: number; year: string; date: string; title: string; location: string; desc: string;
@@ -78,7 +79,7 @@ export default function EventsBrowser({ events, labels }: { events: EventView[];
   return (
     <>
       <nav className="filters" aria-label={labels.filterAria}>
-        <div className="container filters__list" id="event-filters" ref={chipsRef}>
+        <div className={CONTAINER + " filters__list"} id="event-filters" ref={chipsRef}>
           <button className="chip" type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => onChip("all")}>
             {labels.all} <span className="chip__count">{events.length}</span>
           </button>
@@ -89,7 +90,7 @@ export default function EventsBrowser({ events, labels }: { events: EventView[];
           ))}
         </div>
       </nav>
-      <div className="container events">
+      <div className={CONTAINER + " events"}>
         <ul className={"event-grid" + (flipping ? " is-flipping" : "")} id="event-grid" aria-live="polite" ref={gridRef}>
           {list.map((e, i) => (
             <li key={`${filter}-${e.idx}`}>

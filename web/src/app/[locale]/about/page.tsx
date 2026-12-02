@@ -5,6 +5,7 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import "@/styles/pages/about.css";
+import { CONTAINER, SECTION, SECTION_ALT, SECTION_HEAD_CENTER, SECTION_TITLE, PAGE_HERO, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "about", "About Us - REFRATECH SPA", "Leading the future of refractory solutions");
@@ -16,29 +17,29 @@ export default async function AboutPage(props: LocaleParams) {
   return (
     <main id="main" className="page-about">
       {/* ================= PAGE HERO ================= */}
-      <section className="page-hero" aria-labelledby="page-title">
-        <div className="page-hero__media" data-parallax="0.2" aria-hidden="true">
-          <Image src="/assets/img/hero/about-engineer.webp" alt="" fetchPriority="high" width={1536} height={1024} loading="eager" />
+      <section className={PAGE_HERO} aria-labelledby="page-title">
+        <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
+          <Image className={PAGE_HERO_IMG} src="/assets/img/hero/about-engineer.webp" alt="" fetchPriority="high" width={1536} height={1024} loading="eager" />
         </div>
-        <div className="container">
+        <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">
-            <ol className="breadcrumb">
+            <ol className={BREADCRUMB}>
               <li><Link href={`/${locale}`}>{t("Home")}</Link></li>
               <li aria-current="page">{t("About Us")}</li>
             </ol>
           </nav>
-          <h1 className="page-hero__title" id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("About Us")}</h1>
-          <p className="page-hero__lead" data-reveal="" style={{ "--reveal-delay": "160ms" }}>{t("Leading the future of refractory solutions")}</p>
+          <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("About Us")}</h1>
+          <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>{t("Leading the future of refractory solutions")}</p>
         </div>
       </section>
       {/* ================= OUR STORY ================= */}
-      <section className="section" aria-labelledby="story-title">
-        <div className="container editorial">
+      <section className={SECTION} aria-labelledby="story-title">
+        <div className={CONTAINER + " editorial"}>
           <div>
             {" "}
             <span className="editorial__index" aria-hidden="true">{t("01")}</span>
             {" "}
-            <h2 className="section-title" id="story-title" data-reveal="">{t("Our Story")}</h2>
+            <h2 className={SECTION_TITLE + " mb-8"} id="story-title" data-reveal="">{t("Our Story")}</h2>
             <ol className="timeline" data-timeline="">
               <li data-reveal="">
                 {t("Founded in 2018, REFRATECH has gradually established itself as a trusted industrial partner in the Algerian market. Drawing on its technical expertise and its commitment to innovation and sustainability, the company supports its clients in their industrial projects by offering reliable, high-performance solutions tailored to the requirements of each sector.")}
@@ -75,8 +76,8 @@ export default async function AboutPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= OUR STRENGTH (dark) ================= */}
-      <section className="section section--alt" aria-labelledby="strength-title">
-        <div className="container editorial editorial--reverse">
+      <section className={SECTION_ALT} aria-labelledby="strength-title">
+        <div className={CONTAINER + " editorial editorial--reverse"}>
           <div className="editorial__media" data-reveal="left">
             <figure className="frame frame--bracket">
               <div className="frame__img">
@@ -88,7 +89,7 @@ export default async function AboutPage(props: LocaleParams) {
             {" "}
             <span className="editorial__index" aria-hidden="true">{t("02")}</span>
             {" "}
-            <h2 className="section-title" id="strength-title" data-reveal="">{t("Our Strength")}</h2>
+            <h2 className={SECTION_TITLE + " mb-8"} id="strength-title" data-reveal="">{t("Our Strength")}</h2>
             <ol className="timeline" data-timeline="">
               <li data-reveal="">
                 {t("REFRATECH's strength lies in its ability to adapt to the complexity of large-scale industrial projects while ensuring customer satisfaction, operational safety, and long-term reliability.")}
@@ -107,13 +108,13 @@ export default async function AboutPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= OUR IMPACT ================= */}
-      <section className="section" aria-labelledby="impact-title">
-        <div className="container">
-          <header className="section-head section-head--center" data-reveal="">
+      <section className={SECTION} aria-labelledby="impact-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD_CENTER} data-reveal="">
             {" "}
             <span className="editorial__index" aria-hidden="true">{t("03")}</span>
             {" "}
-            <h2 className="section-title" id="impact-title">{t("Our Impact")}</h2>
+            <h2 className={SECTION_TITLE + " after:mx-auto"} id="impact-title">{t("Our Impact")}</h2>
           </header>
           <div className="impact-grid">
             {/* Big feature card: industrial photo, white fade, red slashes */}
@@ -180,13 +181,13 @@ export default async function AboutPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= OUR VALUES ================= */}
-      <section className="section section--alt" aria-labelledby="values-title">
-        <div className="container">
-          <header className="section-head section-head--center" data-reveal="">
+      <section className={SECTION_ALT} aria-labelledby="values-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD_CENTER} data-reveal="">
             {" "}
             <span className="editorial__index" aria-hidden="true">{t("04")}</span>
             {" "}
-            <h2 className="section-title" id="values-title">{t("Our Values")}</h2>
+            <h2 className={SECTION_TITLE + " after:mx-auto"} id="values-title">{t("Our Values")}</h2>
           </header>
           {/* ======== The 4 brand values (outline icon + name) separated by red dividers ======== */}
           <ul className="brand-values" data-reveal="">

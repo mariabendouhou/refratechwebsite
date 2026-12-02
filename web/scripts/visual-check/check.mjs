@@ -17,7 +17,7 @@
      --cand <dir>       candidate build           (default out)
      --pages a,b        home,about,industries,products-services,projects,events,cv,contact (default all)
      --locales a,b      en,fr,ar (default all)
-     --states a,b       default,scrolled,hover,focus,menu,nojs,reduced (default all)
+     --states a,b       default,scrolled,hover,focus,menu,nojs,reduced,dialogs (default all)
      --widths a,b       override the width list
      --shots            also compare screenshots (slower)
      --browser <name>   chrome | msedge (installed browser channel, default chrome)
@@ -36,7 +36,7 @@ const list = (name, def) => (opt(name) ? opt(name).split(",").map(s => s.trim())
 const ALL_PAGES = ["home", "about", "industries", "products-services", "projects", "events", "cv", "contact"];
 const PAGES = list("pages", ALL_PAGES);
 const LOCALES = list("locales", ["en", "fr", "ar"]);
-const STATES = list("states", ["default", "scrolled", "hover", "focus", "menu", "nojs", "reduced"]);
+const STATES = list("states", ["default", "scrolled", "hover", "focus", "menu", "nojs", "reduced", "dialogs"]);
 const SHOTS = args.includes("--shots");
 const JOBS = Number(opt("jobs", 3));
 const BROWSER = opt("browser", "chrome");
@@ -61,6 +61,7 @@ const STATE_SIZES = {
   menu: [[1024, 768], [390, 844]],
   nojs: [[1440, 900], [390, 844]],
   reduced: [[1440, 900], [1280, 700], [1024, 740], [390, 844]],
+  dialogs: [[1440, 900], [700, 900], [390, 844]],
 };
 
 /* ---------- static server with clean URLs (/en/about → en/about.html) ---------- */
@@ -185,6 +186,11 @@ const ACTIONS = {
   },
   hover: async page => forcePseudo(page, "hover"),
   focus: async page => forcePseudo(page, "focus-visible"),
+  /* every <dialog> on the page opened as a modal (their [open] styles), stacked */
+  dialogs: async page => {
+    await page.evaluate(() => document.querySelectorAll("dialog").forEach(d => { try { d.showModal(); } catch {} }));
+    await sleep(600);
+  },
   menu: async page => {
     /* attribute selectors: the shell class names are gone after Phase 1 */
     const burger = page.locator("[aria-controls=\"mobile-menu\"]");

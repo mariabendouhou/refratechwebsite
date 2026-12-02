@@ -15,6 +15,7 @@ import "@/styles/pages/home.css";
 import "@/styles/pages/home-cutaway.css";
 import "@/styles/pages/partners.css";
 import "@/styles/pages/solutions.css";
+import { CONTAINER, SECTION, SECTION_HEAD_CENTER, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "home", "REFRATECH SPA - Welcome to Refratech", "We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.");
@@ -188,10 +189,10 @@ export default async function HomePage(props: LocaleParams) {
          Reference display only: sector chips filter the strip, logos are not clickable. */}
       <PartnersStrip partners={partners.views} chips={partners.chips} label={t("Partners")} />
       {/* ================= BUSINESS FIGURES ================= */}
-      <section className="section figures" aria-labelledby="figures-title">
+      <section className={SECTION + " figures"} aria-labelledby="figures-title">
         {/* background is pure CSS on .figures (multi-layer gradient, see main.css) */}
-        <div className="container">
-          <header className="section-head section-head--center" data-reveal=""><h2 className="section-title" id="figures-title">{t("Business figures development")}</h2></header>
+        <div className={"container " + CONTAINER}>
+          <header className={SECTION_HEAD_CENTER} data-reveal=""><h2 className={SECTION_TITLE + " after:mx-auto"} id="figures-title">{t("Business figures development")}</h2></header>
           <FiguresChart />
           <div className="stats stats--light">
             <div className="stat" data-reveal="" style={{ "--reveal-delay": "0ms" }}>
@@ -285,7 +286,7 @@ export default async function HomePage(props: LocaleParams) {
       <section className="cutaway" data-cutaway="" aria-label={t("Cement Plants")}>
         <Cutaway labels={Object.fromEntries(["Ceramic Fiber", "Refractory Concrete", "Refractory Brickwork"].map(k => [k, t(k)]))} />
         <div className="cutaway__sticky">
-          <div className="container cutaway__grid">
+          <div className={CONTAINER + " cutaway__grid"}>
             <div className="cutaway__stage"><div className="cutaway__labels" /></div>
             <div className="cutaway__panel">
               <div className="cutaway__dots" aria-hidden="true">
@@ -384,81 +385,81 @@ export default async function HomePage(props: LocaleParams) {
           items: d.items?.map(x => ({ name: t(x.name), icon: x.icon, image: x.image, dialog: x.dialog, lead: (x[locale] || x.en).lead })),
         }))} />
       {/* ================= SOLUTION DETAIL DIALOGS (text verbatim from the live site) ================= */}
-      <dialog className="detail" id="sol-1" aria-labelledby="sol-1-t">
+      <dialog className={DETAIL} id="sol-1" aria-labelledby="sol-1-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/refractory-concrete-gunning-800.webp" alt="" loading="lazy" width={800} height={500} />
-          <h2 id="sol-1-t">{t("Refractory Concrete")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-1-t">{t("Refractory Concrete")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Our company provides high-quality refractory concrete solutions perfectly tailored to each client’s specific needs. Specialized in supplying gunning refractory concrete, we ensure exceptional mechanical strength and durability, making it ideal for industrial applications and environments subjected to extreme thermal constraints. In addition, these sprayed refractory concretes allow significant time savings during urgent repairs, enabling our clients to restart their production units quickly after an incident. In parallel, our cast and vibrated refractory concretes offer optimal homogeneity and reliability thanks to controlled, precise, and compact vibration. This guarantees consistent long-term performance in tensile, compressive, and flexural strength. These two concrete ranges cover a wide variety of applications, combining performance, uniformity, and longevity. By working closely with our clients, we ensure the delivery of tailored solutions that meet deadlines and budget requirements, thereby supporting the success and long-term reliability of every project.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-2" aria-labelledby="sol-2-t">
+      <dialog className={DETAIL} id="sol-2" aria-labelledby="sol-2-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/refractory-brickwork-800.webp" alt="" loading="lazy" width={800} height={500} />
-          <h2 id="sol-2-t">{t("Refractory Brickwork")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-2-t">{t("Refractory Brickwork")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Installing refractory bricks requires a thorough study of the chemical, mechanical, and thermal constraints, as well as proper surface preparation to ensure stability. It is essential to select high-quality, heat-resistant bricks and to lay them using correctly applied refractory mortar, allowing sufficient drying time while checking alignment and incorporating expansion joints to prevent cracking. Finally, the system must undergo a gradual temperature increase to avoid thermal shock and ensure long-term performance and durability.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-3" aria-labelledby="sol-3-t">
+      <dialog className={DETAIL} id="sol-3" aria-labelledby="sol-3-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/media/img-fibre.jpeg" alt="" loading="lazy" width={1080} height={720} />
-          <h2 id="sol-3-t">{t("Ceramic Fiber")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-3-t">{t("Ceramic Fiber")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures. They provide excellent thermal insulation while maintaining their performance in oxidizing, corrosive, or chemically aggressive environments. Thanks to these properties, ceramic fibers represent an ideal solution for industrial applications requiring energy efficiency, durability, and reliability.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-4" aria-labelledby="sol-4-t">
+      <dialog className={DETAIL} id="sol-4" aria-labelledby="sol-4-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/media/Furniture.jpg" alt="" loading="lazy" width={720} height={960} />
-          <h2 id="sol-4-t">{t("SUPPLY")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-4-t">{t("SUPPLY")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements. Our products meet the highest industrial standards, ensuring reliable supply, consistent performance, and long-term durability. Quality, reliability, and customer satisfaction are at the core of our commitment, forming the basis of trusted and lasting partnerships.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-5" aria-labelledby="sol-5-t">
+      <dialog className={DETAIL} id="sol-5" aria-labelledby="sol-5-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/co2-emissions-800.webp" alt="" loading="lazy" width={800} height={600} />
-          <h2 id="sol-5-t">{t("REDUCTION ON CO² EMISSIONS")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-5-t">{t("REDUCTION ON CO² EMISSIONS")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy. Aware of the sector’s impact on global CO₂ emissions, we implement a rigorous technical approach aimed at reducing greenhouse gas emissions by optimizing the energy efficiency of our processes. Our refractory solutions are designed in accordance with the latest international standards in thermal performance, durability, and energy efficiency, thereby contributing to compliance with emerging global industrial decarbonization requirements.")}
           </p>
@@ -473,97 +474,97 @@ export default async function HomePage(props: LocaleParams) {
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-6" aria-labelledby="sol-6-t">
+      <dialog className={DETAIL} id="sol-6" aria-labelledby="sol-6-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/technical-study-800.webp" alt="" loading="lazy" width={800} height={635} />
-          <h2 id="sol-6-t">{t("STUDY")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-6-t">{t("STUDY")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("At REFRATECH, every project is subject to a rigorous technical study, from initial analysis to final validation, ensuring reliable and compliant solutions. Our multidisciplinary expertise allows us to anticipate risks and optimize performance, safety, and durability. Each study concludes with a detailed diagnostic to assess equipment condition and recommend corrective or preventive actions, delivering customized and sustainable solutions for improved industrial performance.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-7" aria-labelledby="sol-7-t">
+      <dialog className={DETAIL} id="sol-7" aria-labelledby="sol-7-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/formation-800.webp" alt="" loading="lazy" width={800} height={370} />
-          <h2 id="sol-7-t">{t("TRAINING")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-7-t">{t("TRAINING")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("We provide free training programs for our clients, combining theory and practice to ensure best practices in handling concrete and refractory products. These sessions help prevent defects, improve performance, and extend the durability of installations, reflecting our commitment to quality, expertise, and long-term client success.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-8" aria-labelledby="sol-8-t">
+      <dialog className={DETAIL} id="sol-8" aria-labelledby="sol-8-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/mechanical-works-800.webp" alt="" loading="lazy" width={800} height={501} />
-          <h2 id="sol-8-t">{t("Mechanical Installations & MAINTENANCE")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-8-t">{t("Mechanical Installations & MAINTENANCE")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Our company has highly qualified teams specializing in the maintenance and installation of refractory and mechanical equipment. We ensure the repair, renovation, and construction of new installations in full compliance with the most demanding standards. Thanks to our recognized technical expertise, we provide tailor-made solutions adapted to the specific needs of each client. Our preventive and corrective maintenance services guarantee the reliability, performance, and longevity of industrial equipment across all sectors, including those involving high-temperature applications. Refratech is committed to delivering safe, efficient, and durable interventions, ensuring complete peace of mind for its partners.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-9" aria-labelledby="sol-9-t">
+      <dialog className={DETAIL} id="sol-9" aria-labelledby="sol-9-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/dry-out-800.webp" alt="" loading="lazy" width={800} height={533} />
-          <h2 id="sol-9-t">{t("DRY OUT")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-9-t">{t("DRY OUT")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards. This process allows precise control of temperature and drying time, ensuring safe commissioning, improved thermal performance, and extended service life of refractory installations. This service is part of our comprehensive offering, covering everything from technical studies and diagnostics to industrial refractory maintenance of high-temperature equipment.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-10" aria-labelledby="sol-10-t">
+      <dialog className={DETAIL} id="sol-10" aria-labelledby="sol-10-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/media/img-ropework.jpeg" alt="" loading="lazy" width={768} height={1020} />
-          <h2 id="sol-10-t">{t("Rope Access Works")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-10-t">{t("Rope Access Works")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards. This method allows efficient intervention in hard-to-reach areas without the need to erect long and costly scaffolding, enabling precise inspections to detect any structural defects, identify urgent issues, and determine what can be scheduled and organized for a future shutdown. We also perform repairs and maintenance by rope access in the concerned areas, ensuring safety, stability, time savings by avoiding scaffolding installation, and long-term durability of the facilities. Ideal for the construction and industrial sectors, particularly in mechanical maintenance and refractory works, this solution combines efficiency, speed, and cost-effectiveness while minimizing operational downtime.")}
           </p>
         </div>
       </dialog>
-      <dialog className="detail" id="sol-11" aria-labelledby="sol-11-t">
+      <dialog className={DETAIL} id="sol-11" aria-labelledby="sol-11-t">
         {" "}
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         {" "}
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           <Image src="/assets/img/solutions/inspection-800.webp" alt="" loading="lazy" width={800} height={683} />
-          <h2 id="sol-11-t">{t("Inspection")}</h2>
+          <h2 className={DETAIL_TITLE} id="sol-11-t">{t("Inspection")}</h2>
         </div>
-        <div className="detail__body">
+        <div className={DETAIL_BODY}>
           <p>
             {t("REFRATECH inspects and detects the condition of furnaces and high-temperature equipment, combining thermal inspection through infrared technology with careful visual surveys. Our teams detect and map red spots, hot spots, overheating and cracks, then assess the true condition of the lining and equipment — wear, overheating and anomalies — to prevent failures before they occur. Every campaign ends with data analysis and clear, actionable reports, with clients receiving recommendations ready for implementation. All work is carried out to international standards — ISO 9001, ISO 14001, ISO 45001, API 936, API 580 and ASTM International — as part of a turnkey approach from inspection to long-term performance: assessment and audit, equipment and technology, installation and integration, and ongoing monitoring.")}
           </p>

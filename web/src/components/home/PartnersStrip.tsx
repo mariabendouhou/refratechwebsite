@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion } from "@/lib/flip";
+import { CONTAINER } from "@/components/ui/shared";
 
 export type PartnerView = { slug: string; sector: string; logo: string; variant: string; label: string };
 export type PartnerChip = { id: string; label: string; count: number };
@@ -36,7 +37,7 @@ export default function PartnersStrip({ partners, chips, label }: { partners: Pa
 
   return (
     <section className="partners" id="partners" aria-label={label} translate="no">
-        <div className="container partners__filters" role="group" aria-label={label}>
+        <div className={CONTAINER + " partners__filters"} role="group" aria-label={label}>
           {chips.map(s => (
             <button key={s.id} className="pchip" type="button" data-sector={s.id} aria-pressed={s.id === sector}
               onClick={() => { setSector(s.id); setSeq(n => n + 1); }}>

@@ -130,7 +130,6 @@
   :where(.page-industries, .page-products) .ind-hero__eyebrow { font-size: var(--fs-xs); letter-spacing: 0.18em; }
   :where(.page-industries, .page-products) .ind-hero__actions { margin-block-start: var(--sp-6); }
   :where(.page-industries, .page-products) .ind-hero__cta { min-height: 52px; padding-inline: 1.6rem; font-size: var(--fs-base); }
-  :where(.page-industries, .page-products) .ind-hero__bar > .container { padding-inline: 0; }
   :where(.page-industries, .page-products) .ind-hero__selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,0.16); }
   :where(.page-industries, .page-products) .ind-hero__tab {
     flex-direction: row; justify-content: flex-start; text-align: start;

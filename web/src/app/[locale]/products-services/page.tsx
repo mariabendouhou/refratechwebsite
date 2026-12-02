@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SX_ICONS } from "@/components/home/solution-icons";
 import "@/styles/pages/industries.css";
 import "@/styles/pages/products-services.css";
+import { CONTAINER, SECTION, SECTION_ALT, SECTION_HEAD, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
 
 /* ==========================================================================
    PRODUCTS & SERVICES
@@ -70,12 +71,12 @@ export default async function ProductsServicesPage(props: LocaleParams) {
           {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed hero photo */}
           <img className="ind-hero__img is-active" src="/assets/img/hero/products-services.webp" alt="" sizes="100vw" fetchPriority="high" decoding="async" />
         </div>
-        <div className="container ind-hero__body">
+        <div className={CONTAINER + " ind-hero__body"}>
           <p className="ind-hero__eyebrow">{t("Products & Services")}</p>
           <h1 className="ind-hero__title" id="page-title">{t("Refractory products and services")}</h1>
           <p className="ind-hero__lead">{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
         <div className="ind-hero__bar">
-          <div className="container">
+          <div className={CONTAINER + " lte-640:px-0"}>
             <nav className="ind-hero__selector" aria-label={t("Products & Services")}>
               <a className="ind-hero__tab" href="#products"><Icon k="box" /><span>{t("Our Products")}</span></a>
               <a className="ind-hero__tab" href="#services"><Icon k="wrench" /><span>{t("Our Services")}</span></a>
@@ -85,9 +86,9 @@ export default async function ProductsServicesPage(props: LocaleParams) {
       </section>
 
       {/* ================= OUR PRODUCTS ================= */}
-      <section className="section" id="products" aria-labelledby="products-title">
-        <div className="container">
-          <header className="section-head" data-reveal=""><h2 className="section-title" id="products-title">{t("Our Products")}</h2></header>
+      <section className={SECTION} id="products" aria-labelledby="products-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="products-title">{t("Our Products")}</h2></header>
           {PRODUCTS.map((o, i) => (
             <article key={o.id} className="product" id={o.id}>
               <div data-reveal="left">
@@ -103,9 +104,9 @@ export default async function ProductsServicesPage(props: LocaleParams) {
         </div>
       </section>
       {/* ================= OUR SERVICES ================= */}
-      <section className="section section--alt" id="services" aria-labelledby="services-title">
-        <div className="container">
-          <header className="section-head" data-reveal=""><h2 className="section-title" id="services-title">{t("Our Services")}</h2></header>
+      <section className={SECTION_ALT} id="services" aria-labelledby="services-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="services-title">{t("Our Services")}</h2></header>
           <div className="services-grid">
             {SERVICES.map((o, i) => (
               <article key={o.id} className="svc" id={o.id} data-card="" data-reveal="" style={{ "--reveal-delay": `${(i % 3) * 90}ms` }}>
@@ -127,16 +128,16 @@ export default async function ProductsServicesPage(props: LocaleParams) {
         </div>
       </section>
       {/* Shared detail dialog, filled from the clicked card (SiteEffects) */}
-      <dialog className="detail" id="svc-dialog" aria-labelledby="svc-dialog-t">
-        <button className="detail__close" type="button" aria-label={t("Close")}>
+      <dialog className={DETAIL} id="svc-dialog" aria-labelledby="svc-dialog-t">
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           {/* eslint-disable-next-line @next/next/no-img-element -- filled from the clicked card */}
           <img alt="" />
-          <h2 id="svc-dialog-t" />
+          <h2 className={DETAIL_TITLE} id="svc-dialog-t" />
         </div>
-        <div className="detail__body" />
+        <div className={DETAIL_BODY} />
       </dialog>
     </main>
   );

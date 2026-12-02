@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion } from "@/lib/flip";
 import { SX_ICONS } from "./solution-icons";
+import { CONTAINER, SECTION_TITLE_BASE } from "@/components/ui/shared";
 
 export type SolutionSubView = { name: string; icon: string; image: string; dialog: string; lead: string };
 export type SolutionView = { n: string; name: string; icon: string; image: string; dialog: string; lead: string; items?: SolutionSubView[] };
@@ -121,10 +122,10 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
   const group = data[active].items ? data[active] : null;
   return (
     <section className="sx" id="solutions" aria-labelledby="solutions-title" data-sx="" ref={root} style={{ "--sx-count": data.length }}>
-      <div className="container sx__head" data-reveal=""><h2 className="section-title" id="solutions-title">{title}</h2></div>
+      <div className={CONTAINER + " sx__head"} data-reveal=""><h2 className={SECTION_TITLE_BASE + " text-(color:--sx-ink) after:bg-(--sx-red)"} id="solutions-title">{title}</h2></div>
       {/* desktop / tablet: 2-column frame */}
       <div className="sx__track" translate="no">
-        <div className="container sx__grid">
+        <div className={CONTAINER + " sx__grid"}>
           <nav className="sx__list-wrap" aria-label={title}>
             <div className="sx__list" onKeyDown={e => {
               // ↑/↓ inside the list moves between rows (Tab still leaves the list)
@@ -187,7 +188,7 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
         </div>
       </div>
       {/* phones: the services as stacked cards */}
-      <div className="container sx__cards" translate="no">
+      <div className={CONTAINER + " sx__cards"} translate="no">
         {data.map((s, i) => (
           <article key={i} className={"sx-card" + (cardOpen === i ? " is-open" : "")}>
             <div className="sx-card__media">
