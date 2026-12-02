@@ -7,7 +7,6 @@ import { pageMetadata } from "@/lib/metadata";
 import EventsBrowser, { type EventView } from "@/components/events/EventsBrowser";
 import { getEvents } from "@/services/content";
 import { MEDIA } from "@/content/site";
-import "@/styles/pages/events.css";
 import { CONTAINER, PAGE_HERO, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {

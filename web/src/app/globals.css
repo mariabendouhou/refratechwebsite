@@ -142,3 +142,8 @@
 @custom-variant nav-tighter (&:where(.nav-tighter, .nav-tighter *));
 @custom-variant nav-nonums (&:where(.nav-nonums, .nav-nonums *));
 @custom-variant nav-collapsed (&:where(.nav-collapsed, .nav-collapsed *));
+
+/* Keyframes of converted pages (used by their arbitrary animation utilities). */
+/* Events: card entrance, lightbox photo fade. */
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; transform: scale(0.985); } }

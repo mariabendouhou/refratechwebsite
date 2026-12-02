@@ -263,3 +263,12 @@ Converted to class strings in `src/components/ui/shared.ts`, used by every page:
 - **New rule:** `self-start` / `justify-self-end` compile to `flex-start` / `flex-end`, not `start` / `end`. Write `[align-self:start]` / `[justify-self:end]`.
 - **Harness:** new `dialogs` state opens every `<dialog>` on the page as a modal, so `[open]` styles are compared (no other state opened them).
 - **Checked:** all 8 pages × EN/FR/AR at 1440/960/700/390 in every state, plus `dialogs`. The only differences are the known timing noise; `/fr/about` reduced at 1440 (nav-fit step) also flakes baseline against baseline.
+
+## 12. Phase 3 notes (Events)
+
+`EventsBrowser` (year filter, cards, lightbox) is all utilities; `events.css` is deleted. Class strings sit at the bottom of the component, one constant per block.
+
+- **Keyframes move to `globals.css`** as each page file goes (`card-in`, `fade-in`); they stay global, so names must stay unique.
+- **Per-item animation delay:** the card entrance is written as longhands (`[animation-name:…] … [animation-delay:calc(var(--i,0)*50ms)]`), and the FLIP pause as `in-[.is-flipping]:[animation:none]`, which sorts after them.
+- **Hook kept:** `event` (FLIP collects the cards by it). `events__empty` had no markup and is gone.
+- **Checked:** Events × EN/FR/AR at 12 widths (1920 … 360, every breakpoint edge) and every state, including `dialogs`. One parallax reading in `scrolled` differed by 2.4px once and not on rerun.
