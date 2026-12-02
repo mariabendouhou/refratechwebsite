@@ -272,3 +272,15 @@ Converted to class strings in `src/components/ui/shared.ts`, used by every page:
 - **Per-item animation delay:** the card entrance is written as longhands (`[animation-name:…] … [animation-delay:calc(var(--i,0)*50ms)]`), and the FLIP pause as `in-[.is-flipping]:[animation:none]`, which sorts after them.
 - **Hook kept:** `event` (FLIP collects the cards by it). `events__empty` had no markup and is gone.
 - **Checked:** Events × EN/FR/AR at 12 widths (1920 … 360, every breakpoint edge) and every state, including `dialogs`. One parallax reading in `scrolled` differed by 2.4px once and not on rerun.
+
+## 13. Phase 4 and 5 notes (Contact, CV)
+
+Contact and CV are all utilities; `contact.css` and `cv.css` are deleted. Shared blocks (form card, fields, submit row, info cards, maps) live in `src/components/forms/classes.ts`, CV-only blocks in `cv-classes.ts`; the CV success message is written by `CvForm` with utility classes in its HTML string.
+
+- **Field states** are set by the scripts on the wrapper, so they are arbitrary variants (`[.field.is-invalid_&]:`). They sort after `focus:` and `hover:`, matching the old order. Where the old rules' specificity decided otherwise, the variant carries it: the RTL select position outranks hover but not invalid (`[[dir=rtl]_.field:not(.is-invalid)_&]`), the drop zone's invalid state and the checked consent box use `&&`, and the pill's hover is `[:hover>&]` so checked (`[input:checked+&]`) beats it and invalid beats both.
+- **Hover vs focus:** the redefined `hover` sorts after the built-in `focus`, so the control's hover background is `hover:not-focus:`.
+- **`items-start` / `items-end` compile to `flow-start` / `flow-end`** like `self-start`: write `[align-items:start]`.
+- **SVG data URLs** cannot go in an arbitrary value (underscores stay underscores inside `url()`); the select chevron is `--select-chevron` in `globals.css`.
+- **Reveal cards:** info and map cards carry `data-reveal`, whose transition and transform outranked theirs; their own transition and hover lift are `no-js:` only.
+- **Hooks kept:** `field`, `field__control`, `field__error`, `form-card`, `upload`, `upload__zone`, `upload__file`, `upload__name`, `upload__size`, `upload__remove`.
+- **Checked:** Contact and CV × EN/FR/AR at every width and state (0 differences; one `nojs` margin reading flaked once and not on two reruns). The harness does not reach form states, so a separate comparison (not kept) set invalid, valid, filled, focused, invalid+focused, hovered, busy, status, checked, invalid+checked, drag, drag+invalid, chosen file and success states on both builds in EN and AR: 0 differences.

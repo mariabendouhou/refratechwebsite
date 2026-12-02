@@ -153,3 +153,6 @@
 
 /* Contact and CV: chevron of the form selects (an SVG data URL has spaces, which an arbitrary value cannot hold). */
 :root { --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355555F' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+
+/* CV: chosen-file entrance, success message. */
+@keyframes file-in { from { opacity: 0; transform: translateY(6px); } }

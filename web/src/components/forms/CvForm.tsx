@@ -184,8 +184,8 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
         await submitForm("cv", data);
         const card = form.closest(".form-card")!;
         const done = document.createElement("div");
-        done.className = "cv-done"; done.setAttribute("role", "status");
-        done.innerHTML = `<span class="cv-done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2></h2><p></p>`;
+        done.className = "text-center py-12 [animation:file-in_500ms_var(--ease-out)]"; done.setAttribute("role", "status");
+        done.innerHTML = `<span class="grid place-items-center size-[72px] mt-0 mx-auto mb-6 rounded-[50%] [background:rgba(22,163,74,0.12)] text-success [&_svg]:size-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 class="text-xl mb-3"></h2><p class="text-text-muted max-w-[46ch] mx-auto"></p>`;
         done.querySelector("h2")!.textContent = tx.doneTitle;
         done.querySelector("p")!.textContent = tx.doneText;
         /* hide (not remove) the React-rendered form so React's tree stays intact */
