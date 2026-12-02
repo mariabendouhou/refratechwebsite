@@ -314,3 +314,11 @@ The full-photo hero with its selector bar is all utilities; `industries.css` is 
 - **Keyframes in `globals.css`:** `ind-hero-in`, `ind-hero-rise`.
 - **Hooks kept:** `is-active` on the photos and big numbers (set by the hero script), `aria-selected` on the tabs.
 - **Checked:** Industries and Products & Services × EN/FR/AR at every width and state: no differences except Arabic `ch` widths (title, lead, panel) that move in both directions between runs (the Arabic web font loading late), so a timing flake, not a change.
+
+## 17. Phase 9 notes (Products & Services)
+
+The page below the hero is all utilities; `products-services.css` is deleted. Class strings sit at the bottom of `src/app/[locale]/products-services/page.tsx`.
+
+- **Reveal:** the service cards carry `data-reveal`, whose transition and transform outranked theirs, so their own transition and hover lift are `no-js:` only. Same for the product photo, whose transition the photo-wipe reveal sets while JS runs.
+- **Hook kept:** `product__media` (photo-wipe reveal in `main.css`).
+- **Checked:** Products & Services × EN/FR/AR at every width and state: no differences in the products or services sections. The only differences were the hero title/lead `ch` widths after scrolling, the same font-timing flake as in phase 8 (the hero did not change here).

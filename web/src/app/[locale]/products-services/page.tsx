@@ -4,7 +4,6 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import { SX_ICONS } from "@/components/home/solution-icons";
-import "@/styles/pages/products-services.css";
 import { CONTAINER, SECTION, SECTION_ALT, SECTION_HEAD, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
 import * as H from "@/components/industries/hero-classes";
 
@@ -86,38 +85,38 @@ export default async function ProductsServicesPage(props: LocaleParams) {
       </section>
 
       {/* ================= OUR PRODUCTS ================= */}
-      <section className={SECTION} id="products" aria-labelledby="products-title">
+      <section className={SECTION + " " + ANCHOR} id="products" aria-labelledby="products-title">
         <div className={CONTAINER}>
           <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="products-title">{t("Our Products")}</h2></header>
           {PRODUCTS.map((o, i) => (
-            <article key={o.id} className="product" id={o.id}>
+            <article key={o.id} className={PRODUCT} id={o.id}>
               <div data-reveal="left">
-                <span className="product__tag" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="product__title">{t(o.title)}</h3>
-                {o.text.map((p, k) => <p key={k} className="product__text">{t(p)}</p>)}
+                <span className={PRODUCT_TAG} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={PRODUCT_TITLE}>{t(o.title)}</h3>
+                {o.text.map((p, k) => <p key={k} className={PRODUCT_TEXT}>{t(p)}</p>)}
               </div>
-              <figure className="product__media" data-reveal="right">
-                <Image src={o.image} alt={t(o.title)} loading="lazy" width={o.width} height={o.height} />
+              <figure className={PRODUCT_MEDIA} data-reveal="right">
+                <Image className={PRODUCT_IMG} src={o.image} alt={t(o.title)} loading="lazy" width={o.width} height={o.height} />
               </figure>
             </article>
           ))}
         </div>
       </section>
       {/* ================= OUR SERVICES ================= */}
-      <section className={SECTION_ALT} id="services" aria-labelledby="services-title">
+      <section className={SECTION_ALT + " " + ANCHOR} id="services" aria-labelledby="services-title">
         <div className={CONTAINER}>
           <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="services-title">{t("Our Services")}</h2></header>
-          <div className="services-grid">
+          <div className={SERVICES_GRID}>
             {SERVICES.map((o, i) => (
-              <article key={o.id} className="svc" id={o.id} data-card="" data-reveal="" style={{ "--reveal-delay": `${(i % 3) * 90}ms` }}>
-                <div className="svc__media">
-                  <Image src={o.image} alt="" loading="lazy" data-card-img="" width={o.width} height={o.height} />
-                  <span className="svc__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <article key={o.id} className={SVC} id={o.id} data-card="" data-reveal="" style={{ "--reveal-delay": `${(i % 3) * 90}ms` }}>
+                <div className={SVC_MEDIA}>
+                  <Image className={SVC_IMG} src={o.image} alt="" loading="lazy" data-card-img="" width={o.width} height={o.height} />
+                  <span className={SVC_NUM} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <div className="svc__body">
-                  <h3 className="svc__title" data-card-title="">{t(o.title)}</h3>
-                  <div className="svc__desc" data-card-text="">{o.text.map((p, k) => <p key={k}>{t(p)}</p>)}</div>
-                  <button className="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">
+                <div className={SVC_BODY}>
+                  <h3 className={SVC_TITLE} data-card-title="">{t(o.title)}</h3>
+                  <div className={SVC_DESC} data-card-text="">{o.text.map((p, k) => <p key={k}>{t(p)}</p>)}</div>
+                  <button className={SVC_MORE} type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">
                     {t("View Details")}
                     <Arrow />
                   </button>
@@ -142,3 +141,52 @@ export default async function ProductsServicesPage(props: LocaleParams) {
     </main>
   );
 }
+
+/* ---------- Class strings (phase 9 of docs/TAILWIND_MIGRATION_PLAN.md; were styles/pages/products-services.css) ----------
+   The service cards carry data-reveal, whose transition and transform outranked
+   theirs: their own transition and hover lift are no-js: only. Same for the product
+   photo, whose transition the photo-wipe reveal sets while JS runs.
+   Hook kept: product__media (photo-wipe reveal in main.css). */
+
+/** The hero tabs jump to these sections: stop a little below the top. */
+const ANCHOR = "scroll-mt-[40px]";
+
+/* Our Products: text beside a photo with a red corner bracket (stacked under 900px). */
+const PRODUCT = "grid grid-cols-[1fr_1fr] gap-[clamp(2rem,1rem+4vw,5rem)] items-center lte-900:grid-cols-[1fr]";
+const PRODUCT_TAG = "inline-flex items-center gap-2 text-xs font-semibold tracking-[var(--tracking-label)] text-red mb-3";
+const PRODUCT_TITLE = "text-xl mb-6";
+const PRODUCT_TEXT = "text-text-muted text-md";
+const PRODUCT_MEDIA =
+  "product__media group/media relative overflow-hidden aspect-[4/3] rounded-lg [box-shadow:var(--sh-lg)] [background:var(--c-graphite-800)] " +
+  "after:content-[''] after:absolute after:top-4 after:end-4 after:size-14 " +
+  "after:[border-block-start:3px_solid_var(--c-red)] after:[border-inline-end:3px_solid_var(--c-red)] after:[border-start-end-radius:6px]";
+const PRODUCT_IMG =
+  "w-full h-full object-cover no-js:[transition:transform_1.4s_var(--ease-out)] group-hover/media:[transform:scale(1.06)]";
+
+/* Our Services: cards (3, 2, 1 columns) with a faded text preview; the whole card
+   opens the detail dialog through its button (after: covers the card). */
+const SERVICES_GRID = "grid gap-6 grid-cols-[repeat(3,1fr)] lte-1024:grid-cols-[repeat(2,1fr)] lte-600:grid-cols-[1fr]";
+const SVC =
+  "group relative flex flex-col overflow-hidden [background:var(--c-white)] [border:1px_solid_var(--c-border)] rounded-lg " +
+  "no-js:[transition:transform_var(--dur-med)_var(--ease-out),border-color_var(--dur-med),box-shadow_var(--dur-med)] " +
+  "no-js:hover:[transform:translateY(-6px)] hover:[border-color:rgba(237,28,46,0.5)] hover:[box-shadow:0_24px_60px_-24px_var(--c-red-glow)] " +
+  "no-js:focus-within:[transform:translateY(-6px)] focus-within:[border-color:rgba(237,28,46,0.5)] focus-within:[box-shadow:0_24px_60px_-24px_var(--c-red-glow)] " +
+  "[&:has(button:focus-visible)]:[outline:2px_solid_var(--c-red)] [&:has(button:focus-visible)]:[outline-offset:3px]";
+const SVC_MEDIA =
+  "relative aspect-[4/3] overflow-hidden [background:var(--c-graphite-100)] " +
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))]";
+const SVC_IMG = "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] group-hover:[transform:scale(1.08)]";
+const SVC_NUM =
+  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(10,10,11,0.55)] [-webkit-backdrop-filter:blur(6px)] [backdrop-filter:blur(6px)] " +
+  "[border:1px_solid_rgba(255,255,255,0.3)] font-heading text-xs font-semibold text-[#fff] tracking-[0.1em]";
+const SVC_BODY = "flex flex-col flex-1 p-6";
+const SVC_TITLE = "text-md leading-[1.3] text-text mb-3";
+/** Preview: the first lines, faded out; the full text opens in the dialog. */
+const SVC_DESC =
+  "relative max-h-[calc(1.6em*4)] overflow-hidden text-sm leading-[1.6] text-text-muted mb-6 [&_p+p]:mt-2 " +
+  "[-webkit-mask-image:linear-gradient(180deg,#000_55%,transparent)] [mask-image:linear-gradient(180deg,#000_55%,transparent)]";
+const SVC_MORE =
+  "mt-auto [align-self:flex-start] inline-flex items-center gap-2 font-heading font-semibold text-sm text-red py-2 focus-visible:[outline:none] " +
+  "after:content-[''] after:absolute after:inset-0 " +
+  "[&_svg]:size-[18px] [&_svg]:text-red [&_svg]:[transition:transform_var(--dur-med)_var(--ease-out)] group-hover:[&_svg]:[transform:translateX(4px)] " +
+  "rtl:[&_svg]:[transform:scaleX(-1)] rtl:group-hover:[&_svg]:[transform:scaleX(-1)_translateX(4px)]";
