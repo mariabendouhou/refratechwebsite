@@ -19,7 +19,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://refratechalgerie.
 const LOCALES = ["en", "fr", "ar"];
 /* keep in sync with ROUTES in src/content/site.ts */
 const PAGES = { index: "", about: "/about", industries: "/industries", "products-services": "/products-services",
-  projects: "/projects", events: "/events", cv: "/cv", contact: "/contact" };
+  projects: "/projects", events: "/events", cv: "/cv", contact: "/contact", "carbon-calculator": "/carbon-calculator" };
 
 if (!existsSync(resolve(OUT, "en.html"))) { console.error("out/en.html not found: run `next build` first"); process.exit(1); }
 

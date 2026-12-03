@@ -11,6 +11,8 @@ const config = [
       ".visual-baseline/**", ".visual-check/**",
       // canvas/WebGL engines ported verbatim from the static site (assets/js/*.js)
       "src/components/home/*-engine.js",
+      // carbon calculator kit test, kept as delivered (CommonJS, run with plain node)
+      "tests/carbon/test.js",
     ],
   },
 ];

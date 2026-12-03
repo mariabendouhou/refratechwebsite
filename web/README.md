@@ -25,6 +25,7 @@ npm run dev          # dev server on http://localhost:3000
 npm run build        # static export to out/ (24 pages) + scripts/postbuild.mjs
 npm run lint         # ESLint (next/core-web-vitals + typescript)
 npm run typecheck    # tsc --noEmit
+npm test             # carbon calculator engine + form tests (plain node)
 ```
 
 `scripts/postbuild.mjs` (run by `npm run build`) finishes `out/`: it writes the
@@ -51,18 +52,20 @@ src/
     [locale]/                 en | fr | ar — statically generated (generateStaticParams, dynamicParams = false)
       layout.tsx              <html lang dir>, fonts, header, footer, site-wide effects, no-JS/hero-intro flag
       page.tsx                home
-      about/ industries/ products-services/ projects/ events/ cv/ contact/
+      about/ industries/ products-services/ projects/ events/ cv/ contact/ carbon-calculator/
   i18n/                       locales, cookie name, dictionaries (JSON) and the server-side translator
   content/                    site constants + data JSON imported from the static site
   services/
     content.ts                the only module that knows where content comes from (today: JSON)
     forms.ts                  the only module that talks to the forms API
   lib/                        metadata (canonical/hreflang/OG), site URL, view models, FLIP helper
+    carbon/                   GHG engine (carbon-engine.js, as delivered), factor library, form → study mapping
   components/
     layout/                   header + language switcher, footer, dialogs, SiteEffects (reveal-on-scroll etc.)
     home/                     hero fire (WebGL), cutaway, figures chart, partners strip (logos only), solutions explorer
     projects/ events/         sector browser + project dialog, events filters + lightbox
     forms/                    contact + CV form enhancers
+    carbon/                   carbon footprint calculator (client component, labels, classes)
 public/assets                 images and fonts
 scripts/postbuild.mjs         language redirect pages + prefetch file names (after next build)
 ```

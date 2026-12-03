@@ -1,0 +1,169 @@
+{
+ "REFRATECH SPA - Carbon Footprint Calculator": ["REFRATECH SPA - Calculateur d'empreinte carbone", "REFRATECH SPA - حاسبة البصمة الكربونية"],
+ "Estimate your plant's greenhouse gas emissions (Scopes 1, 2 and 3) with the GHG Protocol method. Free, and your data stays in your browser.": [
+  "Estimez les émissions de gaz à effet de serre de votre usine (scopes 1, 2 et 3) selon la méthode du GHG Protocol. Gratuit, et vos données restent dans votre navigateur.",
+  "قدّر انبعاثات الغازات الدفيئة لمصنعك (النطاقات 1 و2 و3) وفق منهجية بروتوكول غازات الدفيئة. مجاني، وتبقى بياناتك في متصفحك."
+ ],
+ "Carbon Calculator": ["Calculateur carbone", "حاسبة الكربون"],
+ "Carbon Footprint Calculator": ["Calculateur d'empreinte carbone", "حاسبة البصمة الكربونية"],
+
+ "Company profile": ["Profil de l'entreprise", "ملف المؤسسة"],
+ "Company or site name": ["Nom de l'entreprise ou du site", "اسم المؤسسة أو الموقع"],
+ "Reporting year": ["Année de déclaration", "سنة التقرير"],
+ "Production (tonnes of product)": ["Production (tonnes de produit)", "الإنتاج (أطنان من المنتج)"],
+ "Revenue (DZD)": ["Chiffre d'affaires (DZD)", "رقم الأعمال (دج)"],
+ "Employees (FTE)": ["Effectif (ETP)", "عدد العمال (مكافئ دوام كامل)"],
+ "Previous year total (t CO2e), if known": ["Total de l'année précédente (t CO2e), si connu", "إجمالي السنة السابقة (طن مكافئ CO2)، إن كان معروفًا"],
+ "Method": ["Méthode", "المنهجية"],
+ "Global warming potentials": ["Potentiels de réchauffement global", "إمكانات الاحترار العالمي"],
+ "IPCC AR6 (recommended)": ["GIEC AR6 (recommandé)", "الهيئة الحكومية الدولية AR6 (موصى به)"],
+ "IPCC AR5": ["GIEC AR5", "الهيئة الحكومية الدولية AR5"],
+ "Scope 2 method in the total": ["Méthode du scope 2 dans le total", "منهجية النطاق 2 في الإجمالي"],
+ "Location-based": ["Basée sur la localisation", "على أساس الموقع"],
+ "Market-based": ["Basée sur le marché", "على أساس السوق"],
+
+ "Scope 1: direct emissions": ["Scope 1 : émissions directes", "النطاق 1: الانبعاثات المباشرة"],
+ "Scope 2: purchased electricity": ["Scope 2 : électricité achetée", "النطاق 2: الكهرباء المشتراة"],
+ "Scope 3: value chain": ["Scope 3 : chaîne de valeur", "النطاق 3: سلسلة القيمة"],
+ "Fuels burned on site": ["Combustibles brûlés sur site", "الوقود المحروق في الموقع"],
+ "Kilns, dryers, boilers and generators. Gas bills in m³: multiply by 10.55 to get kWh (gross CV).": [
+  "Fours, séchoirs, chaudières et groupes électrogènes. Factures de gaz en m³ : multipliez par 10,55 pour obtenir des kWh (PCS).",
+  "الأفران والمجففات والغلايات ومولدات الكهرباء. فواتير الغاز بالمتر المكعب: اضرب في 10.55 للحصول على كيلوواط ساعي (القيمة الحرارية العليا)."
+ ],
+ "Company vehicles": ["Véhicules de l'entreprise", "مركبات المؤسسة"],
+ "Prefer litres of fuel; use kilometres only for vehicles with no fuel data, never both for the same vehicle.": [
+  "Privilégiez les litres de carburant ; utilisez les kilomètres seulement pour les véhicules sans données de carburant, jamais les deux pour un même véhicule.",
+  "فضّل لترات الوقود؛ استعمل الكيلومترات فقط للمركبات التي لا تتوفر بيانات وقودها، ولا تستعمل الاثنين أبدًا للمركبة نفسها."
+ ],
+ "Refrigerants and F-gases": ["Fluides frigorigènes et gaz fluorés", "غازات التبريد والغازات المفلورة"],
+ "Kilograms topped up during servicing in the year (technician reports).": [
+  "Kilogrammes rechargés lors de l'entretien dans l'année (rapports des techniciens).",
+  "الكيلوغرامات المضافة أثناء الصيانة خلال السنة (تقارير التقنيين)."
+ ],
+ "Process CO2 from carbonates": ["CO2 de procédé issu des carbonates", "CO2 العمليات الناتج عن الكربونات"],
+ "Raw materials that release CO2 when fired: dolomite, magnesite, limestone. Carbonate content from lab analysis.": [
+  "Matières premières qui libèrent du CO2 à la cuisson : dolomie, magnésite, calcaire. Teneur en carbonates selon l'analyse de laboratoire.",
+  "المواد الأولية التي تطلق CO2 عند الحرق: الدولوميت والمغنيزيت والحجر الجيري. نسبة الكربونات من التحليل المخبري."
+ ],
+ "Electricity bought": ["Électricité achetée", "الكهرباء المشتراة"],
+ "kWh from the electricity bills. Supplier factor and certificates only change the market-based result.": [
+  "kWh des factures d'électricité. Le facteur du fournisseur et les certificats ne modifient que le résultat basé sur le marché.",
+  "الكيلوواط ساعي من فواتير الكهرباء. معامل المورّد والشهادات لا يغيّران إلا النتيجة على أساس السوق."
+ ],
+ "Purchased materials": ["Matières achetées", "المواد المشتراة"],
+ "Freight": ["Fret", "الشحن"],
+ "Tonne-km = tonnes carried × km. Inbound freight you pay for, and outbound freight to customers.": [
+  "Tonne-km = tonnes transportées × km. Fret entrant que vous payez, et fret sortant vers les clients.",
+  "طن-كم = الأطنان المنقولة × الكيلومترات. الشحن الوارد الذي تدفع ثمنه، والشحن الصادر إلى الزبائن."
+ ],
+ "Business travel": ["Déplacements professionnels", "السفر المهني"],
+ "Waste sent off site": ["Déchets envoyés hors site", "النفايات المرسلة خارج الموقع"],
+ "Water and wastewater": ["Eau et eaux usées", "المياه والمياه المستعملة"],
+ "Other Scope 3 (estimated separately)": ["Autre scope 3 (estimé séparément)", "نطاق 3 آخر (مقدَّر بشكل منفصل)"],
+ "Any other category you have already estimated, in tonnes of CO2e.": [
+  "Toute autre catégorie que vous avez déjà estimée, en tonnes de CO2e.",
+  "أي فئة أخرى سبق أن قدّرتها، بالأطنان من مكافئ CO2."
+ ],
+
+ "Source": ["Source", "المصدر"],
+ "Gas": ["Gaz", "الغاز"],
+ "Carbonate": ["Carbonate", "الكربونات"],
+ "Dolomite CaMg(CO3)2": ["Dolomie CaMg(CO3)2", "الدولوميت CaMg(CO3)2"],
+ "Magnesite MgCO3": ["Magnésite MgCO3", "المغنيزيت MgCO3"],
+ "Calcite / limestone CaCO3": ["Calcite / calcaire CaCO3", "الكالسيت / الحجر الجيري CaCO3"],
+ "Quantity": ["Quantité", "الكمية"],
+ "tonnes of raw material": ["tonnes de matière première", "أطنان من المادة الأولية"],
+ "Carbonate content (%)": ["Teneur en carbonate (%)", "نسبة الكربونات (%)"],
+ "Calcination (%)": ["Calcination (%)", "التكليس (%)"],
+ "Supplier factor (g CO2e/kWh)": ["Facteur du fournisseur (g CO2e/kWh)", "معامل المورّد (غ مكافئ CO2/كيلوواط ساعي)"],
+ "Certificates (% of kWh)": ["Certificats (% des kWh)", "الشهادات (% من الكيلوواط ساعي)"],
+ "t CO2e": ["t CO2e", "طن مكافئ CO2"],
+ "Data quality": ["Qualité des données", "جودة البيانات"],
+ "Measured": ["Mesurée", "مقاسة"],
+ "Calculated": ["Calculée", "محسوبة"],
+ "Estimated": ["Estimée", "مقدَّرة"],
+ "Evidence (invoice, meter…)": ["Justificatif (facture, compteur…)", "المستند (فاتورة، عدّاد…)"],
+ "Add a line": ["Ajouter une ligne", "إضافة سطر"],
+ "Remove this line": ["Supprimer cette ligne", "حذف هذا السطر"],
+ "Result": ["Résultat", "النتيجة"],
+
+ "Results": ["Résultats", "النتائج"],
+ "Total": ["Total", "الإجمالي"],
+ "Scope 1 + Scope 2 ({method}) + Scope 3": ["Scope 1 + scope 2 ({method}) + scope 3", "النطاق 1 + النطاق 2 ({method}) + النطاق 3"],
+ "Location-based {lb} · market-based {mb}": ["Basé sur la localisation {lb} · basé sur le marché {mb}", "على أساس الموقع {lb} · على أساس السوق {mb}"],
+ "Upstream of fuels (Scope 3 category 3, added automatically)": [
+  "Amont des combustibles (scope 3 catégorie 3, ajouté automatiquement)",
+  "المراحل السابقة للوقود (النطاق 3 الفئة 3، تُضاف تلقائيًا)"
+ ],
+ "Biogenic CO2 (outside the scopes)": ["CO2 biogénique (hors scopes)", "CO2 الحيوي (خارج النطاقات)"],
+ "Main sources": ["Principales sources", "المصادر الرئيسية"],
+ "Intensity": ["Intensité", "الكثافة"],
+ "kg CO2e per tonne of product": ["kg CO2e par tonne de produit", "كغ مكافئ CO2 لكل طن من المنتج"],
+ "t CO2e per million DZD": ["t CO2e par million de DZD", "طن مكافئ CO2 لكل مليون دج"],
+ "t CO2e per employee": ["t CO2e par salarié", "طن مكافئ CO2 لكل عامل"],
+ "Change on previous year": ["Évolution sur l'année précédente", "التغير مقارنة بالسنة السابقة"],
+ "Data quality mix": ["Répartition par qualité des données", "توزيع جودة البيانات"],
+ "Uncertainty (95%)": ["Incertitude (95 %)", "عدم اليقين (95%)"],
+ "Enter at least one quantity to see your footprint.": ["Saisissez au moins une quantité pour voir votre empreinte.", "أدخل كمية واحدة على الأقل لرؤية بصمتك."],
+ "Fix these entries (they are not counted):": ["Corrigez ces saisies (elles ne sont pas comptées) :", "صحّح هذه المدخلات (لا تُحتسب):"],
+
+ "Ambiguous number: write 1234.5 or 1234,5": ["Nombre ambigu : écrivez 1234.5 ou 1234,5", "رقم غامض: اكتب 1234.5 أو 1234,5"],
+ "Not a number": ["Ce n'est pas un nombre", "ليس رقمًا"],
+ "Negative values are not allowed": ["Les valeurs négatives ne sont pas autorisées", "القيم السالبة غير مسموح بها"],
+ "Must be between 0 and 100": ["Doit être compris entre 0 et 100", "يجب أن تكون بين 0 و100"],
+
+ "Method and limits": ["Méthode et limites", "المنهجية والحدود"],
+ "GHG Protocol Corporate Standard: emissions = activity data × emission factor, per line, then summed by scope.": [
+  "Norme entreprise du GHG Protocol : émissions = donnée d'activité × facteur d'émission, ligne par ligne, puis somme par scope.",
+  "المعيار المؤسسي لبروتوكول غازات الدفيئة: الانبعاثات = بيانات النشاط × معامل الانبعاث، لكل سطر، ثم الجمع حسب النطاق."
+ ],
+ "Algerian electricity uses the Ember lifecycle intensity ({value} g CO2e/kWh, {year}): no official generation-basis factor is published yet, so the upstream and grid-loss lines of electricity are not added.": [
+  "L'électricité algérienne utilise l'intensité en cycle de vie d'Ember ({value} g CO2e/kWh, {year}) : aucun facteur officiel basé sur la production n'est encore publié, les lignes amont et pertes réseau de l'électricité ne sont donc pas ajoutées.",
+  "تستعمل الكهرباء الجزائرية كثافة دورة الحياة من Ember ‏({value} غ مكافئ CO2/كيلوواط ساعي، {year}): لم يُنشر بعد معامل رسمي على أساس الإنتاج، لذلك لا تُضاف أسطر المراحل السابقة وخسائر الشبكة للكهرباء."
+ ],
+ "Fuel, transport, waste and water factors are the UK Government GHG Conversion Factors 2026; Algerian factors will replace them when available.": [
+  "Les facteurs des combustibles, du transport, des déchets et de l'eau sont ceux du gouvernement britannique (GHG Conversion Factors 2026) ; des facteurs algériens les remplaceront dès qu'ils seront disponibles.",
+  "معاملات الوقود والنقل والنفايات والمياه هي معاملات الحكومة البريطانية (GHG Conversion Factors 2026)؛ وستحل محلها معاملات جزائرية عند توفرها."
+ ],
+ "A screening estimate for internal use, not a verified inventory. Have a carbon specialist review it before publishing figures.": [
+  "Une estimation préliminaire à usage interne, pas un inventaire vérifié. Faites-la relire par un spécialiste carbone avant de publier des chiffres.",
+  "تقدير أولي للاستعمال الداخلي، وليس جردًا مُتحقَّقًا منه. اطلب مراجعته من مختص في الكربون قبل نشر أي أرقام."
+ ],
+ "Your data stays in this browser (local storage). Nothing is sent to REFRATECH.": [
+  "Vos données restent dans ce navigateur (stockage local). Rien n'est envoyé à REFRATECH.",
+  "تبقى بياناتك في هذا المتصفح (التخزين المحلي). لا يُرسل أي شيء إلى ريفراتيك."
+ ],
+
+ "Export (JSON)": ["Exporter (JSON)", "تصدير (JSON)"],
+ "Import (JSON)": ["Importer (JSON)", "استيراد (JSON)"],
+ "Clear all": ["Tout effacer", "مسح الكل"],
+ "Clear every entry of the calculator?": ["Effacer toutes les saisies du calculateur ?", "مسح جميع مدخلات الحاسبة؟"],
+ "This file is not a carbon calculator export.": ["Ce fichier n'est pas un export du calculateur carbone.", "هذا الملف ليس تصديرًا من حاسبة الكربون."],
+
+ "Natural gas": ["Gaz naturel", "الغاز الطبيعي"],
+ "Gas oil": ["Gazole (fioul domestique)", "زيت الغاز (المازوت)"],
+ "LPG": ["GPL", "غاز البترول المميع"],
+ "Diesel (average biofuel blend)": ["Gazole (mélange moyen de biocarburant)", "الديزل (مزيج متوسط من الوقود الحيوي)"],
+ "Petrol (average biofuel blend)": ["Essence (mélange moyen de biocarburant)", "البنزين (مزيج متوسط من الوقود الحيوي)"],
+ "Van average (up to 3.5 t), diesel": ["Fourgon moyen (jusqu'à 3,5 t), diesel", "شاحنة صغيرة متوسطة (حتى 3.5 طن)، ديزل"],
+ "PET (primary)": ["PET (vierge)", "PET (أولي)"],
+ "Paper and board: board (primary)": ["Papier et carton : carton (vierge)", "الورق والكرتون: كرتون (أولي)"],
+ "Glass (primary)": ["Verre (vierge)", "الزجاج (أولي)"],
+ "Aluminium cans and foil (primary)": ["Canettes et feuilles d'aluminium (vierge)", "علب ورقائق الألومنيوم (أولي)"],
+ "HGV average, average laden": ["Poids lourd moyen, chargement moyen", "شاحنة ثقيلة متوسطة، حمولة متوسطة"],
+ "Container ship average": ["Porte-conteneurs moyen", "سفينة حاويات متوسطة"],
+ "Flight, international, average passenger, with RF": ["Vol international, passager moyen, avec forçage radiatif", "رحلة جوية دولية، مسافر متوسط، مع التأثير الإشعاعي"],
+ "National rail": ["Train national", "القطار الوطني"],
+ "Commercial and industrial waste to landfill": ["Déchets commerciaux et industriels en décharge", "النفايات التجارية والصناعية إلى المكب"],
+ "Cardboard to closed-loop recycling": ["Carton en recyclage en boucle fermée", "الكرتون إلى إعادة التدوير في حلقة مغلقة"],
+ "Water supply": ["Approvisionnement en eau", "التزويد بالمياه"],
+ "Wastewater treatment": ["Traitement des eaux usées", "معالجة المياه المستعملة"],
+
+ "kWh (Gross CV)": ["kWh (PCS)", "كيلوواط ساعي (القيمة الحرارية العليا)"],
+ "litres": ["litres", "لتر"],
+ "km": ["km", "كم"],
+ "tonnes": ["tonnes", "طن"],
+ "tonne.km": ["tonne.km", "طن.كم"],
+ "passenger.km": ["passager.km", "مسافر.كم"],
+ "m3": ["m³", "م³"]
+}

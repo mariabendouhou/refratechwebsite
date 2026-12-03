@@ -1,0 +1,363 @@
+{
+  "version": "2026.1",
+  "note": "Factor library used by the carbon calculator page. Fuel, transport, waste and water factors: UK Government GHG Conversion Factors 2026 (region GB unless stated). Algerian grid: Ember lifecycle intensity (no official generation-basis factor yet, so no automatic electricity upstream or T&D lines). Replace with Algerian factors when available.",
+  "sources": [
+    {
+      "id": "defra2026",
+      "name": "UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ/Defra), v1.2",
+      "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    },
+    {
+      "id": "ember2026",
+      "name": "Ember (2026) Yearly Electricity Data via Our World in Data, lifecycle carbon intensity, CC BY 4.0",
+      "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity"
+    },
+    {
+      "id": "ipcc",
+      "name": "IPCC AR5 WG1 ch. 8 and AR6 WG1 ch. 7, 100-year GWP"
+    }
+  ],
+  "gwp": {
+    "ar5": {
+      "CO2": 1,
+      "CH4": 28,
+      "CH4-fossil": 30,
+      "N2O": 265,
+      "SF6": 23500,
+      "HFC-32": 677,
+      "HFC-125": 3170,
+      "HFC-134a": 1300,
+      "HFC-143a": 4800,
+      "R-404A": 3943,
+      "R-407C": 1624,
+      "R-410A": 1924,
+      "R-507A": 3985,
+      "CF4": 6630,
+      "C2F6": 11100,
+      "HFC-23": 12400,
+      "NF3": 16100
+    },
+    "ar6": {
+      "CO2": 1,
+      "CH4": 27,
+      "CH4-fossil": 29.8,
+      "N2O": 273,
+      "SF6": 24300,
+      "HFC-32": 771,
+      "HFC-125": 3740,
+      "HFC-134a": 1530,
+      "HFC-143a": 5810,
+      "CF4": 7380,
+      "C2F6": 12400,
+      "HFC-23": 14600,
+      "NF3": 17400
+    }
+  },
+  "blends": {
+    "R-410A": {
+      "HFC-32": 0.5,
+      "HFC-125": 0.5
+    },
+    "R-404A": {
+      "HFC-125": 0.44,
+      "HFC-143a": 0.52,
+      "HFC-134a": 0.04
+    },
+    "R-507A": {
+      "HFC-125": 0.5,
+      "HFC-143a": 0.5
+    },
+    "R-407C": {
+      "HFC-32": 0.23,
+      "HFC-125": 0.25,
+      "HFC-134a": 0.52
+    }
+  },
+  "factors": [
+    {
+      "id": "fuel.natural-gas.kwh-gross-cv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Natural gas",
+      "unit": "kWh (Gross CV)",
+      "kgco2e": 0.18231,
+      "wtt_id": "wtt.natural-gas.kwh-gross-cv",
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "fuel.gas-oil.litres",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Gas oil",
+      "unit": "litres",
+      "kgco2e": 2.75541,
+      "wtt_id": "wtt.gas-oil.litres",
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "fuel.lpg.litres",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "LPG",
+      "unit": "litres",
+      "kgco2e": 1.55713,
+      "wtt_id": "wtt.lpg.litres",
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "vehicle.diesel-blend.litres",
+      "scope": 1,
+      "cat": "vehicle-fuel",
+      "name": "Diesel (average biofuel blend)",
+      "unit": "litres",
+      "kgco2e": 2.58354,
+      "wtt_id": "wtt.diesel-blend.litres",
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "vehicle.petrol-blend.litres",
+      "scope": 1,
+      "cat": "vehicle-fuel",
+      "name": "Petrol (average biofuel blend)",
+      "unit": "litres",
+      "kgco2e": 2.075,
+      "wtt_id": "wtt.petrol-blend.litres",
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "vehicle.van-diesel.km",
+      "scope": 1,
+      "cat": "vehicle-km",
+      "name": "Van average (up to 3.5 t), diesel",
+      "unit": "km",
+      "kgco2e": 0.25716,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.pet",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "PET (primary)",
+      "unit": "tonnes",
+      "kgco2e": 3861.5825,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.board",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Paper and board: board (primary)",
+      "unit": "tonnes",
+      "kgco2e": 1198.2387,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.glass",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Glass (primary)",
+      "unit": "tonnes",
+      "kgco2e": 1402.7667,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.aluminium-cans",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Aluminium cans and foil (primary)",
+      "unit": "tonnes",
+      "kgco2e": 9113.5825,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.hgv-average",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "HGV average, average laden",
+      "unit": "tonne.km",
+      "kgco2e": 0.10356,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.container-ship",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Container ship average",
+      "unit": "tonne.km",
+      "kgco2e": 0.01612,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "travel.flight-intl-rf",
+      "scope": 3,
+      "cat": "travel",
+      "ghgp_cat": 6,
+      "name": "Flight, international, average passenger, with RF",
+      "unit": "passenger.km",
+      "kgco2e": 0.14253,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "travel.national-rail",
+      "scope": 3,
+      "cat": "travel",
+      "ghgp_cat": 6,
+      "name": "National rail",
+      "unit": "passenger.km",
+      "kgco2e": 0.03092,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "waste.mixed-landfill",
+      "scope": 3,
+      "cat": "waste",
+      "ghgp_cat": 5,
+      "name": "Commercial and industrial waste to landfill",
+      "unit": "tonnes",
+      "kgco2e": 520.58023,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "waste.board-closed-loop",
+      "scope": 3,
+      "cat": "waste",
+      "ghgp_cat": 5,
+      "name": "Cardboard to closed-loop recycling",
+      "unit": "tonnes",
+      "kgco2e": 4.65358,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "water.supply",
+      "scope": 3,
+      "cat": "water",
+      "ghgp_cat": 1,
+      "name": "Water supply",
+      "unit": "m3",
+      "kgco2e": 0.1913,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "water.treatment",
+      "scope": 3,
+      "cat": "water",
+      "ghgp_cat": 5,
+      "name": "Wastewater treatment",
+      "unit": "m3",
+      "kgco2e": 0.17088,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.natural-gas.kwh-gross-cv",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT natural gas",
+      "unit": "kWh (Gross CV)",
+      "kgco2e": 0.03021,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.gas-oil.litres",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT gas oil",
+      "unit": "litres",
+      "kgco2e": 0.62665,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.lpg.litres",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT LPG",
+      "unit": "litres",
+      "kgco2e": 0.18551,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.diesel-blend.litres",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT diesel (average biofuel blend)",
+      "unit": "litres",
+      "kgco2e": 0.61101,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.petrol-blend.litres",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT petrol (average biofuel blend)",
+      "unit": "litres",
+      "kgco2e": 0.58094,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    }
+  ],
+  "grids": [
+    {
+      "iso": "DZA",
+      "name": "Algeria",
+      "g_per_kwh": 632.94,
+      "basis": "lifecycle",
+      "year": 2024,
+      "source": "ember2026"
+    }
+  ]
+}

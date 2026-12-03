@@ -2,6 +2,7 @@ import "server-only";
 import pages from "./dictionaries/pages.json";
 import data from "./dictionaries/data.json";
 import forms from "./dictionaries/forms.json";
+import carbon from "./dictionaries/carbon.json";
 import type { Locale } from "./config";
 
 /* ==========================================================================
@@ -16,8 +17,8 @@ import type { Locale } from "./config";
 
 type Dict = Record<string, [string, string]>;
 /** Which dictionaries a page loaded on the static site (later ones override). */
-export type DictScope = "pages" | "data" | "forms";
-const DICTS: Record<DictScope, Dict> = { pages: pages as unknown as Dict, data: data as unknown as Dict, forms: forms as unknown as Dict };
+export type DictScope = "pages" | "data" | "forms" | "carbon";
+const DICTS: Record<DictScope, Dict> = { pages: pages as unknown as Dict, data: data as unknown as Dict, forms: forms as unknown as Dict, carbon: carbon as unknown as Dict };
 
 const COL: Record<Locale, number> = { en: -1, fr: 0, ar: 1 };
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
