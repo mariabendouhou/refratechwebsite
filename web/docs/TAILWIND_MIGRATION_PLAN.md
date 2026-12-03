@@ -343,3 +343,15 @@ Home is all utilities; `home.css`, `home-cutaway.css`, `partners.css` and `solut
 
 - **Moved, rules unchanged and in their old order:** the reset into `@layer base` of `globals.css`; the rest of `main.css` (`.btn`, `body.menu-open`, the scroll reveal, the page transition, the header/footer mount points, the reduced-motion reveal reset, shared keyframes) into `@layer components`. `tokens.css` moved to `src/app/tokens.css`, in `@layer base`. Base and components are both below `utilities`, where `legacy` was, so every utility still outranks them.
 - **`.btn` stays a component class.** Every call site (forms submit, map button, header CTA, Industries / Products hero CTA, Home explorer) overrides some of its properties with utilities, which works because `.btn` sits in a lower layer. Turning `.btn` into a utility string would put the base and the overrides in the same layer, where two utilities for one property (`min-h-[48px]` and `min-h-[54px]`) are ordered by Tailwind, not by the call site. Doing that safely means rewriting each call site's overrides: a follow-up, not part of this identical-output migration. `.btn--ghost` is unused (left as it was).
+
+## 20. Merge of main (cookie consent, navbar fit, project cards)
+
+Main gained three commits while the migration ran (cookie consent, the navbar scroll fix, one project card per intervention). They are merged into this branch and their new CSS is written as utilities, so no stylesheet comes back:
+
+- **Cookie banner** (`CookieBanner.tsx`, was `.cookie-banner*` in `main.css`): class strings in the component; the `cookie-in` keyframe sits with the others in `globals.css`. Under 760px the text leaves room for the close mark when it is shown (was `:has(.cookie-banner__close)`, now the same condition React already renders the mark on).
+- **Footer legal links** (`SiteFooter.tsx`, was `.footer-legal*`): utilities. `CookieSettingsButton` now takes its class from the caller (footer link look, or `btn btn--sm` on the policy page).
+- **Map consent placeholder** (`ConsentMap.tsx`, was `.map-consent*` in `contact.css`): utilities; the map iframe it renders takes the shared `MAP_IFRAME` class.
+- **Cookie policy page** (`cookies/page.tsx`, was `styles/pages/legal.css`): the shared page-hero constants plus page constants. The text rules stay descendant variants on the column (`[&_p]:`, `[&_h2]:`, `[&_a:not(.btn)]:`), as the old `.legal__body p` rules were, so they keep outranking the class on each paragraph.
+- **Project cards** (`ProjectsBrowser.tsx`, was `.client__text/meta/year/kind/summary`, `.project__meta`): constants beside the others; the title is `flex-none` inside the new text column.
+- **Navbar** (`SiteHeader.tsx`): main's `fitNav()` helper, delayed re-fit after the scroll switch and scroll hysteresis merged as they are; the fit steps still toggle the `nav-*` classes the Tailwind variants read.
+- **Harness:** `cookies` added to the page list. The baseline is rebuilt from the merged main.

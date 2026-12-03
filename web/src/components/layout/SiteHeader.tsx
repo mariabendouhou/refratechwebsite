@@ -21,6 +21,22 @@ export type HeaderLabels = {
 /* Navbar fit steps, applied in order until the bar fits (the nav-* variants in globals.css). */
 const NAV_FIT_STEPS = ["nav-tight", "nav-tighter", "nav-nonums", "nav-collapsed"];
 
+/* Applies the fewest NAV_FIT_STEPS that make the bar fit; returns them as a class suffix. */
+function fitNav(header: HTMLElement): string {
+  const bar = header.querySelector<HTMLElement>(".nav-bar");
+  const list = header.querySelector<HTMLElement>(".nav-list");
+  if (!bar || !list) return "";
+  const over = () => bar.scrollWidth > bar.clientWidth + 1 || list.scrollWidth > list.clientWidth + 1;
+  header.classList.remove(...NAV_FIT_STEPS);
+  const applied: string[] = [];
+  for (const step of NAV_FIT_STEPS) {        // steps add up until the bar fits
+    if (!over()) break;
+    header.classList.add(step);
+    applied.push(step);
+  }
+  return applied.map(c => " " + c).join("");
+}
+
 function loadLanguage(code: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`;
   const rest = window.location.pathname.replace(/^\/(en|fr|ar)(?=\/|$)/, "");
@@ -47,35 +63,44 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
      smaller font, hide the certificate numbers) and only then fall back to
      the burger menu, so the CTA is never pushed off-screen.
      Same logic as the static site's main.js; re-checked on resize, font load,
-     scroll state and page change (the current link is bold, so a bit wider). */
+     scroll state (see below) and page change (the current link is bold, so a bit wider). */
   useLayoutEffect(() => {
     const header = headerRef.current;
-    const bar = header?.querySelector<HTMLElement>(".nav-bar");
-    const list = header?.querySelector<HTMLElement>(".nav-list");
-    if (!header || !bar || !list) return;
-    const over = () => bar.scrollWidth > bar.clientWidth + 1 || list.scrollWidth > list.clientWidth + 1;
-    const measure = () => {
-      header.classList.remove(...NAV_FIT_STEPS);
-      const applied: string[] = [];
-      for (const step of NAV_FIT_STEPS) {        // steps add up until the bar fits
-        if (!over()) break;
-        header.classList.add(step);
-        applied.push(step);
-      }
-      setFit(applied.map(c => " " + c).join(""));
-    };
+    if (!header) return;
     let timer = 0;
-    const queue = () => { window.clearTimeout(timer); timer = window.setTimeout(measure, 60); };
-    measure();
+    const queue = () => { window.clearTimeout(timer); timer = window.setTimeout(() => setFit(fitNav(header)), 60); };
+    setFit(fitNav(header));
     window.addEventListener("resize", queue);
     document.fonts?.ready.then(queue);
     return () => { window.clearTimeout(timer); window.removeEventListener("resize", queue); };
-  }, [scrolled, pathname]);
+  }, [pathname]);
 
-  /* compact state on scroll */
+  /* Re-fit after the compact/full switch, but only once the height/logo
+     transition (--dur-med, 420ms) has finished: measuring at the start of the
+     transition gave a different fit step than the settled bar, so the links
+     jumped sideways. */
+  const firstScrollFit = useRef(true);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    if (firstScrollFit.current) { firstScrollFit.current = false; return; }
+    const header = headerRef.current;
+    if (!header) return;
+    const t = window.setTimeout(() => setFit(fitNav(header)), 460);
+    return () => window.clearTimeout(t);
+  }, [scrolled]);
+
+  /* compact state on scroll, with hysteresis: the sticky header shrinks by
+     12px, which moves the page (and scroll anchoring moves scrollY) — with a
+     single threshold the state flipped back and forth near 40px and the bar
+     shook. Compact after 60px, full again only near the very top (< 8px). */
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled(prev => (prev ? y > 8 : y > 60));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

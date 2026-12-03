@@ -9,7 +9,8 @@ import { CONTAINER, DETAIL_CLOSE_BASE } from "@/components/ui/shared";
 
 export type GallerySlide = { url: string; type: "photo" | "certificate" | "logo"; alt: string; caption: string };
 export type ProjectView = {
-  name: string; logo: string; logoFull: string; photos: number; photosLabel: string; desc: string;
+  name: string; year: string; kind: string; summary: string;
+  logo: string; logoFull: string; photos: number; photosLabel: string; desc: string;
   gallery: GallerySlide[];
   overview: { eyebrow: string; fields: PartnerField[]; plain: string } | null;
 };
@@ -131,7 +132,19 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
                           else if (step === "full") { im.dataset.fallback = "1"; im.src = labels.fallbackLogo; }
                         }} />
                     </span>
-                    <span className={CLIENT_BODY}><span className={CLIENT_NAME}>{p.name}</span><span className={CLIENT_ARROW}><IconArrow /></span></span>
+                    <span className={CLIENT_BODY}>
+                      <span className={CLIENT_TEXT}>
+                        {(p.year || p.kind) && (
+                          <span className={CLIENT_META}>
+                            {p.year && <span className={CLIENT_YEAR}>{p.year}</span>}
+                            {p.kind && <span className={CLIENT_KIND}>{p.kind}</span>}
+                          </span>
+                        )}
+                        <span className={CLIENT_NAME}>{p.name}</span>
+                        {p.summary && <span className={CLIENT_SUMMARY}>{p.summary}</span>}
+                      </span>
+                      <span className={CLIENT_ARROW}><IconArrow /></span>
+                    </span>
                   </button>
                 </li>
               ))}
@@ -228,6 +241,12 @@ function ProjectDialog({ dlgRef, open, labels }: {
           {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
           <p className={SECTOR_LINE}>{s && <><img src={s.icon} alt="" />{s.title}</>}</p>
           <h2 className={NAME} id="project-dialog-t">{p?.name}</h2>
+          {p && (p.year || p.kind) && (
+            <p className={CLIENT_META + " " + PROJECT_META}>
+              {p.year && <span className={CLIENT_YEAR}>{p.year}</span>}
+              {p.kind && <span className={CLIENT_KIND}>{p.kind}</span>}
+            </p>
+          )}
           <p className={DESC}>{p?.desc}</p>
         </div>
         {/* Same "Project overview" as the home page client window (catalogue data, already in the page language) */}
@@ -320,9 +339,17 @@ const CLIENT_LOGO_IMG =
   "group-hover/client:[filter:none] group-hover/client:opacity-100 group-hover/client:[transform:scale(1.04)] " +
   "group-focus-visible/client:[filter:none] group-focus-visible/client:opacity-100 group-focus-visible/client:[transform:scale(1.04)]";
 const CLIENT_BODY = "flex [align-items:flex-start] gap-3 p-4 flex-1 lte-520:p-3";
+/** One card per intervention: year + kind of work, the client, a one-line summary. */
+const CLIENT_TEXT = "flex-1 min-w-0 flex flex-col gap-[6px]";
+const CLIENT_META = "flex flex-wrap items-center gap-[6px]";
+const CLIENT_YEAR = "py-px px-2 rounded-pill bg-red text-[#fff] font-heading [font-size:0.7rem] font-bold tracking-[0.02em]";
+const CLIENT_KIND = "font-heading [font-size:0.66rem] font-semibold tracking-caps uppercase text-graphite-600";
+const CLIENT_SUMMARY =
+  "[font-size:0.75rem] leading-[1.4] text-graphite-600 " +
+  "[display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden [overflow-wrap:anywhere]";
 /** Project title: two lines at most (ellipsis beyond), every card keeps the two-line rhythm. */
 const CLIENT_NAME =
-  "flex-1 font-heading font-semibold [font-size:0.82rem] leading-[1.35] tracking-[0.01em] text-text " +
+  "flex-none font-heading font-semibold [font-size:0.82rem] leading-[1.35] tracking-[0.01em] text-text " +
   "[display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden [overflow-wrap:anywhere] min-h-[calc(2*1.35em)] lte-520:[font-size:0.74rem]";
 const CLIENT_ARROW =
   "flex-none size-[30px] rounded-[50%] grid place-items-center [background:var(--c-graphite-100)] text-graphite-600 " +
@@ -396,6 +423,8 @@ const CARD =
 const SECTOR_LINE =
   "inline-flex items-center gap-2 font-heading text-xs font-semibold tracking-[var(--tracking-label)] uppercase text-red mb-3 [&_img]:size-[18px]";
 const NAME = "text-lg font-bold leading-[1.25] mb-6 [color:var(--pc-ink)]";
+/** Year + kind under the title, pulled up into the title's bottom margin. */
+const PROJECT_META = "[margin-block:calc(-1*var(--sp-2))_var(--sp-3)]";
 const DESC = "whitespace-pre-line [color:var(--pc-muted)] text-sm leading-[1.7] [border-inline-start:3px_solid_var(--c-red)] ps-4";
 /** "Project overview" (catalogue texts, same as the home page client window). */
 const EYEBROW =

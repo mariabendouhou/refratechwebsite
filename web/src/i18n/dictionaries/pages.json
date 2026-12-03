@@ -1154,5 +1154,141 @@
  "Specify the subject": [
   "Précisez le sujet",
   "حدد الموضوع"
+ ],
+ "We use cookies": [
+  "Nous utilisons des cookies",
+  "نستخدم ملفات تعريف الارتباط"
+ ],
+ "REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Contact page may also set cookies.": [
+  "REFRATECH utilise uniquement les cookies nécessaires au fonctionnement du site (choix de la langue). Avec votre accord, les cartes Google Maps de la page Contact peuvent aussi déposer des cookies.",
+  "تستخدم REFRATECH فقط ملفات تعريف الارتباط الضرورية لعمل الموقع (اختيار اللغة). وبموافقتكم، قد تضع خرائط Google Maps في صفحة الاتصال ملفات تعريف ارتباط أيضًا."
+ ],
+ "Cookie policy": [
+  "Politique de cookies",
+  "سياسة ملفات تعريف الارتباط"
+ ],
+ "Accept all": [
+  "Tout accepter",
+  "قبول الكل"
+ ],
+ "Essential only": [
+  "Essentiels uniquement",
+  "الضرورية فقط"
+ ],
+ "Cookie settings": [
+  "Paramètres des cookies",
+  "إعدادات ملفات تعريف الارتباط"
+ ],
+ "This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies.": [
+  "Cette carte est fournie par Google Maps, qui peut déposer des cookies. Elle ne se charge que si vous acceptez les cookies.",
+  "هذه الخريطة مقدمة من Google Maps التي قد تضع ملفات تعريف الارتباط. لا يتم تحميلها إلا إذا قبلتم ملفات تعريف الارتباط."
+ ],
+ "Show the map": [
+  "Afficher la carte",
+  "عرض الخريطة"
+ ],
+ "Cookie policy - REFRATECH SPA": [
+  "Politique de cookies - REFRATECH SPA",
+  "سياسة ملفات تعريف الارتباط - REFRATECH SPA"
+ ],
+ "Which cookies the REFRATECH website uses and how to manage your choice": [
+  "Les cookies utilisés par le site REFRATECH et comment gérer votre choix",
+  "ملفات تعريف الارتباط التي يستخدمها موقع REFRATECH وكيفية إدارة اختياركم"
+ ],
+ "Last updated: 1 December 2026": [
+  "Dernière mise à jour : 1er décembre 2026",
+  "آخر تحديث: 1 ديسمبر 2026"
+ ],
+ "What is a cookie?": [
+  "Qu'est-ce qu'un cookie ?",
+  "ما هو ملف تعريف الارتباط؟"
+ ],
+ "A cookie is a small text file that a website stores in your browser. It lets the site remember information about your visit, such as your language.": [
+  "Un cookie est un petit fichier texte qu'un site web enregistre dans votre navigateur. Il permet au site de se souvenir d'informations sur votre visite, comme votre langue.",
+  "ملف تعريف الارتباط هو ملف نصي صغير يحفظه الموقع في متصفحكم. يتيح للموقع تذكّر معلومات عن زيارتكم، مثل اللغة التي اخترتموها."
+ ],
+ "Cookies we use": [
+  "Les cookies que nous utilisons",
+  "ملفات تعريف الارتباط التي نستخدمها"
+ ],
+ "The REFRATECH website does not use any advertising or audience-measurement cookies. It only uses the cookies listed below.": [
+  "Le site REFRATECH n'utilise aucun cookie publicitaire ni de mesure d'audience. Il utilise uniquement les cookies listés ci-dessous.",
+  "لا يستخدم موقع REFRATECH أي ملفات تعريف ارتباط إعلانية أو لقياس الجمهور، بل يستخدم فقط الملفات المذكورة أدناه."
+ ],
+ "Cookie": [
+  "Cookie",
+  "ملف تعريف الارتباط"
+ ],
+ "Provider": [
+  "Fournisseur",
+  "المزوّد"
+ ],
+ "Purpose": [
+  "Finalité",
+  "الغرض"
+ ],
+ "Duration": [
+  "Durée",
+  "المدة"
+ ],
+ "Type": [
+  "Type",
+  "النوع"
+ ],
+ "Remembers the language you chose": [
+  "Mémorise la langue que vous avez choisie",
+  "يتذكّر اللغة التي اخترتموها"
+ ],
+ "Remembers your cookie choice": [
+  "Mémorise votre choix concernant les cookies",
+  "يتذكّر اختياركم بشأن ملفات تعريف الارتباط"
+ ],
+ "Show the interactive maps on the Contact page": [
+  "Afficher les cartes interactives de la page Contact",
+  "عرض الخرائط التفاعلية في صفحة الاتصال"
+ ],
+ "1 year": [
+  "1 an",
+  "سنة واحدة"
+ ],
+ "6 months": [
+  "6 mois",
+  "6 أشهر"
+ ],
+ "Set by Google (up to 13 months)": [
+  "Définie par Google (jusqu'à 13 mois)",
+  "تحددها Google (حتى 13 شهرًا)"
+ ],
+ "Essential": [
+  "Essentiel",
+  "ضروري"
+ ],
+ "With your consent": [
+  "Avec votre accord",
+  "بموافقتكم"
+ ],
+ "Essential cookies are needed for the site to work and do not require your consent. Google Maps cookies are only set if you click “Accept all” or choose to show a map.": [
+  "Les cookies essentiels sont nécessaires au fonctionnement du site et ne requièrent pas votre accord. Les cookies de Google Maps ne sont déposés que si vous cliquez sur « Tout accepter » ou choisissez d'afficher une carte.",
+  "ملفات تعريف الارتباط الضرورية لازمة لعمل الموقع ولا تتطلب موافقتكم. أما ملفات Google Maps فلا توضع إلا إذا نقرتم على «قبول الكل» أو اخترتم عرض خريطة."
+ ],
+ "Managing your choice": [
+  "Gérer votre choix",
+  "إدارة اختياركم"
+ ],
+ "You can change your choice at any time with the “Cookie settings” button at the bottom of every page. You can also delete or block cookies in your browser settings.": [
+  "Vous pouvez modifier votre choix à tout moment grâce au bouton « Paramètres des cookies » en bas de chaque page. Vous pouvez aussi supprimer ou bloquer les cookies dans les réglages de votre navigateur.",
+  "يمكنكم تغيير اختياركم في أي وقت عبر زر «إعدادات ملفات تعريف الارتباط» أسفل كل صفحة. ويمكنكم أيضًا حذف ملفات تعريف الارتباط أو حظرها من إعدادات متصفحكم."
+ ],
+ "For any question about this policy, write to us at": [
+  "Pour toute question sur cette politique, écrivez-nous à",
+  "لأي سؤال حول هذه السياسة، راسلونا على"
+ ],
+ "or use our": [
+  "ou utilisez notre",
+  "أو استخدموا"
+ ],
+ "contact page": [
+  "page de contact",
+  "صفحة الاتصال"
  ]
 }

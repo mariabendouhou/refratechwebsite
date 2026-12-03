@@ -15,7 +15,7 @@
    Options:
      --base <dir>       baseline build            (default .visual-baseline/out)
      --cand <dir>       candidate build           (default out)
-     --pages a,b        home,about,industries,products-services,projects,events,cv,contact (default all)
+     --pages a,b        home,about,industries,products-services,projects,events,cv,contact,cookies (default all)
      --locales a,b      en,fr,ar (default all)
      --states a,b       default,scrolled,hover,focus,menu,nojs,reduced,dialogs (default all)
      --widths a,b       override the width list
@@ -33,7 +33,7 @@ const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args[i + 1]; };
 const list = (name, def) => (opt(name) ? opt(name).split(",").map(s => s.trim()).filter(Boolean) : def);
 
-const ALL_PAGES = ["home", "about", "industries", "products-services", "projects", "events", "cv", "contact"];
+const ALL_PAGES = ["home", "about", "industries", "products-services", "projects", "events", "cv", "contact", "cookies"];
 const PAGES = list("pages", ALL_PAGES);
 const LOCALES = list("locales", ["en", "fr", "ar"]);
 const STATES = list("states", ["default", "scrolled", "hover", "focus", "menu", "nojs", "reduced", "dialogs"]);

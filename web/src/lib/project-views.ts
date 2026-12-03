@@ -23,13 +23,28 @@ export const localizedDesc = (p: Project, locale: Locale, t: T) =>
     : (locale === "fr" && p.descFr) ? p.descFr
     : (locale === "en" && p.descEn) ? p.descEn : t(p.desc);
 
+const KIND_LABELS: Record<Locale, Record<string, string>> = {
+  en: { supply: "Supply", refractory: "Refractory works", maintenance: "Maintenance" },
+  fr: { supply: "Fourniture", refractory: "Travaux réfractaires", maintenance: "Maintenance" },
+  ar: { supply: "توريد", refractory: "أعمال حرارية", maintenance: "صيانة" },
+};
+
+/** First bullet of the description: one-line summary shown on the card. */
+const summaryOf = (desc: string) => {
+  const lines = desc.split("\n").map(l => l.trim()).filter(l => l.startsWith("•")).map(l => l.slice(1).trim());
+  /* skip lead-in lines ("…suivants", "Supply", "Provision of personnel") that say nothing on their own */
+  const generic = /(:|suivants?\.?|following refractory lining works|التالية)$|^(fourniture|supply|توريد|mise à disposition|provision of personnel|توفير العمال)$/i;
+  return lines.find(l => !generic.test(l)) ?? lines[0] ?? "";
+};
+
 export function buildSectorViews(sectors: ProjectSector[], partners: Partner[], catalogue: Record<string, string>, locale: Locale, t: T): SectorView[] {
   return sectors.map(s => ({
     id: s.id,
     title: t(s.title),
     icon: MEDIA + s.icon,
     projects: s.projects.map(p => {
-      const partner = catalogue[p.name] ? partners.find(x => x.slug === catalogue[p.name]) : undefined;
+      const key = p.ref ?? p.name;
+      const partner = catalogue[key] ? partners.find(x => x.slug === catalogue[key]) : undefined;
       const x = partner && (partner[locale] || partner.en);
       /* catalogue photos (site picture, certificate pages) lead the viewer in the
          same order as the Home window, then the logo and the project photos */
@@ -45,15 +60,19 @@ export function buildSectorViews(sectors: ProjectSector[], partners: Partner[], 
       });
       gallery = [...lead, ...gallery];
       const hasOverview = !!x && (x.fields.length > 0 || !!x.plain);
+      const desc = localizedDesc(p, locale, t);
       return {
         name: t(displayName(p, locale)),
+        year: p.year ?? "",
+        kind: (p.kinds ?? []).map(k => KIND_LABELS[locale][k] ?? k).join(" · "),
+        summary: summaryOf(desc),
         /* card logo: 480px thumbnail (tools/make_logo_thumbs.py), the full files are up to
            1600px and 74 of them decode to ~300 MB, which phones left blank. */
         logo: MEDIA + logoThumb(p.logo),
         logoFull: MEDIA + p.logo,
         photos: p.images.length,
         photosLabel: t(`${p.images.length} photos`),
-        desc: localizedDesc(p, locale, t),
+        desc,
         gallery,
         overview: hasOverview ? { eyebrow: x!.eyebrow || "", fields: x!.fields, plain: x!.plain } : null,
       };

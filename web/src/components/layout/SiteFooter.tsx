@@ -5,11 +5,12 @@ import type { T } from "@/i18n/translate";
 import type { NavItem } from "./SiteHeader";
 import StandardsLockups from "./StandardsLockups";
 import { CONTAINER } from "@/components/ui/shared";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 /* Minimal footer: brand + CTA · one line of links · contact strip · bottom bar
    (ported from layout.js renderFooter). Server component.
    Hairline red accent (::before) and a soft glow (::after) along the top edge. */
-export default function SiteFooter({ t, nav, homeHref }: { t: T; nav: NavItem[]; homeHref: string }) {
+export default function SiteFooter({ t, nav, homeHref, cookiesHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string }) {
   const phones = [...new Map(PHONES.map(p => [p.tel, p])).values()];   // same number listed twice (national / international)
   const contact = nav[nav.length - 1];
   return (
@@ -56,6 +57,10 @@ export default function SiteFooter({ t, nav, homeHref }: { t: T; nav: NavItem[];
 
         <div className="flex items-center justify-between gap-y-4 gap-x-8 flex-wrap pt-6 [border-block-start:1px_solid_var(--x-line)] text-xs lte-640:flex-col lte-640:items-start lte-640:gap-4">
           <p className="text-[rgba(255,255,255,0.5)] tracking-[0.02em]">{t(FOOTER.copyright)}</p>
+          <ul className="flex flex-wrap gap-y-2 gap-x-6">
+            <li><Link href={cookiesHref} className={LEGAL_LINK}>{t("Cookie policy")}</Link></li>
+            <li><CookieSettingsButton label={t("Cookie settings")} className={LEGAL_LINK} /></li>
+          </ul>
           <StandardsLockups t={t} place="footer" />
           <ul className="flex gap-2">
             {SOCIAL.map(x => (
@@ -73,3 +78,8 @@ const LABEL = "mb-2 font-text text-[0.6875rem] font-semibold tracking-caps upper
 
 /* Phones and e-mails; in Arabic they stay left-to-right. */
 const INFO_LINK = "text-[rgba(255,255,255,0.86)] [transition:color_var(--dur-fast)] hover:text-x-white hover:underline hover:decoration-x-red hover:underline-offset-4 rtl:inline-block rtl:[direction:ltr]";
+
+/* Cookie policy link and "Cookie settings" button: the button reads as a link. */
+const LEGAL_LINK =
+  "[font:inherit] text-[rgba(255,255,255,0.6)] [background:none] [border:0] p-0 cursor-pointer [transition:color_var(--dur-fast)] " +
+  "hover:text-x-white hover:underline hover:decoration-x-red hover:underline-offset-4";

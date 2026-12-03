@@ -9,6 +9,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import StandardsLockups from "@/components/layout/StandardsLockups";
 import CertificateDialog from "@/components/layout/CertificateDialog";
 import SiteEffects from "@/components/layout/SiteEffects";
+import CookieBanner from "@/components/layout/CookieBanner";
 import { inter, plexArabic, spaceGrotesk } from "../fonts";
 import "../globals.css";
 import "../tokens.css";
@@ -42,7 +43,12 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
         }} />
         <CertificateDialog label={t("ISO certificate")} closeLabel={t("Close")} />
         {children}
-        <SiteFooter t={t} nav={nav} homeHref={pageHref(locale, "home")} />
+        <SiteFooter t={t} nav={nav} homeHref={pageHref(locale, "home")} cookiesHref={pageHref(locale, "cookies")} />
+        <CookieBanner policyHref={pageHref(locale, "cookies")} labels={{
+          title: t("We use cookies"),
+          text: t("REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Contact page may also set cookies."),
+          policy: t("Cookie policy"), accept: t("Accept all"), refuse: t("Essential only"), close: t("Close"),
+        }} />
         <SiteEffects />
       </body>
     </html>

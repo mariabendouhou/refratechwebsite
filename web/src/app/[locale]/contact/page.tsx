@@ -8,6 +8,7 @@ import ContactForm from "@/components/forms/ContactForm";
 import { FALLBACK_EMAIL } from "@/content/site";
 import { CONTAINER, SECTION_HEAD, SECTION_TITLE, PAGE_HERO_OVERLAP, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 import * as F from "@/components/forms/classes";
+import ConsentMap from "@/components/ui/ConsentMap";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "contact", "REFRATECH SPA - Contact Us", "Get in touch with our team of experts. We're here to help you with all your refractory needs and industrial solutions.");
@@ -16,6 +17,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 export default async function ContactPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale, ["pages","forms"]);
+  const mapLabels = { notice: t("This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies."), show: t("Show the map") };
   return (
     <main id="main" className="page-contact">
       {/* ================= PAGE HERO ================= */}
@@ -352,7 +354,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.MAP_CARD} data-reveal="">
               <div className={F.MAP_FRAME}>
                 {" "}
-                <iframe className={F.MAP_IFRAME} title={t("Map — Headquarters in Oran")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.62947932286!2d-0.6284485241627499!3d35.71073447257785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89c51f8ce567%3A0x201910549ced8b69!2ssarl%20RefraTech!5e0!3m2!1sfr!2sdz!4v1756392547440!5m2!1sfr!2sdz" />
+                <ConsentMap title={t("Map — Headquarters in Oran")} src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.62947932286!2d-0.6284485241627499!3d35.71073447257785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89c51f8ce567%3A0x201910549ced8b69!2ssarl%20RefraTech!5e0!3m2!1sfr!2sdz!4v1756392547440!5m2!1sfr!2sdz" labels={mapLabels} />
                 {" "}
               </div>
               <div className={F.MAP_BAR}>
@@ -383,7 +385,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.MAP_CARD} data-reveal="" style={{ "--reveal-delay": "120ms" }}>
               <div className={F.MAP_FRAME}>
                 {" "}
-                <iframe className={F.MAP_IFRAME} title={t("Map — Annex Algiers")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.717155024935!2d2.9543975!3d36.753359700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb1023636867b%3A0x7ac91dd8299fed2f!2sRefratech%20Alg%C3%A9rie!5e0!3m2!1sen!2sdz!4v1780498894523!5m2!1sen!2sdz" />
+                <ConsentMap title={t("Map — Annex Algiers")} src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.717155024935!2d2.9543975!3d36.753359700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb1023636867b%3A0x7ac91dd8299fed2f!2sRefratech%20Alg%C3%A9rie!5e0!3m2!1sen!2sdz!4v1780498894523!5m2!1sen!2sdz" labels={mapLabels} />
                 {" "}
               </div>
               <div className={F.MAP_BAR}>
