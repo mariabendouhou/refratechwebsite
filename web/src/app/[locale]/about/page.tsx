@@ -362,7 +362,7 @@ export default async function AboutPage(props: LocaleParams) {
    Cards that carry data-reveal keep the reveal's transition and transform while JS
    runs (the reveal rule outranked them): their own transition and hover lift are
    no-js: only. Same for the photo: with JS, the photo-wipe reveal sets its transition.
-   Hook kept: frame__img (photo-wipe reveal in main.css). */
+   Hook kept: frame__img (photo-wipe reveal in globals.css). */
 
 /* Editorial split: text beside a framed photo (photo first in the reversed one);
    stacked under 900px, the photo back in source order. */

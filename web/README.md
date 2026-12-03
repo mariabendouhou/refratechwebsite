@@ -1,6 +1,6 @@
 # REFRATECH SPA — Next.js site
 
-Next.js (App Router, TypeScript, global CSS) version of the REFRATECH site,
+Next.js (App Router, TypeScript, Tailwind CSS v4) version of the REFRATECH site,
 exported as static files (`output: "export"` → `out/`) and published on
 Firebase Hosting (`../firebase.json`). It started as a migration of the former
 static HTML/CSS/JS site, which was removed on 2026-11-28 (kept in the Git
@@ -46,6 +46,8 @@ All optional. Put them in `.env.local` (dev) or the host's environment.
 src/
   app/
     layout.tsx, robots.ts, sitemap.ts
+    globals.css               Tailwind entry: @theme (brand tokens as utilities), custom variants, reset, shared rules
+    tokens.css                design tokens (colours, type, spacing, motion, RTL font switch)
     [locale]/                 en | fr | ar — statically generated (generateStaticParams, dynamicParams = false)
       layout.tsx              <html lang dir>, fonts, header, footer, site-wide effects, no-JS/hero-intro flag
       page.tsx                home
@@ -61,7 +63,6 @@ src/
     home/                     hero fire (WebGL), cutaway, figures chart, partners strip (logos only), solutions explorer
     projects/ events/         sector browser + project dialog, events filters + lightbox
     forms/                    contact + CV form enhancers
-  styles/                     global CSS + page CSS (scoped with :where(.page-x))
 public/assets                 images and fonts
 scripts/postbuild.mjs         language redirect pages + prefetch file names (after next build)
 ```
@@ -83,6 +84,12 @@ Key points:
   start/stop functions, so their behaviour is identical. The hero fire intro
   still plays once per session (`sessionStorage` key `rt-hero-intro`) and is
   skipped with `prefers-reduced-motion`.
+- **Styling** is Tailwind utilities in the JSX (class strings next to the
+  component, or in `components/ui/shared.ts` and the `*-classes.ts` files), on
+  top of the brand tokens in `src/app/tokens.css`. `globals.css` keeps only what
+  utilities cannot express: the reset, `.btn`, the scroll reveal, keyframes and
+  the elements scripts create. No Preflight, no default theme. How the migration
+  was kept pixel-identical: [`docs/TAILWIND_MIGRATION_PLAN.md`](docs/TAILWIND_MIGRATION_PLAN.md).
 - **Forms** are progressive enhancement over server-rendered markup:
   validation, wilaya → commune, PDF drop zone, then `services/forms.ts`.
 - **Images** are served as-is (`images.unoptimized`): they are already

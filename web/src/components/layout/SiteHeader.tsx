@@ -18,7 +18,7 @@ export type HeaderLabels = {
 /* Remember the choice, then do a full page load of the same path in the other
    language (keeps ?query and #hash). A full load on purpose: <html lang/dir>,
    fonts and the RTL layout switch at once, exactly like the static site. */
-/* Navbar fit steps, applied in order until the bar fits (styles in main.css). */
+/* Navbar fit steps, applied in order until the bar fits (the nav-* variants in globals.css). */
 const NAV_FIT_STEPS = ["nav-tight", "nav-tighter", "nav-nonums", "nav-collapsed"];
 
 function loadLanguage(code: Locale) {
@@ -155,7 +155,7 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
               </div>
             </div>
             <ul className="flex gap-3 items-center">
-              {/* .btn / .btn--sm are still legacy (shared buttons, phase 2): the utilities override them */}
+              {/* .btn / .btn--sm are component classes (globals.css): the utilities override them */}
               <li><Link href={cta.href} aria-current={isCurrent(cta.href)} className="btn btn--sm flex-none [--btn-bg:var(--x-red)] min-h-[46px] py-0 px-4 whitespace-nowrap font-text text-sm tracking-[0] [box-shadow:0_8px_22px_-10px_rgba(243,22,43,0.7)] hover:[--btn-bg:var(--x-red-deep)] hover:[box-shadow:0_10px_26px_-10px_rgba(243,22,43,0.85)] hover:[transform:none] aria-[current=page]:[--btn-bg:var(--x-red-deep)] lte-1540:px-[14px] lte-1540:text-[0.8125rem] lte-1024:min-h-[42px] lte-640:px-3 lte-640:min-h-10 header-scrolled:min-h-10 nav-tight:px-[14px] nav-tight:text-[0.8125rem]">
                 {cta.label} <IconArrow className="lte-1540:hidden lte-1024:inline lte-380:hidden nav-tight:hidden nav-collapsed:inline" />
               </Link></li>

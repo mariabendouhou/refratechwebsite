@@ -310,7 +310,7 @@ export const SX_N =
 export const SX_TITLE = "font-bold my-3 [font-size:clamp(1.7rem,1.2rem+1.6vw,2.6rem)] leading-[1.15]";
 export const SX_LEAD =
   "max-w-[58ch] text-[rgba(255,255,255,0.88)] [font-size:1.02rem] leading-[1.7] mb-6 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical]";
-/** "View Details" (.btn is still legacy: its hover glow and colour are repeated because utilities outrank it). */
+/** "View Details" (.btn lives in the components layer: its hover glow and colour are repeated because utilities outrank it). */
 export const SX_MORE =
   "btn [--btn-bg:var(--sx-red)] min-h-[54px] px-[1.9rem] [font-size:1rem] [box-shadow:0_14px_30px_-14px_rgba(237,28,46,0.85)] " +
   "hover:[--btn-bg:var(--c-red-deep)] hover:[box-shadow:var(--sh-glow)] group/btn";

@@ -1,6 +1,6 @@
-/* Not yet migrated to Tailwind: kept in the `legacy` layer, below the utilities
-   (layer order in src/app/globals.css; docs/TAILWIND_MIGRATION_PLAN.md). */
-@layer legacy {
+/* Design tokens, in the base layer (layer order in globals.css). The @theme block
+   there maps them to utilities, so this file stays the single source of truth. */
+@layer base {
 
 /* ==========================================================================
    REFRATECH — DESIGN TOKENS
@@ -141,4 +141,4 @@
   --tracking-label: 0;
 }
 
-} /* @layer legacy */
+} /* @layer base */

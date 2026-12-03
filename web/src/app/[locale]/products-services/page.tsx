@@ -146,7 +146,7 @@ export default async function ProductsServicesPage(props: LocaleParams) {
    The service cards carry data-reveal, whose transition and transform outranked
    theirs: their own transition and hover lift are no-js: only. Same for the product
    photo, whose transition the photo-wipe reveal sets while JS runs.
-   Hook kept: product__media (photo-wipe reveal in main.css). */
+   Hook kept: product__media (photo-wipe reveal in globals.css). */
 
 /** The hero tabs jump to these sections: stop a little below the top. */
 const ANCHOR = "scroll-mt-[40px]";

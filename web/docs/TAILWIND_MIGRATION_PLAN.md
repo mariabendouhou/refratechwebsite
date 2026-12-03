@@ -166,13 +166,13 @@ npm run visual-check -- --cand .visual-baseline/out --pages home   # noise check
 
 ## 5. What remains as CSS at the end
 
-A single `src/app/globals.css`, about 250 lines, holding only what Tailwind can't express as classes:
+`src/app/globals.css` and `src/app/tokens.css`. **All of `styles/` is deleted** (phase 11), and every page and component is styled with utilities in its JSX. What stays as CSS is what classes can't express, or what is shared across pages by selector:
 
-- the layer order, imports and `@theme` tokens
-- the base reset from `main.css` (body, headings, `[hidden]`, `:focus-visible`, `tel:`/`mailto:` LTR)
-- `@keyframes` and the custom variants
-
-**All of `styles/` is deleted.** No component or page CSS remains, and every component is styled with utilities in its JSX.
+- the layer order, imports, `@theme` tokens and the custom variants
+- `tokens.css`: the design tokens and the RTL font switch (`@layer base`)
+- the base reset (`@layer base`): body, headings, lists, `[hidden]`, `:focus-visible`, `tel:`/`mailto:` LTR, `.sr-only`
+- `@layer components`: `.btn` / `.btn--sm` (see §19), the scroll reveal (`[data-reveal]`, heading mask, photo wipe), the page transition, `body.menu-open`, and the elements the Home scripts create (fire video, cutaway diagram)
+- `@keyframes`, and the reduced-motion kill switch (unlayered, see §18)
 
 ## 6. Order of work (one PR each, harness green before the next)
 
@@ -336,3 +336,10 @@ Home is all utilities; `home.css`, `home-cutaway.css`, `partners.css` and `solut
 - **Minifier quirk kept:** the chart's growth labels had `translate: -50% 0`, which the old minifier dropped (only the RTL `translate: 50%` survived), so there is no LTR translate.
 - **Reduced motion moved out of the layers:** the `*, ::before, ::after` kill switch is now unlayered in `globals.css`. An `!important` in an earlier layer wins, so in `legacy` it beat the explorer's own `transition: none !important` (which won by specificity in the old single stylesheet).
 - **Checked:** Home × EN/FR/AR at every width and state. The last run left 12 of 60 captures with differences, all of them timing: auto margins on collapsed or hidden boxes (stat icons, the phone group list, the explorer grid) and the scroll-driven cutaway (label positions, layer opacity, a progress dot mid-transition). Each one goes in both directions between locales and runs (for example `0px → 130px` in one capture, `130px → 0px` in the next), so none is a style change. Plus the known header nav-fit flake.
+
+## 19. Phase 11 notes (clean-up)
+
+`styles/main.css` and `styles/tokens.css` are gone; the `legacy` layer is removed from the layer order (`theme, base, components, utilities`).
+
+- **Moved, rules unchanged and in their old order:** the reset into `@layer base` of `globals.css`; the rest of `main.css` (`.btn`, `body.menu-open`, the scroll reveal, the page transition, the header/footer mount points, the reduced-motion reveal reset, shared keyframes) into `@layer components`. `tokens.css` moved to `src/app/tokens.css`, in `@layer base`. Base and components are both below `utilities`, where `legacy` was, so every utility still outranks them.
+- **`.btn` stays a component class.** Every call site (forms submit, map button, header CTA, Industries / Products hero CTA, Home explorer) overrides some of its properties with utilities, which works because `.btn` sits in a lower layer. Turning `.btn` into a utility string would put the base and the overrides in the same layer, where two utilities for one property (`min-h-[48px]` and `min-h-[54px]`) are ordered by Tailwind, not by the call site. Doing that safely means rewriting each call site's overrides: a follow-up, not part of this identical-output migration. `.btn--ghost` is unused (left as it was).
