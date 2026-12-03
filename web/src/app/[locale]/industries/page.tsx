@@ -36,7 +36,7 @@ export default async function IndustriesPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale);
   return (
-    <main id="main" className="page-industries">
+    <main id="main">
       {/* ================= HERO + INTERACTIVE INDUSTRY SELECTOR ================= */}
       <IndustriesHero
         eyebrow={t("All fields of application")}

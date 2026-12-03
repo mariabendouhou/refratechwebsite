@@ -23,7 +23,7 @@ export default async function CookiesPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale);
   return (
-    <main id="main" className="page-legal">
+    <main id="main">
       {/* ================= PAGE HERO ================= */}
       <section className={PAGE_HERO} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">

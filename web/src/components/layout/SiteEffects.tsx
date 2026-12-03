@@ -68,7 +68,7 @@ export default function SiteEffects() {
          "not intersecting" forever, so their parent is watched instead. */
       const targets = new Map<Element, Element[]>();
       revealEls.forEach(el => {
-        const watch = el.matches(".field__media, .product__media") ? el.parentElement! : el;
+        const watch = el.matches(".product__media") ? el.parentElement! : el;
         targets.set(watch, [...(targets.get(watch) || []), el]);
       });
       const io = new IntersectionObserver(entries => {

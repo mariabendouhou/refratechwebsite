@@ -170,8 +170,8 @@ npm run visual-check -- --cand .visual-baseline/out --pages home   # noise check
 
 - the layer order, imports, `@theme` tokens and the custom variants
 - `tokens.css`: the design tokens and the RTL font switch (`@layer base`)
-- the base reset (`@layer base`): body, headings, lists, `[hidden]`, `:focus-visible`, `tel:`/`mailto:` LTR, `.sr-only`
-- `@layer components`: `.btn` / `.btn--sm` (see §19), the scroll reveal (`[data-reveal]`, heading mask, photo wipe), the page transition, `body.menu-open`, and the elements the Home scripts create (fire video, cutaway diagram)
+- the base reset (`@layer base`): body, headings, lists, `[hidden]`, `:focus-visible`, `tel:`/`mailto:` LTR
+- `@layer components`: `.btn` / `.btn--sm` (see §19), the scroll reveal (`[data-reveal]`, heading mask, photo wipe), the page transition, and the elements the Home scripts create (fire video, cutaway diagram)
 - `@keyframes`, and the reduced-motion kill switch (unlayered, see §18)
 
 ## 6. Order of work (one PR each, harness green before the next)
@@ -342,7 +342,7 @@ Home is all utilities; `home.css`, `home-cutaway.css`, `partners.css` and `solut
 `styles/main.css` and `styles/tokens.css` are gone; the `legacy` layer is removed from the layer order (`theme, base, components, utilities`).
 
 - **Moved, rules unchanged and in their old order:** the reset into `@layer base` of `globals.css`; the rest of `main.css` (`.btn`, `body.menu-open`, the scroll reveal, the page transition, the header/footer mount points, the reduced-motion reveal reset, shared keyframes) into `@layer components`. `tokens.css` moved to `src/app/tokens.css`, in `@layer base`. Base and components are both below `utilities`, where `legacy` was, so every utility still outranks them.
-- **`.btn` stays a component class.** Every call site (forms submit, map button, header CTA, Industries / Products hero CTA, Home explorer) overrides some of its properties with utilities, which works because `.btn` sits in a lower layer. Turning `.btn` into a utility string would put the base and the overrides in the same layer, where two utilities for one property (`min-h-[48px]` and `min-h-[54px]`) are ordered by Tailwind, not by the call site. Doing that safely means rewriting each call site's overrides: a follow-up, not part of this identical-output migration. `.btn--ghost` is unused (left as it was).
+- **`.btn` stays a component class.** Every call site (forms submit, map button, header CTA, Industries / Products hero CTA, Home explorer) overrides some of its properties with utilities, which works because `.btn` sits in a lower layer. Turning `.btn` into a utility string would put the base and the overrides in the same layer, where two utilities for one property (`min-h-[48px]` and `min-h-[54px]`) are ordered by Tailwind, not by the call site. Doing that safely means rewriting each call site's overrides: a follow-up, not part of this identical-output migration. `.btn--ghost` is used again by the cookie banner (§20).
 
 ## 20. Merge of main (cookie consent, navbar fit, project cards)
 
@@ -355,3 +355,13 @@ Main gained three commits while the migration ran (cookie consent, the navbar sc
 - **Project cards** (`ProjectsBrowser.tsx`, was `.client__text/meta/year/kind/summary`, `.project__meta`): constants beside the others; the title is `flex-none` inside the new text column.
 - **Navbar** (`SiteHeader.tsx`): main's `fitNav()` helper, delayed re-fit after the scroll switch and scroll hysteresis merged as they are; the fit steps still toggle the `nav-*` classes the Tailwind variants read.
 - **Harness:** `cookies` added to the page list. The baseline is rebuilt from the merged main.
+
+## 21. Final audit: what is still CSS, and why
+
+Every stylesheet is now `src/app/globals.css` or `src/app/tokens.css`; no page imports CSS, and there is no `<style>` block or CSS-in-JS. The audit compared every class in the built HTML with the built CSS, and every class selector in `globals.css` with the markup and scripts.
+
+- **Removed as leftovers** (no rule or script read them any more): the `container` hook on the Home figures column (§12 kept it until Phase 10), the `page-about` … `page-projects` / `page-legal` classes on `<main>` (the old `:where(.page-x)` scoping; `page-home` stays, `HeroFire` reads it), and the dead rules `.sr-only`, `#site-header, #site-footer` and the `.field__media` part of the photo wipe (and of the matching selector in `SiteEffects`).
+- **Moved to a utility:** the menu scroll lock, now `menu-open:overflow-hidden` on `<body>`.
+- **Stays CSS on purpose:** the tokens, the base reset (in place of Preflight), the keyframes and the two SVG data-URL variables, and the unlayered reduced-motion switch.
+- **Still CSS, follow-ups:** `.btn` / `.btn--sm` / `.btn--ghost` (§19); the scroll reveal and the page transition, which scripts toggle on every page (moving them means a utility on every `data-reveal` element); the elements the Home scripts create (fire video, cutaway diagram), whose class strings would have to move into the two engine files.
+- **Hook classes kept** (read by scripts, no rule of their own): `nav-bar`, `nav-list`, `hero__*`, `hero-btn`, `cutaway__*`, `cut-step`, `bar`, `client`, `sector`, `sector__head`, `event`, `sx-card`, `detail*`, `field__control`, `field__error`, `form-card`, `upload__*`, `page-home`.

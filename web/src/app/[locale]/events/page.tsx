@@ -26,7 +26,7 @@ export default async function EventsPage(props: LocaleParams) {
     };
   });
   return (
-    <main id="main" className="page-events">
+    <main id="main">
       {/* ================= PAGE HERO ================= */}
       <section className={PAGE_HERO} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">

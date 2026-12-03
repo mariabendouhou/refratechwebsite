@@ -19,7 +19,7 @@ export default async function ContactPage(props: LocaleParams) {
   const t = getTranslator(locale, ["pages","forms"]);
   const mapLabels = { notice: t("This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies."), show: t("Show the map") };
   return (
-    <main id="main" className="page-contact">
+    <main id="main">
       {/* ================= PAGE HERO ================= */}
       <section className={PAGE_HERO_OVERLAP} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">

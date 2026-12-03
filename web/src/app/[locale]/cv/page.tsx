@@ -21,7 +21,7 @@ export default async function CvPage(props: LocaleParams) {
   const wilayas = await getWilayas();
   const ar = locale === "ar";
   return (
-    <main id="main" className="page-cv">
+    <main id="main">
       {/* ================= PAGE HERO ================= */}
       <section className={PAGE_HERO_OVERLAP} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">

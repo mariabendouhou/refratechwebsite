@@ -63,7 +63,7 @@ export default async function ProductsServicesPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale);
   return (
-    <main id="main" className="page-products">
+    <main id="main">
       {/* ================= HERO (same classes as the Industries hero) ================= */}
       <section className={H.HERO} aria-labelledby="page-title">
         <div className={H.HERO_MEDIA} aria-hidden="true">

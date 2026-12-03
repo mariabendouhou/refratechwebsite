@@ -190,7 +190,7 @@ export default async function HomePage(props: LocaleParams) {
       {/* ================= BUSINESS FIGURES ================= */}
       <section className={SECTION + " " + C.FIGURES} aria-labelledby="figures-title">
         {/* background: multi-layer gradient in C.FIGURES (home-classes.ts) */}
-        <div className={"container " + CONTAINER + " " + C.FIGURES_INNER}>
+        <div className={CONTAINER + " " + C.FIGURES_INNER}>
           <header className={SECTION_HEAD_CENTER} data-reveal=""><h2 className={SECTION_TITLE + " after:mx-auto"} id="figures-title">{t("Business figures development")}</h2></header>
           <FiguresChart />
           <div className={C.STATS}>

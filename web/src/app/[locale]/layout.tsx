@@ -35,7 +35,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
-      <body>
+      <body className="menu-open:overflow-hidden">
         <SiteHeader locale={locale} nav={nav} headerLockups={<StandardsLockups t={t} place="header" />}
           menuLockups={<StandardsLockups t={t} place="menu" />} labels={{
           skip: t("Skip to content"), home: t("REFRATECH — Home"), main: t("Main"), mobile: t("Mobile"),

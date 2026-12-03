@@ -290,11 +290,6 @@
     border-radius: 4px;
   }
 
-  .sr-only {
-    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
   /* Container, sections, section heads and titles: class strings in
      components/ui/shared.ts (phase 2). */
 }
@@ -329,8 +324,8 @@
   .btn--sm { min-height: 38px; padding: 0 var(--sp-4); font-size: var(--fs-xs); }
 
   /* Header, mobile menu and footer: Tailwind classes in components/layout/ (phase 1).
-     Kept here: the body scroll lock the menu sets (SiteHeader toggles body.menu-open). */
-  body.menu-open { overflow: hidden; }
+     The body scroll lock the menu sets (SiteHeader toggles body.menu-open) is a
+     menu-open: utility on <body> in [locale]/layout.tsx. */
 
   /* Stat cards and the Home "Business figures" band: class strings in
      components/home/home-classes.ts (phase 10). */
@@ -386,19 +381,19 @@
   /* ---- Photo wipe reveal ----
      Photos open from the bottom up while the image settles from 115% to 100%
      (uses the individual `scale` property so hover zooms on `transform` still work). */
-  .js .field__media[data-reveal], .js .product__media[data-reveal], .js [data-reveal] .frame__img {
+  .js .product__media[data-reveal], .js [data-reveal] .frame__img {
     clip-path: inset(100% 0 0 0 round var(--r-lg));
     transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1),
                 opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  .js .field__media[data-reveal] img, .js .product__media[data-reveal] img, .js [data-reveal] .frame__img img {
+  .js .product__media[data-reveal] img, .js [data-reveal] .frame__img img {
     scale: 1.15; transition: scale 1600ms var(--ease-out), transform 1.2s var(--ease-out);
   }
-  .js .field__media.is-visible, .js .product__media.is-visible, .js .is-visible .frame__img {
+  .js .product__media.is-visible, .js .is-visible .frame__img {
     clip-path: inset(0 0 0 0 round var(--r-lg));
   }
-  .js .field__media.is-visible img, .js .product__media.is-visible img, .js .is-visible .frame__img img { scale: 1; }
+  .js .product__media.is-visible img, .js .is-visible .frame__img img { scale: 1; }
 
   /* Page transition: soft fade-in on load, fade-out on internal navigation */
   .js body { animation: page-in 600ms var(--ease-out) both; }
@@ -413,10 +408,6 @@
     /* the *, ::before, ::after kill switch is in globals.css, outside the layers (phase 10) */
     .js [data-reveal] { opacity: 1; transform: none; }
   }
-
-  /* Header/footer mount points must not create a box, otherwise
-     position:sticky on the header would be limited to the wrapper. */
-  #site-header, #site-footer { display: contents; }
 
   /* ISO certificate lightbox: Tailwind classes in CertificateDialog.tsx. The entrance
      keyframes stay shared (also used by the Events, Industries and Projects dialogs). */
