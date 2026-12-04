@@ -79,14 +79,6 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
   const removeRow = (s: SectionKey, id: string) =>
     setForm(f => ({ ...f, rows: { ...f.rows, [s]: f.rows[s].filter(r => r.id !== id) } }));
 
-  // the entries and what they give: factor library version, result, and the entries left out
-  const exportJson = () => {
-    const file = { factorLibrary: library.version, inputs: form, results: result, entriesNotCounted: fieldErrors };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `carbon-footprint-${form.org.year || "study"}.json` });
-    a.click();
-    URL.revokeObjectURL(url);
-  };
   const reset = () => { if (window.confirm(L.resetConfirm)) setForm(emptyForm()); };
 
   const lineById = new Map(result.lines.map(l => [l.id, l]));
@@ -172,7 +164,7 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
         profileBad={fieldErrors.some(e => e.where.startsWith("org."))}
         rowErrors={SECTIONS.flatMap(s => form.rows[s].filter(r => r.qty.trim() && errorOf(r.id).length > 0)
           .map(r => ({ id: r.id, text: `${L[s]}: ${errorOf(r.id).join(" · ")}` })))}
-        onExport={exportJson} onReset={reset} onMethod={openMethod} fill={fill} />
+        onReset={reset} onMethod={openMethod} fill={fill} />
     </div>
     {result.lines.length > 0 && result.total > 0 && <CarbonReport r={result} L={L} nf={nf} subtitle={subtitle} sectionName={sectionName} onMethod={openMethod} />}
     <CarbonMethod dialogRef={methodRef} L={L} gridNote={fill(L.noteGrid, { value: nf(grid.g_per_kwh, 0), year: String(grid.year) })} />
@@ -259,10 +251,10 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
   );
 }
 
-/* Side panel: headline total by scope, input errors, export / clear, method notes. */
-function Results({ result: r, L, nf, form, profileBad, rowErrors, onExport, onReset, onMethod, fill }: {
+/* Side panel: headline total by scope, input errors, clear, method button. */
+function Results({ result: r, L, nf, form, profileBad, rowErrors, onReset, onMethod, fill }: {
   result: Result; L: CarbonLabels; nf: Nf; form: Form; profileBad: boolean;
-  rowErrors: { id: string; text: string }[]; onExport: () => void; onReset: () => void; onMethod: () => void;
+  rowErrors: { id: string; text: string }[]; onReset: () => void; onMethod: () => void;
   fill: (s: string, v: Record<string, string>) => string;
 }) {
   const method = form.scope2Method === "mb" ? L.mb : L.lb;
@@ -296,7 +288,6 @@ function Results({ result: r, L, nf, form, profileBad, rowErrors, onExport, onRe
       )}
 
       <div className={C.ACTIONS}>
-        <button type="button" className={C.ACTION_BTN} onClick={onExport}>{L.exportJson}</button>
         <button type="button" className={C.ACTION_GHOST} onClick={onReset}>{L.reset}</button>
       </div>
 

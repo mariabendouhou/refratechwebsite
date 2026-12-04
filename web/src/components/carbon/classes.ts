@@ -67,7 +67,6 @@ export const KV = "flex justify-between gap-4 py-1 text-sm [&>span:last-child]:f
 export const REPORT_LINK = "inline-flex items-center gap-1 mt-4 text-sm font-semibold text-red-deep underline underline-offset-[3px] [text-decoration-color:rgba(185,28,28,0.3)] hover:[text-decoration-color:currentColor]";
 export const ERRORS = "mt-4 p-3 rounded-md text-sm text-error bg-[#FEF2F2] [&_li]:mt-1";
 export const ACTIONS = "flex flex-wrap gap-3 mt-6";
-export const ACTION_BTN = "btn btn--sm";
 export const ACTION_GHOST =
   "inline-flex items-center min-h-[40px] px-4 rounded-pill text-sm font-semibold text-text [border:1.5px_solid_var(--c-border)] hover:[border-color:var(--c-red)] cursor-pointer";
 

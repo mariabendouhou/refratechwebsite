@@ -143,7 +143,6 @@ export const CARBON_LABELS = {
   noteScreening: "A screening estimate for internal use, not a verified inventory. Have a carbon specialist review it before publishing figures.",
   notePrivacy: "Your data stays in this browser (local storage). Nothing is sent to REFRATECH.",
 
-  exportJson: "Export (JSON)",
   reset: "Clear all",
   resetConfirm: "Clear every entry of the calculator?",
 } as const;
