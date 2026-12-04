@@ -49,8 +49,8 @@ export type Result = {
   hotspots: { section: string; t: number; pct: number }[];
 };
 
-export type Factor = { id: string; scope: number; cat: string; name: string; unit: string; kgco2e: number; region?: string; source?: string; year?: number };
-export type Grid = { iso: string; name: string; g_per_kwh: number; basis: "lifecycle" | "generation"; year: number | null; source: string };
+export type Factor = { id: string; scope: number; cat: string; name: string; unit: string; kgco2e: number; gases?: Record<string, number>; region?: string; source?: string; year?: number };
+export type Grid = { iso: string; name: string; g_per_kwh: number; basis: "lifecycle" | "generation"; td_loss_pct?: number; wtt_g_per_kwh?: number; year: number | null; source: string };
 export type Library = { version: string; factors: Factor[]; grids: Grid[]; gwp: Record<"ar5" | "ar6", Record<string, number>>; blends?: Record<string, Record<string, number>> };
 
 export type Parsed = { ok: true; value: number; empty?: boolean } | { ok: false; error: string };

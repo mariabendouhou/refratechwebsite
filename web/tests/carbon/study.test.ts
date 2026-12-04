@@ -27,10 +27,11 @@ test("Algerian refractory plant: kiln gas, dolomite and grid electricity", () =>
   assert.deepEqual(r.errors, []);
   near(r.bySection.stationary, 182.31);
   near(r.bySection.process, 429.3);
-  near(r.scope2.lb, 632.94);                 // 1 GWh × 632.94 g/kWh (Ember lifecycle)
-  near(r.scope2.mb, 632.94 * 0.8);           // 20% certificates, no supplier factor or residual mix
-  near(r.wtt, 30.21);                        // gas WTT only: no electricity upstream/T&D on a lifecycle grid
-  near(r.total, 182.31 + 429.3 + 632.94 + 30.21);
+  near(r.scope2.lb, 500);                    // 1 GWh × 500 g CO2/kWh (Aloe Energy 2024, generation)
+  near(r.scope2.mb, 500 * 0.8);              // 20% certificates, no supplier factor or residual mix
+  const td = 500 * 0.0704 / (1 - 0.0704);    // grid losses 7.04% (Blida 2019: 611 vs 568), Scope 3 cat. 3
+  near(r.wtt, 30.21 + td);                   // gas WTT + T&D losses; no electricity upstream factor
+  near(r.total, 182.31 + 429.3 + 500 + 30.21 + td);
   near(r.intensity.perUnit_kg!, r.total * 1000 / 12000);
 });
 
@@ -40,7 +41,19 @@ test("market-based headline and supplier factor", () => {
   f.rows.elec[0] = { ...f.rows.elec[0], certPct: "0", supplierEF: "400" };
   const r = CarbonEngine.calculate(toStudy(f).study, library);
   near(r.byScope[2], 400);
-  near(r.scope2.lb, 632.94);
+  near(r.scope2.lb, 500);
+});
+
+test("natural gas in m³ uses the Algerian calorific value", () => {
+  const f = plant();
+  f.rows.stationary = [{ ...newRow("stationary", "kiln", "fuel.natural-gas.m3-dza"), qty: "100000" }];
+  f.rows.process = [];
+  f.rows.elec = [];
+  const r6 = CarbonEngine.calculate(toStudy(f).study, library);
+  near(r6.bySection.stationary, 199.975);    // 100,000 m³ × 35.61 MJ/m³ × (56.1 CO2 + 1 CH4 × 29.8 + 0.1 N2O × 273) kg/TJ
+  near(r6.wtt, 33.203);                      // UK gas WTT per kWh gross CV × 10.99 kWh gross CV per m³
+  f.gwpSet = "ar5";
+  near(CarbonEngine.calculate(toStudy(f).study, library).bySection.stationary, 199.973);
 });
 
 test("AR5 and AR6 change only the refrigerant line", () => {
@@ -76,6 +89,6 @@ test("parseForm rejects anything that is not a saved form", () => {
   assert.deepEqual(back?.rows.travel, []);
 });
 
-test("the site library ships no placeholder grid factor", () => {
-  assert.deepEqual(library.grids.map(g => [g.iso, g.basis]), [["DZA", "lifecycle"]]);
+test("the site library ships only the Algerian generation-basis grid", () => {
+  assert.deepEqual(library.grids.map(g => [g.iso, g.basis, g.g_per_kwh, g.td_loss_pct]), [["DZA", "generation", 500, 7.04]]);
 });

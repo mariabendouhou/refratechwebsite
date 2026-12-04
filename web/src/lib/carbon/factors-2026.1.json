@@ -1,6 +1,6 @@
 {
   "version": "2026.1",
-  "note": "Factor library used by the carbon calculator page. Fuel, transport, waste and water factors: UK Government GHG Conversion Factors 2026 (region GB unless stated). Algerian grid: Ember lifecycle intensity (no official generation-basis factor yet, so no automatic electricity upstream or T&D lines). Replace with Algerian factors when available.",
+  "note": "Factor library used by the carbon calculator page. Fuel, transport, waste and water factors: UK Government GHG Conversion Factors 2026 (region GB unless stated). Natural gas in m3: Algerian net calorific value (Algeria NID 2024) with IPCC 2006 default factors. Algerian grid: Aloe Energy 2024 generation factor (CO2 only) for Scope 2; T&D losses from the University of Blida 2019 study (611 vs 568 kg CO2/MWh) go to Scope 3 category 3; no electricity upstream factor is available, so none is added. Replace with official Algerian factors when published.",
   "sources": [
     {
       "id": "defra2026",
@@ -8,9 +8,19 @@
       "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
     },
     {
-      "id": "ember2026",
-      "name": "Ember (2026) Yearly Electricity Data via Our World in Data, lifecycle carbon intensity, CC BY 4.0",
-      "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity"
+      "id": "aloe2026",
+      "name": "Aloe Energy (2026) Grid emission factors, Algeria 2024, generated in country, t CO2/MWh (indicative), CC BY 4.0",
+      "url": "https://aloeenergy.org/countries/algeria"
+    },
+    {
+      "id": "blida2021",
+      "name": "Benzekkour F., Ferrache Y. (2021) Développement de la méthodologie de calcul du facteur d'émission de CO2 du réseau national d'électricité, master's thesis, Université Blida 1: 568 kg CO2/MWh without losses, 611 with technical losses (2019)",
+      "url": "https://di.univ-blida.dz/jspui/handle/123456789/12416"
+    },
+    {
+      "id": "dza-nid2024",
+      "name": "Algeria National Inventory Document submitted to the UNFCCC (30 December 2024): national net calorific values, with IPCC 2006 Guidelines vol. 2 default emission factors",
+      "url": "https://unfccc.int/documents/645155"
     },
     {
       "id": "ipcc",
@@ -85,6 +95,23 @@
       "source": "defra2026",
       "year": 2026,
       "region": "GB"
+    },
+    {
+      "id": "fuel.natural-gas.m3-dza",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Natural gas (Algeria)",
+      "unit": "m3",
+      "gases": {
+        "CO2": 1.99772,
+        "CH4-fossil": 0.00003561,
+        "N2O": 0.000003561
+      },
+      "kgco2e": 1.99975,
+      "wtt_id": "wtt.natural-gas.m3-dza",
+      "source": "dza-nid2024",
+      "year": 2024,
+      "region": "DZ"
     },
     {
       "id": "fuel.gas-oil.litres",
@@ -302,6 +329,18 @@
       "region": "GB"
     },
     {
+      "id": "wtt.natural-gas.m3-dza",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT natural gas (Algeria)",
+      "unit": "m3",
+      "kgco2e": 0.33203,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
       "id": "wtt.gas-oil.litres",
       "scope": 3,
       "cat": "wtt",
@@ -354,10 +393,11 @@
     {
       "iso": "DZA",
       "name": "Algeria",
-      "g_per_kwh": 632.94,
-      "basis": "lifecycle",
+      "g_per_kwh": 500,
+      "basis": "generation",
+      "td_loss_pct": 7.04,
       "year": 2024,
-      "source": "ember2026"
+      "source": "aloe2026"
     }
   ]
 }

@@ -173,7 +173,7 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
         onExport={exportJson} onReset={reset} onMethod={openMethod} fill={fill} />
     </div>
     {result.lines.length > 0 && result.total > 0 && <CarbonReport r={result} L={L} nf={nf} subtitle={subtitle} sectionName={sectionName} onMethod={openMethod} />}
-    <CarbonMethod dialogRef={methodRef} L={L} gridNote={fill(L.noteGrid, { value: nf(grid.g_per_kwh, 2), year: String(grid.year) })} />
+    <CarbonMethod dialogRef={methodRef} L={L} gridNote={fill(L.noteGrid, { value: nf(grid.g_per_kwh, 0), year: String(grid.year) })} />
     </>
   );
 }

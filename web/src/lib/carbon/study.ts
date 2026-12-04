@@ -31,7 +31,7 @@ export const GASES = ["R-410A", "R-407C", "R-404A", "R-507A", "HFC-134a", "HFC-3
 export const CARBONATES = { dolomite: 0.477, magnesite: 0.522, calcite: 0.44 } as const;
 export type Carbonate = keyof typeof CARBONATES;
 
-/** The only grid offered today: Algeria (lifecycle basis, see the factor library note). */
+/** The only grid offered today: Algeria (generation basis, see the factor library note). */
 export const COUNTRY = "DZA";
 
 export type Row = {
