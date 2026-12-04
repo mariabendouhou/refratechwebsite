@@ -8,6 +8,8 @@ import {
 } from "@/lib/carbon/study";
 import type { CarbonLabels } from "./labels";
 import * as C from "./classes";
+import CarbonReport from "./CarbonReport";
+import CarbonMethod from "./CarbonMethod";
 
 /* Carbon footprint calculator (implementation guide, docs in tests/carbon and
    src/lib/carbon). Browser-only: the form is kept in localStorage, the engine runs
@@ -38,8 +40,8 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
 }) {
   const [form, setForm] = useState<Form>(emptyForm);
   const [loaded, setLoaded] = useState(false);
-  const [importError, setImportError] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const methodRef = useRef<HTMLDialogElement>(null);
+  const openMethod = () => methodRef.current?.showModal();
 
   // load once after mount (the static HTML renders the empty form), then save every change
   useEffect(() => {
@@ -83,14 +85,6 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
     a.click();
     URL.revokeObjectURL(url);
   };
-  const importJson = async (file: File | undefined) => {
-    if (!file) return;
-    let parsed: Form | null = null;
-    try { parsed = parseForm(JSON.parse(await file.text())); } catch { /* not JSON */ }
-    setImportError(!parsed);
-    if (parsed) setForm(parsed);
-    if (fileRef.current) fileRef.current.value = "";
-  };
   const reset = () => { if (window.confirm(L.resetConfirm)) setForm(emptyForm()); };
 
   const lineById = new Map(result.lines.map(l => [l.id, l]));
@@ -106,7 +100,12 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
   ].map(tr);
   const sectionName = (s: string) => (s === "wtt-auto" ? L.wttAuto : L[s as SectionKey] ?? s);
 
+  const fill = (str: string, v: Record<string, string>) => str.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+  const subtitle = [form.org.name.trim(), form.org.year.trim(), fill(L.totalNote, { method: form.scope2Method === "mb" ? L.mb : L.lb })]
+    .filter(Boolean).join(" · ");
+
   return (
+    <>
     <div className={C.LAYOUT}>
       <div className={C.STACK}>
         {/* ---------- Profile and method ---------- */}
@@ -117,7 +116,7 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
               const bad = fieldErrors.some(e => e.where === "org." + k);
               return (
                 <label key={k} className={C.FIELD}>
-                  <span className={C.LABEL}>{L[ORG_LABEL[k]]}</span>
+                  <span className={C.LABEL} title={L[ORG_LABEL[k]]}>{L[ORG_LABEL[k]]}</span>
                   <input className={C.CONTROL} value={form.org[k]} onChange={e => setOrg(k, e.target.value)}
                     inputMode={k === "name" ? "text" : "decimal"} aria-invalid={bad || undefined} />
                 </label>
@@ -128,14 +127,14 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
           <div className={C.PROFILE_GRID + " mt-3"}>
             <label className={C.FIELD}>
               <span className={C.LABEL}>{L.gwpSet}</span>
-              <select className={C.CONTROL} value={form.gwpSet} onChange={e => setForm(f => ({ ...f, gwpSet: e.target.value as Form["gwpSet"] }))}>
+              <select className={C.SELECT} value={form.gwpSet} onChange={e => setForm(f => ({ ...f, gwpSet: e.target.value as Form["gwpSet"] }))}>
                 <option value="ar6">{L.gwpAr6}</option>
                 <option value="ar5">{L.gwpAr5}</option>
               </select>
             </label>
             <label className={C.FIELD}>
               <span className={C.LABEL}>{L.scope2Method}</span>
-              <select className={C.CONTROL} value={form.scope2Method} onChange={e => setForm(f => ({ ...f, scope2Method: e.target.value as Form["scope2Method"] }))}>
+              <select className={C.SELECT} value={form.scope2Method} onChange={e => setForm(f => ({ ...f, scope2Method: e.target.value as Form["scope2Method"] }))}>
                 <option value="lb">{L.lb}</option>
                 <option value="mb">{L.mb}</option>
               </select>
@@ -167,14 +166,15 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
         ))}
       </div>
 
-      <Results result={result} L={L} nf={nf} form={form} sectionName={sectionName}
+      <Results result={result} L={L} nf={nf} form={form}
         profileBad={fieldErrors.some(e => e.where.startsWith("org."))}
         rowErrors={SECTIONS.flatMap(s => form.rows[s].filter(r => r.qty.trim() && errorOf(r.id).length > 0)
           .map(r => ({ id: r.id, text: `${L[s]}: ${errorOf(r.id).join(" · ")}` })))}
-        onExport={exportJson} onImport={() => fileRef.current?.click()} onReset={reset} importError={importError}>
-        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={e => importJson(e.target.files?.[0])} />
-      </Results>
+        onExport={exportJson} onReset={reset} onMethod={openMethod} fill={fill} />
     </div>
+    {result.lines.length > 0 && result.total > 0 && <CarbonReport r={result} L={L} nf={nf} subtitle={subtitle} sectionName={sectionName} onMethod={openMethod} />}
+    <CarbonMethod dialogRef={methodRef} L={L} gridNote={fill(L.noteGrid, { value: nf(grid.g_per_kwh, 2), year: String(grid.year) })} />
+    </>
   );
 }
 
@@ -189,20 +189,28 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
   const kind = SECTION_DEFS[section].kind;
   const factor = factors.find(f => f.id === row.factorId);
   const qtyUnit = kind === "factor" ? (factor ? unitNames[factor.unit] ?? factor.unit : "")
-    : kind === "gas" ? "kg" : kind === "process" ? L.tonnesMaterial : kind === "elec" ? "kWh" : L.tco2e;
-  const text = (label: string, value: string | undefined, key: keyof Row, decimal = true) => (
-    <label className={C.FIELD}>
-      <span className={C.LABEL}>{label}</span>
-      <input className={C.CONTROL} value={value ?? ""} inputMode={decimal ? "decimal" : "text"}
-        aria-invalid={decimal && errors.length > 0 ? true : undefined} onChange={e => onChange({ [key]: e.target.value })} />
+    : kind === "gas" ? "kg" : kind === "process" ? unitNames.tonnes ?? "t" : kind === "elec" ? "kWh" : L.tco2e;
+  const bad = errors.length > 0 || undefined;
+  // 4-column layout per kind, so each row fills evenly: wide quantity where units are long
+  const qtyClass = kind === "factor" || kind === "gas" ? " " + C.WIDE : "";
+  const evidenceClass = " " + (kind === "factor" ? C.SPAN_3 : kind === "process" || kind === "manual" ? C.WIDE : C.FILL);
+  // number field, its unit inside at the end
+  const num = (label: string, unit: string, value: string | undefined, key: keyof Row, extra = "") => (
+    <label className={C.FIELD + extra}>
+      <span className={C.LABEL} title={label}>{label}<span className="sr-only"> ({unit})</span></span>
+      <span className={C.UNIT_BOX}>
+        <input className={C.UNIT_INPUT} value={value ?? ""} inputMode="decimal" aria-invalid={bad}
+          onChange={e => onChange({ [key]: e.target.value })} />
+        <span className={C.UNIT} title={unit} aria-hidden="true">{unit}</span>
+      </span>
     </label>
   );
   return (
     <div className={C.ROW}>
       {kind === "factor" && (
-        <label className={C.FIELD + " col-span-2 lte-600:col-span-1"}>
+        <label className={C.FIELD + " " + C.WIDE}>
           <span className={C.LABEL}>{L.source}</span>
-          <select className={C.CONTROL} value={row.factorId} onChange={e => onChange({ factorId: e.target.value })}>
+          <select className={C.SELECT} value={row.factorId} onChange={e => onChange({ factorId: e.target.value })}>
             {factors.map(f => <option key={f.id} value={f.id}>{factorNames[f.id] ?? f.name}</option>)}
           </select>
         </label>
@@ -210,33 +218,36 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
       {kind === "gas" && (
         <label className={C.FIELD}>
           <span className={C.LABEL}>{L.gas}</span>
-          <select className={C.CONTROL} value={row.gas} onChange={e => onChange({ gas: e.target.value })}>
+          <select className={C.SELECT} value={row.gas} onChange={e => onChange({ gas: e.target.value })}>
             {GASES.map(g => <option key={g} value={g}>{g}</option>)}
           </select>
         </label>
       )}
       {kind === "process" && (
-        <label className={C.FIELD}>
+        <label className={C.FIELD + " " + C.WIDE}>
           <span className={C.LABEL}>{L.carbonate}</span>
-          <select className={C.CONTROL} value={row.carbonate} onChange={e => onChange({ carbonate: e.target.value as Carbonate })}>
+          <select className={C.SELECT} value={row.carbonate} onChange={e => onChange({ carbonate: e.target.value as Carbonate })}>
             {(Object.keys(CARBONATES) as Carbonate[]).map(c => <option key={c} value={c}>{L[c]}</option>)}
           </select>
         </label>
       )}
-      {text(`${L.quantity} (${qtyUnit})`, row.qty, "qty")}
-      {kind === "process" && text(L.contentPct, row.contentPct, "contentPct")}
-      {kind === "process" && text(L.calcinationPct, row.calcinationPct, "calcinationPct")}
-      {kind === "elec" && text(L.supplierEF, row.supplierEF, "supplierEF")}
-      {kind === "elec" && text(L.certPct, row.certPct, "certPct")}
+      {num(kind === "process" ? L.rawMaterial : L.quantity, qtyUnit, row.qty, "qty", qtyClass)}
+      {kind === "process" && num(L.contentPct, "%", row.contentPct, "contentPct")}
+      {kind === "process" && num(L.calcinationPct, "%", row.calcinationPct, "calcinationPct")}
+      {kind === "elec" && num(L.supplierEF, "g/kWh", row.supplierEF, "supplierEF")}
+      {kind === "elec" && num(L.certPct, "%", row.certPct, "certPct")}
       <label className={C.FIELD}>
         <span className={C.LABEL}>{L.dq}</span>
-        <select className={C.CONTROL} value={row.dq} onChange={e => onChange({ dq: e.target.value as Dq })}>
+        <select className={C.SELECT} value={row.dq} onChange={e => onChange({ dq: e.target.value as Dq })}>
           <option value="M">{L.dqM}</option>
           <option value="C">{L.dqC}</option>
           <option value="E">{L.dqE}</option>
         </select>
       </label>
-      {text(L.evidence, row.evidence, "evidence", false)}
+      <label className={C.FIELD + evidenceClass}>
+        <span className={C.LABEL}>{L.evidence}</span>
+        <input className={C.CONTROL} value={row.evidence} placeholder={L.evidenceHint} onChange={e => onChange({ evidence: e.target.value })} />
+      </label>
       {errors.length > 0 && <p className={C.ROW_ERROR} role="alert">{errors.join(" · ")}</p>}
       <div className={C.ROW_FOOT}>
         <span>{L.lineResult}: <span className={C.ROW_RESULT}>{t != null && errors.length === 0 ? `${nf(t, 2)} ${L.tco2e}` : "—"}</span></span>
@@ -246,14 +257,13 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
   );
 }
 
-/* Totals, hotspots, intensities, data quality, notes and the save/load buttons. */
-function Results({ result: r, L, nf, form, sectionName, profileBad, rowErrors, onExport, onImport, onReset, importError, children }: {
-  result: Result; L: CarbonLabels; nf: Nf; form: Form; sectionName: (s: string) => string; profileBad: boolean;
-  rowErrors: { id: string; text: string }[]; onExport: () => void; onImport: () => void; onReset: () => void; importError: boolean; children: React.ReactNode;
+/* Side panel: headline total by scope, input errors, export / clear, method notes. */
+function Results({ result: r, L, nf, form, profileBad, rowErrors, onExport, onReset, onMethod, fill }: {
+  result: Result; L: CarbonLabels; nf: Nf; form: Form; profileBad: boolean;
+  rowErrors: { id: string; text: string }[]; onExport: () => void; onReset: () => void; onMethod: () => void;
+  fill: (s: string, v: Record<string, string>) => string;
 }) {
   const method = form.scope2Method === "mb" ? L.mb : L.lb;
-  const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
-  const i = r.intensity;
   const hasData = r.lines.length > 0;
   return (
     <aside className={C.RESULTS} aria-labelledby="co2-results" aria-live="polite">
@@ -262,37 +272,14 @@ function Results({ result: r, L, nf, form, sectionName, profileBad, rowErrors, o
       {hasData && (
         <>
           <p className={C.TOTAL}>{nf(r.total)}<span className={C.TOTAL_UNIT}>{L.tco2e}</span></p>
-          <p className={C.SMALL_MUTED}>{fill(L.totalNote, { method })} · {L.uncertainty} ±{nf(r.uncertaintyPct, 0)}%</p>
-
+          <p className={C.SMALL_MUTED}>{fill(L.totalNote, { method })}</p>
           <h3 className={C.SUBTITLE}>{L.total}</h3>
           <div className={C.KV}><span>{L.scope1}</span><span>{nf(r.byScope[1])}</span></div>
           <div className={C.KV}><span>{L.scope2}</span><span>{nf(r.byScope[2])}</span></div>
           <p className={C.SMALL_MUTED}>{fill(L.scope2Both, { lb: nf(r.scope2.lb), mb: nf(r.scope2.mb) })}</p>
           <div className={C.KV}><span>{L.scope3}</span><span>{nf(r.byScope[3])}</span></div>
           {r.biogenic > 0 && <div className={C.KV}><span>{L.biogenic}</span><span>{nf(r.biogenic)}</span></div>}
-
-          <h3 className={C.SUBTITLE}>{L.hotspots}</h3>
-          {r.hotspots.filter(h => h.t > 0).slice(0, 5).map(h => (
-            <div key={h.section}>
-              <div className={C.KV}><span>{sectionName(h.section)}</span><span>{nf(h.pct, 0)}%</span></div>
-              <div className={C.BAR}><span style={{ width: `${Math.min(100, h.pct)}%` }} /></div>
-            </div>
-          ))}
-
-          {(i.perUnit_kg ?? i.perMillionRevenue_t ?? i.perFTE_t ?? i.changeOnPrevPct) != null && <h3 className={C.SUBTITLE}>{L.intensities}</h3>}
-          {i.perUnit_kg != null && <div className={C.KV}><span>{L.perTonne}</span><span>{nf(i.perUnit_kg)}</span></div>}
-          {i.perMillionRevenue_t != null && <div className={C.KV}><span>{L.perRevenue}</span><span>{nf(i.perMillionRevenue_t, 2)}</span></div>}
-          {i.perFTE_t != null && <div className={C.KV}><span>{L.perFte}</span><span>{nf(i.perFTE_t, 2)}</span></div>}
-          {i.changeOnPrevPct != null && <div className={C.KV}><span>{L.change}</span><span>{i.changeOnPrevPct > 0 ? "+" : ""}{nf(i.changeOnPrevPct)}%</span></div>}
-
-          {r.total > 0 && (
-            <>
-              <h3 className={C.SUBTITLE}>{L.dqMix}</h3>
-              {(["M", "C", "E"] as const).map(k => (
-                <div key={k} className={C.KV}><span>{L[`dq${k}`]}</span><span>{nf(r.dq[k] / r.total * 100, 0)}%</span></div>
-              ))}
-            </>
-          )}
+          {r.total > 0 && <a className={C.REPORT_LINK} href="#co2-report">{L.seeReport} <span aria-hidden="true">↓</span></a>}
         </>
       )}
 
@@ -308,20 +295,14 @@ function Results({ result: r, L, nf, form, sectionName, profileBad, rowErrors, o
 
       <div className={C.ACTIONS}>
         <button type="button" className={C.ACTION_BTN} onClick={onExport}>{L.exportJson}</button>
-        <button type="button" className={C.ACTION_GHOST} onClick={onImport}>{L.importJson}</button>
         <button type="button" className={C.ACTION_GHOST} onClick={onReset}>{L.reset}</button>
-        {children}
       </div>
-      {importError && <p className={C.ERRORS} role="alert">{L.importError}</p>}
 
-      <h3 className={C.SUBTITLE}>{L.notesTitle}</h3>
-      <ul className={C.NOTES + " mt-0"}>
-        <li>{L.noteMethod}</li>
-        <li>{fill(L.noteGrid, { value: nf(grid.g_per_kwh, 2), year: String(grid.year) })}</li>
-        <li>{L.noteFactors}</li>
-        <li>{L.noteScreening}</li>
-        <li>{L.notePrivacy}</li>
-      </ul>
+      <button type="button" className={C.METHOD_BTN} onClick={onMethod} aria-haspopup="dialog">
+        <span>{L.methodButton}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></svg>
+      </button>
+      <p className={C.SMALL_MUTED + " mt-3"}>{L.notePrivacy}</p>
     </aside>
   );
 }
