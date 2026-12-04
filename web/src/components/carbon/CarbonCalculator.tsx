@@ -79,8 +79,10 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
   const removeRow = (s: SectionKey, id: string) =>
     setForm(f => ({ ...f, rows: { ...f.rows, [s]: f.rows[s].filter(r => r.id !== id) } }));
 
+  // the entries and what they give: factor library version, result, and the entries left out
   const exportJson = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(form, null, 2)], { type: "application/json" }));
+    const file = { factorLibrary: library.version, inputs: form, results: result, entriesNotCounted: fieldErrors };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: `carbon-footprint-${form.org.year || "study"}.json` });
     a.click();
     URL.revokeObjectURL(url);
