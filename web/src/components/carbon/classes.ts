@@ -32,6 +32,16 @@ export const ROW_ERROR = "col-[1/-1] text-xs font-medium text-error";
 /** Small labelled control; the label stays on one line (the full text is its title). */
 export const FIELD = "grid gap-[6px] min-w-0";
 export const LABEL = "text-xs font-semibold text-text-muted truncate";
+/** A label with an InfoTip beside it; anchors the tip's bubble under the label. */
+export const LABEL_ROW = "relative flex items-center gap-1 min-w-0";
+/** InfoTip "i" button: 24px target, pulled into the label's line height so rows stay aligned. */
+export const TIP_BTN =
+  "inline-grid place-items-center size-6 -my-1 flex-none rounded-full text-graphite-300 [transition:color_var(--dur-fast)] " +
+  "hover:text-graphite-600 aria-expanded:text-graphite-600 focus-visible:outline-2 focus-visible:outline-red [&_svg]:size-3.5";
+/** InfoTip bubble, under the label. */
+export const TIP_BUBBLE =
+  "absolute start-0 top-full mt-2 z-20 block w-[min(18rem,calc(100vw-2.5rem))] rounded-md px-3 py-2 " +
+  "text-xs font-normal leading-relaxed text-text-inv bg-graphite-900 [box-shadow:var(--sh-md)] whitespace-normal normal-case tracking-normal";
 export const CONTROL =
   "w-full h-11 px-3 [font:inherit] [&]:text-sm text-text bg-offwhite [border:1.5px_solid_transparent] rounded-md " +
   "[transition:border-color_var(--dur-fast),background-color_var(--dur-fast),box-shadow_var(--dur-fast)] " +

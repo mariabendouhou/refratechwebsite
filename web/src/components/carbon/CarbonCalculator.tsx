@@ -10,6 +10,8 @@ import type { CarbonLabels } from "./labels";
 import * as C from "./classes";
 import CarbonReport from "./CarbonReport";
 import CarbonMethod from "./CarbonMethod";
+import InfoTip from "./InfoTip";
+import { IconCalculator } from "@/components/ui/icons";
 
 /* Carbon footprint calculator (implementation guide, docs in tests/carbon and
    src/lib/carbon). Browser-only: the form is kept in localStorage, the engine runs
@@ -33,6 +35,8 @@ const ORG_FIELDS: (keyof OrgFields)[] = ["name", "year", "output", "revenue", "f
 const ORG_LABEL: Record<keyof OrgFields, keyof CarbonLabels> = {
   name: "orgName", year: "year", output: "output", revenue: "revenue", fte: "fte", previousTotal: "previousTotal",
 };
+/** Profile fields that get an "i" explanation. */
+const ORG_TIP: Partial<Record<keyof OrgFields, keyof CarbonLabels>> = { output: "tipOutput", fte: "tipFte", previousTotal: "tipPrevious" };
 
 /** The calculator. `factorNames` / `unitNames` are the translated library names, by factor id and unit. */
 export default function CarbonCalculator({ L, locale, factorNames, unitNames }: {
@@ -108,31 +112,44 @@ export default function CarbonCalculator({ L, locale, factorNames, unitNames }: 
           <div className={C.PROFILE_GRID + " mt-4"}>
             {ORG_FIELDS.map(k => {
               const bad = fieldErrors.some(e => e.where === "org." + k);
+              const tip = ORG_TIP[k];
               return (
-                <label key={k} className={C.FIELD}>
-                  <span className={C.LABEL} title={L[ORG_LABEL[k]]}>{L[ORG_LABEL[k]]}</span>
-                  <input className={C.CONTROL} value={form.org[k]} onChange={e => setOrg(k, e.target.value)}
+                <div key={k} className={C.FIELD}>
+                  <span className={C.LABEL_ROW}>
+                    <label htmlFor={"co2-org-" + k} className={C.LABEL} title={L[ORG_LABEL[k]]}>{L[ORG_LABEL[k]]}</label>
+                    {tip && <InfoTip text={L[tip]} field={L[ORG_LABEL[k]]} about={L.infoAbout} />}
+                  </span>
+                  <input id={"co2-org-" + k} className={C.CONTROL} value={form.org[k]} onChange={e => setOrg(k, e.target.value)}
                     inputMode={k === "name" ? "text" : "decimal"} aria-invalid={bad || undefined} />
-                </label>
+                </div>
               );
             })}
           </div>
-          <h3 className={C.SECTION_NAME + " mt-6"}>{L.settingsTitle}</h3>
+          <div className={C.LABEL_ROW + " mt-6"}>
+            <h3 className={C.SECTION_NAME}>{L.settingsTitle}</h3>
+            <InfoTip text={L.tipMethod} field={L.settingsTitle} about={L.infoAbout} />
+          </div>
           <div className={C.PROFILE_GRID + " mt-3"}>
-            <label className={C.FIELD}>
-              <span className={C.LABEL}>{L.gwpSet}</span>
-              <select className={C.SELECT} value={form.gwpSet} onChange={e => setForm(f => ({ ...f, gwpSet: e.target.value as Form["gwpSet"] }))}>
+            <div className={C.FIELD}>
+              <span className={C.LABEL_ROW}>
+                <label htmlFor="co2-gwp" className={C.LABEL}>{L.gwpSet}</label>
+                <InfoTip text={L.tipGwp} field={L.gwpSet} about={L.infoAbout} />
+              </span>
+              <select id="co2-gwp" className={C.SELECT} value={form.gwpSet} onChange={e => setForm(f => ({ ...f, gwpSet: e.target.value as Form["gwpSet"] }))}>
                 <option value="ar6">{L.gwpAr6}</option>
                 <option value="ar5">{L.gwpAr5}</option>
               </select>
-            </label>
-            <label className={C.FIELD}>
-              <span className={C.LABEL}>{L.scope2Method}</span>
-              <select className={C.SELECT} value={form.scope2Method} onChange={e => setForm(f => ({ ...f, scope2Method: e.target.value as Form["scope2Method"] }))}>
+            </div>
+            <div className={C.FIELD}>
+              <span className={C.LABEL_ROW}>
+                <label htmlFor="co2-s2" className={C.LABEL}>{L.scope2Method}</label>
+                <InfoTip text={L.tipScope2} field={L.scope2Method} about={L.infoAbout} />
+              </span>
+              <select id="co2-s2" className={C.SELECT} value={form.scope2Method} onChange={e => setForm(f => ({ ...f, scope2Method: e.target.value as Form["scope2Method"] }))}>
                 <option value="lb">{L.lb}</option>
                 <option value="mb">{L.mb}</option>
               </select>
-            </label>
+            </div>
           </div>
         </section>
 
@@ -188,16 +205,24 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
   // 4-column layout per kind, so each row fills evenly: wide quantity where units are long
   const qtyClass = kind === "factor" || kind === "gas" ? " " + C.WIDE : "";
   const evidenceClass = " " + (kind === "factor" ? C.SPAN_3 : kind === "process" || kind === "manual" ? C.WIDE : C.FILL);
+  const idOf = (key: string) => `co2-${row.id}-${key}`;
+  // a label, with its "i" explanation when there is one
+  const head = (label: string, key: string, tip?: string, unit?: string) => (
+    <span className={C.LABEL_ROW}>
+      <label htmlFor={idOf(key)} className={C.LABEL} title={label}>{label}{unit && <span className="sr-only"> ({unit})</span>}</label>
+      {tip && <InfoTip text={tip} field={label} about={L.infoAbout} />}
+    </span>
+  );
   // number field, its unit inside at the end
-  const num = (label: string, unit: string, value: string | undefined, key: keyof Row, extra = "") => (
-    <label className={C.FIELD + extra}>
-      <span className={C.LABEL} title={label}>{label}<span className="sr-only"> ({unit})</span></span>
+  const num = (label: string, unit: string, value: string | undefined, key: keyof Row, extra = "", tip?: string) => (
+    <div className={C.FIELD + extra}>
+      {head(label, key, tip, unit)}
       <span className={C.UNIT_BOX}>
-        <input className={C.UNIT_INPUT} value={value ?? ""} inputMode="decimal" aria-invalid={bad}
+        <input id={idOf(key)} className={C.UNIT_INPUT} value={value ?? ""} inputMode="decimal" aria-invalid={bad}
           onChange={e => onChange({ [key]: e.target.value })} />
         <span className={C.UNIT} title={unit} aria-hidden="true">{unit}</span>
       </span>
-    </label>
+    </div>
   );
   return (
     <div className={C.ROW}>
@@ -226,22 +251,22 @@ function LineRow({ section, row, L, factors, factorNames, unitNames, t, errors, 
         </label>
       )}
       {num(kind === "process" ? L.rawMaterial : L.quantity, qtyUnit, row.qty, "qty", qtyClass)}
-      {kind === "process" && num(L.contentPct, "%", row.contentPct, "contentPct")}
-      {kind === "process" && num(L.calcinationPct, "%", row.calcinationPct, "calcinationPct")}
-      {kind === "elec" && num(L.supplierEF, "g/kWh", row.supplierEF, "supplierEF")}
-      {kind === "elec" && num(L.certPct, "%", row.certPct, "certPct")}
-      <label className={C.FIELD}>
-        <span className={C.LABEL}>{L.dq}</span>
-        <select className={C.SELECT} value={row.dq} onChange={e => onChange({ dq: e.target.value as Dq })}>
+      {kind === "process" && num(L.contentPct, "%", row.contentPct, "contentPct", "", L.tipContent)}
+      {kind === "process" && num(L.calcinationPct, "%", row.calcinationPct, "calcinationPct", "", L.tipCalcination)}
+      {kind === "elec" && num(L.supplierEF, "g/kWh", row.supplierEF, "supplierEF", "", L.tipSupplier)}
+      {kind === "elec" && num(L.certPct, "%", row.certPct, "certPct", "", L.tipCert)}
+      <div className={C.FIELD}>
+        {head(L.dq, "dq", L.tipDq)}
+        <select id={idOf("dq")} className={C.SELECT} value={row.dq} onChange={e => onChange({ dq: e.target.value as Dq })}>
           <option value="M">{L.dqM}</option>
           <option value="C">{L.dqC}</option>
           <option value="E">{L.dqE}</option>
         </select>
-      </label>
-      <label className={C.FIELD + evidenceClass}>
-        <span className={C.LABEL}>{L.evidence}</span>
-        <input className={C.CONTROL} value={row.evidence} placeholder={L.evidenceHint} onChange={e => onChange({ evidence: e.target.value })} />
-      </label>
+      </div>
+      <div className={C.FIELD + evidenceClass}>
+        {head(L.evidence, "evidence", L.tipEvidence)}
+        <input id={idOf("evidence")} className={C.CONTROL} value={row.evidence} placeholder={L.evidenceHint} onChange={e => onChange({ evidence: e.target.value })} />
+      </div>
       {errors.length > 0 && <p className={C.ROW_ERROR} role="alert">{errors.join(" · ")}</p>}
       <div className={C.ROW_FOOT}>
         <span>{L.lineResult}: <span className={C.ROW_RESULT}>{t != null && errors.length === 0 ? `${nf(t, 2)} ${L.tco2e}` : "—"}</span></span>
@@ -293,7 +318,7 @@ function Results({ result: r, L, nf, form, profileBad, rowErrors, onReset, onMet
 
       <button type="button" className={C.METHOD_BTN} onClick={onMethod} aria-haspopup="dialog">
         <span>{L.methodButton}</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></svg>
+        <IconCalculator />
       </button>
       <p className={C.SMALL_MUTED + " mt-3"}>{L.notePrivacy}</p>
     </aside>

@@ -4,6 +4,7 @@ import type { Result } from "@/lib/carbon/carbon-engine.js";
 import { SECTION_DEFS, type SectionKey } from "@/lib/carbon/study";
 import type { CarbonLabels } from "./labels";
 import * as C from "./classes";
+import { IconCalculator } from "@/components/ui/icons";
 
 /* The results report under the calculator: headline tiles, scope split, ranked
    sources, both Scope 2 methods, data quality and a detail table.
@@ -71,7 +72,10 @@ export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod
           <h2 className={C.SCOPE_TITLE} id="co2-report">{L.reportTitle}</h2>
           {subtitle && <p className="text-sm text-text-muted">{subtitle}</p>}
         </div>
-        <button type="button" className={C.ACTION_GHOST} onClick={onMethod} aria-haspopup="dialog">{L.methodButton}</button>
+        <button type="button" className={C.ACTION_GHOST + " inline-flex items-center gap-2"} onClick={onMethod} aria-haspopup="dialog">
+          <IconCalculator className="size-4 flex-none text-red" />
+          {L.methodButton}
+        </button>
       </header>
 
       {/* ---------- Headline tiles ---------- */}
