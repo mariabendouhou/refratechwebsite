@@ -1446,7 +1446,7 @@
   {
    "slug": "lafargeholcim-oggaz",
    "company": "LafargeHolcim Oggaz",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.svg",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
    "sector": "cement",
    "en": {
     "variant": "Oggaz",
@@ -1701,7 +1701,7 @@
   {
    "slug": "lafargeholcim-cilas",
    "company": "LafargeHolcim CILAS",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.svg",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
    "sector": "cement",
    "en": {
     "variant": "CILAS",
@@ -1794,7 +1794,7 @@
   {
    "slug": "lafargeholcim-msila",
    "company": "LafargeHolcim M’Sila",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.svg",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
    "sector": "cement",
    "en": {
     "variant": "M’Sila",
@@ -4293,7 +4293,7 @@
   {
    "slug": "metal-sider",
    "company": "METAL SIDER",
-   "logo": "assets/img/catalogue/logos/logos-metal-sider.svg",
+   "logo": "assets/img/catalogue/logos/logos-metal-sider.png",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -6069,7 +6069,7 @@
   {
    "slug": "oce-cablerie",
    "company": "OCE Câblerie",
-   "logo": "assets/img/catalogue/logos/logos-oce-cablerie.svg",
+   "logo": "assets/img/catalogue/logos/logos-oce-cablerie.png",
    "sector": "others",
    "en": {
     "variant": "",

@@ -86,7 +86,7 @@ const PARTNER_ORDER = ["all", "cement", "oil", "gypsum", "steel", "others"];
 export function buildPartnerViews(partners: Partner[], sectorLabels: Record<string, string>, locale: Locale) {
   const views: PartnerView[] = partners.map(c => {
     const x = c[locale] || c.en;
-    return { slug: c.slug, sector: c.sector, logo: c.logo, variant: x.variant, label: c.company + (x.variant ? " · " + x.variant : "") };
+    return { slug: c.slug, sector: c.sector, company: c.company, logo: c.logo, variant: x.variant, label: c.company + (x.variant ? " · " + x.variant : "") };
   });
   const count = (s: string) => s === "all" ? partners.length : partners.filter(c => c.sector === s).length;
   const chips: PartnerChip[] = PARTNER_ORDER.filter(count).map(s => ({ id: s, label: sectorLabels[s] || s, count: count(s) }));

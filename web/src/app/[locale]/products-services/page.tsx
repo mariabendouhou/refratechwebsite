@@ -48,11 +48,11 @@ const SERVICES: Offer[] = [
 ];
 
 const Icon = ({ k, cls }: { k: string; cls?: string }) => (
-  <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+  <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
     aria-hidden="true" dangerouslySetInnerHTML={{ __html: SX_ICONS[k] || "" }} />
 );
 const Arrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
@@ -129,7 +129,7 @@ export default async function ProductsServicesPage(props: LocaleParams) {
       {/* Shared detail dialog, filled from the clicked card (SiteEffects) */}
       <dialog className={DETAIL} id="svc-dialog" aria-labelledby="svc-dialog-t">
         <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         <div className={DETAIL_MEDIA}>
           {/* eslint-disable-next-line @next/next/no-img-element -- filled from the clicked card */}
@@ -153,32 +153,32 @@ const ANCHOR = "scroll-mt-[40px]";
 
 /* Our Products: text beside a photo with a red corner bracket (stacked under 900px). */
 const PRODUCT = "grid grid-cols-[1fr_1fr] gap-[clamp(2rem,1rem+4vw,5rem)] items-center lte-900:grid-cols-[1fr]";
-const PRODUCT_TAG = "inline-flex items-center gap-2 text-xs font-semibold tracking-[var(--tracking-label)] text-red mb-3";
+const PRODUCT_TAG = "inline-flex items-center gap-2 text-xs font-semibold text-red mb-3";
 const PRODUCT_TITLE = "text-xl mb-6";
 const PRODUCT_TEXT = "text-text-muted text-md";
 const PRODUCT_MEDIA =
   "product__media group/media relative overflow-hidden aspect-[4/3] rounded-lg [box-shadow:var(--sh-lg)] [background:var(--c-graphite-800)] " +
   "after:content-[''] after:absolute after:top-4 after:end-4 after:size-14 " +
-  "after:[border-block-start:3px_solid_var(--c-red)] after:[border-inline-end:3px_solid_var(--c-red)] after:[border-start-end-radius:6px]";
+  " after:[border-start-end-radius:6px]";
 const PRODUCT_IMG =
-  "w-full h-full object-cover no-js:[transition:transform_1.4s_var(--ease-out)] group-hover/media:[transform:scale(1.06)]";
+  "w-full h-full object-cover no-js:[transition:transform_1.4s_var(--ease-out)] ";
 
 /* Our Services: cards (3, 2, 1 columns) with a faded text preview; the whole card
    opens the detail dialog through its button (after: covers the card). */
 const SERVICES_GRID = "grid gap-6 grid-cols-[repeat(3,1fr)] lte-1024:grid-cols-[repeat(2,1fr)] lte-600:grid-cols-[1fr]";
 const SVC =
-  "group relative flex flex-col overflow-hidden [background:var(--c-white)] [border:1px_solid_var(--c-border)] rounded-lg " +
+  "group relative flex flex-col overflow-hidden [background:var(--c-white)] [border:var(--border-w)_solid_var(--border)] rounded-lg " +
   "no-js:[transition:transform_var(--dur-med)_var(--ease-out),border-color_var(--dur-med),box-shadow_var(--dur-med)] " +
-  "no-js:hover:[transform:translateY(-6px)] hover:[border-color:rgba(237,28,46,0.5)] hover:[box-shadow:0_24px_60px_-24px_var(--c-red-glow)] " +
-  "no-js:focus-within:[transform:translateY(-6px)] focus-within:[border-color:rgba(237,28,46,0.5)] focus-within:[box-shadow:0_24px_60px_-24px_var(--c-red-glow)] " +
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
+  " focus-within:[border-color:var(--graphite-400)] focus-within:[box-shadow:var(--sh-md)] " +
   "[&:has(button:focus-visible)]:[outline:2px_solid_var(--c-red)] [&:has(button:focus-visible)]:[outline-offset:3px]";
 const SVC_MEDIA =
   "relative aspect-[4/3] overflow-hidden [background:var(--c-graphite-100)] " +
   "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))]";
-const SVC_IMG = "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] group-hover:[transform:scale(1.08)]";
+const SVC_IMG = "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] ";
 const SVC_NUM =
-  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(10,10,11,0.55)] [-webkit-backdrop-filter:blur(6px)] [backdrop-filter:blur(6px)] " +
-  "[border:1px_solid_rgba(255,255,255,0.3)] font-heading text-xs font-semibold text-[#fff] tracking-[0.1em]";
+  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(10,10,11,0.55)] " +
+  "[border:1px_solid_rgba(255,255,255,0.3)] font-heading text-xs font-semibold text-[#fff]";
 const SVC_BODY = "flex flex-col flex-1 p-6";
 const SVC_TITLE = "text-md leading-[1.3] text-text mb-3";
 /** Preview: the first lines, faded out; the full text opens in the dialog. */

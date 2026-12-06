@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconArrow, IconCalendar, IconCamera, IconPin } from "@/components/ui/icons";
 import { leave, play, reducedMotion, snap } from "@/lib/flip";
-import { CONTAINER } from "@/components/ui/shared";
+import { CONTAINER, DIALOG_BASE, DIALOG_CLOSE, DIALOG_MEDIA_BG, DIALOG_ROUND } from "@/components/ui/shared";
 
 export type EventView = {
   idx: number; year: string; date: string; title: string; location: string; desc: string;
@@ -146,7 +146,7 @@ function Lightbox({ ev, seq, labels }: { ev: EventView | null; seq: number; labe
         if (e.key === "ArrowRight") go(pos + (rtl() ? -1 : 1));
         if (e.key === "ArrowLeft") go(pos + (rtl() ? 1 : -1));
       }}>
-      <div className="relative flex flex-col min-w-0 min-h-0 bg-[#000]">
+      <div className={"relative flex flex-col min-w-0 min-h-0 " + DIALOG_MEDIA_BG}>
         <div className="relative [flex:1_1_0] min-h-0 overflow-hidden lte-860:flex-none lte-860:aspect-[4/3]"
           onTouchStart={e => { x0.current = e.touches[0].clientX; }}
           onTouchEnd={e => {
@@ -154,18 +154,18 @@ function Lightbox({ ev, seq, labels }: { ev: EventView | null; seq: number; labe
             const dx = e.changedTouches[0].clientX - x0.current; x0.current = null;
             if (Math.abs(dx) > 40) go(pos + ((dx < 0) !== rtl() ? 1 : -1));
           }}>
-          <span className="absolute z-2 top-4 start-4 py-[2px] px-[10px] rounded-pill bg-[rgba(10,10,11,0.6)] text-xs font-semibold [font-variant-numeric:tabular-nums]" aria-live="polite" hidden={!multi}>{ev ? `${pos + 1} / ${photos.length}` : ""}</span>
+          <span className="absolute z-2 top-4 start-4 py-[2px] px-[10px] rounded-pill bg-white text-text text-xs font-mono [box-shadow:var(--sh-sm)] [font-variant-numeric:tabular-nums]" aria-live="polite" hidden={!multi}>{ev ? `${pos + 1} / ${photos.length}` : ""}</span>
           <button className={LB_NAV + " start-4"} type="button" aria-label={labels.prev} hidden={!multi} onClick={() => go(pos - 1)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
           {/* key re-mounts the image so the CSS fade replays on every photo */}
           {/* eslint-disable-next-line @next/next/no-img-element -- full-size event photo, contained by CSS */}
           <img className="absolute inset-0 w-full h-full object-contain [animation:fade-in_380ms_ease]" key={`${seq}-${pos}`} src={photos[pos] || undefined} alt={ev ? `${ev.title} — ${pos + 1} / ${photos.length}` : ""} translate="no" />
           <button className={LB_NAV + " end-4"} type="button" aria-label={labels.next} hidden={!multi} onClick={() => go(pos + 1)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
           </button>
         </div>
-        <div className="flex gap-2 p-3 overflow-x-auto bg-graphite-900 [scrollbar-width:thin]" hidden={!multi} ref={thumbs}>
+        <div className="flex gap-2 p-3 overflow-x-auto bg-graphite-200 [scrollbar-width:thin]" hidden={!multi} ref={thumbs}>
           {multi && photos.map((p, k) => (
             <button key={`${seq}-${k}`} className={LB_THUMB} type="button" aria-label={ev!.photoLabels[k]} aria-current={k === pos} onClick={() => go(k)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
@@ -174,15 +174,15 @@ function Lightbox({ ev, seq, labels }: { ev: EventView | null; seq: number; labe
           ))}
         </div>
       </div>
-      <div className="relative p-8 overflow-y-auto [border-inline-start:1px_solid_var(--c-border-inv)] lte-860:static lte-860:overflow-visible lte-860:[border-inline-start:0] lte-860:p-6">
+      <div className="relative p-8 overflow-y-auto lte-860:static lte-860:overflow-visible lte-860:p-6">
         <button className={LB_CLOSE} type="button" aria-label={labels.close} onClick={() => dlg.current?.close()}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
         <div className="flex flex-wrap gap-2 mb-4">
           {ev && <><span className={LB_META}><IconCalendar />{ev.date}</span><span className={LB_META}><IconPin />{ev.location}</span></>}
         </div>
         <h2 className="text-xl leading-[1.2] mb-6 pe-12" id="event-dialog-t">{ev?.title}</h2>
-        <p className="whitespace-pre-line text-text-inv-muted text-sm leading-[1.75]">{ev?.desc}</p>
+        <p className="whitespace-pre-line text-text-muted text-sm leading-[1.75]">{ev?.desc}</p>
       </div>
     </dialog>
   );
@@ -193,15 +193,15 @@ function Lightbox({ ev, seq, labels }: { ev: EventView | null; seq: number; labe
 /* Year filter bar, sticky under the header. Only the -webkit- blur: the old build
    kept only that one (see the migration plan, "known bug"). */
 const FILTERS =
-  "sticky z-50 top-[calc(var(--header-top-h)-12px+var(--header-nav-h))] bg-[rgba(255,255,255,0.86)] [-webkit-backdrop-filter:saturate(180%)_blur(14px)] " +
-  "[border-block-end:1px_solid_var(--c-border)] lte-900:top-[calc(var(--header-top-h)-12px)]";
+  "sticky z-50 top-[calc(var(--header-top-h)-12px+var(--header-nav-h))] bg-[rgba(255,255,255,0.86)] " +
+  "[box-shadow:var(--sh-sm)] lte-900:top-[calc(var(--header-top-h)-12px)]";
 const FILTERS_LIST = "flex gap-2 overflow-x-auto [scrollbar-width:none] py-3 [&::-webkit-scrollbar]:hidden";
 const CHIP =
-  "group flex-none inline-flex items-center gap-2 h-[42px] [padding:0_var(--sp-3)_0_var(--sp-4)] rounded-pill [border:1px_solid_var(--c-border)] [background:var(--c-white)] " +
+  "group flex-none inline-flex items-center gap-2 h-[42px] [padding:0_var(--sp-3)_0_var(--sp-4)] rounded-pill [border:var(--border-w)_solid_var(--border)] [background:var(--c-white)] " +
   "font-heading text-sm font-medium text-graphite-600 [font-variant-numeric:tabular-nums] " +
   "[transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast),box-shadow_var(--dur-med)] " +
   "hover:[border-color:var(--c-red)] hover:text-red-deep " +
-  "aria-pressed:[background:var(--c-red)] aria-pressed:[border-color:var(--c-red)] aria-pressed:text-[#fff] aria-pressed:[box-shadow:var(--sh-glow)]";
+  "aria-pressed:[background:var(--c-red)] aria-pressed:[border-color:var(--c-red)] aria-pressed:text-[#fff]";
 const CHIP_COUNT =
   "min-w-[26px] h-[26px] px-[6px] rounded-pill grid place-items-center bg-graphite-100 text-graphite-600 text-xs font-semibold " +
   "group-aria-pressed:bg-[rgba(255,255,255,0.22)] group-aria-pressed:text-[#fff]";
@@ -211,42 +211,37 @@ const CHIP_COUNT =
    "event" stays as a hook: the FLIP code collects the cards by it. */
 const GRID = "grid gap-6 grid-cols-[repeat(3,1fr)] lte-1024:grid-cols-[repeat(2,1fr)] lte-640:grid-cols-[1fr]";
 const EVENT =
-  "event group relative isolate overflow-hidden flex flex-col w-full h-full text-start [background:var(--c-white)] [border:1px_solid_var(--c-border)] rounded-lg [box-shadow:var(--sh-sm)] " +
+  "event group relative isolate overflow-hidden flex flex-col w-full h-full text-start [background:var(--c-white)] rounded-lg [box-shadow:var(--sh-sm)] " +
   "[transition:transform_var(--dur-med)_var(--ease-out),box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
   "[animation-name:card-in] [animation-duration:600ms] [animation-timing-function:var(--ease-out)] [animation-fill-mode:both] [animation-delay:calc(var(--i,0)*50ms)] in-[.is-flipping]:[animation:none] " +
-  "hover:[transform:translateY(-6px)] hover:[border-color:rgba(237,28,46,0.45)] hover:[box-shadow:var(--sh-glow)] " +
-  "focus-visible:[transform:translateY(-6px)] focus-visible:[border-color:rgba(237,28,46,0.45)] focus-visible:[box-shadow:var(--sh-glow)]";
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
+  " focus-visible:[border-color:var(--graphite-400)] focus-visible:[box-shadow:var(--sh-md)]";
 const EVENT_MEDIA =
   "relative aspect-[4/3] overflow-hidden bg-graphite-800 " +
   "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))] after:[transition:opacity_var(--dur-med)]";
 const EVENT_IMG =
-  "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] group-hover:[transform:scale(1.08)] group-focus-visible:[transform:scale(1.08)]";
+  "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)]  ";
 const EVENT_DATE =
-  "absolute z-1 top-4 start-4 py-[6px] px-3 rounded-md bg-[rgba(255,255,255,0.92)] [backdrop-filter:blur(8px)] text-text " +
-  "font-heading font-semibold text-xs tracking-[0.04em] [font-variant-numeric:tabular-nums] [box-shadow:var(--sh-sm)] " +
+  "absolute z-1 top-4 start-4 py-[6px] px-3 rounded-md bg-[rgba(255,255,255,0.92)] text-text " +
+  "font-heading font-semibold text-xs [font-variant-numeric:tabular-nums] [box-shadow:var(--sh-sm)] " +
   "before:content-[''] before:inline-block before:w-[6px] before:h-[6px] before:rounded-[50%] before:bg-red before:me-2 before:align-middle";
 const EVENT_PHOTOS =
-  "absolute z-1 bottom-4 end-4 inline-flex items-center gap-[6px] py-1 px-[10px] rounded-pill bg-[rgba(10,10,11,0.6)] [backdrop-filter:blur(6px)] text-[#fff] " +
-  "text-xs font-semibold [border:1px_solid_rgba(255,255,255,0.18)] [&_svg]:size-[14px]";
+  "absolute z-1 bottom-4 end-4 inline-flex items-center gap-[6px] py-1 px-[10px] rounded-pill bg-[rgba(10,10,11,0.6)] text-[#fff] " +
+  "text-xs font-semibold [border:var(--border-w)_solid_var(--border-inv)] [&_svg]:size-[14px]";
 const EVENT_ARROW =
   "size-[18px] [transition:transform_var(--dur-med)_var(--ease-out)] rtl:[transform:scaleX(-1)] group-hover:[transform:translateX(4px)] rtl:group-hover:[transform:scaleX(-1)_translateX(4px)]";
 
 /* Lightbox: photo stage (frame, prev/next, counter, thumbnails) beside the text;
    stacked under 860px with the close button on the dialog's top corner. */
 const LIGHTBOX =
-  "w-[min(96vw,1180px)] max-h-[92vh] p-0 [border:0] rounded-lg overflow-hidden bg-black text-text-inv [box-shadow:var(--sh-lg)] " +
-  "backdrop:[background:rgba(10,10,11,0.9)] backdrop:[backdrop-filter:blur(8px)] " +
-  "open:grid open:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] open:h-[min(92vh,760px)] open:[animation:modal-in_420ms_var(--ease-out)] " +
+  DIALOG_BASE + " w-[min(96vw,1180px)] " +
+  "open:grid open:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] open:h-[min(90vh,760px)] " +
   "lte-860:open:block lte-860:open:h-auto lte-860:open:max-h-[92vh] lte-860:open:overflow-y-auto";
 const LB_NAV =
-  "absolute top-[50%] [translate:0_-50%] z-2 size-12 rounded-[50%] grid place-items-center [background:rgba(255,255,255,0.12)] [backdrop-filter:blur(6px)] " +
-  "[border:1px_solid_rgba(255,255,255,0.2)] text-[#fff] [transition:background_var(--dur-fast),border-color_var(--dur-fast)] " +
-  "hover:[background:var(--c-red)] hover:[border-color:var(--c-red)] [&_svg]:size-[22px] rtl:[&_svg]:[transform:scaleX(-1)] lte-860:size-10";
+  "absolute top-[50%] [translate:0_-50%] " + DIALOG_ROUND + " rtl:[&_svg]:[transform:scaleX(-1)]";
 const LB_THUMB =
   "flex-none w-[72px] h-[54px] rounded-sm overflow-hidden [border:2px_solid_transparent] opacity-55 [transition:opacity_var(--dur-fast),border-color_var(--dur-fast)] " +
   "hover:opacity-90 aria-[current=true]:[border-color:var(--c-red)] aria-[current=true]:opacity-100";
 const LB_META =
-  "inline-flex items-center gap-[6px] py-1 px-3 rounded-pill [border:1px_solid_var(--c-border-inv)] text-xs font-semibold text-text-inv-muted [&_svg]:size-[14px] [&_svg]:text-red";
-const LB_CLOSE =
-  "absolute top-4 end-4 z-3 size-11 rounded-[50%] grid place-items-center [background:rgba(255,255,255,0.08)] text-[#fff] [transition:background_var(--dur-fast)] " +
-  "hover:[background:var(--c-red)] [&_svg]:size-5 lte-860:[background:rgba(10,10,11,0.6)] lte-860:[backdrop-filter:blur(6px)]";
+  "inline-flex items-center gap-[6px] py-1 px-3 rounded-pill [background:var(--graphite-100)] text-xs font-medium text-text-muted [&_svg]:size-[14px] [&_svg]:text-red";
+const LB_CLOSE = DIALOG_CLOSE;

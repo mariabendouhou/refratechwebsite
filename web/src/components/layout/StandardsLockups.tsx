@@ -1,21 +1,14 @@
 import { STANDARDS, type Cert } from "@/content/site";
 import type { T } from "@/i18n/translate";
 
-/* Where the strip sits: the header bar (white marks, shrinks with the bar),
-   the mobile menu, or the footer's bottom bar (dimmed). */
-export type LockupsPlace = "header" | "menu" | "footer";
+/* Where the strip sits: the mobile menu, or the footer's bottom bar (dimmed). */
+export type LockupsPlace = "menu" | "footer";
 
 /* Per place: the strip, one lockup, its logo, its numbers. On phones (≤600px) the
    menu and footer strips stay on ONE line: logos, numbers and spacing scale with
    the screen width (vw) instead of squeezing. Arabic keeps the logo on the left of
    its numbers in the header and the menu (flex row would mirror it). */
 const STYLES: Record<LockupsPlace, { strip: string; lockup: string; logo: string; nums: string }> = {
-  header: {
-    strip: "gap-[6px] lte-1540:gap-1 lte-640:hidden nav-tight:gap-1",
-    lockup: "rtl:flex-row-reverse nav-nonums:not-first:ps-2",
-    logo: "h-7 opacity-90 [filter:brightness(0)_invert(1)] [transition:transform_var(--dur-fast),opacity_var(--dur-fast)] lte-1540:h-6 nav-tight:h-6",
-    nums: "opacity-[0.92] header-scrolled:text-[10.5px] nav-nonums:hidden",
-  },
   menu: {
     strip: "gap-3 lte-600:gap-0 lte-600:max-w-full",
     lockup: "rtl:flex-row-reverse lte-600:flex-none lte-600:gap-[clamp(4px,1.3vw,7px)] lte-600:not-first:ps-[clamp(6px,2vw,11px)] lte-600:not-first:ms-[clamp(6px,2vw,11px)]",
@@ -52,12 +45,12 @@ export default function StandardsLockups({ t, place }: { t: T; place: LockupsPla
     <div className={"flex items-center " + s.strip} aria-label={t("International standards")}>
       {STANDARDS.map(b => (
         <span key={b.alt}
-          className={"inline-flex items-center gap-2 whitespace-nowrap not-first:[border-inline-start:1px_solid_rgba(255,255,255,0.16)] not-first:ps-[11px] " + s.lockup}>
+          className={"inline-flex items-center gap-2 whitespace-nowrap not-first:ps-3 " + s.lockup}>
           {/* eslint-disable-next-line @next/next/no-img-element -- small brand marks sized by CSS (height only) */}
           <img className={"w-auto self-center " + s.logo} src={b.logo} alt={t(b.alt)} />
           {b.lines.length > 0 && (
             <span dir="ltr"
-              className={"flex flex-col justify-center gap-[3px] text-[#fff] font-bold text-[11px] leading-[1.15] tracking-[0.02em] [font-variant-numeric:tabular-nums] " + s.nums}>
+              className={"flex flex-col justify-center gap-[3px] text-[#fff] font-semibold text-[11px] leading-[1.15] [font-variant-numeric:tabular-nums] " + s.nums}>
               {b.lines.map((line, i) => (
                 <span className="block" key={i}>
                   {line.prefix}{" "}

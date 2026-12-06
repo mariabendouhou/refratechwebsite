@@ -44,8 +44,8 @@ function loadLanguage(code: Locale) {
   window.location.assign(`/${code}${rest}${window.location.search}${window.location.hash}`);
 }
 
-export default function SiteHeader({ locale, nav, labels, headerLockups, menuLockups }: {
-  locale: Locale; nav: NavItem[]; labels: HeaderLabels; headerLockups: React.ReactNode; menuLockups: React.ReactNode;
+export default function SiteHeader({ locale, nav, labels, menuLockups }: {
+  locale: Locale; nav: NavItem[]; labels: HeaderLabels; menuLockups: React.ReactNode;
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -128,11 +128,22 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) { setMenuPath(pathname); setMenuOpen(false); }
 
+  /* Phones: the header "Contact Us" hides while the hero's own Contact button is on screen,
+     so the first screen shows one. Pages without [data-hero-cta] keep it. */
+  const [heroCta, setHeroCta] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("[data-hero-cta]");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHeroCta(e.isIntersecting));
+    io.observe(el);
+    return () => { io.disconnect(); setHeroCta(false); };
+  }, [pathname]);
+
   const isCurrent = (href: string) => (pathname === href ? "page" : undefined);
   const cta = nav[nav.length - 1];
   const links = nav.slice(0, -1);
   const cur = LANGUAGES.find(l => l.code === locale) ?? LANGUAGES[0];
-  const curName = cur.label.replace(/^\S+\s/, "");   // drop the flag
+  const curName = cur.label;
 
   /* Same behaviour as the static site: remember the choice, then load the
      same page in the other language (keeps the #hash). */
@@ -152,14 +163,13 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
     <>
       <a className="absolute start-4 top-[-100px] z-[999] bg-red text-[#fff] py-2 px-4 rounded-sm font-semibold focus:top-4" href="#main">{labels.skip}</a>
       <header ref={headerRef} id="top" className={"site-header" + (scrolled ? " is-scrolled" : "") + fit + " " + HEADER}>
-        <div className="nav-bar flex items-center gap-[clamp(1rem,0.2rem+1.6vw,1.75rem)] h-header max-w-[1760px] mx-auto px-[clamp(1rem,0.4rem+2vw,2.4rem)] [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[calc(var(--header-top-h)-12px)] lte-1540:gap-3 lte-1540:px-4 lte-1100:gap-2 lte-1100:px-3 nav-tight:gap-3 nav-tighter:gap-2">
-          <div className="flex items-center flex-none gap-[clamp(0.9rem,0.3rem+1.2vw,1.5rem)] pe-[clamp(0.9rem,0.3rem+1.2vw,1.5rem)] [border-inline-end:1px_solid_var(--x-line)] lte-1540:gap-3 lte-1540:pe-3 lte-1100:gap-2 lte-1100:pe-2 lte-640:pe-0 lte-640:[border-inline-end:0] nav-tight:gap-3 nav-tight:pe-3 nav-tighter:gap-2 nav-tighter:pe-2">
+        <div className="nav-bar flex items-center gap-[clamp(1rem,0.2rem+1.6vw,1.75rem)] h-header px-[clamp(1.25rem,0.25rem+3vw,3.5rem)] [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[calc(var(--header-top-h)-12px)] lte-1540:gap-3 lte-1100:gap-2 nav-tight:gap-3 nav-tighter:gap-2">
+          <div className="flex items-center flex-none">
             <Link className="block rounded-[4px]" href={`/${locale}`} aria-label={labels.home}>
               {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
               <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={181} height={36}
                 className="h-[34px] w-auto [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[30px] lte-1540:h-7 lte-1540:header-scrolled:h-7 lte-380:h-6 lte-380:header-scrolled:h-6 nav-tight:h-7" />
             </Link>
-            {headerLockups}
           </div>
 
           <nav className="flex items-center flex-1 min-w-0 h-full gap-4 lte-1540:gap-2 lte-1024:justify-end nav-tight:gap-2 nav-collapsed:justify-end" aria-label={labels.main}>
@@ -168,27 +178,27 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
             </ul>
             <div className="relative lte-1024:hidden nav-collapsed:hidden" ref={langRef}>
               <button type="button" aria-expanded={langOpen} aria-controls="dd-lang" aria-label={labels.language}
-                className="group inline-flex items-center gap-2 h-[42px] py-0 px-3 rounded-pill [border:1px_solid_rgba(255,255,255,0.16)] text-sm font-medium text-[rgba(255,255,255,0.86)] whitespace-nowrap [transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast)] hover:[background:rgba(255,255,255,0.06)] hover:[border-color:rgba(255,255,255,0.32)] hover:text-x-white aria-expanded:[background:rgba(255,255,255,0.06)] aria-expanded:[border-color:rgba(255,255,255,0.32)] aria-expanded:text-x-white lte-1540:h-[38px] lte-1540:px-[10px] nav-tight:h-[38px] nav-tight:px-[10px]"
+                className="group inline-flex items-center gap-2 h-10 py-0 px-3 rounded-ctl [border:var(--border-w)_solid_var(--border-inv)] text-sm font-medium text-[rgba(255,255,255,0.86)] whitespace-nowrap [transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast)] hover:[background:rgba(255,255,255,0.06)] hover:[border-color:rgba(255,255,255,0.32)] hover:text-x-white aria-expanded:[background:rgba(255,255,255,0.06)] aria-expanded:[border-color:rgba(255,255,255,0.32)] aria-expanded:text-x-white lte-1540:px-[10px] nav-tight:px-[10px]"
                 onClick={() => setLangOpen(o => !o)}>
                 <IconGlobe className="size-[18px] flex-none" />
                 <span className="hidden" lang={cur.code} translate="no">{curName}</span>
                 <IconChev className="size-3 flex-none opacity-70 [transition:transform_var(--dur-fast)] group-aria-expanded:[transform:rotate(180deg)] lte-1100:hidden nav-tighter:hidden" />
               </button>
-              <div id="dd-lang" className={"absolute end-0 top-[calc(100%+10px)] z-60 min-w-[190px] p-2 bg-x-charcoal [border:1px_solid_var(--x-line)] rounded-md [box-shadow:0_24px_50px_-12px_rgba(0,0,0,0.7)] [transition:opacity_var(--dur-fast),transform_var(--dur-fast),visibility_var(--dur-fast)] "
+              <div id="dd-lang" className={"absolute end-0 top-[calc(100%+10px)] z-60 min-w-[190px] p-1 bg-x-charcoal [border:var(--border-w)_solid_var(--border-inv)] rounded-md [box-shadow:0_24px_50px_-12px_rgba(0,0,0,0.7)] [transition:opacity_var(--dur-fast),transform_var(--dur-fast),visibility_var(--dur-fast)] "
                 + (langOpen ? "opacity-100 visible [transform:none]" : "opacity-0 invisible [transform:translateY(-6px)]")}>
-                {langButtons("flex w-full items-center gap-3 py-2 px-3 rounded-sm text-sm text-start text-[rgba(255,255,255,0.82)] hover:[background:rgba(255,255,255,0.06)] hover:text-x-white aria-[current=true]:text-x-white aria-[current=true]:font-semibold aria-[current=true]:[background:rgba(243,22,43,0.14)]")}
+                {langButtons("flex w-full items-center gap-3 py-2 px-3 rounded-[max(4px,calc(var(--r-md)-0.25rem-var(--border-w)))] text-sm text-start text-[rgba(255,255,255,0.82)] hover:[background:rgba(255,255,255,0.06)] hover:text-x-white aria-[current=true]:text-x-white aria-[current=true]:font-semibold aria-[current=true]:[background:rgba(255,255,255,0.08)]")}
               </div>
             </div>
             <ul className="flex gap-3 items-center">
               {/* .btn / .btn--sm are component classes (globals.css): the utilities override them */}
-              <li><Link href={cta.href} aria-current={isCurrent(cta.href)} className="btn btn--sm flex-none [--btn-bg:var(--x-red)] min-h-[46px] py-0 px-4 whitespace-nowrap font-text text-sm tracking-[0] [box-shadow:0_8px_22px_-10px_rgba(243,22,43,0.7)] hover:[--btn-bg:var(--x-red-deep)] hover:[box-shadow:0_10px_26px_-10px_rgba(243,22,43,0.85)] hover:[transform:none] aria-[current=page]:[--btn-bg:var(--x-red-deep)] lte-1540:px-[14px] lte-1540:text-[0.8125rem] lte-1024:min-h-[42px] lte-640:px-3 lte-640:min-h-10 header-scrolled:min-h-10 nav-tight:px-[14px] nav-tight:text-[0.8125rem]">
+              <li className={heroCta ? "lte-760:invisible" : undefined}><Link href={cta.href} aria-current={isCurrent(cta.href)} className="btn btn--sm flex-none [--btn-bg:var(--x-red)] h-10 min-h-10 py-0 px-4 whitespace-nowrap font-text text-sm tracking-[0] hover:[--btn-bg:var(--x-red-deep)] hover:[transform:none] aria-[current=page]:[--btn-bg:var(--x-red-deep)] lte-1540:px-[14px] lte-1540:text-[0.8125rem] lte-640:px-3 nav-tight:px-[14px] nav-tight:text-[0.8125rem]">
                 {cta.label} <IconArrow className="lte-1540:hidden lte-1024:inline lte-380:hidden nav-tight:hidden nav-collapsed:inline" />
               </Link></li>
             </ul>
           </nav>
 
           <button ref={burgerRef} type="button" aria-label={labels.openMenu} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}
-            className="hidden flex-none size-11 rounded-md items-center justify-center [border:1px_solid_rgba(255,255,255,0.14)] hover:[background:rgba(255,255,255,0.06)] lte-1024:inline-flex nav-collapsed:inline-flex">
+            className="hidden flex-none size-11 rounded-md items-center justify-center [border:var(--border-w)_solid_var(--border-inv)] hover:[background:rgba(255,255,255,0.06)] lte-1024:inline-flex nav-collapsed:inline-flex">
             <span className="relative block w-5 h-0.5 bg-x-white rounded-[2px] before:absolute before:start-0 before:top-[-6px] before:block before:w-5 before:h-0.5 before:bg-x-white before:rounded-[2px] after:absolute after:start-0 after:top-[6px] after:block after:w-5 after:h-0.5 after:bg-x-white after:rounded-[2px]" />
           </button>
         </div>
@@ -203,7 +213,7 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
           <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={161} height={32} className="h-8 w-auto" />
           <button ref={closeRef} type="button" aria-label={labels.closeMenu} onClick={() => setMenuOpen(false)}
-            className="size-11 rounded-[50%] grid place-items-center [border:1px_solid_var(--c-border-inv)]"><IconClose className="size-5" /></button>
+            className="size-11 rounded-[50%] grid place-items-center [border:var(--border-w)_solid_var(--border-inv)]"><IconClose className="size-5" /></button>
         </div>
         <nav aria-label={labels.mobile}>
           <ul>
@@ -217,9 +227,9 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
         </nav>
         <div className="mt-12 grid gap-6 text-sm text-text-inv-muted">
           <div>
-            <h3 className="text-xs uppercase tracking-caps text-x-red mb-2">{labels.language}</h3>
+            <h3 className="text-xs text-x-red mb-2">{labels.language}</h3>
             <div className="flex gap-2 flex-wrap">
-              {langButtons("min-h-11 py-2 px-4 [border:1px_solid_var(--c-border-inv)] rounded-pill text-text-inv aria-[current=true]:[border-color:var(--x-red)] aria-[current=true]:text-x-red")}
+              {langButtons("min-h-11 py-2 px-4 [border:var(--border-w)_solid_var(--border-inv)] rounded-pill text-text-inv aria-[current=true]:[border-color:var(--x-red)] aria-[current=true]:text-x-red")}
             </div>
           </div>
           {menuLockups}
@@ -234,13 +244,13 @@ export default function SiteHeader({ locale, nav, labels, headerLockups, menuLoc
    The blur is -webkit- only on purpose: that is what the production build of the old
    CSS shipped (its minifier dropped the standard property), so Chrome shows no blur.
    Restoring it is a visible change, left out of the migration. */
-const HEADER = "sticky top-0 z-(--z-header) bg-[rgba(8,11,14,0.94)] [-webkit-backdrop-filter:saturate(160%)_blur(14px)] [border-block-end:1px_solid_var(--x-line)] text-x-gray [&_:focus-visible]:outline-x-white [transition:box-shadow_var(--dur-med),background_var(--dur-med)] [--nav-fs:1rem] [--nav-gap:1.1rem] [--nav-pad:6px] header-scrolled:bg-[rgba(8,11,14,0.97)] header-scrolled:[box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.7)] lte-1540:[--nav-fs:0.9375rem] lte-1540:[--nav-gap:0.8rem] lte-1540:[--nav-pad:5px] lte-1300:[--nav-gap:0.5rem] lte-1100:[--nav-fs:0.875rem] lte-1100:[--nav-gap:0.35rem] lte-1100:[--nav-pad:4px] nav-tight:[--nav-fs:0.9375rem] nav-tight:[--nav-gap:0.55rem] nav-tight:[--nav-pad:5px] nav-tighter:[--nav-fs:0.875rem] nav-tighter:[--nav-gap:0.35rem] nav-tighter:[--nav-pad:4px]";
+const HEADER = "sticky top-0 z-(--z-header) bg-[rgba(8,11,14,0.94)] text-x-gray [&_:focus-visible]:outline-x-white [transition:box-shadow_var(--dur-med),background_var(--dur-med)] [--nav-fs:1rem] [--nav-gap:1.1rem] [--nav-pad:6px] header-scrolled:bg-[rgba(8,11,14,0.97)] header-scrolled:[box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.7)] lte-1540:[--nav-fs:0.9375rem] lte-1540:[--nav-gap:0.8rem] lte-1540:[--nav-pad:5px] lte-1300:[--nav-gap:0.5rem] lte-1100:[--nav-fs:0.875rem] lte-1100:[--nav-gap:0.35rem] lte-1100:[--nav-pad:4px] nav-tight:[--nav-fs:0.9375rem] nav-tight:[--nav-gap:0.55rem] nav-tight:[--nav-pad:5px] nav-tighter:[--nav-fs:0.875rem] nav-tighter:[--nav-gap:0.35rem] nav-tighter:[--nav-pad:4px]";
 
 /* Desktop link: short red underline, half on hover, full on the current page. */
 const NAV_LINK = "relative inline-flex items-center h-full px-(--nav-pad) whitespace-nowrap font-text text-(length:--nav-fs) font-medium text-[rgba(255,255,255,0.78)] [transition:color_var(--dur-fast)] hover:text-x-white aria-[current=page]:text-x-white aria-[current=page]:font-semibold after:absolute after:inset-x-(--nav-pad) after:bottom-[18px] after:h-0.5 after:bg-x-red after:rounded-[2px] after:[transform:scaleX(0)] after:[transition:transform_var(--dur-med)_var(--ease-out)] hover:after:[transform:scaleX(0.5)] aria-[current=page]:after:[transform:scaleX(1)] header-scrolled:after:bottom-[14px]";
 
 /* Mobile menu link; when the menu opens the links rise in one after another. */
-const MENU_LINK = "flex items-baseline gap-4 py-3 [border-block-end:1px_solid_var(--c-border-inv)] font-heading text-xl font-medium [transition-property:color,opacity,transform] [transition-duration:var(--dur-fast),var(--dur-med),var(--dur-med)] [transition-timing-function:ease,var(--ease-out),var(--ease-out)] [transition-behavior:normal,normal,normal] hover:text-x-red aria-[current=page]:text-x-red ";
+const MENU_LINK = "flex items-baseline gap-4 py-3 font-heading text-xl font-medium [transition-property:color,opacity,transform] [transition-duration:var(--dur-fast),var(--dur-med),var(--dur-med)] [transition-timing-function:ease,var(--ease-out),var(--ease-out)] [transition-behavior:normal,normal,normal] hover:text-x-red aria-[current=page]:text-x-red ";
 /* one delay per transition, as the old shorthand computed it; the open-menu delay is a single value */
 const NO_DELAY = "[transition-delay:0s,0s,0s]";
 const MENU_LINK_DELAYS = ["[transition-delay:120ms]", "[transition-delay:160ms]", "[transition-delay:200ms]", "[transition-delay:240ms]",

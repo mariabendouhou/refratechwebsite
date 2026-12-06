@@ -31,7 +31,7 @@ export default function CarbonMethod({ dialogRef, L, gridNote }: {
       <div className={C.DIALOG_INNER}>
         <header className={C.DIALOG_HEAD}>
           <h2 className="text-xl" id="co2-method-title">{L.methodTitle}</h2>
-          <button type="button" className={C.DIALOG_CLOSE} aria-label={L.close} onClick={close}><IconClose className="size-5" /></button>
+          <button type="button" className={C.DIALOG_CLOSE} aria-label={L.close} onClick={close}><IconClose /></button>
         </header>
 
         <div className={C.DIALOG_BODY}>

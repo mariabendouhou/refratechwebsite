@@ -143,6 +143,50 @@
   "Autres Industries",
   "حلول صناعية متنوعة"
  ],
+ "International Organization for Standardization": [
+  "Organisation internationale de normalisation",
+  "المنظمة الدولية للتوحيد القياسي"
+ ],
+ "American Petroleum Institute": [
+  "American Petroleum Institute",
+  "معهد البترول الأمريكي"
+ ],
+ "ASTM International": [
+  "ASTM International",
+  "ASTM International"
+ ],
+ "Complete refractory solutions": [
+  "Solutions réfractaires complètes",
+  "حلول حرارية متكاملة"
+ ],
+ "from inspection to installation": [
+  "de l’inspection à l’installation",
+  "من الفحص إلى التركيب"
+ ],
+ "View catalogues": [
+  "Voir les catalogues",
+  "عرض الكتالوجات"
+ ],
+ "Our clients": [
+  "Nos clients",
+  "عملاؤنا"
+ ],
+ "Our fields of activity": [
+  "Nos domaines d’activité",
+  "مجالات نشاطنا"
+ ],
+ "Industries we serve": [
+  "Les industries que nous servons",
+  "القطاعات التي نخدمها"
+ ],
+ "Carbon Calculator": [
+  "Calculateur carbone",
+  "حاسبة الكربون"
+ ],
+ "vs 2023": [
+  "par rapport à 2023",
+  "مقارنة بعام 2023"
+ ],
  "Business figures development": [
   "Développement des chiffres d'affaires",
   "تطوير الأرقام التجارية"
@@ -204,7 +248,7 @@
   "تُقدّم شركتنا لعملائها مجموعة واسعة من منتجات المقاومة للحرارة، المصممة بعناية لتحمّل درجات الحرارة القصوى، البيئات القاسية، العمليات الصناعية الشاقة. من خلال استخدام تقنيات تصنيع متطورة ومراقبة جودة صارمة، نضمن أن كل منتج يُقدّم أداءً استثنائياً، ومتانة عالية، ومستوى عالٍ من الأمان."
  ],
  "REDUCTION ON CO² EMISSIONS": [
-  "RÉDUCTION DES ÉMISSIONS DE CO²",
+  "RÉDUCTION DES ÉMISSIONS DE CO₂",
   "الحد من انبعاثات ثاني أكسيد الكربون"
  ],
  "At REFRATECH SPA, environmental responsibility is at the core of our industrial strategy. Aware of the sector’s impact on global CO₂ emissions, we implement a rigorous technical approach aimed at reducing greenhouse gas emissions by optimizing the energy efficiency of our processes. Our refractory solutions are designed in accordance with the latest international standards in thermal performance, durability, and energy efficiency, thereby contributing to compliance with emerging global industrial decarbonization requirements. 🌍 Carbon Footprint reduction: Our advanced refractory materials help industries operate more efficiently, reducing energy consumption and emissions. ♻ Sustainable Materials: We prioritize recyclable and eco-friendly materials in our manufacturing processes. 🔬 Innovation for Tomorrow: Continuous research and development of cleaner technologies and processes.": [
@@ -220,7 +264,7 @@
   "برامج التدريب التقني"
  ],
  "Mechanical Installations & MAINTENANCE": [
-  "Installations mécaniques & MAINTENANCE",
+  "Installations mécaniques & maintenance",
   "التركيبات الميكانيكية والصيانة"
  ],
  "Our company has highly qualified teams specializing in the maintenance and installation of refractory and mechanical equipment. We ensure the repair, renovation, and construction of new installations in full compliance with the most demanding standards. Thanks to our recognized technical expertise, we provide tailor-made solutions adapted to the specific needs of each client. Our preventive and corrective maintenance services guarantee the reliability, performance, and longevity of industrial equipment across all sectors, including those involving high-temperature applications. Refratech is committed to delivering safe, efficient, and durable interventions, ensuring complete peace of mind for its partners.": [
@@ -315,9 +359,9 @@
   "Nos valeurs",
   "قيمنا"
  ],
- "🔬 Our Mission": [
-  "🔬 Notre mission",
-  "🔬 مهمتنا"
+ "Our Mission": [
+  "Notre mission",
+  "مهمتنا"
  ],
  "🤝 Our Offer": [
   "🤝 Notre offre",
@@ -759,17 +803,17 @@
   "Chez REFRATECH SPA, la responsabilité environnementale est au cœur de notre stratégie industrielle. Conscients de l’impact du secteur sur les émissions mondiales de CO₂, nous mettons en œuvre une démarche technique rigoureuse visant à réduire les émissions de gaz à effet de serre en optimisant l’efficacité énergétique de nos procédés. Nos solutions réfractaires sont conçues conformément aux dernières normes internationales en matière de performance thermique, de durabilité et d’efficacité énergétique, contribuant ainsi à la conformité avec les exigences émergentes mondiales de décarbonation industrielle.",
   "في REFRATECH SPA، تعتبر المسؤولية البيئية في صميم استراتيجيتنا الصناعية. وإدراكًا لمساهمة القطاع في انبعاثات ثاني أكسيد الكربون العالمية، نطبق نهجًا تقنيًا صارمًا يهدف إلى تقليل انبعاثات الغازات الدفيئة من خلال تحسين كفاءة الطاقة في عملياتنا. تم تصميم حلولنا الحرارية وفقًا لأحدث المعايير الدولية في الأداء الحراري والمتانة وكفاءة الطاقة، مما يسهم في الامتثال للمتطلبات العالمية الناشئة لإزالة الكربون الصناعي."
  ],
- "🌍 Carbon Footprint reduction: Our advanced refractory materials help industries operate more efficiently, reducing energy consumption and emissions.": [
-  "🌍 Réduction de l’empreinte carbone : Nos matériaux réfractaires avancés aident les industries à fonctionner plus efficacement, en réduisant la consommation d’énergie et les émissions.",
-  "🌍 تقليل البصمة الكربونية: تساعد موادنا الحرارية المتقدمة الصناعات على العمل بكفاءة أكبر، وتقليل استهلاك الطاقة والانبعاثات."
+ "Carbon Footprint reduction: Our advanced refractory materials help industries operate more efficiently, reducing energy consumption and emissions.": [
+  "Réduction de l’empreinte carbone : Nos matériaux réfractaires avancés aident les industries à fonctionner plus efficacement, en réduisant la consommation d’énergie et les émissions.",
+  "تقليل البصمة الكربونية: تساعد موادنا الحرارية المتقدمة الصناعات على العمل بكفاءة أكبر، وتقليل استهلاك الطاقة والانبعاثات."
  ],
- "♻ Sustainable Materials: We prioritize recyclable and eco-friendly materials in our manufacturing processes.": [
-  "♻ Matériaux durables : Nous privilégions les matériaux recyclables et écologiques dans nos processus de fabrication.",
-  "♻ مواد مستدامة: نعطي الأولوية للمواد القابلة لإعادة التدوير والصديقة للبيئة في عمليات التصنيع لدينا."
+ "Sustainable Materials: We prioritize recyclable and eco-friendly materials in our manufacturing processes.": [
+  "Matériaux durables : Nous privilégions les matériaux recyclables et écologiques dans nos processus de fabrication.",
+  "مواد مستدامة: نعطي الأولوية للمواد القابلة لإعادة التدوير والصديقة للبيئة في عمليات التصنيع لدينا."
  ],
- "🔬 Innovation for Tomorrow: Continuous research and development of cleaner technologies and processes.": [
-  "🔬 Innovation pour demain : Recherche et développement continus de technologies et procédés plus propres.",
-  "🔬 ابتكار من أجل الغد: بحث وتطوير مستمر لتقنيات وعمليات أنظف."
+ "Innovation for Tomorrow: Continuous research and development of cleaner technologies and processes.": [
+  "Innovation pour demain : Recherche et développement continus de technologies et procédés plus propres.",
+  "ابتكار من أجل الغد: بحث وتطوير مستمر لتقنيات وعمليات أنظف."
  ],
  "Oran:": [
   "Oran:",
@@ -1290,5 +1334,29 @@
  "contact page": [
   "page de contact",
   "صفحة الاتصال"
+ ],
+ "Diverse industries": [
+  "Autres Industries",
+  "حلول صناعية متنوعة"
+ ],
+ "Revenue, 2018 to 2024": [
+  "Chiffre d'affaires, 2018 à 2024",
+  "رقم الأعمال، 2018 إلى 2024"
+ ],
+ "Refractory engineering · REFRATECH SPA": [
+  "Ingénierie réfractaire · REFRATECH SPA",
+  "هندسة المواد الحرارية · REFRATECH SPA"
+ ],
+ "Proven on industrial sites": [
+  "Éprouvés sur les sites industriels",
+  "خبرة مثبتة في المواقع الصناعية"
+ ],
+ "Aligned with international standards": [
+  "Conformes aux normes internationales",
+  "متوافقون مع المعايير الدولية"
+ ],
+ "View certificate": [
+  "Voir le certificat",
+  "عرض الشهادة"
  ]
 }

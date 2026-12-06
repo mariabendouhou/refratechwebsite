@@ -36,7 +36,7 @@ type Props = {
 };
 
 const Arrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
 export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, detailsLabel, closeLabel, selectorLabel, industries }: Props) {
@@ -160,7 +160,7 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
       <dialog ref={dialog} className={H.DETAIL} aria-labelledby="ind-detail-title" onClick={onDialogClick}>
         <article className={H.DETAIL_CARD}>
           <button className={H.DETAIL_CLOSE} type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
           <div className={H.DETAIL_ICON} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- small decorative icon */}

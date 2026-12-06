@@ -19,8 +19,7 @@ export const CV_GRID = GRID + " grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]";
 
 /** White card around a form, red bar on top (form-card: hook for the CV script); its title and intro. */
 export const FORM_CARD =
-  "form-card relative overflow-hidden bg-white rounded-lg [box-shadow:var(--sh-lg)] p-[clamp(1.5rem,1rem+2.5vw,3rem)] [border:1px_solid_var(--c-border)] " +
-  "before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-1 before:[background:linear-gradient(90deg,var(--c-red),var(--c-red-deep))]";
+  "form-card relative overflow-hidden bg-white rounded-lg [box-shadow:var(--sh-lg)] p-[clamp(1.5rem,1rem+2.5vw,3rem)]";
 export const FORM_CARD_TITLE = "text-xl mb-3";
 export const FORM_CARD_INTRO = "text-text-muted mb-8";
 
@@ -34,7 +33,7 @@ export const FIELD = "field relative";
 /* The control. `font: inherit` comes first and the size after it, as in the old
    rule: the size is written under [&]: so it sorts after the shorthand. */
 const CONTROL_BASE =
-  "field__control peer w-full [font:inherit] [&]:text-base text-text [border:1.5px_solid_transparent] rounded-md " +
+  "field__control peer w-full [font:inherit] [&]:text-base text-text [border:var(--border-w)_solid_transparent] rounded-md " +
   "[transition:border-color_var(--dur-fast),background_var(--dur-fast),box-shadow_var(--dur-fast)] appearance-none [-webkit-appearance:none] " +
   "placeholder:text-transparent hover:not-focus:[background:#F0F0EE] " +
   "focus:outline-none focus:[background:var(--c-white)] focus:[border-color:var(--c-red)] focus:[box-shadow:0_0_0_4px_var(--c-red-soft)] " +
@@ -91,9 +90,9 @@ export const FORM_STATUS = "mt-4 text-sm font-medium text-center empty:hidden da
 export const INFO_STACK = "grid gap-4";
 /** Info card: icon beside text; links underlined in red. Carries data-reveal (see top). */
 export const INFO_CARD =
-  "group grid grid-cols-[auto_1fr] gap-4 [align-items:start] p-6 bg-white [border:1px_solid_var(--c-border)] rounded-lg [box-shadow:var(--sh-sm)] " +
+  "group grid grid-cols-[auto_1fr] gap-4 [align-items:start] p-6 bg-white rounded-lg [box-shadow:var(--sh-sm)] " +
   "no-js:[transition:transform_var(--dur-med)_var(--ease-out),box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
-  "no-js:hover:[transform:translateY(-3px)] hover:[border-color:rgba(237,28,46,0.35)] hover:[box-shadow:var(--sh-md)] " +
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
   "[&_p]:text-text-muted [&_p]:text-sm [&_p+p]:mt-2 [&_strong]:text-text [&_strong]:font-semibold " +
   "[&_a]:text-red-deep [&_a]:font-medium [&_a]:underline [&_a]:[text-decoration-color:rgba(185,28,28,0.3)] [&_a]:underline-offset-[3px] " +
   "[&_a]:[transition:text-decoration-color_var(--dur-fast)] [&_a:hover]:[text-decoration-color:currentColor]";
@@ -101,7 +100,7 @@ export const INFO_ICON =
   "w-12 h-12 rounded-md grid place-items-center bg-red-soft text-red [transition:background_var(--dur-med),color_var(--dur-med),transform_var(--dur-med)_var(--ease-out)] " +
   "group-hover:bg-red group-hover:text-[#fff] group-hover:[transform:rotate(-6deg)] [&_svg]:size-[22px]";
 export const INFO_TITLE = "text-md mb-2";
-export const INFO_LABEL = "block text-xs font-semibold tracking-[0.06em] uppercase text-graphite-400 mt-2 mb-[2px]";
+export const INFO_LABEL = "block text-xs font-semibold text-graphite-400 mt-2 mb-[2px]";
 /** "Submit your CV" link at the bottom of the CTA card, its arrow nudges on hover. */
 /** Info card that is a link (Join our team): same card, no link colour or underline. */
 export const INFO_CARD_CTA = INFO_CARD + " text-inherit no-underline";
@@ -114,14 +113,14 @@ export const MAPS_SECTION = "pb-section bg-surface-alt";
 export const MAPS = "grid gap-6 grid-cols-[1fr_1fr] lte-860:grid-cols-[1fr]";
 /** Map card (carries data-reveal: its transition applies only without JS, see top). */
 export const MAP_CARD =
-  "relative overflow-hidden rounded-lg bg-white [border:1px_solid_var(--c-border)] [box-shadow:var(--sh-sm)] " +
+  "relative overflow-hidden rounded-lg bg-white [box-shadow:var(--sh-sm)] " +
   "no-js:[transition:box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
-  "hover:[box-shadow:var(--sh-glow)] hover:[border-color:transparent] focus-within:[box-shadow:var(--sh-glow)] focus-within:[border-color:transparent]";
+  "hover:[box-shadow:var(--sh-md)] hover:[border-color:transparent] focus-within:[box-shadow:var(--sh-md)] focus-within:[border-color:transparent]";
 export const MAP_FRAME = "relative aspect-[16/10] bg-graphite-100";
 export const MAP_IFRAME = "absolute inset-0 w-full h-full [border:0]";
 /** Place and "View larger map" button; stacked under 480px. */
 export const MAP_BAR =
-  "flex items-center justify-between gap-4 py-4 px-6 [border-top:1px_solid_var(--c-border)] lte-480:flex-col lte-480:items-stretch";
+  "flex items-center justify-between gap-4 py-4 px-6 [border-top:var(--border-w)_solid_var(--border)] lte-480:flex-col lte-480:items-stretch";
 export const MAP_PLACE = "flex items-center gap-3 min-w-0";
 /** Pulsing red pin. */
 export const MAP_PIN =

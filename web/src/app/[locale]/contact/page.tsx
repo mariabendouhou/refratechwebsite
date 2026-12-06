@@ -58,8 +58,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -74,8 +74,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -90,8 +90,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -103,8 +103,8 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <label className={F.LABEL} htmlFor="phone">{t("Phone Number")}</label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -116,7 +116,7 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <label className={F.LABEL} htmlFor="company">{t("Company Name")}</label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
                 <div className={F.FIELD}>
                   {" "}
@@ -124,7 +124,7 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <label className={F.LABEL} htmlFor="position">{t("Position")}</label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
                 <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
@@ -144,7 +144,7 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <label className={F.LABEL_STATIC} htmlFor="product">{t("Product / Service")}</label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
                 <div className={F.FIELD + " " + F.SPAN_2}>
                   {" "}
@@ -158,7 +158,7 @@ export default async function ContactPage(props: LocaleParams) {
                   {" "}
                   <label className={F.LABEL_STATIC} htmlFor="industry">{t("Industry")}</label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </div>
                 {/* Subject: quote request or another subject; "Other subject" reveals a text field (ContactForm) */}
                 <div className={F.FIELD + " " + F.SPAN_2}>
@@ -174,8 +174,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -190,8 +190,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -206,8 +206,8 @@ export default async function ContactPage(props: LocaleParams) {
                     <span className={F.REQ}>{t("*")}</span>
                   </label>
                   {" "}
-                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg className={F.ICON_OK} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <svg className={F.ICON_ERROR} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v4M12 16h.01" />
                   </svg>
@@ -218,7 +218,7 @@ export default async function ContactPage(props: LocaleParams) {
                 {" "}
                 <button className={F.SUBMIT} type="submit">
                   {t("Send Message ")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
                 {" "}
                 <p className={F.FORM_STATUS} id="form-status" role="status" />
@@ -230,7 +230,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
               {" "}
               <span className={F.INFO_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                   <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
@@ -250,7 +250,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
               {" "}
               <span className={F.INFO_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
                 </svg>
               </span>
@@ -276,7 +276,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "240ms" }}>
               {" "}
               <span className={F.INFO_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
@@ -299,7 +299,7 @@ export default async function ContactPage(props: LocaleParams) {
             <article className={F.INFO_CARD} data-reveal="" style={{ "--reveal-delay": "320ms" }}>
               {" "}
               <span className={F.INFO_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
                 </svg>
@@ -325,7 +325,7 @@ export default async function ContactPage(props: LocaleParams) {
             <Link className={F.INFO_CARD_CTA} href={`/${locale}/cv`} data-reveal="" style={{ "--reveal-delay": "400ms" }}>
               {" "}
               <span className={F.INFO_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                   <rect x="3" y="7" width="18" height="13" rx="2" />
                   <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
                 </svg>
@@ -337,7 +337,7 @@ export default async function ContactPage(props: LocaleParams) {
                 {" "}
                 <span className={F.INFO_MORE}>
                   {t("Submit Your CV ")}
-                  <svg className={F.INFO_MORE_ARROW} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  <svg className={F.INFO_MORE_ARROW} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </span>
                 {" "}
               </div>
@@ -361,7 +361,7 @@ export default async function ContactPage(props: LocaleParams) {
                 <div className={F.MAP_PLACE}>
                   {" "}
                   <span className={F.MAP_PIN} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                       <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
@@ -377,7 +377,7 @@ export default async function ContactPage(props: LocaleParams) {
                 {" "}
                 <a className={F.MAP_BTN} href="https://maps.app.goo.gl/t8LqsvANhMg3Anqv8" target="_blank" rel="noopener">
                   {t("View Larger Map ")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                 </a>
                 {" "}
               </div>
@@ -392,7 +392,7 @@ export default async function ContactPage(props: LocaleParams) {
                 <div className={F.MAP_PLACE}>
                   {" "}
                   <span className={F.MAP_PIN} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
                       <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
@@ -406,7 +406,7 @@ export default async function ContactPage(props: LocaleParams) {
                 {" "}
                 <a className={F.MAP_BTN} href="https://maps.app.goo.gl/nx1qapp3NpvCz44c7" target="_blank" rel="noopener">
                   {t("View Larger Map ")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                 </a>
                 {" "}
               </div>

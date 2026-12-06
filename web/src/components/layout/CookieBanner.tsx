@@ -45,7 +45,7 @@ export default function CookieBanner({ labels, policyHref }: { labels: CookieBan
         </div>
         {consent !== null && (
           <button type="button" className={CLOSE} aria-label={labels.close} onClick={() => setReopened(false)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         )}
       </div>
@@ -57,14 +57,14 @@ export default function CookieBanner({ labels, policyHref }: { labels: CookieBan
    Focus rings are white on the dark card (they outrank the site-wide red ring). */
 const BANNER =
   "fixed inset-x-4 bottom-4 z-[calc(var(--z-menu)+10)] mx-auto max-w-[980px] max-h-[calc(100dvh-2*var(--sp-4))] overflow-y-auto overscroll-contain " +
-  "text-x-white bg-[rgba(8,11,14,0.96)] [border-inline:1px_solid_rgba(255,255,255,0.12)] [border-block-end:1px_solid_rgba(255,255,255,0.12)] " +
-  "[border-block-start:3px_solid_var(--x-red)] rounded-lg [box-shadow:var(--sh-lg)] " +
-  "[backdrop-filter:blur(10px)] [animation:cookie-in_var(--dur-med)_var(--ease-out)_both] motion-reduce:[animation:none] " +
+  "text-x-white bg-[rgba(8,11,14,0.96)] [border-inline:var(--border-w)_solid_var(--border-inv)] " +
+  " rounded-lg [box-shadow:var(--sh-lg)] " +
+  " [animation:cookie-in_var(--dur-med)_var(--ease-out)_both] motion-reduce:[animation:none] " +
   "[&_:focus-visible]:[outline:2px_solid_var(--x-white)] [&_:focus-visible]:[outline-offset:3px] lte-760:inset-x-3 lte-760:bottom-3";
 const INNER = "relative flex items-center gap-y-4 gap-x-8 py-6 px-8 lte-760:flex-col lte-760:items-stretch lte-760:p-6";
 /** The text; under 760px it leaves room for the close mark when there is one. */
 const COPY = "flex-1 min-w-0";
-const TITLE = "font-heading text-md font-bold rtl:[font-family:var(--font-ar)]";
+const TITLE = "font-heading text-md font-semibold rtl:[font-family:var(--font-ar)]";
 const TEXT = "mt-1 text-sm leading-[1.55] text-x-gray rtl:[font-family:var(--font-ar)]";
 const LINK = "text-x-white underline decoration-x-red underline-offset-[3px] whitespace-nowrap hover:text-x-red";
 const ACTIONS = "flex gap-3 shrink-0 lte-760:flex-col-reverse";

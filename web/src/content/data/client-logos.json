@@ -1,0 +1,262 @@
+{
+ "assets/img/catalogue/logos/logos-fives-fcb.png": {
+  "src": "assets/img/clients/logos-fives-fcb.png",
+  "w": 221,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-cimencam.png": {
+  "src": "assets/img/clients/logos-cimencam.png",
+  "w": 363,
+  "h": 197
+ },
+ "assets/img/catalogue/logos/logos-gica.png": {
+  "src": "assets/img/clients/logos-gica.png",
+  "w": 168,
+  "h": 97
+ },
+ "assets/img/catalogue/logos/logos-biskria-ciment.png": {
+  "src": "assets/img/clients/logos-biskria-ciment.png",
+  "w": 209,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-lafargeholcim.png": {
+  "src": "assets/img/clients/logos-lafargeholcim.png",
+  "w": 994,
+  "h": 506
+ },
+ "assets/img/catalogue/logos/logos-amouda-ciment.png": {
+  "src": "assets/img/clients/logos-amouda-ciment.png",
+  "w": 800,
+  "h": 228
+ },
+ "assets/img/catalogue/logos/logos-sonatrach.png": {
+  "src": "assets/img/clients/logos-sonatrach.png",
+  "w": 134,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-sonatrach-gp2z.png": {
+  "src": "assets/img/clients/logos-sonatrach-gp2z.png",
+  "w": 100,
+  "h": 176
+ },
+ "assets/img/catalogue/logos/logos-sonatrach-raffinerie-alger.png": {
+  "src": "assets/img/clients/logos-sonatrach-raffinerie-alger.png",
+  "w": 121,
+  "h": 180
+ },
+ "assets/img/catalogue/logos/logos-sonatrach-raffinerie-adrar.png": {
+  "src": "assets/img/clients/logos-sonatrach-raffinerie-adrar.png",
+  "w": 121,
+  "h": 180
+ },
+ "assets/img/catalogue/logos/logos-sorfert.png": {
+  "src": "assets/img/clients/logos-sorfert.png",
+  "w": 151,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-petrofac.png": {
+  "src": "assets/img/clients/logos-petrofac.png",
+  "w": 148,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-aoa-el-omania-lil-asmida.png": {
+  "src": "assets/img/clients/logos-aoa-el-omania-lil-asmida.png",
+  "w": 189,
+  "h": 63
+ },
+ "assets/img/catalogue/logos/logos-bonatti.png": {
+  "src": "assets/img/clients/logos-bonatti.png",
+  "w": 178,
+  "h": 178
+ },
+ "assets/img/catalogue/logos/logos-fertial.png": {
+  "src": "assets/img/clients/logos-fertial.png",
+  "w": 190,
+  "h": 41
+ },
+ "assets/img/catalogue/logos/logos-gcb.png": {
+  "src": "assets/img/clients/logos-gcb.png",
+  "w": 197,
+  "h": 187
+ },
+ "assets/img/catalogue/logos/logos-stagma.png": {
+  "src": "assets/img/clients/logos-stagma.png",
+  "w": 183,
+  "h": 156
+ },
+ "assets/img/catalogue/logos/logos-knauf.png": {
+  "src": "assets/img/clients/logos-knauf.png",
+  "w": 302,
+  "h": 196
+ },
+ "assets/img/catalogue/logos/logos-gyplac.png": {
+  "src": "assets/img/clients/logos-gyplac.png",
+  "w": 190,
+  "h": 196
+ },
+ "assets/img/catalogue/logos/logos-colpa.png": {
+  "src": "assets/img/clients/logos-colpa.png",
+  "w": 266,
+  "h": 80
+ },
+ "assets/img/catalogue/logos/logos-taouab.png": {
+  "src": "assets/img/clients/logos-taouab.png",
+  "w": 244,
+  "h": 128
+ },
+ "assets/img/catalogue/logos/logos-midrex.png": {
+  "src": "assets/img/clients/logos-midrex.png",
+  "w": 421,
+  "h": 98
+ },
+ "assets/img/catalogue/logos/logos-tosyali-algerie.png": {
+  "src": "assets/img/clients/logos-tosyali-algerie.png",
+  "w": 150,
+  "h": 83
+ },
+ "assets/img/catalogue/logos/logos-metal-sider.png": {
+  "src": "assets/img/clients/logos-metal-sider.png",
+  "w": 929,
+  "h": 198
+ },
+ "assets/img/catalogue/logos/logos-algerian-qatari-steel.png": {
+  "src": "assets/img/clients/logos-algerian-qatari-steel.png",
+  "w": 181,
+  "h": 81
+ },
+ "assets/img/catalogue/logos/logos-fondal.png": {
+  "src": "assets/img/clients/logos-fondal.png",
+  "w": 125,
+  "h": 190
+ },
+ "assets/img/catalogue/logos/logos-renault.png": {
+  "src": "assets/img/clients/logos-renault.png",
+  "w": 296,
+  "h": 120
+ },
+ "assets/img/catalogue/logos/logos-cevital.png": {
+  "src": "assets/img/clients/logos-cevital.png",
+  "w": 124,
+  "h": 159
+ },
+ "assets/img/catalogue/logos/logos-algal.png": {
+  "src": "assets/img/clients/logos-algal.png",
+  "w": 201,
+  "h": 49
+ },
+ "assets/img/catalogue/logos/logos-algexpan.png": {
+  "src": "assets/img/clients/logos-algexpan.png",
+  "w": 164,
+  "h": 174
+ },
+ "assets/img/catalogue/logos/logos-arab-metals.png": {
+  "src": "assets/img/clients/logos-arab-metals.png",
+  "w": 85,
+  "h": 80
+ },
+ "assets/img/catalogue/logos/logos-e-water.png": {
+  "src": "assets/img/clients/logos-e-water.png",
+  "w": 162,
+  "h": 162
+ },
+ "assets/img/catalogue/logos/logos-ecferal.png": {
+  "src": "assets/img/clients/logos-ecferal.png",
+  "w": 200,
+  "h": 52
+ },
+ "assets/img/catalogue/logos/logos-ghamoud-pan.png": {
+  "src": "assets/img/clients/logos-ghamoud-pan.png",
+  "w": 420,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-eurl-lamino.png": {
+  "src": "assets/img/clients/logos-eurl-lamino.png",
+  "w": 202,
+  "h": 117
+ },
+ "assets/img/catalogue/logos/logos-greensky.png": {
+  "src": "assets/img/clients/logos-greensky.png",
+  "w": 225,
+  "h": 150
+ },
+ "assets/img/catalogue/logos/logos-incinerateur-bourriche.png": {
+  "src": "assets/img/clients/logos-incinerateur-bourriche.png",
+  "w": 154,
+  "h": 184
+ },
+ "assets/img/catalogue/logos/logos-modelux.png": {
+  "src": "assets/img/clients/logos-modelux.png",
+  "w": 251,
+  "h": 179
+ },
+ "assets/img/catalogue/logos/logos-orsim.png": {
+  "src": "assets/img/clients/logos-orsim.png",
+  "w": 189,
+  "h": 197
+ },
+ "assets/img/catalogue/logos/logos-fetaflam-industries.png": {
+  "src": "assets/img/clients/logos-fetaflam-industries.png",
+  "w": 227,
+  "h": 186
+ },
+ "assets/img/catalogue/logos/logos-sb-branis.png": {
+  "src": "assets/img/clients/logos-sb-branis.png",
+  "w": 414,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-scomeq.png": {
+  "src": "assets/img/clients/logos-scomeq.png",
+  "w": 219,
+  "h": 55
+ },
+ "assets/img/catalogue/logos/logos-somemi.png": {
+  "src": "assets/img/clients/logos-somemi.png",
+  "w": 139,
+  "h": 174
+ },
+ "assets/img/catalogue/logos/logos-aroma.png": {
+  "src": "assets/img/clients/logos-aroma.png",
+  "w": 217,
+  "h": 51
+ },
+ "assets/img/catalogue/logos/logos-igbs.png": {
+  "src": "assets/img/clients/logos-igbs.png",
+  "w": 101,
+  "h": 111
+ },
+ "assets/img/catalogue/logos/logos-eppm.png": {
+  "src": "assets/img/clients/logos-eppm.png",
+  "w": 152,
+  "h": 73
+ },
+ "assets/img/catalogue/logos/logos-galvatube.png": {
+  "src": "assets/img/clients/logos-galvatube.png",
+  "w": 217,
+  "h": 200
+ },
+ "assets/img/catalogue/logos/logos-oce-cablerie.png": {
+  "src": "assets/img/clients/logos-oce-cablerie.png",
+  "w": 950,
+  "h": 506
+ },
+ "assets/img/catalogue/logos/logos-cma.png": {
+  "src": "assets/img/clients/logos-cma.png",
+  "w": 135,
+  "h": 80
+ },
+ "assets/img/catalogue/logos/logos-handassa-afric.png": {
+  "src": "assets/img/clients/logos-handassa-afric.png",
+  "w": 170,
+  "h": 140
+ },
+ "assets/img/catalogue/logos/logos-teknobrik.png": {
+  "src": "assets/img/clients/logos-teknobrik.png",
+  "w": 202,
+  "h": 39
+ },
+ "assets/img/catalogue/logos/logos-mondial-four-algerie.png": {
+  "src": "assets/img/clients/logos-mondial-four-algerie.png",
+  "w": 200,
+  "h": 200
+ }
+}

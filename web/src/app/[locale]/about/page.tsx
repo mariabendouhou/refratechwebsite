@@ -113,15 +113,11 @@ export default async function AboutPage(props: LocaleParams) {
             {" "}
             <span className={INDEX} aria-hidden="true">{t("03")}</span>
             {" "}
-            <h2 className={SECTION_TITLE + " after:mx-auto"} id="impact-title">{t("Our Impact")}</h2>
+            <h2 className={SECTION_TITLE} id="impact-title">{t("Our Impact")}</h2>
           </header>
           <div className={IMPACT_GRID}>
-            {/* Big feature card: industrial photo, white fade, red slashes */}
+            {/* Big feature card: industrial photo, white fade */}
             <article className={FEATURE} data-reveal="">
-              <svg className={FEATURE_SLASHES} viewBox="0 0 190 330" preserveAspectRatio="xMinYMin slice" fill="#ED1C2E" aria-hidden="true">
-                <path d="M0 0H64L5 330H-59z" />
-                <path d="M92 0H114L55 330H33z" />
-              </svg>
               <Image className={FEATURE_IMG} src="/assets/img/media/RAFFINERIE.png" alt={t("Cement plant skyline")} loading="lazy" width={612} height={408} />
               <div className={FEATURE_FADE} aria-hidden="true" />
               <div className={FEATURE_BODY}>
@@ -135,7 +131,7 @@ export default async function AboutPage(props: LocaleParams) {
               </div>
             </article>
             <article className={CARD} data-reveal="" style={{ "--reveal-delay": "90ms" }}>
-              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" />
                 <path d="M14 6a6 6 0 0 1 6 6v3" />
                 <path d="M4 15v-3a6 6 0 0 1 6-6" />
@@ -150,7 +146,7 @@ export default async function AboutPage(props: LocaleParams) {
               {" "}
             </article>
             <article className={CARD} data-reveal="" style={{ "--reveal-delay": "180ms" }}>
-              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
                 <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" />
               </svg>
@@ -161,7 +157,7 @@ export default async function AboutPage(props: LocaleParams) {
               {" "}
             </article>
             <article className={CARD} data-reveal="" style={{ "--reveal-delay": "270ms" }}>
-              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={CARD_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m11 17 2 2a1 1 0 1 0 3-3" />
                 <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
                 <path d="m21 3 1 11h-2" />
@@ -186,12 +182,12 @@ export default async function AboutPage(props: LocaleParams) {
             {" "}
             <span className={INDEX} aria-hidden="true">{t("04")}</span>
             {" "}
-            <h2 className={SECTION_TITLE + " after:mx-auto"} id="values-title">{t("Our Values")}</h2>
+            <h2 className={SECTION_TITLE} id="values-title">{t("Our Values")}</h2>
           </header>
           {/* ======== The 4 brand values (outline icon + name) separated by red dividers ======== */}
           <ul className={BRAND_VALUES} data-reveal="">
             <li className={BRAND_VALUE}>
-              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 3h12l4 6-10 13L2 9l4-6Z" />
                 <path d="M11 3 8 9l4 13 4-13-3-6" />
                 <path d="M2 9h20" />
@@ -204,7 +200,7 @@ export default async function AboutPage(props: LocaleParams) {
               {" "}
             </li>
             <li className={BRAND_VALUE}>
-              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
@@ -216,7 +212,7 @@ export default async function AboutPage(props: LocaleParams) {
               {" "}
             </li>
             <li className={BRAND_VALUE}>
-              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
                 <path d="M9 18h6" />
                 <path d="M10 22h4" />
@@ -229,7 +225,7 @@ export default async function AboutPage(props: LocaleParams) {
               {" "}
             </li>
             <li className={BRAND_VALUE}>
-              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg className={BRAND_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
                 <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
               </svg>
@@ -245,7 +241,7 @@ export default async function AboutPage(props: LocaleParams) {
             {/* NOTE: "Our Mission" exists on the live page but is invisible there (stuck animation). */}
             <article className={VALUE_CARD} data-reveal="" style={{ "--reveal-delay": "0ms" }}>
               <div className={VALUE_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="10.4" cy="13.6" r="8" />
                   <circle cx="10.4" cy="13.6" r="4.6" />
                   <circle cx="10.4" cy="13.6" r="1.3" fill="currentColor" stroke="none" />
@@ -261,7 +257,7 @@ export default async function AboutPage(props: LocaleParams) {
             </article>
             <article className={VALUE_CARD} data-reveal="" style={{ "--reveal-delay": "120ms" }}>
               <div className={VALUE_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M11 10.27 7 3.34" />
                   <path d="m11 13.73-4 6.93" />
                   <path d="M12 22v-2" />
@@ -282,31 +278,31 @@ export default async function AboutPage(props: LocaleParams) {
               <ul>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Personalized Diagnostics & Technical Studies")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Supply of High-Quality Refractory Materials")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Installation & Maintenance")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Equipment Drying & Start-Up Assistance")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Solutions to Improve Energy Efficiency")}</span>
                 </li>
@@ -314,7 +310,7 @@ export default async function AboutPage(props: LocaleParams) {
             </article>
             <article className={VALUE_CARD} data-reveal="" style={{ "--reveal-delay": "240ms" }}>
               <div className={VALUE_ICON} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
                   <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
                   <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
@@ -327,25 +323,25 @@ export default async function AboutPage(props: LocaleParams) {
               <ul>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Strong commitment to safety and sustainability")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Proven experience in critical industries")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Innovative technical solutions")}</span>
                 </li>
                 <li>
                   <span className={VALUE_CHECK} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
                   </span>
                   <span>{t("Turnkey project management capabilities")}</span>
                 </li>
@@ -370,7 +366,7 @@ const EDITORIAL_BASE = "grid gap-[clamp(2rem,1rem+4vw,5rem)] [align-items:start]
 const EDITORIAL = EDITORIAL_BASE + " grid-cols-[1.1fr_0.9fr]";
 const EDITORIAL_REVERSE = EDITORIAL_BASE + " grid-cols-[0.9fr_1.1fr]";
 /** Section number above a title ("01"). */
-const INDEX = "block font-heading font-semibold text-sm text-red tracking-[var(--tracking-label)] mb-3";
+const INDEX = "block font-heading font-semibold text-sm text-red mb-3";
 
 /* Timeline: paragraphs on a rail that fills as you scroll (--progress and
    is-reached are set by SiteEffects). */
@@ -378,11 +374,11 @@ const TIMELINE =
   "relative ps-12 " +
   "before:content-[''] before:absolute before:start-[7px] before:top-2 before:w-[2px] before:rounded-[2px] before:bottom-2 before:bg-border " +
   "after:content-[''] after:absolute after:start-[7px] after:top-2 after:w-[2px] after:rounded-[2px] after:h-[calc((100%-16px)*var(--progress,0))] " +
-  "after:[background:linear-gradient(180deg,var(--c-red),var(--c-red-deep))] after:[box-shadow:0_0_12px_var(--c-red-glow)]";
+  "after:[background:var(--red-500)]";
 const TIMELINE_ITEM =
   "relative text-text-muted [&+li]:mt-6 first:text-text first:text-md " +
   "before:content-[''] before:absolute before:z-1 before:start-[calc(-1*var(--sp-7)+1px)] before:top-[6px] before:size-[14px] before:rounded-[50%] " +
-  "before:[background:var(--c-surface)] before:[border:2px_solid_var(--c-graphite-200)] " +
+  "before:[background:var(--c-surface)] before:[border:var(--border-w)_solid_var(--border)] " +
   "before:[transition:border-color_var(--dur-med),background_var(--dur-med),box-shadow_var(--dur-med)] " +
   "[&.is-reached]:before:[border-color:var(--c-red)] [&.is-reached]:before:[background:var(--c-red)] [&.is-reached]:before:[box-shadow:0_0_0_5px_var(--c-red-soft)]";
 
@@ -392,13 +388,13 @@ const MEDIA =
 const MEDIA_FIRST = MEDIA + " order-[-1] lte-900:order-[0]";
 const FRAME = "group/frame relative";
 const FRAME_IMG =
-  "frame__img relative z-1 overflow-hidden aspect-[4/5] rounded-[22px] [box-shadow:var(--sh-lg)] [background:var(--c-graphite-800)] lte-900:aspect-[4/3] " +
+  "frame__img relative z-1 overflow-hidden aspect-[4/5] rounded-lg [box-shadow:var(--sh-lg)] [background:var(--c-graphite-800)] lte-900:aspect-[4/3] " +
   "after:content-[''] after:absolute after:z-2 after:top-4 after:right-4 after:size-[54px] " +
-  "after:[border-top:3px_solid_var(--c-red)] after:[border-right:3px_solid_var(--c-red)] after:rounded-tr-[7px] after:pointer-events-none";
+  " after:rounded-tr-[7px] after:pointer-events-none";
 const FRAME_PHOTO =
-  "w-full h-full object-cover no-js:[transition:transform_1.2s_var(--ease-out)] group-hover/frame:[transform:scale(1.05)]";
+  "w-full h-full object-cover no-js:[transition:transform_1.2s_var(--ease-out)] ";
 const BADGES =
-  "absolute z-2 start-4 bottom-4 flex gap-2 py-2 px-3 [background:rgba(255,255,255,0.9)] [-webkit-backdrop-filter:blur(8px)] [backdrop-filter:blur(8px)] " +
+  "absolute z-2 start-4 bottom-4 flex gap-2 py-2 px-3 [background:rgba(255,255,255,0.9)] " +
   "rounded-md [box-shadow:var(--sh-md)] [&_img]:h-[30px] [&_img]:w-auto " +
   "lte-600:start-3 lte-600:end-3 lte-600:bottom-3 lte-600:flex-wrap lte-600:justify-center lte-600:[gap:6px_var(--sp-2)] lte-600:[padding:6px_var(--sp-2)] lte-600:[&_img]:h-6";
 
@@ -406,7 +402,7 @@ const BADGES =
 const IMPACT_GRID =
   "grid grid-cols-[minmax(0,1.22fr)_repeat(3,minmax(0,1fr))] gap-4 lte-1024:grid-cols-[1fr_1fr] lte-560:grid-cols-[1fr]";
 const FEATURE =
-  "relative overflow-hidden rounded-[18px] min-h-[252px] [border:1px_solid_var(--c-border)] [background:var(--c-white)] [box-shadow:var(--sh-sm)] flex items-center " +
+  "relative overflow-hidden rounded-lg min-h-[252px] [background:var(--c-white)] [box-shadow:var(--sh-sm)] flex items-center " +
   "lte-1024:col-[1/-1] lte-1024:min-h-[210px]";
 const FEATURE_IMG = "absolute inset-0 w-full h-full object-cover [object-position:62%_center] [filter:grayscale(1)]";
 const FEATURE_FADE =
@@ -415,20 +411,19 @@ const FEATURE_FADE =
 const FEATURE_BODY =
   "relative z-3 w-full flex flex-col items-center text-center gap-1 ps-[clamp(64px,22%,200px)] pe-[clamp(48px,30%,320px)] " +
   "lte-560:ps-[21%] lte-560:pe-[clamp(40px,28%,120px)]";
-const FEATURE_SLASHES = "absolute top-0 start-0 w-[20%] h-[58%] rtl:[transform:scaleX(-1)]";
 const FEATURE_VALUE =
-  "font-heading font-bold tabular-nums [font-size:clamp(4.5rem,5.6vw,5.6rem)] leading-none tracking-[-0.05em] text-red [text-shadow:0_2px_0_rgba(255,255,255,0.6)] " +
+  "font-heading font-semibold tabular-nums [font-size:clamp(4.5rem,5.6vw,5.6rem)] leading-none tracking-[-0.02em] text-red " +
   "lte-560:[font-size:4.5rem]";
 const FEATURE_LABEL = "font-heading font-semibold [font-size:1.32rem] text-black whitespace-nowrap lte-560:[font-size:1.05rem]";
 const FEATURE_RULE = "w-[92px] h-1 bg-red rounded-[2px] mt-3";
 /** Stat card (carries data-reveal, see top). */
 const CARD =
-  "min-h-[252px] flex flex-col items-center justify-center text-center p-6 [background:var(--c-white)] [border:1px_solid_var(--c-border)] rounded-[18px] " +
+  "min-h-[252px] flex flex-col items-center justify-center text-center p-6 [background:var(--c-white)] [border:var(--border-w)_solid_var(--border)] rounded-lg " +
   "[box-shadow:var(--sh-sm)] gap-2 no-js:[transition:transform_var(--dur-med)_var(--ease-out),box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
-  "no-js:hover:[transform:translateY(-4px)] hover:[border-color:rgba(237,28,46,0.45)] hover:[box-shadow:var(--sh-glow)]";
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)]";
 const CARD_ICON = "size-[52px] text-[#16161A]";
 const CARD_RULE = "w-[58px] h-[3px] rounded-[2px] bg-red";
-const CARD_VALUE_BASE = "font-heading font-bold tabular-nums text-red";
+const CARD_VALUE_BASE = "font-heading font-semibold tabular-nums text-red";
 const CARD_VALUE = CARD_VALUE_BASE + " [font-size:2.85rem] leading-none tracking-[-0.02em]";
 /** A value written as words: smaller, wraps. */
 const CARD_VALUE_TEXT = CARD_VALUE_BASE + " [font-size:1.95rem] leading-[1.18] tracking-[-0.02em] max-w-[18ch]";
@@ -438,21 +433,20 @@ const CARD_LABEL = "font-heading font-semibold [font-size:1.05rem] text-black";
 const BRAND_VALUES =
   "list-none m-0 mb-12 p-0 grid grid-cols-[repeat(4,1fr)] lte-1024:grid-cols-[repeat(2,1fr)] lte-1024:gap-y-6 lte-600:grid-cols-[1fr]";
 const BRAND_VALUE =
-  "flex items-center gap-4 py-4 px-6 [&+&]:[border-inline-start:2px_solid_rgba(237,28,46,0.45)] lte-1024:[&+&]:[border-inline-start:0]";
+  "flex items-center gap-4 py-4 px-6";
 const BRAND_ICON = "flex-none size-[52px] text-[#16161A]";
 const BRAND_TEXT =
   "flex flex-col gap-[5px] min-w-0 " +
-  "[&_strong]:block [&_strong]:font-heading [&_strong]:font-bold [&_strong]:[font-size:1.12rem] [&_strong]:tracking-[0.04em] [&_strong]:leading-[1.15] " +
-  "[&_strong]:text-black [&_strong]:uppercase [&_span:last-child]:text-text-muted [&_span:last-child]:[font-size:0.85rem] [&_span:last-child]:leading-[1.42]";
+  "[&_strong]:block [&_strong]:font-heading [&_strong]:font-semibold [&_strong]:[font-size:1.12rem] [&_strong]:leading-[1.15] " +
+  "[&_strong]:text-black [&_span:last-child]:text-text-muted [&_span:last-child]:[font-size:0.85rem] [&_span:last-child]:leading-[1.42]";
 const VALUES = "grid gap-6 grid-cols-[repeat(3,1fr)] lte-960:grid-cols-[1fr] lte-960:max-w-[640px] lte-960:mx-auto";
 /** Value card with a red tab at the top start corner (carries data-reveal, see top); lists get red check discs. */
 const VALUE_CARD =
-  "relative overflow-hidden p-8 rounded-[18px] [background:var(--c-white)] [border:1px_solid_var(--c-border)] [box-shadow:var(--sh-sm)] " +
+  "relative overflow-hidden p-8 rounded-lg [background:var(--c-white)] [box-shadow:var(--sh-sm)] " +
   "no-js:[transition:transform_var(--dur-med)_var(--ease-out),box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
-  "no-js:hover:[transform:translateY(-6px)] hover:[box-shadow:var(--sh-glow)] hover:[border-color:rgba(237,28,46,0.45)] " +
-  "before:content-[''] before:absolute before:start-0 before:top-0 before:w-24 before:h-[9px] before:[border-radius:0_0_10px_0] before:[background:var(--c-red)] " +
+  " hover:[box-shadow:var(--sh-md)] hover:[border-color:var(--graphite-400)] " +
   "[&_p]:text-text-muted [&_ul]:grid [&_ul]:gap-3 [&_li]:flex [&_li]:[align-items:flex-start] [&_li]:gap-3 [&_li]:text-text-muted [&_li]:leading-[1.5]";
 const VALUE_ICON = "size-14 grid place-items-center text-red mb-4 [&_svg]:size-[54px]";
-const VALUE_TITLE = "font-heading italic font-bold [font-size:1.3rem] text-black mb-3";
+const VALUE_TITLE = "font-heading font-semibold [font-size:1.3rem] text-black mb-3";
 const VALUE_CHECK =
   "flex-none grid place-items-center size-[26px] rounded-[50%] bg-red text-[#fff] mt-[1px] [&_svg]:size-[13px] [&_svg]:[stroke-width:2.8]";

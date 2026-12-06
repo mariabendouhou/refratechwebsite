@@ -25,7 +25,7 @@ export default function ConsentMap({ src, title, labels }: { src: string; title:
   }
   return (
     <div className={MAP_CONSENT}>
-      <svg className={MAP_CONSENT_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg className={MAP_CONSENT_ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
         <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
       </svg>
       <p className={MAP_CONSENT_TEXT}>{labels.notice}</p>

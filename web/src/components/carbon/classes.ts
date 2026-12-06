@@ -1,3 +1,4 @@
+import { DIALOG_BASE, DIALOG_CLOSE as SHARED_DIALOG_CLOSE } from "@/components/ui/shared";
 /* Carbon calculator blocks as Tailwind class strings (same tokens as the forms). */
 
 /** Form column and sticky results column; one column under 1024px. */
@@ -5,11 +6,10 @@ export const LAYOUT = "grid gap-8 grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] [ali
 
 /** White card with the red top bar of the form cards. */
 export const CARD =
-  "relative bg-white rounded-lg [border:1px_solid_var(--c-border)] [box-shadow:var(--sh-sm)] p-[clamp(1.25rem,1rem+1.5vw,2rem)] " +
-  "before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-1 before:rounded-t-lg before:[background:linear-gradient(90deg,var(--c-red),var(--c-red-deep))]";
+  "relative bg-white rounded-lg [box-shadow:var(--sh-sm)] p-[clamp(1.25rem,1rem+1.5vw,2rem)]";
 export const STACK = "grid gap-6";
 export const SCOPE_TITLE = "text-xl mb-1";
-export const SECTION_BLOCK = "mt-6 pt-6 [border-top:1px_solid_var(--c-border)] first-of-type:mt-4";
+export const SECTION_BLOCK = "mt-6 pt-6 [border-top:var(--border-w)_solid_var(--border)] first-of-type:mt-4";
 export const SECTION_NAME = "text-md font-semibold";
 export const HELP = "text-sm text-text-muted mt-1 mb-3";
 
@@ -17,15 +17,15 @@ export const HELP = "text-sm text-text-muted mt-1 mb-3";
     a footer row with the line result and the remove button. */
 export const ROW =
   "grid gap-x-4 gap-y-3 grid-cols-4 lte-720:grid-cols-2 lte-480:grid-cols-1 items-end p-4 mb-3 rounded-md bg-white " +
-  "[border:1px_solid_var(--c-border)] [box-shadow:var(--sh-sm)] [transition:border-color_var(--dur-fast)] hover:[border-color:var(--c-graphite-300)] " +
-  "focus-within:[border-color:rgba(237,28,46,0.35)]";
+  "[box-shadow:var(--sh-sm)] [transition:border-color_var(--dur-fast)] hover:[border-color:var(--c-graphite-300)] " +
+  "focus-within:[border-color:var(--graphite-400)]";
 /** A field that takes two columns (source list, evidence). */
 export const WIDE = "col-span-2 lte-480:col-span-1";
 /** The whole row. */
 export const FILL = "col-[1/-1]";
 /** Three columns (evidence after the data-quality list), the whole row on smaller grids. */
 export const SPAN_3 = "col-span-3 lte-720:col-[1/-1]";
-export const ROW_FOOT = "col-[1/-1] flex items-center justify-between gap-3 pt-3 mt-1 text-sm [border-top:1px_solid_var(--c-border)]";
+export const ROW_FOOT = "col-[1/-1] flex items-center justify-between gap-3 pt-3 mt-1 text-sm [border-top:var(--border-w)_solid_var(--border)]";
 export const ROW_RESULT = "font-semibold text-text tabular-nums";
 export const ROW_ERROR = "col-[1/-1] text-xs font-medium text-error";
 
@@ -43,13 +43,13 @@ export const TIP_BUBBLE =
   "absolute start-0 top-full mt-2 z-20 block w-[min(18rem,calc(100vw-2.5rem))] rounded-md px-3 py-2 " +
   "text-xs font-normal leading-relaxed text-text-inv bg-graphite-900 [box-shadow:var(--sh-md)] whitespace-normal normal-case tracking-normal";
 export const CONTROL =
-  "w-full h-11 px-3 [font:inherit] [&]:text-sm text-text bg-offwhite [border:1.5px_solid_transparent] rounded-md " +
+  "w-full h-11 px-3 [font:inherit] [&]:text-sm text-text bg-offwhite [border:var(--border-w)_solid_transparent] rounded-md " +
   "[transition:border-color_var(--dur-fast),background-color_var(--dur-fast),box-shadow_var(--dur-fast)] " +
   "hover:not-focus:bg-[#F0F0EE] focus:outline-none focus:bg-white focus:[border-color:var(--c-red)] focus:[box-shadow:0_0_0_4px_var(--c-red-soft)] " +
   "aria-invalid:[border-color:var(--c-error)] aria-invalid:bg-[#FEF2F2] placeholder:text-graphite-300";
 /** Number field with its unit shown at the end, inside the field (the box takes the control's look). */
 export const UNIT_BOX =
-  "flex items-center w-full min-w-0 h-11 rounded-md bg-offwhite [border:1.5px_solid_transparent] " +
+  "flex items-center w-full min-w-0 h-11 rounded-md bg-offwhite [border:var(--border-w)_solid_transparent] " +
   "[transition:border-color_var(--dur-fast),background-color_var(--dur-fast),box-shadow_var(--dur-fast)] " +
   "hover:not-focus-within:bg-[#F0F0EE] focus-within:bg-white focus-within:[border-color:var(--c-red)] focus-within:[box-shadow:0_0_0_4px_var(--c-red-soft)] " +
   "has-aria-invalid:[border-color:var(--c-error)] has-aria-invalid:bg-[#FEF2F2]";
@@ -69,32 +69,32 @@ export const REMOVE_BTN = "text-xs font-medium text-text-muted underline underli
 
 /** Results panel. */
 export const RESULTS = CARD + " sticky top-[calc(var(--header-top-h)+1rem)] lte-1024:static";
-export const TOTAL = "font-heading text-[2.5rem] leading-none font-bold text-text mt-2";
+export const TOTAL = "font-heading text-[2.5rem] leading-none font-semibold text-text mt-2";
 export const TOTAL_UNIT = "text-md font-semibold text-text-muted ms-2";
 export const SMALL_MUTED = "text-xs text-text-muted mt-1";
-export const SUBTITLE = "text-sm font-semibold uppercase tracking-[0.06em] text-graphite-400 mt-6 mb-2";
+export const SUBTITLE = "text-sm font-semibold text-graphite-400 mt-6 mb-2";
 export const KV = "flex justify-between gap-4 py-1 text-sm [&>span:last-child]:font-semibold [&>span:last-child]:text-end";
 export const REPORT_LINK = "inline-flex items-center gap-1 mt-4 text-sm font-semibold text-red-deep underline underline-offset-[3px] [text-decoration-color:rgba(185,28,28,0.3)] hover:[text-decoration-color:currentColor]";
 export const ERRORS = "mt-4 p-3 rounded-md text-sm text-error bg-[#FEF2F2] [&_li]:mt-1";
 export const ACTIONS = "flex flex-wrap gap-3 mt-6";
 export const ACTION_GHOST =
-  "inline-flex items-center min-h-[40px] px-4 rounded-pill text-sm font-semibold text-text [border:1.5px_solid_var(--c-border)] hover:[border-color:var(--c-red)] cursor-pointer";
+  "inline-flex items-center min-h-[40px] px-4 rounded-pill text-sm font-semibold text-text [border:var(--border-w)_solid_var(--border)] hover:[border-color:var(--c-red)] cursor-pointer";
 
 /* ---------- Report (CarbonReport) ---------- */
 /** Full-width report card under the form and results columns. */
 export const REPORT = CARD + " relative mt-8";
 /** Headline tiles: total (dark) + one per scope; under 900px the total takes the first row, the scopes the second. */
 export const TILES = "grid gap-4 grid-cols-4 lte-900:grid-cols-3 lte-480:gap-2 mb-6";
-export const TILE = "min-w-0 rounded-md p-5 lte-480:p-3 bg-offwhite [border:1px_solid_var(--c-border)]";
-export const TILE_HERO = "lte-900:col-span-3 bg-graphite-900 text-text-inv [border-color:transparent] [background:linear-gradient(135deg,var(--c-graphite-900),var(--c-black))]";
-export const TILE_LABEL = "flex items-center gap-1 text-xs lte-480:text-[0.65rem] whitespace-nowrap font-semibold uppercase tracking-[0.06em] text-text-muted";
-export const TILE_VALUE = "font-heading text-[1.75rem] lte-480:text-lg leading-tight font-bold mt-2 tabular-nums";
+export const TILE = "min-w-0 rounded-md p-5 lte-480:p-3 bg-offwhite [border:var(--border-w)_solid_var(--border)]";
+export const TILE_HERO = "lte-900:col-span-3 bg-graphite-900 text-text-inv [border-color:transparent] [background:var(--graphite-900)]";
+export const TILE_LABEL = "flex items-center gap-1 text-xs lte-480:text-[0.65rem] whitespace-nowrap font-semibold text-text-muted";
+export const TILE_VALUE = "font-heading text-[1.75rem] lte-480:text-lg leading-tight font-semibold mt-2 tabular-nums";
 /** Colour key beside a label (identity only; text stays in text inks). */
 export const SWATCH = "inline-block flex-none size-[10px] rounded-[3px] me-2 align-baseline";
 /** Chart cards: two columns, a full-width card spans both; one column under 900px. */
 export const CHART_GRID = "grid gap-4 grid-cols-2 lte-900:grid-cols-1";
 export const CHART_FULL = "col-[1/-1]";
-export const CHART_CARD = "m-0 rounded-md p-5 bg-white [border:1px_solid_var(--c-border)]";
+export const CHART_CARD = "m-0 rounded-md p-5 bg-white [border:var(--border-w)_solid_var(--border)]";
 export const CHART_TITLE = "block text-md font-semibold mb-4";
 /** Part-to-whole bar: segments with a 2px surface gap, 4px rounded ends. */
 export const SEG_BAR = "flex gap-[2px] h-6 rounded-[4px] overflow-hidden bg-white";
@@ -109,47 +109,42 @@ export const HBAR_VALUE = "font-semibold text-text tabular-nums text-end whitesp
 export const INTENSITY_GRID = "grid gap-4 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]";
 /** Detail table: hairline rows, numbers right-aligned in tabular figures. */
 export const TABLE =
-  "w-full text-sm [border-collapse:collapse] [&_th]:text-start [&_th]:text-xs [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-[0.06em] [&_th]:text-text-muted " +
-  "[&_th]:py-2 [&_th]:px-3 [&_td]:py-2 [&_td]:px-3 [&_tbody_tr]:[border-top:1px_solid_var(--c-border)] [&_thead_tr]:[border-bottom:1px_solid_var(--c-border)] " +
-  "[&_tfoot_tr]:[border-top:2px_solid_var(--c-text)] [&_tfoot_td]:font-semibold [&_th.text-end]:text-end";
+  "w-full text-sm [border-collapse:collapse] [&_th]:text-start [&_th]:text-xs [&_th]:font-semibold [&_th]:text-text-muted " +
+  "[&_th]:py-2 [&_th]:px-3 [&_td]:py-2 [&_td]:px-3 [&_tbody_tr]:[border-top:var(--border-w)_solid_var(--border)] [&_thead_tr]:[border-bottom:var(--border-w)_solid_var(--border)] " +
+  "[&_tfoot_tr]:[border-top:var(--border-w)_solid_var(--graphite-900)] [&_tfoot_td]:font-semibold [&_th.text-end]:text-end";
 /** Hover / focus tooltip, above the pointer. */
 export const TOOLTIP =
   "absolute z-10 pointer-events-none -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-md px-3 py-2 text-xs whitespace-nowrap " +
   "bg-graphite-900 text-text-inv [box-shadow:var(--sh-md)]";
 
 /* ---------- Methodology dialog (CarbonMethod) ---------- */
-/** Centred modal, same backdrop and entrance as the site's dialogs; full-height sheet on phones. */
+/** The shared dialog sheet; full-height on phones. */
 export const DIALOG =
-  "m-auto p-0 [border:0] rounded-lg bg-white text-text w-[min(94vw,820px)] max-h-[88vh] overflow-hidden [box-shadow:var(--sh-lg)] " +
-  "open:[animation:modal-in_380ms_var(--ease-out)] backdrop:[background:rgba(10,10,11,0.8)] backdrop:[backdrop-filter:blur(6px)] " +
-  "lte-600:w-screen lte-600:max-w-none lte-600:h-dvh lte-600:max-h-none lte-600:rounded-none";
-export const DIALOG_INNER = "flex flex-col max-h-[88vh] lte-600:max-h-none lte-600:h-full";
-/** Sticky head: title and round close mark, red bar on top like the cards. */
+  DIALOG_BASE + " w-[min(94vw,820px)] lte-600:w-screen lte-600:max-w-none lte-600:h-dvh lte-600:max-h-none lte-600:rounded-none";
+export const DIALOG_INNER = "flex flex-col max-h-[90vh] lte-600:max-h-none lte-600:h-full";
+/** Head: title; the shared round close sits in its top corner. */
 export const DIALOG_HEAD =
-  "relative flex items-center justify-between gap-4 px-8 lte-600:px-5 py-5 [border-bottom:1px_solid_var(--c-border)] " +
-  "before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-1 before:[background:linear-gradient(90deg,var(--c-red),var(--c-red-deep))]";
-export const DIALOG_CLOSE =
-  "flex-none size-10 rounded-[50%] grid place-items-center bg-offwhite text-text [transition:background_var(--dur-fast),color_var(--dur-fast)] " +
-  "hover:bg-red hover:text-[#fff] focus-visible:outline-2 focus-visible:outline-red";
+  "relative flex items-center gap-4 ps-8 pe-20 lte-600:ps-5 py-5";
+export const DIALOG_CLOSE = SHARED_DIALOG_CLOSE;
 export const DIALOG_BODY = "overflow-y-auto px-8 lte-600:px-5 py-6 text-[0.95rem] leading-[1.65] [overscroll-behavior:contain]";
 /** Contents: numbered chips that scroll to their section. */
 export const TOC =
   "flex flex-wrap gap-2 [&_button]:inline-flex [&_button]:items-center [&_button]:gap-2 [&_button]:min-h-9 [&_button]:px-3 [&_button]:rounded-pill " +
-  "[&_button]:text-sm [&_button]:font-medium [&_button]:bg-offwhite [&_button]:[border:1px_solid_var(--c-border)] [&_button:hover]:[border-color:var(--c-red)] " +
-  "[&_button_span]:grid [&_button_span]:place-items-center [&_button_span]:size-5 [&_button_span]:rounded-[50%] [&_button_span]:bg-red [&_button_span]:text-[#fff] [&_button_span]:text-[0.7rem] [&_button_span]:font-bold";
-export const M_SECTION = "mt-8 pt-6 [border-top:1px_solid_var(--c-border)] scroll-mt-4 grid gap-3 text-text-muted";
+  "[&_button]:text-sm [&_button]:font-medium [&_button]:bg-offwhite [&_button]:[border:var(--border-w)_solid_var(--border)] [&_button:hover]:[border-color:var(--c-red)] " +
+  "[&_button_span]:grid [&_button_span]:place-items-center [&_button_span]:size-5 [&_button_span]:rounded-[50%] [&_button_span]:bg-red [&_button_span]:text-[#fff] [&_button_span]:text-[0.7rem] [&_button_span]:font-semibold";
+export const M_SECTION = "mt-8 pt-6 [border-top:var(--border-w)_solid_var(--border)] scroll-mt-4 grid gap-3 text-text-muted";
 export const M_TITLE =
   "flex items-center gap-3 text-lg font-semibold text-text [&>span]:grid [&>span]:place-items-center [&>span]:flex-none [&>span]:size-8 " +
-  "[&>span]:rounded-md [&>span]:bg-red-soft [&>span]:text-red [&>span]:text-sm [&>span]:font-bold";
+  "[&>span]:rounded-md [&>span]:bg-red-soft [&>span]:text-red [&>span]:text-sm [&>span]:font-semibold";
 export const M_LIST = "grid gap-2 ps-5 [&>li]:list-disc [&>li]:marker:text-red";
 /** The formula, set apart. */
 export const FORMULA =
-  "my-1 px-5 py-4 rounded-md bg-graphite-900 text-text-inv font-heading font-semibold text-md text-center [border-inline-start:4px_solid_var(--c-red)]";
+  "my-1 px-5 py-4 rounded-md bg-graphite-900 text-text-inv font-heading font-semibold text-md text-center";
 export const EXAMPLE = "px-4 py-3 rounded-md bg-offwhite [border:1px_dashed_var(--c-border)] text-text text-sm tabular-nums";
-export const SCOPE_CARD = "px-4 py-3 rounded-md bg-offwhite [border-inline-start:4px_solid]";
-export const WARN_NOTE = "px-4 py-3 rounded-md text-sm text-text bg-red-soft [border-inline-start:4px_solid_var(--c-red)]";
+export const SCOPE_CARD = "px-4 py-3 rounded-md bg-offwhite";
+export const WARN_NOTE = "px-4 py-3 rounded-md text-sm text-text bg-red-soft";
 /** Button that opens the dialog (side panel). */
 export const METHOD_BTN =
   "flex w-full items-center justify-between gap-3 mt-6 px-4 py-3 rounded-md text-start text-sm font-semibold text-text bg-offwhite " +
-  "[border:1px_solid_var(--c-border)] [transition:border-color_var(--dur-fast)] hover:[border-color:var(--c-red)] focus-visible:outline-2 focus-visible:outline-red " +
+  "[border:var(--border-w)_solid_var(--border)] [transition:border-color_var(--dur-fast)] hover:[border-color:var(--c-red)] focus-visible:outline-2 focus-visible:outline-red " +
   "[&_svg]:size-5 [&_svg]:flex-none [&_svg]:text-red";

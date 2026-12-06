@@ -173,7 +173,7 @@ export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod
             <h3 className={C.CHART_TITLE}>{L.intensities}</h3>
             <dl className={C.INTENSITY_GRID}>
               {intensities.map(x => (
-                <div key={x.label}><dt className="text-xs text-text-muted">{x.label}</dt><dd className="font-heading text-xl font-bold tabular-nums mt-1">{x.value}</dd></div>
+                <div key={x.label}><dt className="text-xs text-text-muted">{x.label}</dt><dd className="font-heading text-xl font-semibold tabular-nums mt-1">{x.value}</dd></div>
               ))}
             </dl>
           </div>

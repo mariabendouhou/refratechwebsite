@@ -43,13 +43,13 @@ export const ROUTES: Record<PageKey, string> = {
   "carbon-calculator": "/carbon-calculator",
 };
 
-/** Main navigation; the last item is the red "Contact Us" CTA. */
+/** Main navigation, most-used first; the last item is the red "Contact Us" CTA.
+    No "Home" item: the logo links home. */
 export const NAV: { label: string; page: PageKey }[] = [
-  { label: "Home", page: "home" },
-  { label: "About Us", page: "about" },
-  { label: "Industries", page: "industries" },
   { label: "Products & Services", page: "products-services" },
+  { label: "Industries", page: "industries" },
   { label: "Projects", page: "projects" },
+  { label: "About Us", page: "about" },
   { label: "Events", page: "events" },
   { label: "Submit Your CV", page: "cv" },
   { label: "Contact Us", page: "contact" },

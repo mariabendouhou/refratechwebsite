@@ -92,15 +92,15 @@ export default async function CookiesPage(props: LocaleParams) {
 const LEGAL = "py-section bg-surface";
 const BODY =
   "w-full mx-auto px-gutter max-w-[860px] rtl:[font-family:var(--font-ar)] " +
-  "[&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-heading [&_h2]:text-lg [&_h2]:font-bold [&_h2]:tracking-[-0.01em] [&_h2]:text-text " +
+  "[&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-heading [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h2]:text-text " +
   "[&_h2]:before:inline-block [&_h2]:before:size-[10px] [&_h2]:before:me-3 [&_h2]:before:bg-red [&_h2]:before:rounded-[2px] [&_h2]:before:align-[0.12em] " +
   "[&_p]:mb-4 [&_p]:leading-body [&_p]:text-text " +
   "[&_a:not(.btn)]:text-red-deep [&_a:not(.btn)]:underline [&_a:not(.btn)]:underline-offset-[3px]";
 const UPDATED = "text-sm text-text-muted";
-const TABLE_WRAP = "mt-4 mb-6 overflow-x-auto [border:1px_solid_var(--c-border)] rounded-md";
+const TABLE_WRAP = "mt-4 mb-6 overflow-x-auto [border:var(--border-w)_solid_var(--border)] rounded-md";
 const TABLE = "w-full min-w-[640px] border-collapse text-sm";
-const CELL = "py-3 px-4 text-start align-top [border-block-end:1px_solid_var(--c-border)]";
-const HEAD_CELL = CELL + " font-heading text-xs tracking-[0.08em] uppercase text-text-muted bg-offwhite";
+const CELL = "py-3 px-4 text-start align-top [border-block-end:var(--border-w)_solid_var(--border)]";
+const HEAD_CELL = CELL + " font-heading text-xs text-text-muted bg-offwhite";
 /** No rule under the last row (the wrapper's border closes the table). */
 const ROW = "[&:last-child>*]:[border-block-end:0]";
 const CODE = "[font-size:0.85em] py-[2px] px-[6px] rounded-sm bg-offwhite whitespace-nowrap";
