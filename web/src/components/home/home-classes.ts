@@ -264,16 +264,33 @@ export const SX_PANE =
   "data-[on]:opacity-100 data-[on]:visible data-[on]:[transform:none] " +
   "data-[on]:[transition:opacity_var(--dur-slow)_var(--ease-out)_120ms,transform_var(--dur-slow)_var(--ease-out)_120ms,visibility_0s] " +
   "motion-reduce:[transition:none]!";
-export const SX_PHOTO =
-  "relative aspect-[16/10] max-h-[38vh] w-full overflow-hidden rounded-lg [box-shadow:var(--sh-sm)] [background:var(--graphite-900)] " +
-  "[&_img]:w-full [&_img]:h-full [&_img]:object-cover";
-export const SX_TITLE = "mt-6 font-heading font-medium text-graphite-900 [font-size:clamp(1.5rem,1.1rem+1vw,2.1rem)] leading-[1.15]";
-export const SX_LEAD = "mt-3 text-graphite-700 leading-[1.65] max-w-[60ch]";
+/** Photo card with the text on it, like the fields of activity cards: bottom-up shade, red bar, small type. */
+export const SX_CARD =
+  "relative isolate flex flex-col justify-end h-[min(64vh,580px)] w-full overflow-hidden rounded-lg [box-shadow:var(--sh-sm)] [background:var(--graphite-900)] text-white " +
+  "p-[clamp(1.25rem,1rem+0.8vw,1.75rem)] " +
+  "[&>img]:absolute [&>img]:inset-0 [&>img]:-z-2 [&>img]:size-full [&>img]:object-cover " +
+  "after:content-[''] after:absolute after:inset-0 after:-z-1 after:[background:linear-gradient(0deg,rgba(8,11,14,0.92)_0%,rgba(8,11,14,0.7)_40%,rgba(8,11,14,0)_72%)]";
+export const SX_TITLE =
+  "font-heading font-semibold text-white [font-size:clamp(1.25rem,1.05rem+0.5vw,1.5rem)] leading-[1.2] [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] " +
+  "before:content-[''] before:block before:w-10 before:h-[3px] before:mb-3 before:rounded-[2px] before:bg-red-500";
+export const SX_LEAD = "mt-2.5 text-graphite-700 text-[0.9375rem] leading-[1.6] max-w-[60ch]";
+export const SX_LEAD_ON = "mt-2.5 text-[rgba(255,255,255,0.82)] text-[0.9375rem] leading-[1.55] max-w-[52ch]";
 /** "View Details": a solid dark button (red stays for Contact Us). */
 export const SX_BTN =
   "mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-900 text-white font-heading font-medium text-sm " +
   "[transition:background-color_var(--dur-fast)] hover:bg-graphite-700 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
   "[&_svg]:size-4 [&_svg]:[transition:transform_var(--dur-fast)] hover:[&_svg]:[transform:translateX(3px)] rtl:[&_svg]:[transform:scaleX(-1)]";
+/** "View Details" on the photo card: a light button. */
+export const SX_BTN_ON =
+  "mt-4 self-start inline-flex items-center gap-2 h-10 px-4 rounded-ctl bg-white text-graphite-900 font-heading font-medium text-sm " +
+  "[transition:background-color_var(--dur-fast)] hover:bg-graphite-100 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
+  "[&_svg]:size-4 [&_svg]:[transition:transform_var(--dur-fast)] hover:[&_svg]:[transform:translateX(3px)] rtl:[&_svg]:[transform:scaleX(-1)]";
+/** A group's solutions on the photo card: white lines with faint dividers. */
+export const SX_SUBS_ON = "mt-3 m-0 p-0 [list-style:none] [&>li+li]:[border-top:var(--border-w)_solid_rgba(255,255,255,0.18)] max-w-[52ch]";
+export const SX_SUB_ON =
+  "group/sub flex w-full items-center gap-3 py-2 text-start font-heading font-medium text-sm text-white cursor-pointer [transition:color_var(--dur-fast)] hover:text-red-400 " +
+  "[&>svg]:size-[18px] [&>svg]:flex-none [&>svg]:text-[rgba(255,255,255,0.6)] [&>svg:last-child]:ms-auto [&>svg:last-child]:size-4 " +
+  "group-hover/sub:[&>svg:last-child]:[transform:translateX(3px)] rtl:[&>svg:last-child]:[transform:scaleX(-1)]";
 /** A group's solutions (Installation): one line each, linking to its own popup. */
 export const SX_SUBS = "mt-4 m-0 p-0 [list-style:none] [&>li+li]:[border-top:var(--border-w)_solid_var(--graphite-200)] max-w-[60ch]";
 export const SX_SUB =

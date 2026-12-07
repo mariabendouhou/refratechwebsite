@@ -11,7 +11,7 @@ export type SolutionLabels = { more: string };
 
 /* ==========================================================================
    HOME — "Our Solutions": the services in project order.
-   Desktop: the list beside the selected service (photo, text, "View Details",
+   Desktop: the list beside the selected service (a photo card with its text, "View Details",
    or a group's solutions). With motion allowed the section pins under the header
    and the scroll walks the list, one service per step, with a hold on the first
    and the last (as the fields of activity do). Nothing changes height while it
@@ -30,23 +30,23 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-/** Text and action of one service (shared by the desktop panel and the phone row). */
-function Detail({ s, more }: { s: SolutionView; more: string }) {
+/** Text and action of one service: on the desktop photo card (`on`) or in the phone row. */
+function Detail({ s, more, on }: { s: SolutionView; more: string; on?: boolean }) {
   return (
     <>
-      <p className={C.SX_LEAD}>{s.lead}</p>
+      <p className={on ? C.SX_LEAD_ON : C.SX_LEAD}>{s.lead}</p>
       {s.items ? (
-        <ul className={C.SX_SUBS}>
+        <ul className={on ? C.SX_SUBS_ON : C.SX_SUBS}>
           {s.items.map(x => (
             <li key={x.dialog}>
-              <button className={C.SX_SUB} type="button" data-dialog={x.dialog} aria-haspopup="dialog">
+              <button className={on ? C.SX_SUB_ON : C.SX_SUB} type="button" data-dialog={x.dialog} aria-haspopup="dialog">
                 <Icon k={x.icon} />{x.name}<Arrow />
               </button>
             </li>
           ))}
         </ul>
       ) : (
-        <button className={C.SX_BTN} type="button" data-dialog={s.dialog} aria-haspopup="dialog">{more}<Arrow /></button>
+        <button className={on ? C.SX_BTN_ON : C.SX_BTN} type="button" data-dialog={s.dialog} aria-haspopup="dialog">{more}<Arrow /></button>
       )}
     </>
   );
@@ -113,12 +113,12 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
             <div className={C.SX_STAGE} data-reveal="" style={{ "--reveal-delay": "120ms" }}>
               {data.map((s, i) => (
                 <div key={s.dialog || s.name} className={C.SX_PANE} data-on={i === active || undefined} inert={i !== active}>
-                  <div className={C.SX_PHOTO}>
+                  <div className={C.SX_CARD}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- stacked panels, each with its own photo */}
                     <img src={s.image} alt="" decoding="async" />
+                    <h3 className={C.SX_TITLE}>{s.name}</h3>
+                    <Detail s={s} more={labels.more} on />
                   </div>
-                  <h3 className={C.SX_TITLE}>{s.name}</h3>
-                  <Detail s={s} more={labels.more} />
                 </div>
               ))}
             </div>
