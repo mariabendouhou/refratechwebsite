@@ -175,8 +175,9 @@ export const STATS_TITLE = STATS_TITLE_TEXT + " mb-[clamp(1.5rem,1rem+1.5vw,2.5r
 export const STATS = "m-0 [&>div+div]:[border-top:var(--border-w)_solid_var(--graphite-200)]";
 export const STAT = "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 py-[clamp(1.25rem,1rem+0.8vw,1.75rem)]";
 export const STAT_VALUE =
-  "m-0 order-first [direction:ltr] font-mono font-medium text-text leading-[1] [font-size:clamp(2.75rem,2rem+2.6vw,4.5rem)] [font-variant-numeric:tabular-nums] min-w-[4.5ch]";
-export const STAT_LABEL = "text-text-muted text-base text-end";
+  "m-0 order-first rtl:order-last [direction:ltr] font-mono font-medium text-text leading-[1] [font-size:clamp(2.75rem,2rem+2.6vw,4.5rem)] [font-variant-numeric:tabular-nums] min-w-[4.5ch]";
+/* Arabic keeps the numbers on the left, like the other languages, with the label against the right edge of the heading. */
+export const STAT_LABEL = "text-text-muted text-base text-end rtl:text-start";
 
 /* ---------- Inside the lining: pinned scroll cutaway (cutaway-engine.js) ----------
    The engine sets --cw-draw / --cw-heat / --cw-progress on the section, and is-static
