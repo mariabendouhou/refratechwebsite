@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (same as firebase.json)
+/:lang/contact /:lang/quote 301
+/catalogue-ar /ar 301
+/catalogue-ar/* /ar 301
