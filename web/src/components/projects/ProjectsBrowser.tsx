@@ -5,6 +5,7 @@ import { IconArrow, IconArrowBack, IconCamera, IconClose } from "@/components/ui
 import { useSlider } from "@/components/ui/useSlider";
 import { leave, play, snap } from "@/lib/flip";
 import type { PartnerField } from "@/types/content";
+import { CONTAINER, DETAIL_CLOSE_BASE, DIALOG_BASE, DIALOG_ROUND } from "@/components/ui/shared";
 
 export type GallerySlide = { url: string; type: "photo" | "certificate" | "logo"; alt: string; caption: string };
 export type ProjectView = {
@@ -87,62 +88,62 @@ export default function ProjectsBrowser({ sectors, labels }: { sectors: SectorVi
 
   return (
     <>
-      <nav className="filters" aria-label={labels.filterAria}>
-        <div className="container filters__list" id="project-filters" ref={chipsRef}>
-          <button className="chip" type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => onChip("all")}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <nav className={FILTERS} aria-label={labels.filterAria}>
+        <div className={CONTAINER + " " + FILTERS_LIST} id="project-filters" ref={chipsRef}>
+          <button className={CHIP} type="button" data-filter="all" aria-pressed={filter === "all"} onClick={() => onChip("all")}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true">
               <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
               <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
             </svg>
-            <span className="chip__text">{labels.all} <span className="chip__count">{total}</span></span>
+            <span className={CHIP_TEXT}>{labels.all} <span className={CHIP_COUNT}>{total}</span></span>
           </button>
           {sectors.map(s => (
-            <button key={s.id} className="chip" type="button" data-filter={s.id} aria-pressed={filter === s.id} onClick={() => onChip(s.id)}>
+            <button key={s.id} className={CHIP} type="button" data-filter={s.id} aria-pressed={filter === s.id} onClick={() => onChip(s.id)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
               <img src={s.icon} alt="" />
-              <span className="chip__text">{s.title} <span className="chip__count">{s.projects.length}</span></span>
+              <span className={CHIP_TEXT}>{s.title} <span className={CHIP_COUNT}>{s.projects.length}</span></span>
             </button>
           ))}
         </div>
       </nav>
 
-      <div className="container projects" id="project-groups" aria-live="polite" ref={rootRef}>
+      <div className={CONTAINER + " " + GROUPS} id="project-groups" aria-live="polite" ref={rootRef}>
         {sectors.map(s => (
-          <section key={s.id} className="sector" id={`sector-${s.id}`} data-sector={s.id} aria-labelledby={`sector-${s.id}-t`}
+          <section key={s.id} className={SECTOR} id={`sector-${s.id}`} data-sector={s.id} aria-labelledby={`sector-${s.id}-t`}
             hidden={filter !== "all" && filter !== s.id}>
-            <header className="sector__head">
+            <header className={SECTOR_HEAD}>
               {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
-              <span className="sector__icon"><img src={s.icon} alt="" /></span>
-              <h2 className="sector__title" id={`sector-${s.id}-t`}>{s.title}</h2>
-              <span className="sector__count" aria-hidden="true">{String(s.projects.length).padStart(2, "0")}</span>
+              <span className={SECTOR_ICON}><img src={s.icon} alt="" /></span>
+              <h2 className={SECTOR_TITLE} id={`sector-${s.id}-t`}>{s.title}</h2>
+              <span className={SECTOR_COUNT} aria-hidden="true">{String(s.projects.length).padStart(2, "0")}</span>
             </header>
-            <ul className="clients">
+            <ul className={CLIENTS}>
               {s.projects.map((p, i) => (
                 <li key={i}>
-                  <button className="client" type="button" data-sector={s.id} data-index={i} style={{ "--i": i % 12 }} aria-haspopup="dialog"
+                  <button className={CLIENT} type="button" data-sector={s.id} data-index={i} style={{ "--i": i % 12 }} aria-haspopup="dialog"
                     onClick={() => showProject(s, p)}>
-                    {p.photos > 0 && <span className="client__photos" aria-label={p.photosLabel}><IconCamera />{p.photos}</span>}
-                    <span className="client__logo">
+                    {p.photos > 0 && <span className={CLIENT_PHOTOS} aria-label={p.photosLabel}><IconCamera />{p.photos}</span>}
+                    <span className={CLIENT_LOGO}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- client logos of varying sizes, contained by CSS */}
-                      <img src={p.logo} alt="" loading="eager"
+                      <img className={CLIENT_LOGO_IMG} src={p.logo} alt="" loading="eager"
                         onError={e => {   /* thumbnail missing -> full logo -> REFRATECH placeholder */
                           const im = e.currentTarget, step = im.dataset.fallback;
                           if (!step) { im.dataset.fallback = "full"; im.src = p.logoFull; }
                           else if (step === "full") { im.dataset.fallback = "1"; im.src = labels.fallbackLogo; }
                         }} />
                     </span>
-                    <span className="client__body">
-                      <span className="client__text">
+                    <span className={CLIENT_BODY}>
+                      <span className={CLIENT_TEXT}>
                         {(p.year || p.kind) && (
-                          <span className="client__meta">
-                            {p.year && <span className="client__year">{p.year}</span>}
-                            {p.kind && <span className="client__kind">{p.kind}</span>}
+                          <span className={CLIENT_META}>
+                            {p.year && <span className={CLIENT_YEAR}>{p.year}</span>}
+                            {p.kind && <span className={CLIENT_KIND}>{p.kind}</span>}
                           </span>
                         )}
-                        <span className="client__name">{p.name}</span>
-                        {p.summary && <span className="client__summary">{p.summary}</span>}
+                        <span className={CLIENT_NAME}>{p.name}</span>
+                        {p.summary && <span className={CLIENT_SUMMARY}>{p.summary}</span>}
                       </span>
-                      <span className="client__arrow"><IconArrow /></span>
+                      <span className={CLIENT_ARROW}><IconArrow /></span>
                     </span>
                   </button>
                 </li>
@@ -211,56 +212,217 @@ function ProjectDialog({ dlgRef, open, labels }: {
   const { pos, go } = slider;
   const p = open?.p, s = open?.s;
   return (
-    <dialog className="project" id="project-dialog" aria-labelledby="project-dialog-t" ref={dlgRef} onKeyDown={slider.onKeyDown}
+    <dialog className={DIALOG} id="project-dialog" aria-labelledby="project-dialog-t" ref={dlgRef} onKeyDown={slider.onKeyDown}
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-      <button className="detail__close" type="button" aria-label={labels.close} onClick={() => dlgRef.current?.close()}><IconClose /></button>
-      <div className={"project__media" + (gallery.length < 2 ? " is-single" : "")}>
-        <div className="project__viewport" ref={viewportRef}>
-          <div className="project__track" ref={trackRef} style={{ transform: slider.transform(pos) }} {...slider.touch}
+      <button className={DETAIL_CLOSE_BASE + " lte-760:sticky lte-760:[grid-area:1_/_1] lte-760:[justify-self:end] lte-760:[align-self:start] lte-760:top-3 lte-760:m-3 lte-760:[box-shadow:var(--sh-lg)]"} type="button" aria-label={labels.close} onClick={() => dlgRef.current?.close()}><IconClose /></button>
+      <div className={MEDIA}>
+        <div className={VIEWPORT} ref={viewportRef}>
+          <div className={TRACK} ref={trackRef} style={{ transform: slider.transform(pos) }} {...slider.touch}
             onLoadCapture={e => { if ((e.target as Element).tagName === "IMG") placeCaption((e.target as Element).closest<HTMLElement>(".project__slide")); }}>
             {gallery.map((g, k) => (
               <figure key={(p?.name ?? "") + k} aria-hidden={k !== pos}
-                className={"project__slide project__slide--" + g.type}
+                className={SLIDE[g.type]}
                 style={{ "--slide-image": `url('${g.url}')` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- gallery images of unknown size; caption placement needs naturalWidth */}
-                <img src={g.url} alt={g.alt} loading="lazy" decoding="async" />
-                {g.caption ? <figcaption>{g.caption}</figcaption> : null}
+                <img className={SLIDE_IMG[g.type]} src={g.url} alt={g.alt} loading="lazy" decoding="async" />
+                {g.caption ? <figcaption className={CAPTION}>{g.caption}</figcaption> : null}
               </figure>
             ))}
           </div>
         </div>
-        <div className="project__controls">
-          <button className="project__nav project__prev" type="button" aria-label={labels.prev} disabled={pos === 0} onClick={() => go(pos - 1)}><IconArrowBack /></button>
-          <span className="project__status" aria-live="polite">{gallery.length ? `${pos + 1} / ${gallery.length}` : ""}</span>
-          <button className="project__nav project__next" type="button" aria-label={labels.next} disabled={pos >= gallery.length - 1} onClick={() => go(pos + 1)}><IconArrow /></button>
+        <div className={CONTROLS + (gallery.length < 2 ? " hidden" : "")}>
+          <button className={NAV + " start-4"} type="button" aria-label={labels.prev} disabled={pos === 0} onClick={() => go(pos - 1)}><IconArrowBack /></button>
+          <span className={STATUS} aria-live="polite">{gallery.length ? `${pos + 1} / ${gallery.length}` : ""}</span>
+          <button className={NAV + " end-4"} type="button" aria-label={labels.next} disabled={pos >= gallery.length - 1} onClick={() => go(pos + 1)}><IconArrow /></button>
         </div>
       </div>
-      <div className="project__main">
-        <div className="project__card project__intro">
+      <div className={MAIN}>
+        <div className={CARD}>
           {/* eslint-disable-next-line @next/next/no-img-element -- small sector icon sized by CSS */}
-          <p className="project__sector">{s && <><img src={s.icon} alt="" />{s.title}</>}</p>
-          <h2 className="project__name" id="project-dialog-t">{p?.name}</h2>
+          <p className={SECTOR_LINE}>{s && <><img src={s.icon} alt="" />{s.title}</>}</p>
+          <h2 className={NAME} id="project-dialog-t">{p?.name}</h2>
           {p && (p.year || p.kind) && (
-            <p className="client__meta project__meta">
-              {p.year && <span className="client__year">{p.year}</span>}
-              {p.kind && <span className="client__kind">{p.kind}</span>}
+            <p className={CLIENT_META + " " + PROJECT_META}>
+              {p.year && <span className={CLIENT_YEAR}>{p.year}</span>}
+              {p.kind && <span className={CLIENT_KIND}>{p.kind}</span>}
             </p>
           )}
-          <p className="project__desc">{p?.desc}</p>
+          <p className={DESC}>{p?.desc}</p>
         </div>
         {/* Same "Project overview" as the home page client window (catalogue data, already in the page language) */}
-        <div className="project__card project__overview" translate="no" hidden={!p?.overview}>
-          <p className="project__eyebrow">{p?.overview?.eyebrow}</p>
-          <div className="project__fields">
+        <div className={CARD} translate="no" hidden={!p?.overview}>
+          <p className={EYEBROW}>{p?.overview?.eyebrow}</p>
+          <div className={FIELDS}>
             {p?.overview && (p.overview.fields.length
               ? p.overview.fields.map((f, i) => [
-                  <span key={"l" + i} className="project__label">{f.label}</span>,
-                  <span key={"v" + i} className="project__value" lang={f.lang} dir={f.dir}>{f.value}</span>,
+                  <span key={"l" + i} className={LABEL}>{f.label}</span>,
+                  <span key={"v" + i} className={VALUE} lang={f.lang} dir={f.dir}>{f.value}</span>,
                 ])
-              : <span className="project__value">{p.overview.plain}</span>)}
+              : <span className={VALUE}>{p.overview.plain}</span>)}
           </div>
         </div>
       </div>
     </dialog>
   );
 }
+
+/* ---------- Class strings (phase 7 of docs/TAILWIND_MIGRATION_PLAN.md; were styles/pages/projects.css) ----------
+   Hooks kept: sector, sector__head, client (FLIP collects them), project__slide
+   (caption placement). Where old rules competed, the winner is kept by specificity:
+   the selected chip ([&&[aria-pressed=true]]) outranks its hover. No after: utility
+   may reach a chip without a separator: every after: utility also writes content
+   (var(--tw-content), "" by default) and would create the pseudo-element. */
+
+/** Sector bar: dark glass laid over the bottom of the hero (height --fbar-h, set on
+    <main>); on phones a plain black 2-column grid under the hero, "All" across the top. */
+const FILTERS =
+  "relative z-2 [margin-block-start:calc(-1*var(--fbar-h))] [background:rgba(17,17,20,0.88)] " +
+  " [border-block-start:var(--border-w)_solid_var(--border-inv)] " +
+  "[animation:fbar-rise_1000ms_var(--ease-out)_300ms_both] motion-reduce:[animation:none] " +
+  "lte-640:[background:var(--c-black)]";
+const FILTERS_LIST =
+  "grid grid-flow-col auto-cols-[minmax(0,1fr)] lte-640:px-0 " +
+  "lte-640:grid-flow-row lte-640:grid-cols-[repeat(2,minmax(0,1fr))] lte-640:gap-px lte-640:[background:rgba(255,255,255,0.16)]";
+/** Sector tab: white icon over the label; fading separators; red line on hover; the
+    selected sector in the red gradient. */
+const CHIP =
+  "group/chip relative flex flex-col items-center [justify-content:flex-start] gap-3 min-h-[var(--fbar-h)] [padding:var(--sp-5)_var(--sp-3)_var(--sp-4)] text-center " +
+  "font-heading text-md font-medium leading-[1.2] text-[rgba(255,255,255,0.82)] [background:transparent] cursor-pointer " +
+  "[transition:background_var(--dur-med)_var(--ease-out),color_var(--dur-med)] " +
+  "[&_img]:size-12 [&>svg]:size-12 [&_img]:object-contain [&>svg]:object-contain [&_img]:flex-none [&>svg]:flex-none [&_img]:text-[#fff] [&>svg]:text-[#fff] " +
+  "[&_img]:[transition:transform_var(--dur-med)_var(--ease-out)] [&>svg]:[transition:transform_var(--dur-med)_var(--ease-out)] [&_img]:[filter:brightness(0)_invert(1)] " +
+  "[&+&]:after:content-[''] [&+&]:after:absolute [&+&]:after:[inset-inline-start:-1px] [&+&]:after:[inset-block:22%] [&+&]:after:w-px " +
+  "[&:not([aria-pressed=true])+&:not([aria-pressed=true])]:after:[background:rgba(255,255,255,0.12)] " +
+  "before:content-[''] before:absolute before:inset-x-0 before:[inset-block-start:-1px] before:h-(--accent-w) before:[background:var(--red-500)] " +
+  "before:[transform:scaleX(0)] before:[transform-origin:left] rtl:before:[transform-origin:right] before:[transition:transform_var(--dur-med)_var(--ease-out)] " +
+  "hover:[background:rgba(255,255,255,0.06)] hover:text-[#fff] hover:before:[transform:scaleX(1)] " +
+  "  " +
+  "focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:-6px] " +
+  "[&&[aria-pressed=true]]:text-[#fff] [&&[aria-pressed=true]]:font-semibold " +
+  "[&&[aria-pressed=true]]:[background:rgba(255,255,255,0.1)] " +
+  "[&&[aria-pressed=true]]:[box-shadow:inset_0_calc(-1*var(--accent-w))_0_var(--red-500)] " +
+  "[&&[aria-pressed=true]]:before:[transform:scaleX(0)] [&+&[aria-pressed=true]]:after:[background:0_0] [[aria-pressed=true]+&]:after:[background:0_0] " +
+  "  " +
+  "lte-960:text-sm lte-960:[&_img]:size-[38px] lte-960:[&>svg]:size-[38px] " +
+  "lte-640:flex-row lte-640:text-start lte-640:min-h-[60px] lte-640:[padding:var(--sp-3)_var(--sp-4)] lte-640:gap-3 " +
+  "lte-640:[background:rgb(20,20,22)] lte-640:first:col-[1/-1] lte-640:[&+&]:after:hidden lte-640:[&_img]:size-[28px] lte-640:[&>svg]:size-[28px] " +
+  "lte-640:[&&[aria-pressed=true]]:[box-shadow:inset_0_calc(-1*var(--accent-w))_0_var(--red-500)] " +
+  "lte-640:[&&[aria-pressed=true]_img]:[transform:none] lte-640:[&&[aria-pressed=true]>svg]:[transform:none] lte-640:[&:hover_img]:[transform:none] lte-640:[&:hover>svg]:[transform:none]";
+const CHIP_TEXT = "inline-flex items-center justify-center flex-wrap gap-2 lte-640:[justify-content:flex-start]";
+const CHIP_COUNT =
+  "min-w-[26px] h-[22px] px-[7px] rounded-pill inline-grid place-items-center [background:rgba(255,255,255,0.14)] text-[#fff] " +
+  "text-xs font-semibold tabular-nums group-aria-pressed/chip:[background:rgba(255,255,255,0.24)]";
+
+/* Sector groups: icon, title and count over a grid of client cards. */
+const GROUPS = "[padding-block:var(--sp-8)_var(--sp-section)]";
+const SECTOR = "sector [&+&]:mt-16";
+const SECTOR_HEAD = "sector__head flex items-center gap-4 mb-6";
+const SECTOR_ICON = "size-[52px] rounded-md grid place-items-center bg-red-soft flex-none [&_img]:size-[30px] [&_img]:object-contain";
+const SECTOR_TITLE = "text-xl";
+const SECTOR_COUNT = "ms-auto font-heading font-semibold text-xl text-red tabular-nums";
+/** The card fills its row through flex stretch (Safari mis-sizes height:100% here). */
+const CLIENTS =
+  "grid gap-4 grid-cols-[repeat(auto-fill,minmax(220px,1fr))] [&>li]:flex [&>li]:min-w-0 lte-520:grid-cols-[repeat(2,1fr)] lte-520:gap-3";
+/** Client card: entry motion only, no fade (staggered by --i); lifts on hover or focus. */
+const CLIENT =
+  "client group/client relative flex flex-col w-full flex-1 text-start [background:var(--c-white)] [border:var(--border-w)_solid_var(--border)] rounded-lg overflow-hidden " +
+  "[transition:transform_var(--dur-med)_var(--ease-out),box-shadow_var(--dur-med),border-color_var(--dur-med)] " +
+  "[animation-name:client-in] [animation-duration:600ms] [animation-timing-function:var(--ease-out)] [animation-fill-mode:backwards] [animation-delay:calc(var(--i,0)*30ms)] " +
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
+  " focus-visible:[border-color:var(--graphite-400)] focus-visible:[box-shadow:var(--sh-md)]";
+/** 3:2 logo box from padding-bottom; the logo is absolutely placed so its pixel size never sets the card height (iOS). */
+const CLIENT_LOGO =
+  "relative block h-0 [padding:0_0_66.6667%] [background:var(--c-white)] [--logo-pad:var(--sp-5)] lte-520:[--logo-pad:var(--sp-3)]";
+const CLIENT_LOGO_IMG =
+  "absolute inset-0 w-full h-full p-[var(--logo-pad)] box-border object-contain " +
+  "[transition:filter_var(--dur-med),opacity_var(--dur-med),transform_var(--dur-med)_var(--ease-out)] " +
+  "group-hover/client:[filter:none] group-hover/client:opacity-100  " +
+  "group-focus-visible/client:[filter:none] group-focus-visible/client:opacity-100 ";
+const CLIENT_BODY = "flex [align-items:flex-start] gap-3 p-4 flex-1 lte-520:p-3";
+/** One card per intervention: year + kind of work, the client, a one-line summary. */
+const CLIENT_TEXT = "flex-1 min-w-0 flex flex-col gap-[6px]";
+const CLIENT_META = "flex flex-wrap items-center gap-[6px]";
+const CLIENT_YEAR = "py-px px-2 rounded-pill bg-red text-[#fff] font-heading text-xs font-semibold";
+const CLIENT_KIND = "font-heading text-xs font-semibold text-graphite-600";
+const CLIENT_SUMMARY =
+  "[font-size:0.75rem] leading-[1.4] text-graphite-600 " +
+  "[display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden [overflow-wrap:anywhere]";
+/** Project title: two lines at most (ellipsis beyond), every card keeps the two-line rhythm. */
+const CLIENT_NAME =
+  "flex-none font-heading font-semibold [font-size:0.82rem] leading-[1.35] text-text " +
+  "[display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden [overflow-wrap:anywhere] min-h-[calc(2*1.35em)] lte-520:[font-size:0.74rem]";
+const CLIENT_ARROW =
+  "flex-none size-[30px] rounded-[50%] grid place-items-center [background:var(--c-graphite-100)] text-graphite-600 " +
+  "[transition:background_var(--dur-fast),color_var(--dur-fast),transform_var(--dur-med)_var(--ease-out)] [&_svg]:size-4 rtl:[&_svg]:[transform:scaleX(-1)] " +
+  "group-hover/client:[background:var(--c-red)] group-hover/client:text-[#fff] group-hover/client:[transform:rotate(-45deg)] " +
+  "group-focus-visible/client:[background:var(--c-red)] group-focus-visible/client:text-[#fff] group-focus-visible/client:[transform:rotate(-45deg)] lte-520:hidden";
+/** Small badge when the project has a photo gallery. */
+const CLIENT_PHOTOS =
+  "absolute top-3 end-3 inline-flex items-center gap-1 py-[2px] px-2 rounded-pill bg-black text-[#fff] text-xs font-semibold [&_svg]:size-3";
+
+/* Project dialog: one light viewer (image, caption on the picture's bottom edge, arrows
+   and counter floating on it) beside a panel of white cards; stacked under 760px. */
+const DIALOG =
+  DIALOG_BASE + " w-[min(1200px,94vw)] h-[min(820px,90vh)] " +
+  "open:grid open:grid-cols-[1.4fr_1fr] open:gap-x-0 " +
+  "lte-760:max-h-[90dvh] lte-760:open:grid-cols-[minmax(0,1fr)] lte-760:open:grid-rows-[max-content_auto] lte-760:open:[align-content:start] lte-760:open:overflow-y-auto";
+const MEDIA =
+  "relative flex flex-col min-h-0 [background:var(--viewer-bg)] overflow-hidden [--viewer-bg:var(--graphite-100)] " +
+  "lte-760:min-w-0 lte-760:[overflow:clip] lte-760:p-0 lte-760:[grid-area:1/1]";
+const VIEWPORT = "flex-1 min-h-0 overflow-hidden lte-760:flex-none lte-760:aspect-[4/3]";
+const TRACK = "flex h-full [transition:transform_520ms_var(--ease-out)] motion-reduce:[transition:none]";
+/** Slides by type. Photos and certificates: a blurred copy of the image fills the
+    letterbox, under a grain and a fade; a client logo sits on plain white. */
+const SLIDE: Record<GallerySlide["type"], string> = {
+  photo:
+    "project__slide relative [flex:0_0_100%] h-full m-0 overflow-hidden [background:#eceef1] " +
+    "before:content-[''] before:absolute before:z-0 before:inset-[-28px] before:[background:var(--slide-image,none)_center/cover_no-repeat] before:opacity-90 before:[transform:scale(1.07)] " +
+    "before:[filter:blur(30px)_saturate(.35)_brightness(1.55)_contrast(.7)] " +
+    "after:content-[''] after:absolute after:z-0 after:inset-0 after:pointer-events-none " +
+    "",
+  certificate:
+    "project__slide relative [flex:0_0_100%] h-full m-0 overflow-hidden [background:var(--viewer-bg)] " +
+    "before:content-[''] before:absolute before:z-0 before:inset-[-28px] before:[background:var(--slide-image,none)_center/cover_no-repeat] before:opacity-90 before:[transform:scale(1.07)] " +
+    "before:[filter:blur(34px)_saturate(.4)_brightness(1.6)_contrast(.7)] " +
+    "after:content-[''] after:absolute after:z-0 after:inset-0 after:pointer-events-none " +
+    "",
+  logo:
+    "project__slide relative [flex:0_0_100%] h-full m-0 overflow-hidden [background:#fff] " +
+    "after:content-[''] after:absolute after:z-0 after:inset-0 after:pointer-events-none after:[background:0_0]",
+};
+/** Certificates keep a paper margin; a logo leaves side room for the arrows. */
+const SLIDE_IMG: Record<GallerySlide["type"], string> = {
+  photo: "relative z-1 w-full h-full object-contain",
+  certificate: "relative z-1 w-full h-full object-contain [padding:var(--sp-5)_var(--sp-5)_var(--sp-6)]",
+  logo: "relative z-1 w-full h-full object-contain [padding:clamp(24px,6%,56px)_clamp(72px,10%,110px)]",
+};
+/** Caption on the picture's bottom edge (--cap-* set by placeCaption). */
+const CAPTION =
+  "absolute z-2 flex items-center gap-3 bottom-[var(--cap-b,0px)] left-[var(--cap-l,0px)] right-[var(--cap-r,0px)] [padding:var(--sp-7)_var(--sp-5)_var(--sp-4)] " +
+  "[background:0_0] [text-shadow:0_1px_3px_rgba(0,0,0,0.55),0_0_12px_rgba(0,0,0,0.35)] font-heading text-xs font-semibold text-[#fff] ";
+const CONTROLS = "absolute inset-0 z-3 pointer-events-none";
+/** Frosted arrow on the side edge; gone on the first / last slide. */
+const NAV =
+  "absolute top-[50%] [transform:translateY(-50%)] pointer-events-auto " + DIALOG_ROUND + " disabled:opacity-0 disabled:pointer-events-none rtl:[&_svg]:[transform:scaleX(-1)]";
+const STATUS =
+  "absolute bottom-4 end-4 py-[6px] px-3 rounded-ctl min-w-[4.5ch] text-center [background:rgba(255,255,255,0.72)] " +
+  "[box-shadow:0_4px_14px_-6px_rgba(17,24,39,0.3)] font-heading text-xs font-semibold text-[#111827] tabular-nums [direction:ltr]";
+/** Info side: light panel with white cards. */
+const MAIN =
+  "flex flex-col gap-6 p-6 overflow-y-auto relative bg-white [--pc-ink:var(--graphite-900)] [--pc-muted:var(--graphite-600)] [color:var(--pc-ink)] " +
+  "lte-760:overflow-visible lte-760:[grid-area:2/1] lte-760:p-4 lte-760:gap-4";
+const CARD =
+  "bg-card rounded-lg " +
+  "p-[clamp(1.25rem,0.9rem+1vw,2rem)] min-w-0 [overflow-wrap:anywhere]";
+const SECTOR_LINE =
+  "inline-flex items-center gap-2 font-heading text-xs font-semibold text-red mb-3 [&_img]:size-[18px]";
+const NAME = "text-lg font-semibold leading-[1.25] mb-6 [color:var(--pc-ink)]";
+/** Year + kind under the title, pulled up into the title's bottom margin. */
+const PROJECT_META = "[margin-block:calc(-1*var(--sp-2))_var(--sp-3)]";
+const DESC = "whitespace-pre-line [color:var(--pc-muted)] text-sm leading-[1.7]";
+/** "Project overview" (catalogue texts, same as the home page client window). */
+const EYEBROW =
+  "flex items-center gap-3 mb-6 font-heading text-xs font-semibold text-red ";
+const FIELDS = "grid gap-1";
+const LABEL = "font-heading font-semibold [color:var(--pc-ink)] [&:not(:first-child)]:mt-4";
+const VALUE = "[color:var(--pc-muted)] leading-[1.6] whitespace-pre-line";

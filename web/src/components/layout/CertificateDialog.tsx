@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { IconClose } from "@/components/ui/icons";
+import { DIALOG_BASE, DIALOG_CLOSE, DIALOG_MEDIA_BG } from "@/components/ui/shared";
 
 /* ISO certificate lightbox: any .iso-num / .iso-link (header, mobile menu,
    footer, About page) opens its certificate (data-cert / data-cert-alt). */
@@ -23,11 +24,15 @@ export default function CertificateDialog({ label, closeLabel }: { label: string
   }, []);
 
   return (
-    <dialog ref={ref} className="cert-modal" id="cert-modal" aria-label={label}
+    <dialog ref={ref} id="cert-modal" aria-label={label}
+      className={DIALOG_BASE + " " + DIALOG_MEDIA_BG + " w-auto max-w-[min(92vw,760px)]"}
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-      <button className="cert-modal__close" type="button" aria-label={closeLabel} onClick={() => ref.current?.close()}><IconClose /></button>
+      <button type="button" aria-label={closeLabel} onClick={() => ref.current?.close()}
+        className={DIALOG_CLOSE}><IconClose /></button>
       {/* eslint-disable-next-line @next/next/no-img-element -- certificate scan of unknown size, filled on demand */}
-      {img.src ? <img src={img.src} alt={img.alt} /> : <img alt="" />}
+      {img.src ? <img src={img.src} alt={img.alt} className={CERT_IMG} /> : <img alt="" className={CERT_IMG} />}
     </dialog>
   );
 }
+
+const CERT_IMG = "block max-h-[86vh] w-auto mx-auto p-6";

@@ -10,9 +10,9 @@ import StandardsLockups from "@/components/layout/StandardsLockups";
 import CertificateDialog from "@/components/layout/CertificateDialog";
 import SiteEffects from "@/components/layout/SiteEffects";
 import CookieBanner from "@/components/layout/CookieBanner";
-import { inter, plexArabic, spaceGrotesk } from "../fonts";
-import "@/styles/tokens.css";
-import "@/styles/main.css";
+import { inter, plexArabic, plexMono, spaceGrotesk } from "../fonts";
+import "../globals.css";
+import "../tokens.css";
 
 export const metadata: Metadata = { metadataBase, icons: { icon: FAVICON } };
 export const viewport: Viewport = { themeColor: "#0A0A0B" };
@@ -30,14 +30,13 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   const locale = await getLocale({ params });
   const t = getTranslator(locale);
   const nav = navItems(locale, t);
-  const lockups = <StandardsLockups t={t} />;
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${inter.variable} ${spaceGrotesk.variable} ${plexArabic.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={dirOf(locale)} className={`${inter.variable} ${spaceGrotesk.variable} ${plexArabic.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
-      <body>
-        <SiteHeader locale={locale} nav={nav} lockups={lockups} labels={{
+      <body className="menu-open:overflow-hidden">
+        <SiteHeader locale={locale} nav={nav} menuLockups={<StandardsLockups t={t} place="menu" />} labels={{
           skip: t("Skip to content"), home: t("REFRATECH — Home"), main: t("Main"), mobile: t("Mobile"),
           language: t("Language"), menu: t("Menu"), openMenu: t("Open menu"), closeMenu: t("Close menu"),
         }} />

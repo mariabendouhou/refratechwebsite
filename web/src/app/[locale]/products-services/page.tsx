@@ -4,12 +4,12 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import { SX_ICONS } from "@/components/home/solution-icons";
-import "@/styles/pages/industries.css";
-import "@/styles/pages/products-services.css";
+import { CONTAINER, SECTION, SECTION_ALT, SECTION_HEAD, SECTION_TITLE, DETAIL, DETAIL_MEDIA, DETAIL_TITLE, DETAIL_BODY, DETAIL_CLOSE } from "@/components/ui/shared";
+import * as H from "@/components/industries/hero-classes";
 
 /* ==========================================================================
    PRODUCTS & SERVICES
-   - Hero: same design as the Industries page (.ind-hero full photo + selector bar).
+   - Hero: same design as the Industries page (full photo + selector bar, components/industries/hero-classes).
    - Below: the original structure — "Our Products" block, then the "Our Services"
      card grid; "View Details" fills the shared #svc-dialog (SiteEffects).
    Texts are the existing ones (English source, translated by t()).
@@ -48,11 +48,11 @@ const SERVICES: Offer[] = [
 ];
 
 const Icon = ({ k, cls }: { k: string; cls?: string }) => (
-  <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+  <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
     aria-hidden="true" dangerouslySetInnerHTML={{ __html: SX_ICONS[k] || "" }} />
 );
 const Arrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
@@ -63,60 +63,60 @@ export default async function ProductsServicesPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale);
   return (
-    <main id="main" className="page-products">
-      {/* ================= HERO (same component styles as Industries: .ind-hero) ================= */}
-      <section className="ind-hero" aria-labelledby="page-title">
-        <div className="ind-hero__media" aria-hidden="true">
+    <main id="main">
+      {/* ================= HERO (same classes as the Industries hero) ================= */}
+      <section className={H.HERO} aria-labelledby="page-title">
+        <div className={H.HERO_MEDIA} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed hero photo */}
-          <img className="ind-hero__img is-active" src="/assets/img/hero/products-services.webp" alt="" sizes="100vw" fetchPriority="high" decoding="async" />
+          <img className={H.HERO_IMG_PRODUCTS} src="/assets/img/hero/products-services.webp" alt="" sizes="100vw" fetchPriority="high" decoding="async" />
         </div>
-        <div className="container ind-hero__body">
-          <p className="ind-hero__eyebrow">{t("Products & Services")}</p>
-          <h1 className="ind-hero__title" id="page-title">{t("Refractory products and services")}</h1>
-          <p className="ind-hero__lead">{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
-        <div className="ind-hero__bar">
-          <div className="container">
-            <nav className="ind-hero__selector" aria-label={t("Products & Services")}>
-              <a className="ind-hero__tab" href="#products"><Icon k="box" /><span>{t("Our Products")}</span></a>
-              <a className="ind-hero__tab" href="#services"><Icon k="wrench" /><span>{t("Our Services")}</span></a>
+        <div className={CONTAINER + " " + H.BODY}>
+          <p className={H.EYEBROW}>{t("Products & Services")}</p>
+          <h1 className={H.TITLE_PRODUCTS} id="page-title">{t("Refractory products and services")}</h1>
+          <p className={H.LEAD_PRODUCTS}>{t("From supply to installation, drying and maintenance: complete refractory solutions for high-temperature industries.")}</p>        </div>
+        <div className={H.BAR}>
+          <div className={CONTAINER + " lte-640:px-0"}>
+            <nav className={H.SELECTOR_PRODUCTS} aria-label={t("Products & Services")}>
+              <a className={H.TAB_PRODUCTS} href="#products"><Icon k="box" /><span>{t("Our Products")}</span></a>
+              <a className={H.TAB_PRODUCTS} href="#services"><Icon k="wrench" /><span>{t("Our Services")}</span></a>
             </nav>
           </div>
         </div>
       </section>
 
       {/* ================= OUR PRODUCTS ================= */}
-      <section className="section" id="products" aria-labelledby="products-title">
-        <div className="container">
-          <header className="section-head" data-reveal=""><h2 className="section-title" id="products-title">{t("Our Products")}</h2></header>
+      <section className={SECTION + " " + ANCHOR} id="products" aria-labelledby="products-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="products-title">{t("Our Products")}</h2></header>
           {PRODUCTS.map((o, i) => (
-            <article key={o.id} className="product" id={o.id}>
+            <article key={o.id} className={PRODUCT} id={o.id}>
               <div data-reveal="left">
-                <span className="product__tag" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="product__title">{t(o.title)}</h3>
-                {o.text.map((p, k) => <p key={k} className="product__text">{t(p)}</p>)}
+                <span className={PRODUCT_TAG} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={PRODUCT_TITLE}>{t(o.title)}</h3>
+                {o.text.map((p, k) => <p key={k} className={PRODUCT_TEXT}>{t(p)}</p>)}
               </div>
-              <figure className="product__media" data-reveal="right">
-                <Image src={o.image} alt={t(o.title)} loading="lazy" width={o.width} height={o.height} />
+              <figure className={PRODUCT_MEDIA} data-reveal="right">
+                <Image className={PRODUCT_IMG} src={o.image} alt={t(o.title)} loading="lazy" width={o.width} height={o.height} />
               </figure>
             </article>
           ))}
         </div>
       </section>
       {/* ================= OUR SERVICES ================= */}
-      <section className="section section--alt" id="services" aria-labelledby="services-title">
-        <div className="container">
-          <header className="section-head" data-reveal=""><h2 className="section-title" id="services-title">{t("Our Services")}</h2></header>
-          <div className="services-grid">
+      <section className={SECTION_ALT + " " + ANCHOR} id="services" aria-labelledby="services-title">
+        <div className={CONTAINER}>
+          <header className={SECTION_HEAD} data-reveal=""><h2 className={SECTION_TITLE} id="services-title">{t("Our Services")}</h2></header>
+          <div className={SERVICES_GRID}>
             {SERVICES.map((o, i) => (
-              <article key={o.id} className="svc" id={o.id} data-card="" data-reveal="" style={{ "--reveal-delay": `${(i % 3) * 90}ms` }}>
-                <div className="svc__media">
-                  <Image src={o.image} alt="" loading="lazy" data-card-img="" width={o.width} height={o.height} />
-                  <span className="svc__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <article key={o.id} className={SVC} id={o.id} data-card="" data-reveal="" style={{ "--reveal-delay": `${(i % 3) * 90}ms` }}>
+                <div className={SVC_MEDIA}>
+                  <Image className={SVC_IMG} src={o.image} alt="" loading="lazy" data-card-img="" width={o.width} height={o.height} />
+                  <span className={SVC_NUM} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <div className="svc__body">
-                  <h3 className="svc__title" data-card-title="">{t(o.title)}</h3>
-                  <div className="svc__desc" data-card-text="">{o.text.map((p, k) => <p key={k}>{t(p)}</p>)}</div>
-                  <button className="svc__more" type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">
+                <div className={SVC_BODY}>
+                  <h3 className={SVC_TITLE} data-card-title="">{t(o.title)}</h3>
+                  <div className={SVC_DESC} data-card-text="">{o.text.map((p, k) => <p key={k}>{t(p)}</p>)}</div>
+                  <button className={SVC_MORE} type="button" data-card-detail="svc-dialog" aria-haspopup="dialog">
                     {t("View Details")}
                     <Arrow />
                   </button>
@@ -127,17 +127,66 @@ export default async function ProductsServicesPage(props: LocaleParams) {
         </div>
       </section>
       {/* Shared detail dialog, filled from the clicked card (SiteEffects) */}
-      <dialog className="detail" id="svc-dialog" aria-labelledby="svc-dialog-t">
-        <button className="detail__close" type="button" aria-label={t("Close")}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      <dialog className={DETAIL} id="svc-dialog" aria-labelledby="svc-dialog-t">
+        <button className={DETAIL_CLOSE} type="button" aria-label={t("Close")}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
-        <div className="detail__media">
+        <div className={DETAIL_MEDIA}>
           {/* eslint-disable-next-line @next/next/no-img-element -- filled from the clicked card */}
           <img alt="" />
-          <h2 id="svc-dialog-t" />
+          <h2 className={DETAIL_TITLE} id="svc-dialog-t" />
         </div>
-        <div className="detail__body" />
+        <div className={DETAIL_BODY} />
       </dialog>
     </main>
   );
 }
+
+/* ---------- Class strings (phase 9 of docs/TAILWIND_MIGRATION_PLAN.md; were styles/pages/products-services.css) ----------
+   The service cards carry data-reveal, whose transition and transform outranked
+   theirs: their own transition and hover lift are no-js: only. Same for the product
+   photo, whose transition the photo-wipe reveal sets while JS runs.
+   Hook kept: product__media (photo-wipe reveal in globals.css). */
+
+/** The hero tabs jump to these sections: stop a little below the top. */
+const ANCHOR = "scroll-mt-[40px]";
+
+/* Our Products: text beside a photo with a red corner bracket (stacked under 900px). */
+const PRODUCT = "grid grid-cols-[1fr_1fr] gap-[clamp(2rem,1rem+4vw,5rem)] items-center lte-900:grid-cols-[1fr]";
+const PRODUCT_TAG = "inline-flex items-center gap-2 text-xs font-semibold text-red mb-3";
+const PRODUCT_TITLE = "text-xl mb-6";
+const PRODUCT_TEXT = "text-text-muted text-md";
+const PRODUCT_MEDIA =
+  "product__media group/media relative overflow-hidden aspect-[4/3] rounded-lg [box-shadow:var(--sh-lg)] [background:var(--c-graphite-800)] " +
+  "after:content-[''] after:absolute after:top-4 after:end-4 after:size-14 " +
+  " after:[border-start-end-radius:6px]";
+const PRODUCT_IMG =
+  "w-full h-full object-cover no-js:[transition:transform_1.4s_var(--ease-out)] ";
+
+/* Our Services: cards (3, 2, 1 columns) with a faded text preview; the whole card
+   opens the detail dialog through its button (after: covers the card). */
+const SERVICES_GRID = "grid gap-6 grid-cols-[repeat(3,1fr)] lte-1024:grid-cols-[repeat(2,1fr)] lte-600:grid-cols-[1fr]";
+const SVC =
+  "group relative flex flex-col overflow-hidden [background:var(--c-white)] [border:var(--border-w)_solid_var(--border)] rounded-lg " +
+  "no-js:[transition:transform_var(--dur-med)_var(--ease-out),border-color_var(--dur-med),box-shadow_var(--dur-med)] " +
+  " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
+  " focus-within:[border-color:var(--graphite-400)] focus-within:[box-shadow:var(--sh-md)] " +
+  "[&:has(button:focus-visible)]:[outline:2px_solid_var(--c-red)] [&:has(button:focus-visible)]:[outline-offset:3px]";
+const SVC_MEDIA =
+  "relative aspect-[4/3] overflow-hidden [background:var(--c-graphite-100)] " +
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))]";
+const SVC_IMG = "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] ";
+const SVC_NUM =
+  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(10,10,11,0.55)] " +
+  "[border:1px_solid_rgba(255,255,255,0.3)] font-heading text-xs font-semibold text-[#fff]";
+const SVC_BODY = "flex flex-col flex-1 p-6";
+const SVC_TITLE = "text-md leading-[1.3] text-text mb-3";
+/** Preview: the first lines, faded out; the full text opens in the dialog. */
+const SVC_DESC =
+  "relative max-h-[calc(1.6em*4)] overflow-hidden text-sm leading-[1.6] text-text-muted mb-6 [&_p+p]:mt-2 " +
+  "[-webkit-mask-image:linear-gradient(180deg,#000_55%,transparent)] [mask-image:linear-gradient(180deg,#000_55%,transparent)]";
+const SVC_MORE =
+  "mt-auto [align-self:flex-start] inline-flex items-center gap-2 font-heading font-semibold text-sm text-red py-2 focus-visible:[outline:none] " +
+  "after:content-[''] after:absolute after:inset-0 " +
+  "[&_svg]:size-[18px] [&_svg]:text-red [&_svg]:[transition:transform_var(--dur-med)_var(--ease-out)] group-hover:[&_svg]:[transform:translateX(4px)] " +
+  "rtl:[&_svg]:[transform:scaleX(-1)] rtl:group-hover:[&_svg]:[transform:scaleX(-1)_translateX(4px)]";

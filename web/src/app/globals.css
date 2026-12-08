@@ -1,0 +1,484 @@
+/* ==========================================================================
+   TAILWIND ENTRY — see docs/TAILWIND_MIGRATION_PLAN.md
+   Layer order: base (tokens.css and the site's own reset, below), components (the
+   few rules shared across pages that are not utilities: .btn, the scroll reveal,
+   the elements scripts create), utilities. A Tailwind class always wins.
+   Tailwind's Preflight and default theme are NOT loaded: the site keeps its own
+   reset (below) and only the brand tokens exist as utilities.
+   ========================================================================== */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+/* `container` is still in the markup (hook class); never emit Tailwind's utility of that name. */
+@source not inline("container");
+
+/* Brand tokens as utilities. `inline` makes each utility use the token variable
+   from ./tokens.css directly, so tokens.css stays the single source of truth
+   (and the [dir=rtl] font switch keeps working). Names differ from the token
+   names on purpose: a theme variable named like its token would reference itself. */
+@theme inline {
+  --spacing: 0.25rem;           /* p-4 = 1rem = --sp-4; sp-5 = 6, sp-6 = 8, sp-7 = 12, sp-8 = 16, sp-9 = 24 */
+  --spacing-section: var(--sp-section);
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-top-h);
+  --container-site: var(--container);
+
+  --color-graphite-50: var(--graphite-50);
+  --color-graphite-100: var(--graphite-100);
+  --color-graphite-200: var(--graphite-200);
+  --color-graphite-300: var(--graphite-300);
+  --color-graphite-400: var(--graphite-400);
+  --color-graphite-500: var(--graphite-500);
+  --color-graphite-600: var(--graphite-600);
+  --color-graphite-700: var(--graphite-700);
+  --color-graphite-800: var(--graphite-800);
+  --color-graphite-900: var(--graphite-900);
+  --color-red-50: var(--red-50);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+  --color-red-800: var(--red-800);
+  --color-red-900: var(--red-900);
+  --color-graphite-950: var(--graphite-950);
+  /* roles */
+  --color-btn: var(--btn);
+  --color-btn-press: var(--btn-press);
+  --color-icon: var(--icon);
+  --color-icon-accent: var(--icon-accent);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  /* legacy */
+  --color-red: var(--c-red);
+  --color-red-deep: var(--c-red-deep);
+  --color-red-glow: var(--c-red-glow);
+  --color-red-soft: var(--c-red-soft);
+  --color-black: var(--c-black);
+  --color-offwhite: var(--c-offwhite);
+  --color-white: var(--c-white);
+  --color-text: var(--c-text);
+  --color-text-muted: var(--c-text-muted);
+  --color-border: var(--border);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-text-inv: var(--c-text-inv);
+  --color-text-inv-muted: var(--c-text-inv-muted);
+  --color-border-inv: var(--c-border-inv);
+  --color-success: var(--c-success);
+  --color-error: var(--c-error);
+  --color-header-bg: var(--c-header-bg);
+  --color-header-line: var(--c-header-line);
+  --color-header-text: var(--c-header-text);
+  --color-header-strong: var(--c-header-strong);
+  --color-header-hover: var(--c-header-hover);
+  --color-x-black: var(--x-black);
+  --color-x-charcoal: var(--x-charcoal);
+  --color-x-red: var(--x-red);
+  --color-x-red-deep: var(--x-red-deep);
+  --color-x-red-pale: var(--x-red-pale);
+  --color-x-white: var(--x-white);
+  --color-x-gray: var(--x-gray);
+  --color-x-green: var(--x-green);
+  --color-x-line: var(--x-line);
+
+  --font-heading: var(--font-head);
+  --font-text: var(--font-body);
+  --font-mono: var(--font-fig);
+
+  /* font sizes only: no bundled line-height (the old rules never set one with the size) */
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-hero: var(--fs-hero);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --leading-tight: var(--lh-tight);
+  --leading-snug: var(--lh-snug);
+  --leading-body: var(--lh-body);
+  --tracking-caps: var(--tracking-label);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-ctl: var(--r-ctl);
+  --radius-pill: var(--r-pill);
+
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+
+  --ease-brand: var(--ease-out);
+}
+
+/* Plain :hover, as the old CSS: Tailwind wraps its own hover in @media (hover: hover),
+   which would drop hover styles on touch screens. Keeps its built-in sort position. */
+@custom-variant hover (&:hover);
+
+/* Breakpoints: the exact media queries the old CSS uses (desktop-first, max-width
+   inclusive). Registration order is the cascade order of the variants, so they are
+   declared widest first: a narrower query must come later to win. Tailwind's own
+   max-[960px] compiles to (width < 960px), which differs at exactly 960px,
+   so it must not be used. Name = lte-<px>. */
+@custom-variant lte-1540 { @media (max-width: 1540px) { @slot; } }
+@custom-variant lte-1300 { @media (max-width: 1300px) { @slot; } }
+@custom-variant lte-1100 { @media (max-width: 1100px) { @slot; } }
+@custom-variant lte-1024 { @media (max-width: 1024px) { @slot; } }
+@custom-variant lte-1023 { @media (max-width: 1023px) { @slot; } }
+@custom-variant lte-960 { @media (max-width: 960px) { @slot; } }
+@custom-variant lte-900 { @media (max-width: 900px) { @slot; } }
+@custom-variant lte-899 { @media (max-width: 899px) { @slot; } }
+@custom-variant lte-860 { @media (max-width: 860px) { @slot; } }
+@custom-variant lte-767 { @media (max-width: 767px) { @slot; } }
+@custom-variant lte-760 { @media (max-width: 760px) { @slot; } }
+@custom-variant lte-720 { @media (max-width: 720px) { @slot; } }
+@custom-variant lte-640 { @media (max-width: 640px) { @slot; } }
+@custom-variant lte-600 { @media (max-width: 600px) { @slot; } }
+@custom-variant lte-560 { @media (max-width: 560px) { @slot; } }
+@custom-variant lte-520 { @media (max-width: 520px) { @slot; } }
+@custom-variant lte-480 { @media (max-width: 480px) { @slot; } }
+@custom-variant lte-420 { @media (max-width: 420px) { @slot; } }
+@custom-variant lte-380 { @media (max-width: 380px) { @slot; } }
+@custom-variant w900-1199 { @media (min-width: 900px) and (max-width: 1199px) { @slot; } }
+/* desktop with motion allowed: pinned, scroll-driven sections (Our Solutions) */
+@custom-variant pin { @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) { @slot; } }
+@custom-variant short-641 { @media (min-width: 641px) and (max-height: 860px) { @slot; } }
+@custom-variant short-768 { @media (max-height: 760px) and (min-width: 768px) { @slot; } }
+
+/* Page-wide states set by scripts (layout.tsx head script, SiteHeader, SiteEffects). */
+@custom-variant js (&:where(.js *));
+@custom-variant no-js (&:where(html:not(.js) *));
+@custom-variant hero-intro (&:where(.hero-intro *));
+@custom-variant hero-intro-out (&:where(.hero-intro-out *));
+@custom-variant menu-open (&:where(.menu-open, .menu-open *));
+@custom-variant leaving (&:where(.is-leaving, .is-leaving *));
+@custom-variant header-scrolled (&:where(.site-header.is-scrolled, .site-header.is-scrolled *));
+@custom-variant nav-tight (&:where(.nav-tight, .nav-tight *));
+@custom-variant nav-tighter (&:where(.nav-tighter, .nav-tighter *));
+@custom-variant nav-nonums (&:where(.nav-nonums, .nav-nonums *));
+@custom-variant nav-collapsed (&:where(.nav-collapsed, .nav-collapsed *));
+
+/* Keyframes of converted pages (used by their arbitrary animation utilities). */
+/* Events: card entrance, lightbox photo fade. */
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade-in { from { opacity: 0; transform: scale(0.985); } }
+/* Contact and CV: invalid-field shake, map pin pulse. */
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+
+/* Contact and CV: chevron of the form selects (an SVG data URL has spaces, which an arbitrary value cannot hold). */
+:root { --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355555F' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+
+/* CV: chosen-file entrance, success message. */
+@keyframes file-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Projects: sector bar entrance, client card entrance (no fade: the logos stay visible
+   if the animation is skipped), frosted-glass grain of the dialog viewer. */
+@keyframes fbar-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes client-in { from { transform: translateY(8px); } }
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .57  0 0 0 0 .6  0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Industries / Products hero: selected-industry panel swap, text entrance. */
+@keyframes ind-hero-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ind-hero-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Home: partner logo marquee (the list is rendered twice: -50% is one full list plus half the gap). */
+@keyframes marquee     { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+@keyframes marquee-rtl { to { transform: translateX(calc(50% + var(--gap) / 2)); } }
+
+/* Home hero: the one page-load entrance (copy rises in, staggered). */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* Cookie consent banner entrance (CookieBanner.tsx). */
+@keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Home: elements the scripts create themselves, so they cannot carry utilities.
+   - The furnace fire video (hero-fire-engine.js sets its opacity and blend mode).
+   - The "Inside the lining" diagram (cutaway-engine.js): its SVG and the HTML labels.
+     The engine sets --cw-draw / --cw-heat on the section and is-active / is-dim on the layers.
+   Only the -webkit- blur on the labels, as the old build (plan §10). */
+@layer components {
+  .hero__fire-video { position: absolute; inset: auto; z-index: -1; pointer-events: none; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+
+  .cutaway__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* kiln line drawing */
+  .cw-ln {
+    fill: none; stroke: rgba(10,10,11,0.82); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--cw-draw, 1));
+  }
+  .cw-ln--dim { stroke: rgba(10,10,11,0.3); stroke-width: 1.5; }
+  .cw-flame { mix-blend-mode: multiply; opacity: clamp(0, (var(--cw-draw, 1) - 0.6) * 2.5, 0.85); }
+  /* realistic kiln rises slightly while it fades in (opacity is set by the engine) */
+  .cw-kiln > g { translate: 0 calc((1 - var(--cw-draw, 1)) * 24px); }
+  .cw-focus {
+    fill: rgba(237, 28, 46, 0.06); stroke: var(--red-500); stroke-width: 2; stroke-dasharray: 6 6;
+    opacity: clamp(0, (var(--cw-draw, 1) - 0.8) * 5, 1);
+
+  }
+  /* isometric layers */
+  .cw-face { stroke: rgba(10,10,11,0.55); stroke-width: 1.2; stroke-linejoin: round; transition: stroke var(--dur-med); }
+  .cw-layer { transition: opacity var(--dur-med) var(--ease-out); }
+  .cw-layer.is-dim { opacity: 0.28; }
+  .cw-layer.is-active .cw-face { stroke: var(--c-red); stroke-width: 2; }
+  .cw-layer--shell    .cw-face--top { fill: #6b717b; } .cw-layer--shell    .cw-face--front { fill: #3a3f47; }
+  .cw-layer--fiber    .cw-face--top { fill: #ece6da; } .cw-layer--fiber    .cw-face--front { fill: #cbc2ae; }
+  .cw-layer--concrete .cw-face--top { fill: #a3a5aa; } .cw-layer--concrete .cw-face--front { fill: #75777d; }
+  .cw-layer--brick    .cw-face--top { fill: #b4513c; } .cw-layer--brick    .cw-face--front { fill: #7d2c1f; }
+  .cw-hot  { stroke: var(--c-red); stroke-width: 1.5; opacity: calc(0.35 + 0.65 * var(--cw-heat, 0.4)); }
+  .cw-glow { mix-blend-mode: multiply; opacity: calc(var(--cw-heat, 0.4) * 0.85); }
+  /* hotspots, leader lines, labels */
+  .cw-leader { stroke: rgba(10,10,11,0.65); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .cw-hotspot { fill: var(--c-red); stroke: #fff; stroke-width: 2; }
+  .cut-label {
+    position: absolute; transform: translate(-50%, -100%);
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 4px 12px; border-radius: var(--r-sm);
+    background: #fff; border: var(--border-w) solid var(--border);
+    box-shadow: var(--sh-sm);
+    font-family: var(--font-head); font-size: var(--fs-sm); font-weight: 500; color: var(--c-black);
+    transition: border-color var(--dur-fast);
+  }
+  .cut-label__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-red); flex: none; }
+  .cut-label.is-active { border-color: var(--red-500); }
+  @media (max-width: 767px) {
+    .cut-label { font-size: 0.75rem; padding: 4px 8px; gap: 4px; }
+    .cut-label__dot { width: 6px; height: 6px; }
+  }
+}
+
+/* Reduced motion: kill all non-essential animation. Outside the layers on purpose: an
+   !important declaration in an EARLIER layer wins, so inside a layer this rule beat the
+   utilities' own `transition: none !important` (Home solutions explorer), which in the old
+   single stylesheet won by specificity. Unlayered, every layered !important outranks it. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+  }
+}
+
+/* ==========================================================================
+   SITE CSS (phase 11: was styles/main.css). Rules unchanged, in their old order.
+   ========================================================================== */
+@layer base {
+  /* ---------- Reset / base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  /* Scroll bars (page, dialogs, lists): a slim rounded graphite thumb, inset from the
+     edge, on no track, the same everywhere. Chrome, Edge and Safari draw it from
+     ::-webkit-scrollbar (they ignore it once scrollbar-color is set, so that is Firefox only). */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background-color: var(--graphite-300); border-radius: 999px; border: 4px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--graphite-400); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  @supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: var(--graphite-300) transparent; } }
+  /* No white band when the page bounces past its top/bottom (trackpad, iOS, Android):
+     the canvas behind the page is the dark of the header/footer, and the bounce is off where supported. */
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--x-black); overscroll-behavior-y: none; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    color: var(--c-text);
+    background: var(--bg);
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip; /* side-slide reveals must never widen the page (clip keeps position:sticky working) */
+  }
+  img, svg, video { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    line-height: var(--lh-snug);
+    letter-spacing: -0.01em;
+    margin: 0;
+    font-weight: 500;
+  }
+  p, figure { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  [hidden] { display: none !important; } /* components set display:grid/flex; keep the hidden attribute authoritative */
+
+  /* Phone numbers and e-mails always read left-to-right, even inside Arabic text.
+     (Not used on positioned badges: direction would also flip their inset-inline-start.) */
+  a[href^="tel:"], a[href^="mailto:"] {
+    direction: ltr; unicode-bidi: isolate;
+  }
+
+  /* Visible focus for keyboard users (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid var(--red-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Container, sections, section heads and titles: class strings in
+     components/ui/shared.ts (phase 2). */
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    --btn-bg: var(--c-red);
+    --btn-fg: #fff;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+    min-height: 48px; padding: 0 var(--sp-5);
+    font-family: var(--font-head); font-weight: 600; font-size: var(--fs-sm);
+    color: var(--btn-fg); background: var(--btn-bg);
+    border: var(--border-w) solid transparent; border-radius: var(--r-ctl);
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:hover { --btn-bg: var(--btn-press); }
+  .btn:active { transform: scale(0.98); }
+  .btn svg { width: 18px; height: 18px; }
+  [dir="rtl"] .btn svg { transform: scaleX(-1); }
+
+  .btn--ghost {
+    --btn-bg: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .btn--ghost:hover { --btn-bg: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .btn--sm { min-height: 38px; padding: 0 var(--sp-4); font-size: var(--fs-xs); }
+
+  /* Header, mobile menu and footer: Tailwind classes in components/layout/ (phase 1).
+     The body scroll lock the menu sets (SiteHeader toggles body.menu-open) is a
+     menu-open: utility on <body> in [locale]/layout.tsx. */
+
+  /* Stat cards and the Home "Business figures" band: class strings in
+     components/home/home-classes.ts (phase 10). */
+
+  /* Page hero, breadcrumb, detail dialog and the photo cover filter: class strings in
+     components/ui/shared.ts (phase 2). The photo's slow zoom stays a shared keyframe. */
+
+
+
+
+  /* ==========================================================================
+     SCROLL REVEAL — elements with [data-reveal] fade/slide in once.
+     JS adds .is-visible. Without JS (no .js on <html>) content stays visible.
+     ========================================================================== */
+  .js [data-reveal] {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+    transition-delay: min(var(--reveal-delay, 0ms), 160ms);
+  }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+  /* [data-reveal-item] children follow their revealed parent one by one (--k = order) */
+  .js [data-reveal] [data-reveal-item] {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(min(var(--reveal-delay, 0ms), 160ms) + 150ms + var(--k, 0) * 70ms);
+  }
+  .js [data-reveal].is-visible [data-reveal-item] { opacity: 1; transform: none; }
+
+
+
+  /* Page transition: soft fade-in on load, fade-out on internal navigation */
+  /* no page fade-in / fade-out: navigation is instant */
+
+  /* ==========================================================================
+     REDUCED MOTION — kill all non-essential animation
+     ========================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    /* the *, ::before, ::after kill switch is in globals.css, outside the layers (phase 10) */
+    .js [data-reveal], .js [data-reveal] [data-reveal-item] { opacity: 1; transform: none; }
+  }
+
+  /* ISO certificate lightbox: Tailwind classes in CertificateDialog.tsx. The entrance
+     keyframes stay shared (also used by the Events, Industries and Projects dialogs). */
+  @keyframes modal-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* ---------- Home: fields of activity as scroll-driven photo panels (SectorPanels.tsx) ----------
+   Base (tablet, phone, reduced motion): a grid with every summary shown.
+   Desktop with motion: the section pins; JS sets --sx-inset / --sx-r on the row and
+   flex-grow / --o on each panel from the scroll position. */
+@layer components {
+  .sx-scroll { padding-top: clamp(3.5rem, 2.5rem + 2.5vw, 5rem); }
+  .sx-head { margin-bottom: 2rem; }
+  .sx-panels {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0; list-style: none;
+    padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+  }
+  .sx-panel { display: flex; min-width: 0; }
+  .sx-panel__link {
+    position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 460px; padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); overflow: hidden;
+    border-radius: var(--sx-r, var(--r-lg)); background: var(--graphite-900); color: #fff; box-shadow: var(--sh-sm);
+  }
+  /* --lum: 1 by default; on desktop the fields that are not open sit a little darker */
+  .sx-panel__img { z-index: -2; object-fit: cover; filter: brightness(var(--lum, 1)); transition: transform 700ms var(--ease-out), filter 700ms var(--ease-out); }
+  /* hover / focus: the photo eases in a little and brightens, a thin light ring frames the card */
+  .sx-panel__link::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0); transition: box-shadow var(--dur-med) var(--ease-out);
+  }
+  .sx-panel__link:hover .sx-panel__img, .sx-panel__link:focus-visible .sx-panel__img { transform: scale(1.04); filter: brightness(calc(var(--lum, 1) + 0.08)); }
+  .sx-panel__link:hover::before, .sx-panel__link:focus-visible::before { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
+  .sx-panel__name { transition: color var(--dur-fast); }
+  @media (prefers-reduced-motion: reduce) { .sx-panel__img { transition: none; } .sx-panel__link:hover .sx-panel__img { transform: none; } }
+  /* bottom-up shade for the text */
+  .sx-panel__link::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(0deg, rgba(8,11,14,0.88) 0%, rgba(8,11,14,0.55) 36%, rgba(8,11,14,0) 64%);
+  }
+  .sx-panel__body { display: flex; flex-direction: column; gap: 0.625rem; }
+  /* the name: large, with a short red bar above it (full length on the open panel) */
+  .sx-panel__name {
+    font-family: var(--font-head); font-weight: 600; font-size: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem); line-height: 1.12;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.35);
+  }
+  .sx-panel__name::before {
+    content: ""; display: block; width: 2.5rem; height: 3px; margin-bottom: 0.875rem; border-radius: 2px; background: var(--red-500);
+    transform-origin: left; transform: scaleX(var(--bar, 1));
+  }
+  [dir="rtl"] .sx-panel__name::before { transform-origin: right; }
+  .sx-panel__more { max-width: 38ch; font-size: 0.9375rem; line-height: 1.55; color: rgba(255,255,255,0.82); }
+  .sx-panel__link:focus-visible { outline: 2px solid var(--red-500); outline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    .sx-panels { grid-template-columns: 1fr; }
+    .sx-panel__link { min-height: 380px; }
+  }
+  @media (min-width: 1025px) {
+    .sx-panels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sx-panel__link { min-height: 560px; }
+  }
+
+  /* Desktop with motion: pinned, full-width, scroll-driven. ~3.2 screens of scroll for 4 fields, with holds on the first and last. */
+  @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+    .sx-scroll { height: 320vh; }
+    .sx-sticky {
+      position: sticky; top: calc(var(--header-top-h) - 12px); height: calc(100vh - var(--header-top-h) + 12px);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .sx-panels {
+      display: flex; height: min(720px, calc(100vh - var(--header-top-h) - 7rem));
+      padding-inline: var(--sx-inset, max(var(--gutter), calc((100% - var(--container)) / 2)));
+    }
+    .sx-panel { flex: 1 1 0; --lum: calc(0.72 + 0.28 * var(--w, 1)); }
+    .sx-panel__link { min-height: 0; }
+    /* the open panel's summary unfolds below the name, which rises with it; all of it follows the scroll.
+       Fixed width so the summary never rewraps while the panel grows. */
+    .sx-panel__body { gap: calc(var(--o, 0) * 0.75rem); }
+    .sx-panel__name { --bar: calc(0.4 + var(--o, 0) * 0.6); transform: translateY(calc((1 - var(--o, 0)) * 0.5rem)); }
+    .sx-panel__more {
+      width: 34ch; max-height: calc(var(--o, 0) * 8rem); overflow: hidden;
+      opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 12px));
+    }
+  }
+}

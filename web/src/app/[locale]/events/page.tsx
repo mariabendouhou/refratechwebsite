@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import EventsBrowser, { type EventView } from "@/components/events/EventsBrowser";
 import { getEvents } from "@/services/content";
 import { MEDIA } from "@/content/site";
-import "@/styles/pages/events.css";
+import { CONTAINER, PAGE_HERO, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "events", "Events - REFRATECH SPA", "Stay updated with our latest events and seminars");
@@ -26,21 +26,21 @@ export default async function EventsPage(props: LocaleParams) {
     };
   });
   return (
-    <main id="main" className="page-events">
+    <main id="main">
       {/* ================= PAGE HERO ================= */}
-      <section className="page-hero" aria-labelledby="page-title">
-        <div className="page-hero__media" data-parallax="0.2" aria-hidden="true">
-          <Image src="/assets/img/media/events/studyevent1.jpg" alt="" fetchPriority="high" width={1080} height={498} loading="eager" />
+      <section className={PAGE_HERO} aria-labelledby="page-title">
+        <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
+          <Image className={PAGE_HERO_IMG} src="/assets/img/media/events/studyevent1.jpg" alt="" fetchPriority="high" width={1080} height={498} loading="eager" />
         </div>
-        <div className="container">
+        <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">
-            <ol className="breadcrumb">
+            <ol className={BREADCRUMB}>
               <li><Link href={`/${locale}`}>{t("Home")}</Link></li>
               <li aria-current="page">{t("Events")}</li>
             </ol>
           </nav>
-          <h1 className="page-hero__title" id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Our Events")}</h1>
-          <p className="page-hero__lead" data-reveal="" style={{ "--reveal-delay": "160ms" }}>{t("Stay updated with our latest events and seminars")}</p>
+          <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Our Events")}</h1>
+          <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>{t("Stay updated with our latest events and seminars")}</p>
         </div>
       </section>
       {/* ================= YEAR FILTER + EVENT GRID + LIGHTBOX (EventsBrowser) ================= */}

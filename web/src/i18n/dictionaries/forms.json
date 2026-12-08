@@ -331,12 +331,556 @@
   "Votre candidature a bien été envoyée. Notre équipe RH vous contactera si votre profil correspond à l'un de nos postes.",
   "تم إرسال طلبك بنجاح. سيتواصل معك فريق الموارد البشرية إذا كان ملفك يناسب أحد مناصبنا."
  ],
- "Join our team": [
-  "Rejoignez notre équipe",
-  "انضم إلى فريقنا"
+ "Confirmation": [
+  "Confirmation",
+  "التأكيد"
  ],
- "Looking for a career in refractory engineering? Send us your CV.": [
-  "Vous cherchez une carrière dans l'ingénierie réfractaire ? Envoyez-nous votre CV.",
-  "هل تبحث عن مسار مهني في هندسة المواد الحرارية؟ أرسل لنا سيرتك الذاتية."
+ "or drag and drop your files here": [
+  "ou glissez-déposez vos fichiers ici",
+  "أو اسحب ملفاتك وأفلتها هنا"
+ ],
+ "20 MB maximum per file": [
+  "20 Mo maximum par fichier",
+  "20 ميغابايت كحد أقصى لكل ملف"
+ ],
+ "REFRATECH SPA - Get a Quote": [
+  "REFRATECH SPA - Demander un devis",
+  "REFRATECH SPA - اطلب عرض سعر"
+ ],
+ "Request a quote or a technical study from REFRATECH: tell us about your company, your installation and your need.": [
+  "Demandez un devis ou une étude technique à REFRATECH : présentez-nous votre entreprise, votre installation et votre besoin.",
+  "اطلب عرض سعر أو دراسة تقنية من ريفراتيك: عرّفنا بمؤسستك ومنشأتك واحتياجك."
+ ],
+ "Tell us about your company, your installation and your need. Our sales and technical teams study every request.": [
+  "Présentez-nous votre entreprise, votre installation et votre besoin. Nos équipes commerciales et techniques étudient chaque demande.",
+  "عرّفنا بمؤسستك ومنشأتك واحتياجك. تدرس فرقنا التجارية والتقنية كل طلب."
+ ],
+ "This form helps us understand your company, your installation and the need you want our support for. Fields marked * are needed for the first study; leave the others empty if you don't have the information.": [
+  "Ce questionnaire permet à REFRATECH SPA de comprendre votre entreprise, votre installation et le besoin pour lequel vous sollicitez notre accompagnement. Les champs marqués * sont nécessaires à l’étude initiale. Les autres sont facultatifs si l’information n’est pas disponible.",
+  "تساعدنا هذه الاستمارة على فهم مؤسستك ومنشأتك والاحتياج الذي تطلب مرافقتنا فيه. الحقول المعلّمة بـ * ضرورية للدراسة الأولية، أما الحقول الأخرى فاتركها فارغة إن لم تتوفر لديك المعلومة."
+ ],
+ "Up to 10 files in total.": [
+  "10 fichiers au total au maximum.",
+  "10 ملفات كحد أقصى في المجموع."
+ ],
+ "I confirm that the information provided is accurate to the best of my knowledge, and I agree that REFRATECH SPA may use it to handle my request and contact me about it.": [
+  "Je confirme que les informations transmises sont exactes à ma connaissance et j’accepte que REFRATECH SPA les utilise pour traiter ma demande et me recontacter à ce sujet.",
+  "أؤكد أن المعلومات المقدَّمة صحيحة حسب علمي، وأوافق على أن تستخدمها ريفراتيك لمعالجة طلبي والتواصل معي بشأنه."
+ ],
+ "Your information is used to qualify your request and pass it to the right people at REFRATECH SPA.": [
+  "Les informations sont utilisées pour qualifier votre demande et la transmettre aux interlocuteurs concernés chez REFRATECH SPA.",
+  "تُستخدم معلوماتك لتأهيل طلبك وإحالته إلى المسؤولين المعنيين في ريفراتيك."
+ ],
+ "Send my request": [
+  "Envoyer ma demande",
+  "إرسال طلبي"
+ ],
+ "Request Form": [
+  "Formulaire de demande",
+  "استمارة الطلب"
+ ],
+ "Urgent request?": [
+  "Demande urgente ?",
+  "طلب عاجل؟"
+ ],
+ "Call the national sales department:": [
+  "Appelez la direction commerciale nationale :",
+  "اتصل بالمديرية التجارية الوطنية:"
+ ],
+ "Please attach at least one file.": [
+  "Veuillez joindre au moins un fichier.",
+  "يرجى إرفاق ملف واحد على الأقل."
+ ],
+ "Please confirm the information to send your request.": [
+  "Veuillez confirmer les informations pour envoyer votre demande.",
+  "يرجى تأكيد المعلومات لإرسال طلبك."
+ ],
+ "Some files were not added: wrong type or over 20 MB.": [
+  "Certains fichiers n’ont pas été ajoutés : format non accepté ou plus de 20 Mo.",
+  "لم تُضَف بعض الملفات: صيغة غير مقبولة أو حجم يتجاوز 20 ميغابايت."
+ ],
+ "You can attach up to 10 files in total.": [
+  "Vous pouvez joindre 10 fichiers au total au maximum.",
+  "يمكنك إرفاق 10 ملفات كحد أقصى في المجموع."
+ ],
+ "Please attach these files to this e-mail:": [
+  "Veuillez joindre ces fichiers à cet e-mail :",
+  "يرجى إرفاق هذه الملفات بهذا البريد الإلكتروني:"
+ ],
+ "Request": [
+  "Demande",
+  "طلب"
+ ],
+ "Your e-mail app is opening: please attach your files before sending.": [
+  "Votre messagerie s’ouvre : joignez vos fichiers avant d’envoyer.",
+  "يتم فتح تطبيق البريد الإلكتروني: يرجى إرفاق ملفاتك قبل الإرسال."
+ ],
+ "Your request has been sent. Our team will study it and contact you soon.": [
+  "Votre demande a été envoyée. Notre équipe va l’étudier et vous recontactera rapidement.",
+  "تم إرسال طلبك. سيدرسه فريقنا ويتواصل معك قريبًا."
+ ],
+ "Your company": [
+  "Informations générales sur votre entreprise",
+  "معلومات عامة عن مؤسستك"
+ ],
+ "Head office address": [
+  "Adresse du siège social",
+  "عنوان المقر الاجتماعي"
+ ],
+ "Plant address, if different": [
+  "Adresse du site industriel concerné, si différente",
+  "عنوان الموقع الصناعي المعني، إن كان مختلفًا"
+ ],
+ "Organisation profile": [
+  "Profil de l’organisation",
+  "صفة المؤسسة"
+ ],
+ "Main business activity": [
+  "Activité principale de l’entreprise",
+  "النشاط الرئيسي للمؤسسة"
+ ],
+ "Main products or services": [
+  "Principaux produits fabriqués ou services fournis",
+  "أهم المنتجات المصنَّعة أو الخدمات المقدَّمة"
+ ],
+ "Nominal production capacity": [
+  "Capacité de production nominale",
+  "الطاقة الإنتاجية الاسمية"
+ ],
+ "Product, quantity and unit: tonnes/day, tonnes/year, MW, etc.": [
+  "Précisez le produit, la quantité et l’unité : tonnes/jour, tonnes/an, MW, etc.",
+  "حدِّد المنتج والكمية والوحدة: طن/يوم، طن/سنة، ميغاواط، إلخ."
+ ],
+ "Current average production, if known": [
+  "Production actuelle moyenne, si disponible",
+  "متوسط الإنتاج الحالي، إن توفر"
+ ],
+ "Number of production lines or units concerned": [
+  "Nombre de lignes de production ou d’unités concernées",
+  "عدد خطوط الإنتاج أو الوحدات المعنية"
+ ],
+ "Contact full name": [
+  "Nom et prénom du contact",
+  "اسم ولقب الشخص المسؤول عن الاتصال"
+ ],
+ "Work e-mail": [
+  "E-mail professionnel",
+  "البريد الإلكتروني المهني"
+ ],
+ "Mobile / direct line": [
+  "Téléphone mobile / ligne directe",
+  "الهاتف المحمول / الخط المباشر"
+ ],
+ "Landline": [
+  "Téléphone fixe",
+  "الهاتف الثابت"
+ ],
+ "Website or NIF": [
+  "Site web ou NIF",
+  "الموقع الإلكتروني أو رقم التعريف الجبائي"
+ ],
+ "Wilaya, city and site location": [
+  "Wilaya, ville et localisation du site concerné",
+  "الولاية والمدينة وموقع المنشأة المعنية"
+ ],
+ "Preferred language": [
+  "Langue de communication préférée",
+  "لغة التواصل المفضلة"
+ ],
+ "Your request": [
+  "Expression de votre besoin commercial",
+  "التعبير عن احتياجك التجاري"
+ ],
+ "Main purpose of your request": [
+  "Objet principal de votre demande",
+  "الموضوع الرئيسي لطلبك"
+ ],
+ "Briefly describe your need or project": [
+  "Décrivez brièvement votre besoin ou votre projet",
+  "صِف احتياجك أو مشروعك باختصار"
+ ],
+ "Explain what you want to solve or improve.": [
+  "Expliquez ce que vous souhaitez résoudre ou améliorer.",
+  "اشرح ما تريد حله أو تحسينه."
+ ],
+ "Request status": [
+  "Situation de la demande",
+  "وضعية الطلب"
+ ],
+ "Wanted date for the reply or intervention": [
+  "Date souhaitée pour la réponse ou l’intervention",
+  "التاريخ المرغوب للرد أو التدخل"
+ ],
+ "Planned shutdown or equipment availability date": [
+  "Date prévue d’arrêt ou de disponibilité de l’équipement",
+  "التاريخ المتوقع لتوقف التجهيز أو إتاحته"
+ ],
+ "Installation & equipment": [
+  "Installation et équipements",
+  "المنشأة والتجهيزات"
+ ],
+ "Plant name and unit / workshop concerned": [
+  "Nom de l’usine et unité / atelier concerné",
+  "اسم المصنع والوحدة / الورشة المعنية"
+ ],
+ "Number of pieces of equipment concerned": [
+  "Nombre d’équipements concernés",
+  "عدد التجهيزات المعنية"
+ ],
+ "Equipment name / tag": [
+  "Nom / repère (tag) de l’équipement",
+  "اسم التجهيز / رمزه (Tag)"
+ ],
+ "Equipment type and function (kiln, boiler, reactor, duct, stack, other)": [
+  "Équipement concerné : type et fonction (four, chaudière, réacteur, conduit, cheminée, autre)",
+  "التجهيز المعني: النوع والوظيفة (فرن، مرجل، مفاعل، مجرى، مدخنة، أخرى)"
+ ],
+ "Other equipment: type, tag and problem for each": [
+  "Autres équipements : type, repère et problème pour chacun",
+  "تجهيزات أخرى: النوع والرمز والمشكلة لكل منها"
+ ],
+ "Manufacturer, model and year of commissioning": [
+  "Fabricant, modèle et année de mise en service",
+  "الشركة المصنِّعة والطراز وسنة التشغيل"
+ ],
+ "Current refractory lining (castable, brick, fibre, other)": [
+  "Type de revêtement réfractaire actuel (béton, brique, fibre, autre)",
+  "نوع البطانة الحرارية الحالية (خرسانة، طوب، ألياف، أخرى)"
+ ],
+ "Normal and maximum operating temperature": [
+  "Température normale et température maximale de fonctionnement",
+  "درجة حرارة التشغيل العادية والقصوى"
+ ],
+ "Give the value and unit if known, e.g. °C.": [
+  "Indiquez la valeur et l’unité si connues, par exemple °C.",
+  "اذكر القيمة والوحدة إن كانت معروفة، مثلًا °م."
+ ],
+ "Equipment capacity, dimensions or volume": [
+  "Capacité, dimensions ou volume de l’équipement",
+  "سعة التجهيز أو أبعاده أو حجمه"
+ ],
+ "Part of the equipment concerned (wall, roof, hearth, burner, duct, other)": [
+  "Partie de l’équipement concernée (paroi, voûte, sole, brûleur, conduit, autre)",
+  "الجزء المعني من التجهيز (جدار، قبة، أرضية، موقد، مجرى، أخرى)"
+ ],
+ "Fuel or process used": [
+  "Combustible ou procédé utilisé",
+  "الوقود أو العملية المستخدمة"
+ ],
+ "Known service conditions": [
+  "Conditions de service connues",
+  "ظروف التشغيل المعروفة"
+ ],
+ "Problem & priority": [
+  "Problème constaté et priorité",
+  "المشكلة الملاحظة والأولوية"
+ ],
+ "Symptoms observed": [
+  "Symptômes observés",
+  "الأعراض الملاحظة"
+ ],
+ "Since when has the problem existed?": [
+  "Depuis quand le problème existe-t-il ?",
+  "منذ متى توجد المشكلة؟"
+ ],
+ "How is the problem evolving?": [
+  "Évolution du problème",
+  "تطور المشكلة"
+ ],
+ "Current equipment state": [
+  "État actuel de l’équipement",
+  "الحالة الراهنة للتجهيز"
+ ],
+ "Priority level": [
+  "Niveau de priorité",
+  "مستوى الأولوية"
+ ],
+ "Repairs or inspections already carried out, and their results": [
+  "Réparations ou inspections déjà réalisées et résultats",
+  "الإصلاحات أو عمليات الفحص المنجزة ونتائجها"
+ ],
+ "Expected result": [
+  "Résultat attendu",
+  "النتيجة المنتظرة"
+ ],
+ "What results are you looking for?": [
+  "Quels résultats recherchez-vous ?",
+  "ما النتائج التي تبحث عنها؟"
+ ],
+ "Details on the expected result": [
+  "Précisions sur le résultat attendu",
+  "تفاصيل حول النتيجة المنتظرة"
+ ],
+ "Would you like a technical meeting or a site visit?": [
+  "Souhaitez-vous organiser un échange technique ou une visite de site ?",
+  "هل ترغب في تنظيم لقاء تقني أو زيارة للموقع؟"
+ ],
+ "Contact for the visit, if different": [
+  "Personne à contacter pour organiser la visite, si différente",
+  "الشخص المكلف بتنظيم الزيارة، إن كان مختلفًا"
+ ],
+ "Photos & documents": [
+  "Photos, documents et médias techniques",
+  "الصور والوثائق والوسائط التقنية"
+ ],
+ "Attach anything useful for the analysis. Photos can show the whole equipment, the damaged area and, if possible, the equipment tag.": [
+  "Joignez tout élément utile à l’analyse. Les photos peuvent montrer l’équipement entier, la zone endommagée et, si possible, le repère de l’équipement.",
+  "أرفق كل ما يفيد في التحليل. يمكن أن تُظهر الصور التجهيز كاملًا والمنطقة المتضررة، ورمز التجهيز إن أمكن."
+ ],
+ "Equipment photos": [
+  "Photos de l’équipement",
+  "صور التجهيز"
+ ],
+ "Plans / drawings": [
+  "Plans / schémas",
+  "المخططات / الرسومات"
+ ],
+ "Specifications / data sheet": [
+  "Cahier des charges / fiche technique",
+  "دفتر الشروط / البطاقة التقنية"
+ ],
+ "Other files (reports, repair history, audio, video)": [
+  "Autres fichiers (rapports, historique des réparations, audio, vidéo)",
+  "ملفات أخرى (تقارير، سجل الإصلاحات، صوت، فيديو)"
+ ],
+ "Comment on the attachments: place photographed, date, equipment tag": [
+  "Commentaire sur les pièces jointes : emplacement photographié, date, repère équipement",
+  "تعليق على المرفقات: المكان المصوَّر، التاريخ، رمز التجهيز"
+ ],
+ "Industrial operator / plant": [
+  "Exploitant industriel / usine",
+  "مشغِّل صناعي / مصنع"
+ ],
+ "EPC company / contractor": [
+  "Entreprise EPC / contractant",
+  "مؤسسة EPC / مقاول"
+ ],
+ "Engineering firm": [
+  "Bureau d’études",
+  "مكتب دراسات"
+ ],
+ "Distributor / intermediary": [
+  "Distributeur / intermédiaire",
+  "موزِّع / وسيط"
+ ],
+ "Supplier": [
+  "Fournisseur",
+  "مورِّد"
+ ],
+ "French": [
+  "Français",
+  "الفرنسية"
+ ],
+ "Arabic": [
+  "Arabe",
+  "العربية"
+ ],
+ "Refractory inspection / diagnosis": [
+  "Inspection / diagnostic réfractaire",
+  "فحص / تشخيص الحراريات"
+ ],
+ "Supply of refractory materials": [
+  "Fourniture de matériaux réfractaires",
+  "توريد المواد الحرارية"
+ ],
+ "Installation / repair": [
+  "Installation / réparation",
+  "تركيب / إصلاح"
+ ],
+ "Rehabilitation or redesign": [
+  "Réhabilitation ou redesign",
+  "إعادة تأهيل أو إعادة تصميم"
+ ],
+ "Maintenance / urgent intervention": [
+  "Maintenance / intervention urgente",
+  "صيانة / تدخل عاجل"
+ ],
+ "Technical study or expertise": [
+  "Étude ou expertise technique",
+  "دراسة أو خبرة تقنية"
+ ],
+ "Ongoing breakdown or problem": [
+  "Panne ou problème en cours",
+  "عطل أو مشكلة قائمة"
+ ],
+ "Planned project": [
+  "Projet planifié",
+  "مشروع مخطَّط"
+ ],
+ "Consultation / call for tenders": [
+  "Consultation / appel d’offres",
+  "استشارة / مناقصة"
+ ],
+ "Information request": [
+  "Demande d’information",
+  "طلب معلومات"
+ ],
+ "Abrasion / erosion": [
+  "Abrasion / érosion",
+  "كشط / تآكل"
+ ],
+ "Corrosion / chemical attack": [
+  "Corrosion / attaque chimique",
+  "تآكل كيميائي / هجوم كيميائي"
+ ],
+ "Thermal shock": [
+  "Choc thermique",
+  "صدمة حرارية"
+ ],
+ "Vibration / mechanical stress": [
+  "Vibrations / contraintes mécaniques",
+  "اهتزازات / إجهادات ميكانيكية"
+ ],
+ "Dust / fouling": [
+  "Poussières / encrassement",
+  "غبار / ترسبات"
+ ],
+ "Not known": [
+  "Non connues",
+  "غير معروفة"
+ ],
+ "Cracks / detachment": [
+  "Fissures / décollement",
+  "تشققات / انفصال"
+ ],
+ "Falling or lost bricks / castable": [
+  "Chute ou perte de briques / béton",
+  "سقوط أو فقدان الطوب / الخرسانة"
+ ],
+ "Wear / erosion": [
+  "Usure / érosion",
+  "اهتراء / تآكل"
+ ],
+ "External overheating / hot spot": [
+  "Surchauffe extérieure / point chaud",
+  "سخونة خارجية مفرطة / نقطة ساخنة"
+ ],
+ "Heat or gas leak": [
+  "Fuite de chaleur ou de gaz",
+  "تسرب حرارة أو غاز"
+ ],
+ "Deformation / mechanical damage": [
+  "Déformation / dommage mécanique",
+  "تشوه / ضرر ميكانيكي"
+ ],
+ "Service life too short": [
+  "Durée de vie insuffisante",
+  "عمر خدمة غير كافٍ"
+ ],
+ "High energy consumption": [
+  "Consommation énergétique élevée",
+  "استهلاك مرتفع للطاقة"
+ ],
+ "Frequent shutdowns": [
+  "Arrêts fréquents",
+  "توقفات متكررة"
+ ],
+ "Stable": [
+  "Stable",
+  "مستقرة"
+ ],
+ "Getting worse": [
+  "S’aggrave",
+  "تتفاقم"
+ ],
+ "Intermittent": [
+  "Intermittent",
+  "متقطعة"
+ ],
+ "Unknown": [
+  "Inconnu",
+  "غير معروف"
+ ],
+ "Running": [
+  "En marche",
+  "قيد التشغيل"
+ ],
+ "Stopped": [
+  "À l’arrêt",
+  "متوقف"
+ ],
+ "Running in degraded mode": [
+  "Fonctionnement dégradé",
+  "تشغيل متدهور"
+ ],
+ "Not applicable": [
+  "Non applicable",
+  "غير منطبق"
+ ],
+ "Urgent: risk of shutdown or equipment already stopped": [
+  "Urgent : risque d’arrêt ou équipement déjà arrêté",
+  "عاجل: خطر التوقف أو التجهيز متوقف بالفعل"
+ ],
+ "High: intervention to plan quickly": [
+  "Prioritaire : intervention à planifier rapidement",
+  "ذو أولوية: تدخل يجب برمجته بسرعة"
+ ],
+ "Normal: study or improvement to prepare": [
+  "Normal : étude ou amélioration à préparer",
+  "عادي: دراسة أو تحسين يتعين تحضيره"
+ ],
+ "Fix the problem": [
+  "Réparer le problème",
+  "إصلاح المشكلة"
+ ],
+ "Extend the lining's service life": [
+  "Prolonger la durée de vie du revêtement",
+  "إطالة عمر البطانة"
+ ],
+ "Reduce heat losses / gas consumption": [
+  "Réduire les pertes thermiques / la consommation de gaz",
+  "تقليل الفواقد الحرارية / استهلاك الغاز"
+ ],
+ "Reduce unplanned shutdowns": [
+  "Réduire les arrêts non planifiés",
+  "تقليل التوقفات غير المبرمجة"
+ ],
+ "Improve safety and reliability": [
+  "Améliorer la sécurité et la fiabilité",
+  "تحسين السلامة والموثوقية"
+ ],
+ "Review the design or materials": [
+  "Revoir la conception ou les matériaux",
+  "مراجعة التصميم أو المواد"
+ ],
+ "Get a diagnosis and recommendations": [
+  "Recevoir un diagnostic et des recommandations",
+  "الحصول على تشخيص وتوصيات"
+ ],
+ "Yes, a technical meeting": [
+  "Oui, échange technique",
+  "نعم، لقاء تقني"
+ ],
+ "Yes, a site visit": [
+  "Oui, visite de site",
+  "نعم، زيارة للموقع"
+ ],
+ "Yes, both": [
+  "Oui, les deux",
+  "نعم، كلاهما"
+ ],
+ "Not for now": [
+  "Pas pour le moment",
+  "ليس في الوقت الحالي"
+ ],
+ "Talk to our teams": [
+  "Parlez à nos équipes",
+  "تواصل مع فرقنا"
+ ],
+ "Prefer to call or write? Reach the department that handles your request.": [
+  "Vous préférez appeler ou écrire ? Contactez le service qui traite votre demande.",
+  "تفضّل الاتصال أو الكتابة؟ تواصل مع المصلحة التي تعالج طلبك."
+ ],
+ "Our offices": [
+  "Nos bureaux",
+  "مكاتبنا"
+ ],
+ "Open in Google Maps": [
+  "Ouvrir dans Google Maps",
+  "فتح في خرائط Google"
+ ],
+ "Please specify": [
+  "Précisez",
+  "يرجى التحديد"
  ]
 }

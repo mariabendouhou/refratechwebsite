@@ -36,22 +36,23 @@ export const LOGO_HORIZONTAL = "/assets/img/brand/refratech-horizontal-on-dark.s
 export const FAVICON = MEDIA + "media/logo_1788029787_NV_LOGO_REFRATECH.webp";
 
 /** Route slugs (old file name → path). "" = home. */
-export type PageKey = "home" | "about" | "industries" | "products-services" | "projects" | "events" | "cv" | "contact" | "cookies";
+export type PageKey = "home" | "about" | "industries" | "products-services" | "projects" | "events" | "careers" | "cv" | "quote" | "cookies" | "carbon-calculator";
 export const ROUTES: Record<PageKey, string> = {
   home: "", about: "/about", industries: "/industries", "products-services": "/products-services",
-  projects: "/projects", events: "/events", cv: "/cv", contact: "/contact", cookies: "/cookies",
+  projects: "/projects", events: "/events", careers: "/careers", cv: "/cv", quote: "/quote", cookies: "/cookies",
+  "carbon-calculator": "/carbon-calculator",
 };
 
-/** Main navigation; the last item is the red "Contact Us" CTA. */
+/** Main navigation, most-used first; the last item is the red "Get a Quote" CTA.
+    No "Home" item: the logo links home. */
 export const NAV: { label: string; page: PageKey }[] = [
-  { label: "Home", page: "home" },
-  { label: "About Us", page: "about" },
-  { label: "Industries", page: "industries" },
   { label: "Products & Services", page: "products-services" },
+  { label: "Industries", page: "industries" },
   { label: "Projects", page: "projects" },
+  { label: "About Us", page: "about" },
   { label: "Events", page: "events" },
-  { label: "Submit Your CV", page: "cv" },
-  { label: "Contact Us", page: "contact" },
+  { label: "Careers", page: "careers" },
+  { label: "Get a Quote", page: "quote" },
 ];
 
 export const EMAILS = ["commercial@refratechalgerie.com", "foreigntrade@refratechalgerie.com"];

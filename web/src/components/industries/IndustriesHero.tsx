@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
+import { CONTAINER } from "@/components/ui/shared";
+import * as H from "./hero-classes";
 
 /* ==========================================================================
    Industries hero — full-width photo + interactive industry selector.
    Every industry's photo and text are rendered up front (SEO, translations
    resolved on the server); selecting one only toggles which is visible and
    cross-fades the photos. "View Details" opens the industry's full
-   description in a card dialog. Same markup/classes as static industries.html.
+   description in a card dialog. Class strings: ./hero-classes.
    ========================================================================== */
 
 export type HeroIndustry = {
@@ -34,7 +36,7 @@ type Props = {
 };
 
 const Arrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
 export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, detailsLabel, closeLabel, selectorLabel, industries }: Props) {
@@ -75,13 +77,13 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
   };
 
   return (
-    <section className="ind-hero" aria-labelledby="page-title">
-      <div className="ind-hero__media" aria-hidden="true">
+    <section className={H.HERO} aria-labelledby="page-title">
+      <div className={H.HERO_MEDIA} aria-hidden="true">
         {industries.map((ind, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- responsive srcSet kept identical to the static site
           <img
             key={ind.id}
-            className={"ind-hero__img" + (i === active ? " is-active" : "")}
+            className={H.HERO_IMG + (i === active ? " is-active" : "")}
             src={ind.image.src}
             srcSet={ind.image.srcSet}
             sizes="100vw"
@@ -95,42 +97,42 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
       </div>
 
       {/* big outlined index number of the selected industry (decorative) */}
-      <div className="ind-hero__bignums" aria-hidden="true">
+      <div className={H.BIGNUMS} aria-hidden="true">
         {industries.map((ind, i) => (
-          <span key={ind.id} className={"ind-hero__bignum" + (i === active ? " is-active" : "")}>{ind.num}</span>
+          <span key={ind.id} className={H.BIGNUM + (i === active ? " is-active" : "")}>{ind.num}</span>
         ))}
       </div>
 
-      <div className="container ind-hero__body">
-        <p className="ind-hero__eyebrow">{eyebrow}</p>
-        <h1 className="ind-hero__title" id="page-title">{title}</h1>
-        <p className="ind-hero__lead">{lead}</p>
+      <div className={CONTAINER + " " + H.BODY}>
+        <p className={H.EYEBROW}>{eyebrow}</p>
+        <h1 className={H.TITLE} id="page-title">{title}</h1>
+        <p className={H.LEAD}>{lead}</p>
 
         {industries.map((ind, i) => (
           <div
             key={ind.id}
-            className="ind-hero__panel"
+            className={H.PANEL}
             role="tabpanel"
             id={`ind-panel-${ind.id}`}
             aria-labelledby={`ind-tab-${ind.id}`}
             hidden={i !== active}
           >
-            <p className="ind-hero__industry"><span className="ind-hero__num">{ind.num}</span>{ind.name}</p>
-            <p className="ind-hero__summary">{ind.summary}</p>
+            <p className={H.PANEL_INDUSTRY}><span className={H.PANEL_NUM}>{ind.num}</span>{ind.name}</p>
+            <p className={H.PANEL_SUMMARY}>{ind.summary}</p>
           </div>
         ))}
 
-        <div className="ind-hero__actions">
-          <Link className="btn ind-hero__cta" href={current.projectsHref}>{projectsLabel}<Arrow /></Link>
-          <button className="ind-hero__link" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        <div className={H.ACTIONS}>
+          <Link className={H.CTA} href={current.projectsHref}>{projectsLabel}<Arrow /></Link>
+          <button className={H.LINK} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
             {detailsLabel}<Arrow />
           </button>
         </div>
       </div>
 
-      <div className="ind-hero__bar">
-        <div className="container">
-          <div className="ind-hero__selector" role="tablist" aria-label={selectorLabel}>
+      <div className={H.BAR}>
+        <div className={CONTAINER + " lte-640:px-0"}>
+          <div className={H.SELECTOR} role="tablist" aria-label={selectorLabel}>
             {industries.map((ind, i) => (
               <button
                 key={ind.id}
@@ -141,7 +143,7 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
                 aria-selected={i === active}
                 aria-controls={`ind-panel-${ind.id}`}
                 tabIndex={i === active ? 0 : -1}
-                className="ind-hero__tab"
+                className={H.TAB}
                 onClick={() => setActive(i)}
                 onKeyDown={onKey}
               >
@@ -155,17 +157,17 @@ export default function IndustriesHero({ eyebrow, title, lead, projectsLabel, de
       </div>
 
       {/* Industry details: same card as the former "Our Fields" sections */}
-      <dialog ref={dialog} className="ind-detail" aria-labelledby="ind-detail-title" onClick={onDialogClick}>
-        <article className="ind-detail__card">
-          <button className="ind-detail__close" type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      <dialog ref={dialog} className={H.DETAIL} aria-labelledby="ind-detail-title" onClick={onDialogClick}>
+        <article className={H.DETAIL_CARD}>
+          <button className={H.DETAIL_CLOSE} type="button" aria-label={closeLabel} onClick={() => dialog.current?.close()}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
-          <div className="ind-detail__icon" aria-hidden="true">
+          <div className={H.DETAIL_ICON} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- small decorative icon */}
             <img src={current.icon} alt="" width={30} height={30} />
           </div>
-          <h2 className="ind-detail__title" id="ind-detail-title">{current.name}</h2>
-          <p className="ind-detail__text">{current.text}</p>
+          <h2 className={H.DETAIL_TITLE} id="ind-detail-title">{current.name}</h2>
+          <p className={H.DETAIL_TEXT}>{current.text}</p>
           <Link className="btn" href={current.projectsHref}>{projectsLabel}<Arrow /></Link>
         </article>
       </dialog>

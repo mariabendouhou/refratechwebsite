@@ -48,6 +48,7 @@ export function startHeroFire(heroEl) {
               embersPerSecond: { desktop: 18, mobile: 8 },   // slow floating embers
               bokeh: { desktop: 8, mobile: 3 } },            // large out-of-focus embers (max on screen)
     ambientAfterIntro: true,         // false = every layer fades out after the intro
+    furnace: false,                  // false = no centre furnace flame/glow/haze/sparks (photo has no furnace), corner intro only
     // Intensities: peak = end of expansion, ambient = continuous state afterwards.
     peak:    { fire: 1.0,  glow: 1.0,  haze: 1.0, sparks: 1.0,  embers: 1.0 },
     ambient: { fire: 0.6,  glow: 0.55, haze: 0.5, sparks: 0.16, embers: 0.45 },
@@ -167,6 +168,7 @@ export function startHeroFire(heroEl) {
   if (!CONFIG.ambientAfterIntro)                 // fade every layer to 0 at the end of the intro
     ["glow", "fire", "haze", "sparks", "embers"].forEach(k => { const t = TRACKS[k]; t[t.length - 1] = [T.settle + 600, 0]; });
   if (!CONFIG.corner.enabled) TRACKS.corner = [[0, 0]];
+  if (!CONFIG.furnace) { ["glow", "fire", "haze", "sparks", "embers"].forEach(k => { TRACKS[k] = [[0, 0]]; }); CONFIG.burst = { desktop: 0, mobile: 0 }; }
   const track = (k, t) => {
     const keys = TRACKS[k];
     if (t <= keys[0][0]) return keys[0][1];
@@ -191,7 +193,7 @@ export function startHeroFire(heroEl) {
   let overlay = null;                          // CSS gradient stops of .hero::before (for the shader)
   let personPath = null;
 
-  const OVERLAYS = {                           // mirrors .hero::before in home.css
+  const OVERLAYS = {                           // mirrors the hero ::before gradient (HERO in home-classes.ts)
     desktop: { hx: [0, 0.32, 0.58, 0.80], ha: [0.72, 0.52, 0.22, 0.02], vx: [0, 0.22, 0.70, 1], va: [0.30, 0, 0, 0.50] },
     tablet:  { hx: [0, 0.45, 0.75, 1.00], ha: [0.94, 0.82, 0.45, 0.25], vx: [0, 0.25, 0.65, 1], va: [0.40, 0, 0, 0.70] },
     phone:   { hx: [0, 0.33, 0.66, 1.00], ha: [0, 0, 0, 0],             vx: [0, 0.30, 0.60, 1], va: [0.55, 0.55, 0.85, 0.96] },

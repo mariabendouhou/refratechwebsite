@@ -7,7 +7,7 @@ import type { Wilaya } from "@/types/content";
 export type CvTexts = {
   msg: { required: string; email: string; phone: string; date: string; choose: string; pdf: string; size: string; consent: string };
   selectCommune: string; selectWilayaFirst: string;
-  labels: Record<"dob" | "gender" | "marital" | "address" | "education" | "specialty" | "job" | "experience" | "application", string>;
+  labels: Record<"dob" | "gender" | "marital" | "address" | "education" | "specialty" | "job" | "experience" | "application" | "position", string>;
   opening: string; failed: string; doneTitle: string; doneText: string;
 };
 
@@ -20,10 +20,15 @@ const MAX_MB = 5;
    - Birth date between 16 and 75 years old.
    - Same validation behaviour as the contact form (on blur, then live).
    - PDF drop zone: click or drag & drop, PDF only, 5 MB max.
+   - Opened from an opening (/cv?position=<slug>, careers page): shows
+     "Applying for: <title>", picks its job area and sends the position along.
+     An unknown slug is ignored.
    - Sends through services/forms.ts; with no API configured, a valid form
      opens the visitor's e-mail app and asks them to attach the CV.
    ========================================================================== */
-export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; ar: boolean; email: string; tx: CvTexts }) {
+export type CvPosition = { slug: string; title: string; jobField: string };
+
+export default function CvForm({ wilayas, ar, email, positions, tx }: { wilayas: Wilaya[]; ar: boolean; email: string; positions: CvPosition[]; tx: CvTexts }) {
   useEffect(() => {
     const form = document.getElementById("cvForm") as HTMLFormElement | null;
     if (!form) return;
@@ -104,6 +109,18 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
       });
     });
 
+    /* ---- Opening from the careers page ---- */
+    const slug = new URLSearchParams(location.search).get("position");
+    const pos = positions.find(p => p.slug === slug);
+    if (pos) {
+      $("position").value = pos.title;
+      const note = document.getElementById("cv-position")!;
+      note.querySelector("strong")!.textContent = pos.title;
+      note.hidden = false;
+      const job = $<HTMLSelectElement>("jobField");
+      if ([...job.options].some(o => o.value === pos.jobField)) { job.value = pos.jobField; job.dispatchEvent(new Event("change")); }
+    }
+
     /* ---- PDF drop zone ---- */
     const up = fileEl.closest(".upload")!;
     const box = up.querySelector<HTMLElement>(".upload__file")!;
@@ -158,6 +175,7 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
         // Fallback: compose an e-mail; the visitor attaches the PDF themself
         const g = form.querySelector("[name=gender]:checked");
         const lines = [
+          ...(pos ? [`${L.position}: ${pos.title}`, ""] : []),
           `${data.get("firstName")} ${data.get("lastName")}`,
           `${data.get("email")} — ${data.get("phone")}`,
           `${L.dob}: ${data.get("birthDate")}`,
@@ -171,7 +189,7 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
           "",
           data.get("message"),
         ];
-        const subject = `${L.application} — ${data.get("firstName")} ${data.get("lastName")}`;
+        const subject = `${L.application}${pos ? ` (${pos.title})` : ""} — ${data.get("firstName")} ${data.get("lastName")}`;
         status.textContent = tx.opening;
         status.dataset.state = "ok";
         location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
@@ -184,8 +202,8 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
         await submitForm("cv", data);
         const card = form.closest(".form-card")!;
         const done = document.createElement("div");
-        done.className = "cv-done"; done.setAttribute("role", "status");
-        done.innerHTML = `<span class="cv-done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2></h2><p></p>`;
+        done.className = "text-center py-12 [animation:file-in_500ms_var(--ease-out)]"; done.setAttribute("role", "status");
+        done.innerHTML = `<span class="grid place-items-center size-[72px] mt-0 mx-auto mb-6 rounded-[50%] [background:rgba(22,163,74,0.12)] text-success [&_svg]:size-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 class="text-xl mb-3"></h2><p class="text-text-muted max-w-[46ch] mx-auto"></p>`;
         done.querySelector("h2")!.textContent = tx.doneTitle;
         done.querySelector("p")!.textContent = tx.doneText;
         /* hide (not remove) the React-rendered form so React's tree stays intact */
@@ -200,6 +218,6 @@ export default function CvForm({ wilayas, ar, email, tx }: { wilayas: Wilaya[]; 
       }
     });
     return () => offs.forEach(f => f());
-  }, [wilayas, ar, email, tx]);
+  }, [wilayas, ar, email, positions, tx]);
   return null;
 }

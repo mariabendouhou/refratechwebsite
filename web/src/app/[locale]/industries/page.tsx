@@ -3,7 +3,6 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import IndustriesHero from "@/components/industries/IndustriesHero";
-import "@/styles/pages/industries.css";
 
 /* The four industries — same photos and icons as the detailed sections below. */
 const INDUSTRIES = [
@@ -22,7 +21,7 @@ const INDUSTRIES = [
     text: "Steel production requires extreme thermal conditions, making refractory linings essential for protecting structures and equipment exposed to very high temperatures. These materials must maintain their mechanical and chemical properties despite significant temperature fluctuations, ensuring the safety, reliability, and performance of the facilities. Refractories also provide effective protection against corrosion caused by fluxes and other compounds used in the steel manufacturing process. Their high insulating capacity helps retain heat in furnaces, thereby reducing energy losses and improving overall production efficiency. Optimizing operational uptime and reducing costs are essential, and the role of refractories is a key factor in achieving this. Thanks to this combination of durability, strength, and energy efficiency, refractory solutions are a crucial component of the performance and longevity of steelmaking facilities.",
     image: { src: "/assets/img/fields/field-steel.webp?v=2", srcSet: "/assets/img/fields/field-steel-800.webp?v=2 800w, /assets/img/fields/field-steel.webp?v=2 1920w", width: 1920, height: 1080 },
     icon: "/assets/img/media/icone-steel.png" },
-  { id: "diverse", num: "04", name: "Divers industries",
+  { id: "diverse", num: "04", name: "Diverse industries",
     summary: "Custom refractory engineering for aluminum, gypsum, fertilizers, brickworks, foundries, ceramics, incinerators and more.",
     text: "Refratech applies its expertise across a wide range of industrial sectors, including aluminum, gypsum, ammonia, phosphates, brick manufacturing, rolling mills, galvanizing, battery manufacturing, incinerators, cable production, as well as foundries and ceramics. Thanks to our comprehensive mastery of industrial assembly and maintenance processes, we guarantee the reliability, safety, and long-term performance of our installations. Through its engineering department, Refratech designs and implements custom refractory solutions specifically tailored to the technical and thermal constraints of each industry and the client’s needs. This versatility makes our company a trusted partner, capable of supporting clients in the most demanding industrial environments.",
     image: { src: "/assets/img/fields/field-diverse.webp?v=3", srcSet: "/assets/img/fields/field-diverse-800.webp?v=3 800w, /assets/img/fields/field-diverse.webp?v=3 1920w", width: 1920, height: 1080 },
@@ -37,7 +36,7 @@ export default async function IndustriesPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale);
   return (
-    <main id="main" className="page-industries">
+    <main id="main">
       {/* ================= HERO + INTERACTIVE INDUSTRY SELECTOR ================= */}
       <IndustriesHero
         eyebrow={t("All fields of application")}

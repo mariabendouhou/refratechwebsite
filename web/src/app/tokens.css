@@ -1,0 +1,189 @@
+/* Design tokens, in the base layer (layer order in globals.css). The @theme block
+   there maps them to utilities, so this file stays the single source of truth. */
+@layer base {
+
+/* ==========================================================================
+   REFRATECH — DESIGN TOKENS
+   Single source of truth for colors, type, spacing, radius, shadows, motion.
+   Change values here; every page picks them up.
+   ========================================================================== */
+
+:root {
+  /* ==== 1. Primitive ramps ====
+     Two ramps only: graphite (neutrals) and red (the one brand red).
+     Never use a hex outside these ramps; pick a step or a role below. */
+  --graphite-50:  #FBFBFC;
+  --graphite-100: #F0F0F2;
+  --graphite-200: #E3E3E7;
+  --graphite-300: #D4D4DA;
+  --graphite-400: #9A9AA5;
+  --graphite-500: #6B6B76;
+  --graphite-600: #55555F;
+  --graphite-700: #34343C;
+  --graphite-800: #1C1C21;
+  --graphite-900: #111114;
+  --graphite-950: #0A0A0B;
+
+  --red-50:  #FEF2F3;
+  --red-100: #FDE3E5;
+  --red-200: #FBC8CD;
+  --red-300: #F59CA4;
+  --red-400: #F05C69;
+  --red-500: #ED1C2E;   /* logo red: accents, icons on the accent, chart highlight */
+  --red-600: #E01527;
+  --red-700: #D41223;   /* pressed */
+  --red-800: #CE1121;
+  --red-900: #C8101F;   /* buttons: the dark red, white text passes AA (5.6:1) */
+
+  /* ==== 2. Roles (step → job). Same steps mean the same job in both ramps. ====
+     900 buttons · 700 pressed · 500 icons · 300 borders · 100 page background · 50 cards */
+  --btn:          var(--red-900);
+  --btn-press:    var(--red-700);
+  --btn-dark:     var(--graphite-900);
+  --btn-dark-press: var(--graphite-700);
+  --icon:         var(--graphite-500);
+  --icon-accent:  var(--red-500);
+  --border:       var(--graphite-300);
+  --border-w:     1px;        /* every border on the site */
+  --accent-w:     3px;        /* every accent bar (title underline, active marker) */
+  --bg:           var(--graphite-100);
+  --card:         var(--graphite-50);
+  --border-inv:   rgba(255, 255, 255, 0.12);
+
+  /* ==== 3. Legacy names, mapped onto the ramps (kept so every page follows) ==== */
+  --c-red:          var(--red-900);
+  --c-red-deep:     var(--red-700);
+  --c-red-soft:     var(--red-50);
+  --c-red-glow:     transparent;   /* glows removed */
+
+  --c-black:        var(--graphite-950);
+  --c-graphite-900: var(--graphite-900);
+  --c-graphite-800: var(--graphite-800);
+  --c-graphite-700: var(--graphite-700);
+  --c-graphite-600: var(--graphite-600);
+  --c-graphite-400: var(--graphite-400);
+  --c-graphite-300: var(--graphite-300);
+  --c-graphite-200: var(--graphite-200);
+  --c-graphite-100: var(--graphite-100);
+  --c-offwhite:     var(--graphite-100);
+  --c-white:        #FFFFFF;
+
+  /* ---- Semantic (light surfaces) ---- */
+  --c-text:         var(--graphite-900);
+  --c-text-muted:   var(--graphite-600);   /* AA on white (7.4:1) */
+  --c-border:       var(--border);
+  --c-surface:      var(--card);
+  --c-surface-alt:  var(--bg);
+
+  /* ---- Semantic (dark surfaces) ---- */
+  --c-text-inv:       #F4F4F5;
+  --c-text-inv-muted: #A8A8B3; /* AA on #0A0A0B (8.6:1) */
+  --c-border-inv:     var(--border-inv);
+
+  /* ---- Status (forms) ---- */
+  --c-success: #16A34A;
+  --c-error:   #DC2626;
+
+  /* ---- Typography ---- */
+  --font-head: var(--nf-space-grotesk, "Space Grotesk"), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--nf-inter, "Inter"), "Segoe UI", system-ui, sans-serif;
+  --font-fig: var(--nf-plex-mono, "IBM Plex Mono"), ui-monospace, "Cascadia Mono", monospace; /* figures only */
+  --font-ar:   var(--nf-plex-arabic, "IBM Plex Sans Arabic"), "Segoe UI", Tahoma, sans-serif; /* used when dir=rtl */
+
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl:   clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-2xl:  clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --fs-hero: clamp(2.6rem, 1.6rem + 5vw, 5.75rem);
+
+  --lh-tight: 1.05;
+  --lh-snug:  1.25;
+  --lh-body:  1.65;
+
+  --tracking-label: 0;   /* no tracked uppercase labels */
+
+  /* ---- Spacing scale (4px base) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-section: clamp(4rem, 3rem + 5vw, 8rem);
+
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  /* ---- Radius ----
+     Nested shapes: inner = outer − (padding + border), never below 4px.
+     Write it as rounded-[max(4px,calc(var(--r-lg)-<padding>-var(--border-w)))]
+     so the pair stays right when a token changes. */
+  --r-sm:   6px;     /* tags, small inner parts */
+  --r-ctl:  10px;    /* buttons, chips, inputs */
+  --r-md:   12px;
+  --r-lg:   16px;    /* cards, images, panels */
+  --r-pill: var(--r-ctl);   /* legacy name: controls are no longer pills */
+
+  /* ---- Shadows: neutral, soft, small. Hover = one step up, never coloured ---- */
+  --sh-sm:   0 1px 2px rgba(17, 17, 20, 0.06);
+  --sh-md:   0 4px 16px rgba(17, 17, 20, 0.08);
+  --sh-lg:   0 16px 40px rgba(17, 17, 20, 0.14);
+  --sh-glow: var(--sh-md);   /* legacy name: the hover shadow, no longer a red glow */
+
+  /* ---- Image treatment (consistent across all photos) ---- */
+  --img-ratio: 4 / 3;
+  --img-overlay: linear-gradient(180deg, rgba(10,10,11,0) 30%, rgba(10,10,11,0.88) 100%);
+  /* light cover (client request): shade only behind the text side + bottom edge */
+  --hero-overlay: linear-gradient(0deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 45%),
+                  linear-gradient(100deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.42) 38%, rgba(10,10,11,0.08) 72%, rgba(10,10,11,0) 100%);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;   /* hover, press */
+  --dur-med:  240ms;   /* panels, swaps */
+  --dur-slow: 480ms;   /* the one entrance */
+
+  /* ---- Navbar (dark graphite, like the approved mockup) ---- */
+  --c-header-bg:      rgba(12, 12, 14, 0.96);
+  --c-header-line:    rgba(255, 255, 255, 0.08);
+  --c-header-text:    rgba(244, 244, 245, 0.78);
+  --c-header-strong:  #ffffff;
+  --c-header-hover:   rgba(255, 255, 255, 0.08);
+
+  /* ---- Navbar + Home hero: legacy names on the same two ramps ---- */
+  --x-black:     var(--graphite-950);
+  --x-charcoal:  var(--graphite-800);
+  --x-red:       var(--red-900);
+  --x-red-deep:  var(--red-700);
+  --x-red-pale:  var(--red-50);
+  --x-white:     #FFFFFF;
+  --x-gray:      #BFC3C8;   /* secondary text on dark */
+  --x-green:     #26A64A;   /* sustainability message only */
+  --x-line:      var(--border-inv);
+
+  /* ---- Header ----
+     One row since the 2026 redesign: --header-top-h = full height, shrinks by 12px
+     when scrolled; --header-nav-h = 0 (kept so page offsets "top - 12 + nav" still work). */
+  --header-top-h:  76px;
+  --header-nav-h:  0px;
+  --z-header: 100;
+  --z-menu:   200;
+  --z-modal:  300;
+}
+
+@media (max-width: 1024px) { :root { --header-top-h: 68px; } }
+
+/* Arabic: switch body font when the page is RTL */
+[dir="rtl"] {
+  --font-body: var(--font-ar);
+  --font-head: var(--font-ar);
+  --tracking-label: 0;
+}
+
+} /* @layer base */
