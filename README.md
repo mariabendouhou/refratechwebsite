@@ -16,7 +16,9 @@ docs/       notes (animation inspiration, Arabic content report)
 cd web && npm install
 npm run dev            # http://localhost:3000
 npm run build          # static site in web/out (24 pages + language redirect pages)
-cd .. && firebase deploy --only hosting   # also runs the build first (predeploy)
+# live site: www.refratech-spa.com, Cloudflare Pages project "refratech-website"
+NEXT_PUBLIC_SITE_URL=https://www.refratech-spa.com npm run build
+npx wrangler pages deploy out --project-name refratech-website --branch main
 ```
 
 Test the exported site with Firebase's local server: `firebase emulators:start --only hosting`

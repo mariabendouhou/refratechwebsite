@@ -121,6 +121,17 @@ way if it serves `about.html` at `/about` and applies those redirects.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin before building.
 
+**Live site:** https://www.refratech-spa.com, on the Cloudflare Pages project
+`refratech-website` (direct upload, not connected to Git):
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://www.refratech-spa.com npm run build
+npx wrangler pages deploy out --project-name refratech-website --branch main
+```
+
+Cloudflare reads `public/_redirects` and `public/_headers` (copied into `out/`),
+the same redirects and caching as `firebase.json`; Pages revalidates HTML by default.
+
 ## Known notes
 
 - Unknown URLs return Next's default 404 page (`out/404.html`, served by
