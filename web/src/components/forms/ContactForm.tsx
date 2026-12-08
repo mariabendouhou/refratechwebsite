@@ -2,116 +2,253 @@
 
 import { useEffect } from "react";
 import { formEndpoint, submitForm } from "@/services/forms";
+import { SHOW } from "@/content/contact-form";
+import * as CT from "@/components/forms/contact-classes";
 
-export type ContactMessages = { required: string; email: string; phone: string; sent: string; failed: string };
+export type ContactTexts = {
+  msg: Record<"required" | "email" | "phone" | "choose" | "files" | "consent" | "rejected" | "tooMany", string>;
+  remove: string; attach: string; request: string; opening: string; failed: string; doneTitle: string; doneText: string;
+};
 
 /* ==========================================================================
-   CONTACT — validation + submission (port of assets/js/pages/contact.js),
-   attached to the server-rendered #contactForm (progressive enhancement: the
-   markup and its translations stay on the server).
-   - Validates on blur (after first interaction) and on submit; sets
-     .is-valid / .is-invalid, aria-invalid and the error message.
-   - Sends through services/forms.ts; with no API configured, a valid form
-     opens the visitor's e-mail app with the message pre-filled.
+   CONTACT — the client needs questionnaire (content/contact-form.ts), attached
+   to the server-rendered #contactForm.
+   - "Main purpose" opens the technical parts (fieldset[data-show], see SHOW);
+     a closed part is disabled, so its fields are neither checked nor sent.
+     The parts and the index are renumbered to count the open ones.
+   - Validation as on /cv: on blur, then live; required choice groups and file
+     slots carry data-group="required".
+   - Choosing "Other" opens a required "Please specify" field (data-other-for);
+     the e-mail sends it as "Other: <text>".
+   - File slots: several files each (picker or drag & drop), checked against
+     the slot's accept list and the size limit, MAX files in all; the list
+     under the slot removes one file at a time.
+   - Sends through services/forms.ts (one multipart POST, files under each
+     slot's name). With no API, a valid form opens the visitor's e-mail app
+     with the answers grouped by part and the file names to attach.
    ========================================================================== */
-export default function ContactForm({ msg, fallbackEmail }: { msg: ContactMessages; fallbackEmail: string }) {
+type Ctl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: string; tx: ContactTexts; maxFiles: number; maxMb: number }) {
   useEffect(() => {
     const form = document.getElementById("contactForm") as HTMLFormElement | null;
     if (!form) return;
     const status = document.getElementById("form-status") as HTMLElement;
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(".field__control")];
-
-    const check = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
-      if (el.closest<HTMLElement>(".field")?.hidden) return "";   // the "Other subject" text while "Quote request" is chosen
-      const v = el.value.trim();
-      if (el.required && !v) return msg.required;
-      if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return msg.email;
-      if (el.type === "tel" && v && !/^[+()\d\s.-]{6,}$/.test(v)) return msg.phone;
-      return "";
-    };
-    const paint = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
-      const wrap = el.closest(".field")!;
-      const err = check(el);
-      const out = wrap.querySelector(".field__error");
-      wrap.classList.toggle("is-invalid", !!err);
-      wrap.classList.toggle("is-valid", !err && el.value.trim() !== "");
-      el.setAttribute("aria-invalid", String(!!err));
-      if (out) out.textContent = err;
-      return !err;
-    };
-
+    const M = tx.msg;
     const offs: (() => void)[] = [];
     const on = (el: EventTarget, ev: string, fn: EventListener) => { el.addEventListener(ev, fn); offs.push(() => el.removeEventListener(ev, fn)); };
-    /* Subject: "Other subject" reveals a required text field; "Quote request" needs nothing more */
-    const topic = form.elements.namedItem("topic") as HTMLSelectElement | null;
-    const subjectField = document.getElementById("subject-field");
-    const subjectInput = subjectField?.querySelector<HTMLInputElement>(".field__control") ?? null;
-    const syncTopic = () => {
-      if (!topic || !subjectField || !subjectInput) return;
-      const other = topic.value === "other";
-      subjectField.hidden = !other;
-      subjectInput.required = other;
-      if (!other) {
-        delete subjectInput.dataset.touched;
-        subjectField.classList.remove("is-valid", "is-invalid");
-        subjectInput.removeAttribute("aria-invalid");
-      }
-    };
-    if (topic) { syncTopic(); on(topic, "change", syncTopic); }
+    const off = (el: Element) => el.matches(":disabled") || !!el.closest("[hidden]");
 
+    /* ---- Files: one list per slot, kept in the input through a DataTransfer ---- */
+    const slots = [...form.querySelectorAll<HTMLInputElement>("input[type=file]")];
+    const picked = new Map<HTMLInputElement, File[]>(slots.map(s => [s, []]));
+    const total = () => slots.reduce((n, s) => n + (off(s) ? 0 : picked.get(s)!.length), 0);
+    const fmt = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
+    const ext = (name: string) => (name.match(/\.[^.]+$/)?.[0] ?? "").toLowerCase();
+
+    /* ---- Validation ---- */
+    const check = (el: Ctl) => {
+      const wrap = el.closest<HTMLElement>(".field")!;
+      if (el.type === "file") return wrap.dataset.group === "required" && !picked.get(el as HTMLInputElement)!.length ? M.files : "";
+      if (el.type === "radio" || el.type === "checkbox") {
+        if (el.name === "consent") return (el as HTMLInputElement).checked ? "" : M.consent;
+        return wrap.dataset.group === "required" && !form.querySelector(`[name="${el.name}"]:checked`) ? M.choose : "";
+      }
+      const v = el.value.trim();
+      if (el.required && !v) return M.required;
+      if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return M.email;
+      if (el.type === "tel" && v && !/^\+?[\d\s().-]{6,}$/.test(v)) return M.phone;
+      return "";
+    };
+    const paint = (el: Ctl, note = "") => {
+      const wrap = el.closest(".field")!;
+      const err = check(el) || note;
+      const filled = el.type === "radio" || el.type === "checkbox" ? !!form.querySelector(`[name="${el.name}"]:checked`)
+        : el.type === "file" ? picked.get(el as HTMLInputElement)!.length > 0 : el.value.trim() !== "";
+      wrap.classList.toggle("is-invalid", !!err);
+      wrap.classList.toggle("is-valid", !err && filled);
+      el.setAttribute("aria-invalid", String(!!err));
+      const out = wrap.querySelector(".field__error");
+      if (out) out.textContent = err;
+      return !check(el);
+    };
+    const clear = (el: Ctl) => {
+      delete el.dataset.touched;
+      el.closest(".field")!.classList.remove("is-valid", "is-invalid");
+      el.removeAttribute("aria-invalid");
+      const out = el.closest(".field")!.querySelector(".field__error");
+      if (out) out.textContent = "";
+    };
+
+    /* one element per question (the first input of a choice group stands for it) */
+    const seen = new Set<string>();
+    const fields = [...form.querySelectorAll<Ctl>(".field__control, input[type=radio], input[type=checkbox], input[type=file]")].filter(el => {
+      if (el.type !== "radio" && el.type !== "checkbox") return true;
+      if (seen.has(el.name)) return false;
+      seen.add(el.name);
+      return true;
+    });
     fields.forEach(el => {
-      on(el, "blur", () => { el.dataset.touched = "1"; paint(el); });
-      on(el, "input", () => { if (el.dataset.touched) paint(el); });
-      on(el, "change", () => { if (el.tagName === "SELECT") paint(el); });
+      const group = el.type === "radio" || el.type === "checkbox" ? [...form.querySelectorAll<Ctl>(`[name="${el.name}"]`)] : [el];
+      group.forEach(g => {
+        on(g, "blur", () => { if (g.type !== "radio" && g.type !== "checkbox" && g.type !== "file") { el.dataset.touched = "1"; paint(el); } });
+        on(g, "input", () => { if (el.dataset.touched && g.type !== "file") paint(el); });
+        on(g, "change", () => { if (g.type === "file") return; el.dataset.touched = "1"; paint(el); });
+      });
     });
 
+    /* ---- "Other" answers: choosing Other opens a required text field under the choices ---- */
+    form.querySelectorAll<HTMLElement>("[data-other-for]").forEach(box => {
+      const name = box.dataset.otherFor!;
+      const input = box.querySelector("input")!;
+      const toggle = (e?: Event) => {
+        const open = !!form.querySelector(`[name="${name}"][value="other"]:checked`);
+        if (open === !box.hidden) return;
+        box.hidden = !open;
+        input.required = open;
+        input.disabled = !open;   // not sent while hidden
+        if (open) { if (e) input.focus(); } else { input.value = ""; clear(input); }
+      };
+      form.querySelectorAll(`[name="${name}"]`).forEach(c => on(c, "change", toggle));
+      toggle();
+    });
+
+    /* ---- File slots ---- */
+    const render = (input: HTMLInputElement) => {
+      const files = picked.get(input)!;
+      const dt = new DataTransfer();
+      files.forEach(f => dt.items.add(f));
+      input.files = dt.files;
+      const list = input.closest(".upload")!.querySelector(".upload__list")!;
+      list.replaceChildren(...files.map((f, i) => {
+        const li = document.createElement("li");
+        li.className = CT.FILE;
+        li.innerHTML = `<span class="${CT.BADGE}" aria-hidden="true"></span><span class="flex-1 min-w-0 grid gap-[2px]"><span class="font-semibold text-text text-sm whitespace-nowrap overflow-hidden text-ellipsis [direction:ltr] rtl:text-right" translate="no"></span><span class="text-xs text-text-muted [direction:ltr] rtl:text-right" translate="no"></span></span><button type="button" class="flex-none size-[34px] rounded-ctl grid place-items-center [background:var(--c-graphite-100)] text-text [transition:background_var(--dur-fast),color_var(--dur-fast)] hover:[background:var(--graphite-900)] hover:text-[#fff] [&_svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+        const [badge, meta, btn] = li.children as unknown as [HTMLElement, HTMLElement, HTMLButtonElement];
+        badge.textContent = ext(f.name).slice(1).toUpperCase();
+        meta.children[0].textContent = f.name;
+        meta.children[1].textContent = fmt(f.size);
+        btn.setAttribute("aria-label", `${tx.remove}: ${f.name}`);
+        btn.addEventListener("click", () => { files.splice(i, 1); render(input); paint(input); input.focus(); });
+        return li;
+      }));
+    };
+    const add = (input: HTMLInputElement, incoming: File[]) => {
+      const ok = input.accept.split(",");
+      const files = picked.get(input)!;
+      let note = "";
+      for (const f of incoming) {
+        if (!ok.includes(ext(f.name)) || f.size > maxMb * 1024 * 1024) { note = M.rejected; continue; }
+        if (files.some(x => x.name === f.name && x.size === f.size)) continue;
+        if (total() >= maxFiles) { note = M.tooMany; break; }
+        files.push(f);
+      }
+      render(input);
+      input.dataset.touched = "1";
+      paint(input, note);
+    };
+    slots.forEach(input => {
+      on(input, "change", () => { if (input.files) add(input, [...input.files].filter(f => !picked.get(input)!.includes(f))); });
+      const up = input.closest(".upload")!;
+      const zone = up.querySelector<HTMLElement>(".upload__zone")!;
+      ["dragenter", "dragover"].forEach(ev => on(zone, ev, e => { e.preventDefault(); up.classList.add("is-drag"); }));
+      ["dragleave", "drop"].forEach(ev => on(zone, ev, e => { e.preventDefault(); up.classList.remove("is-drag"); }));
+      on(zone, "drop", e => { const fs = (e as DragEvent).dataTransfer?.files; if (fs?.length) add(input, [...fs]); });
+    });
+
+    /* ---- Parts that open with the purpose; renumber the open parts and the index ---- */
+    const parts = [...form.querySelectorAll<HTMLFieldSetElement>("fieldset[id]")];
+    const index = document.querySelector("[data-scrollspy]");
+    const sync = () => {
+      const purpose = (form.querySelector<HTMLInputElement>("[name=purpose]:checked")?.value) ?? "";
+      let n = 0;
+      parts.forEach(p => {
+        const key = p.dataset.show as keyof typeof SHOW | undefined;
+        const open = !key || SHOW[key].includes(purpose);
+        if (!open && !p.hidden) fields.filter(el => p.contains(el)).forEach(clear);
+        p.hidden = !open; p.disabled = !open;
+        const li = index?.querySelector<HTMLElement>(`[data-for="${p.id}"]`);
+        if (li) li.hidden = !open;
+        if (!open) return;
+        const label = String(++n).padStart(2, "0");
+        p.querySelector(".part-num")!.textContent = label;
+        const num = li?.querySelector(".part-num");
+        if (num) num.textContent = label;
+      });
+    };
+    form.querySelectorAll("[name=purpose]").forEach(r => on(r, "change", sync));
+    sync();
+
+    /* ---- Submit ---- */
+    const answer = (q: HTMLElement) => {
+      const ctl = q.querySelectorAll<HTMLInputElement>("input:not([type=file]), textarea, select");
+      const file = q.querySelector<HTMLInputElement>("input[type=file]");
+      if (file) return picked.get(file)!.map(f => f.name).join(", ");
+      if (ctl[0]?.type === "radio" || ctl[0]?.type === "checkbox")
+        return [...ctl].filter(c => c.checked).map(c => {
+          const text = c.nextElementSibling?.textContent ?? "";
+          const other = c.value === "other" ? form.querySelector<HTMLInputElement>(`[data-other-for="${c.name}"] input`)?.value.trim() : "";
+          return other ? `${text}: ${other}` : text;
+        }).join(", ");
+      return (ctl[0]?.value ?? "").trim();
+    };
     on(form, "submit", async e => {
       e.preventDefault();
-      let firstBad: HTMLElement | null = null;
-      fields.forEach(el => { el.dataset.touched = "1"; if (!paint(el) && !firstBad) firstBad = el; });
-      if (firstBad) { (firstBad as HTMLElement).focus(); return; }
+      let firstBad: Ctl | null = null;
+      fields.forEach(el => {
+        if (off(el)) return;
+        el.dataset.touched = "1";
+        if (!paint(el) && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        const bad = firstBad as Ctl;
+        (bad.closest<HTMLElement>(".field") ?? bad).scrollIntoView({ behavior: "smooth", block: "center" });
+        bad.focus({ preventScroll: true });
+        return;
+      }
 
       const btn = form.querySelector("[type=submit]")!;
       const data = new FormData(form);
-      const sel = (name: string) => form.elements.namedItem(name) as HTMLSelectElement | null;
+      const company = String(data.get("company") ?? "");
+      const purpose = form.querySelector<HTMLInputElement>("[name=purpose]:checked")?.nextElementSibling?.textContent ?? "";
 
       if (!formEndpoint("contact")) {
-        // Fallback: compose an e-mail with the form content
-        const industryEl = sel("industry"), productEl = sel("product");
-        const industry = industryEl && industryEl.selectedIndex > 0 ? industryEl.options[industryEl.selectedIndex].text : "";
-        const product = productEl && productEl.selectedIndex > 0 ? productEl.options[productEl.selectedIndex].text : "";
-        const topicText = topic && topic.selectedIndex > 0 ? topic.options[topic.selectedIndex].text : "";
-        const subjectBase = topic?.value === "other"
-          ? String(data.get("subject") || "")
-          : [topicText, product].filter(Boolean).join(" — ");
-        const lines = [
-          `${data.get("firstName")} ${data.get("lastName")}`,
-          data.get("email"),
-          data.get("phone"),
-          [data.get("company"), data.get("position")].filter(Boolean).join(" — "),
-          product ? `Product / Service: ${product}` : "",
-          industry,
-          "",
-          data.get("message"),
-        ].filter((l, i) => l || i === 7);
-        location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(subjectBase)}&body=${encodeURIComponent(lines.join("\n"))}`;
+        // Fallback: compose an e-mail with the answers; the visitor attaches the files themself
+        const names = slots.flatMap(s => (off(s) ? [] : picked.get(s)!.map(f => f.name)));
+        const lines: string[] = names.length ? [tx.attach, ...names.map(x => `- ${x}`), ""] : [];
+        parts.filter(p => !p.disabled && p.dataset.part).forEach(p => {
+          const rows = [...p.querySelectorAll<HTMLElement>("[data-q]")].map(q => [q.dataset.q!, answer(q)]).filter(([, v]) => v);
+          if (!rows.length) return;
+          lines.push(`== ${p.querySelector("legend")!.textContent!.replace(/^\d+/, "").trim()} ==`, ...rows.map(([k, v]) => `${k}: ${v}`), "");
+        });
+        status.textContent = tx.opening;
+        status.dataset.state = "ok";
+        location.href = `mailto:${email}?subject=${encodeURIComponent(`${tx.request} — ${purpose} — ${company}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
         return;
       }
 
       btn.setAttribute("aria-busy", "true");
+      status.textContent = ""; delete status.dataset.state;
       try {
         await submitForm("contact", data);
-        status.textContent = msg.sent; status.dataset.state = "ok";
-        form.reset();
-        syncTopic();
-        fields.forEach(el => { delete el.dataset.touched; el.closest(".field")!.classList.remove("is-valid", "is-invalid"); });
+        const card = form.closest(".form-card")!;
+        const done = document.createElement("div");
+        done.className = "text-center py-12 [animation:file-in_500ms_var(--ease-out)]"; done.setAttribute("role", "status");
+        done.innerHTML = `<span class="grid place-items-center size-[72px] mt-0 mx-auto mb-6 rounded-[50%] [background:rgba(22,163,74,0.12)] text-success [&_svg]:size-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 class="text-xl mb-3"></h2><p class="text-text-muted max-w-[46ch] mx-auto"></p>`;
+        done.querySelector("h2")!.textContent = tx.doneTitle;
+        done.querySelector("p")!.textContent = tx.doneText;
+        /* hide (not remove) the React-rendered form so React's tree stays intact */
+        [...card.children].forEach(c => ((c as HTMLElement).hidden = true));
+        card.append(done);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
-        status.textContent = msg.failed; status.dataset.state = "error";
+        status.textContent = tx.failed;
+        status.dataset.state = "error";
       } finally {
         btn.removeAttribute("aria-busy");
       }
     });
     return () => offs.forEach(f => f());
-  }, [msg, fallbackEmail]);
+  }, [email, tx, maxFiles, maxMb]);
   return null;
 }

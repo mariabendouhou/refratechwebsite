@@ -41,4 +41,9 @@ export type Solution = {
 
 export type EventItem = { title: string; date: string; location: string; image: string; images: string[]; desc: string };
 
+/** An open position (Strapi later, see services/content.ts). jobField = a value of the CV form's "Job / Function" select. */
+export type Position = {
+  slug: string; jobField: string; contract: "permanent" | "fixed-term" | "internship"; published: string;
+} & Record<Locale, { title: string; location: string; summary: string }>;
+
 export type Wilaya = { code: string; fr: string; ar: string; c: [string, string][] };

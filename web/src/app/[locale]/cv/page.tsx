@@ -5,11 +5,16 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import CvForm from "@/components/forms/CvForm";
-import { getWilayas } from "@/services/content";
+import { getPositions, getWilayas } from "@/services/content";
 import { FALLBACK_EMAIL } from "@/content/site";
-import { CONTAINER, PAGE_HERO_OVERLAP, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
+import { CONTAINER } from "@/components/ui/shared";
 import * as F from "@/components/forms/classes";
 import * as C from "@/components/forms/cv-classes";
+import * as H from "@/components/home/home-classes";
+
+/** The form's parts, in order: the fieldset ids and the names the index links to. */
+const PARTS = [["cv-personal", "Personal Information"], ["cv-address", "Address"], ["cv-profile", "Education & Profile"], ["cv-file", "Your CV"]];
+const STEPS = ["Fill in the form and attach your CV in PDF.", "Our HR team reviews your profile.", "We contact you when a position matches your profile."];
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "cv", "REFRATECH SPA - Submit Your CV", "Join the REFRATECH team. Submit your CV and our HR team will contact you when a position matches your profile.");
@@ -18,40 +23,39 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 export default async function CvPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale, ["pages","forms"]);
-  const wilayas = await getWilayas();
+  const [wilayas, positions] = await Promise.all([getWilayas(), getPositions()]);
   const ar = locale === "ar";
   return (
     <main id="main">
-      {/* ================= PAGE HERO ================= */}
-      <section className={PAGE_HERO_OVERLAP} aria-labelledby="page-title">
-        <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
-          <Image className={PAGE_HERO_IMG} src="/assets/img/solutions/study.webp" alt="" fetchPriority="high" width={1920} height={1200} loading="eager" />
+      {/* ================= HERO: the home hero, compact (dark gradient on the copy side) ================= */}
+      <section className={C.HERO} aria-labelledby="page-title">
+        <div className={H.HERO_MEDIA} aria-hidden="true">
+          <Image src="/assets/img/solutions/study.webp" alt="" fetchPriority="high" width={1920} height={1200} loading="eager" />
         </div>
         <div className={CONTAINER}>
-          <nav aria-label={t("Breadcrumb")} data-reveal="">
-            <ol className={BREADCRUMB}>
-              <li><Link href={`/${locale}`}>{t("Home")}</Link></li>
-              <li aria-current="page">{t("Careers")}</li>
-            </ol>
-          </nav>
-          <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Submit Your CV")}</h1>
-          <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
-            {t("Join a team of experts shaping the future of refractory solutions in Algeria and beyond.")}
-          </p>
+          {/* The one step back from the form: no breadcrumb (home and careers have none, the logo links home) */}
+          <Link className={C.BACK} href={`/${locale}/careers`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            {t("Careers")}
+          </Link>
+          <h1 className={C.HERO_TITLE} id="page-title">{t("Submit Your CV")}</h1>
+          <p className={C.HERO_LEAD}>{t("Join a team of experts shaping the future of refractory solutions in Algeria and beyond.")}</p>
+          {/* Filled and shown by CvForm when the page is opened from an opening (?position=<slug>) */}
+          <p className={C.POSITION_NOTE} id="cv-position" hidden>{t("Applying for:")} <strong /></p>
         </div>
       </section>
-      {/* ================= FORM + SIDE PANEL ================= */}
-      <section className={F.CONTACT_SECTION} aria-label={t("Application")}>
-        <div className={CONTAINER + " " + F.CV_GRID}>
+      {/* ================= FORM, with the sticky index of its parts beside it ================= */}
+      <section className={H.STATS_BAND} aria-label={t("Application")}>
+        <div className={CONTAINER + " " + C.GRID}>
           {/* ---------- Form ---------- */}
-          <div className={F.FORM_CARD}>
-            <h2 className={F.FORM_CARD_TITLE}>{t("Application Form")}</h2>
-            <p className={F.FORM_CARD_INTRO}>
+          <div className={C.FORM}>
+            <p className={C.INTRO}>
               {t("Fill in the form below and attach your CV. Our HR team reviews every application and will contact you when a position matches your profile.")}
             </p>
             <form id="cvForm" noValidate>
+              <input type="hidden" name="position" />
               {/* 1. Personal information */}
-              <fieldset className={C.STEP}>
+              <fieldset className={C.STEP} id="cv-personal">
                 {" "}
                 <legend className={C.STEP_TITLE}>
                   <span className={C.STEP_NUM} aria-hidden="true">{t("01")}</span>
@@ -177,7 +181,7 @@ export default async function CvPage(props: LocaleParams) {
                 </div>
               </fieldset>
               {/* 2. Address */}
-              <fieldset className={C.STEP}>
+              <fieldset className={C.STEP} id="cv-address">
                 {" "}
                 <legend className={C.STEP_TITLE}>
                   <span className={C.STEP_NUM} aria-hidden="true">{t("02")}</span>
@@ -223,7 +227,7 @@ export default async function CvPage(props: LocaleParams) {
                 </div>
               </fieldset>
               {/* 3. Education & profile */}
-              <fieldset className={C.STEP}>
+              <fieldset className={C.STEP} id="cv-profile">
                 {" "}
                 <legend className={C.STEP_TITLE}>
                   <span className={C.STEP_NUM} aria-hidden="true">{t("03")}</span>
@@ -313,7 +317,7 @@ export default async function CvPage(props: LocaleParams) {
                 </div>
               </fieldset>
               {/* 4. CV upload */}
-              <fieldset className={C.STEP}>
+              <fieldset className={C.STEP} id="cv-file">
                 {" "}
                 <legend className={C.STEP_TITLE}>
                   <span className={C.STEP_NUM} aria-hidden="true">{t("04")}</span>
@@ -386,85 +390,51 @@ export default async function CvPage(props: LocaleParams) {
                 {" "}
                 <p className={F.FIELD_ERROR} id="consent-err" aria-live="polite" />
               </div>
-              <div className={F.FORM_ACTIONS}>
+              <div className={C.ACTIONS}>
                 {" "}
-                <button className={F.SUBMIT} type="submit">
+                <button className={C.SUBMIT} type="submit">
                   {t("Submit My Application ")}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
                 {" "}
-                <p className={F.FORM_STATUS} id="form-status" role="status" />
+                <p className={C.STATUS} id="form-status" role="status" />
               </div>
             </form>
           </div>
-          {/* ---------- Side panel ---------- */}
-          <aside className={C.ASIDE} aria-label={t("Why join us")}>
-            <article className={C.PANEL} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
-              <p className={C.PANEL_EYEBROW}>{t("Careers")}</p>
-              <h2 className={C.PANEL_TITLE}>{t("Why join REFRATECH?")}</h2>
-              <ul className={C.PERKS}>
-                <li className={C.PERK}>
-                  {" "}
-                  <span className={C.PERK_ICON} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
-                  </span>
-                  {" "}
-                  <div>
-                    <h3 className={C.PERK_TITLE}>{t("Industrial projects")}</h3>
-                    <p className={C.PERK_TEXT}>{t("Work on cement plants, steelworks and oil & gas sites across Algeria.")}</p>
-                  </div>
-                </li>
-                <li className={C.PERK}>
-                  {" "}
-                  <span className={C.PERK_ICON} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
-                      <path d="M22 10 12 5 2 10l10 5 10-5z" />
-                      <path d="M6 12v5c3 2 9 2 12 0v-5" />
-                    </svg>
-                  </span>
-                  {" "}
-                  <div>
-                    <h3 className={C.PERK_TITLE}>{t("Continuous training")}</h3>
-                    <p className={C.PERK_TEXT}>{t("Learn from experienced engineers and technicians on real projects.")}</p>
-                  </div>
-                </li>
-                <li className={C.PERK}>
-                  {" "}
-                  <span className={C.PERK_ICON} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="m9 12 2 2 4-4" />
-                    </svg>
-                  </span>
-                  {" "}
-                  <div>
-                    <h3 className={C.PERK_TITLE}>{t("Safety first")}</h3>
-                    <p className={C.PERK_TEXT}>{t("An ISO 45001 certified company where everyone goes home safe.")}</p>
-                  </div>
-                </li>
+          {/* ---------- Index of the form's parts (left; marked by the site scroll-spy), then how applying works ---------- */}
+          <aside className={C.ASIDE} aria-label={t("Application Form")}>
+            <nav className={C.INDEX} data-scrollspy="" aria-label={t("Application Form")}>
+              <h2 className={C.ASIDE_TITLE}>{t("Application Form")}</h2>
+              <ul className={H.SX_LIST}>
+                {PARTS.map(([id, name], n) => (
+                  <li key={id}>
+                    <a className={C.INDEX_LINK} href={`#${id}`} aria-current={n === 0 ? "true" : "false"}>
+                      <span className={H.SX_HEAD}>
+                        <span className={H.SX_LINE} aria-hidden="true" />
+                        <span className={C.NUM}>{String(n + 1).padStart(2, "0")}</span>
+                        <span className={C.INDEX_NAME}>{t(name)}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
               </ul>
-            </article>
-            <article className={C.PANEL_DARK} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
-              <h2 className={C.PANEL_TITLE_DARK}>{t("How it works")}</h2>
-              <ol className={C.STEPS}>
-                <li className={C.STEPS_ITEM}>
-                  <span className={C.STEPS_NUM}>{t("1")}</span>
-                  <p className={C.STEPS_TEXT}>{t("Fill in the form and attach your CV in PDF.")}</p>
-                </li>
-                <li className={C.STEPS_ITEM}>
-                  <span className={C.STEPS_NUM}>{t("2")}</span>
-                  <p className={C.STEPS_TEXT}>{t("Our HR team reviews your profile.")}</p>
-                </li>
-                <li className={C.STEPS_ITEM}>
-                  <span className={C.STEPS_NUM}>{t("3")}</span>
-                  <p className={C.STEPS_TEXT}>{t("We contact you when a position matches your profile.")}</p>
-                </li>
+            </nav>
+            <div>
+              <h2 className={C.ASIDE_TITLE}>{t("How it works")}</h2>
+              <ol className={C.HOW}>
+                {STEPS.map((x, n) => (
+                  <li key={x} className={C.HOW_ITEM}>
+                    <span className={C.NUM}>{String(n + 1).padStart(2, "0")}</span>
+                    <p className={C.HOW_TEXT}>{t(x)}</p>
+                  </li>
+                ))}
               </ol>
-            </article>
+            </div>
           </aside>
         </div>
       </section>
-      <CvForm wilayas={wilayas} ar={ar} email={FALLBACK_EMAIL} tx={{
+      <CvForm wilayas={wilayas} ar={ar} email={FALLBACK_EMAIL}
+        positions={positions.map(p => ({ slug: p.slug, jobField: p.jobField, title: (p[locale] ?? p.en).title }))} tx={{
         msg: {
           required: t("This field is required."), email: t("Please enter a valid email address."), phone: t("Please enter a valid phone number."),
           date: t("Please enter a valid date of birth."), choose: t("Please select an option."), pdf: t("Please upload your CV as a PDF file."),
@@ -474,6 +444,7 @@ export default async function CvPage(props: LocaleParams) {
         labels: {
           dob: t("Date of Birth"), gender: t("Gender"), marital: t("Marital Status"), address: t("Address"), education: t("Education Level"),
           specialty: t("Specialty / Diploma"), job: t("Job / Function"), experience: t("Professional Experience"), application: t("Application"),
+          position: t("Position"),
         },
         opening: t("Your e-mail app is opening: please attach your CV (PDF) before sending."),
         failed: t("Sending failed. Please try again or contact us by e-mail."),

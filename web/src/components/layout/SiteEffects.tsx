@@ -111,11 +111,34 @@ export default function SiteEffects() {
           if (list && list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
         }
       });
-      const spy = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      targets.forEach(t => spy.observe(t));
-      cleanups.push(() => spy.disconnect());
+      /* The section on screen = the last one whose top has passed a line just under where a
+         jumped-to section lands (its scroll-margin-top), or the last one at the bottom of the page.
+         Read on scroll (not an IntersectionObserver band), so a jump past a section still counts.
+         A click on a link marks its section at once and keeps that mark until the reader scrolls by
+         hand (wheel, touch or keys), so the smooth scroll never steps through the sections in between,
+         and a short section that can only scroll near the bottom keeps its own mark. */
+      let current = "", raf = 0, held = false;
+      const pick = () => {
+        raf = 0;
+        if (held || !targets.length) return;
+        const line = Math.min(innerHeight * 0.5, (parseFloat(getComputedStyle(targets[0]).scrollMarginTop) || 0) + 48);
+        let id = targets[0].id;
+        for (const t of targets) if (t.getClientRects().length && t.getBoundingClientRect().top <= line) id = t.id;   // skips hidden sections
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) id = targets[targets.length - 1].id;
+        if (id !== current) { current = id; setActive(id); }
+      };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(pick); };
+      links.forEach(a => {
+        const onClick = () => { held = true; current = idOf(a); setActive(current); };
+        a.addEventListener("click", onClick);
+        cleanups.push(() => a.removeEventListener("click", onClick));
+      });
+      const unhold = () => { held = false; };
+      for (const ev of ["wheel", "touchstart", "keydown"] as const) on(ev, unhold, { passive: true });
+      pick();
+      on("scroll", queue, { passive: true });
+      on("resize", queue);
+      cleanups.push(() => cancelAnimationFrame(raf));
     });
 
     /* ---------- Lazy <img> that never starts loading on some engines ---------- */

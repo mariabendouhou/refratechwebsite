@@ -128,7 +128,7 @@ export default function SiteHeader({ locale, nav, labels, menuLockups }: {
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) { setMenuPath(pathname); setMenuOpen(false); }
 
-  /* Phones: the header "Contact Us" hides while the hero's own Contact button is on screen,
+  /* Phones: the header "Get a Quote" hides while the hero's own Get a Quote button is on screen,
      so the first screen shows one. Pages without [data-hero-cta] keep it. */
   const [heroCta, setHeroCta] = useState(false);
   useEffect(() => {

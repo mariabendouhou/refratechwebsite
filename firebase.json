@@ -8,6 +8,11 @@
     "trailingSlash": false,
     "redirects": [
       {
+        "source": "/:lang/contact",
+        "destination": "/:lang/quote",
+        "type": 301
+      },
+      {
         "source": "/catalogue-ar",
         "destination": "/ar",
         "type": 301
@@ -56,7 +61,7 @@
         ]
       },
       {
-        "source": "/@(index|about|industries|products-services|projects|events|cv|contact|404){,.html}",
+        "source": "/@(index|about|industries|products-services|projects|events|careers|cv|quote|404){,.html}",
         "headers": [
           {
             "key": "Cache-Control",

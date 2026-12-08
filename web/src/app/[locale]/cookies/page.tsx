@@ -78,7 +78,7 @@ export default async function CookiesPage(props: LocaleParams) {
           <p>
             {t("For any question about this policy, write to us at")}{" "}
             <a href={`mailto:${EMAILS[0]}`} dir="ltr">{EMAILS[0]}</a>{" "}
-            {t("or use our")} <Link href={pageHref(locale, "contact")}>{t("contact page")}</Link>.
+            {t("or use our")} <Link href={pageHref(locale, "quote")}>{t("contact page")}</Link>.
           </p>
         </div>
       </section>

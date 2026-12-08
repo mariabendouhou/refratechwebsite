@@ -3,7 +3,8 @@ import projectsData from "@/content/data/projects.json";
 import partnersData from "@/content/data/partners.json";
 import solutionsData from "@/content/data/solutions.json";
 import eventsData from "@/content/data/events.json";
-import type { EventItem, Partner, ProjectSector, Solution, Wilaya } from "@/types/content";
+import positionsData from "@/content/data/positions.json";
+import type { EventItem, Partner, Position, ProjectSector, Solution, Wilaya } from "@/types/content";
 import type { Locale } from "@/i18n/config";
 
 /* ==========================================================================
@@ -49,6 +50,13 @@ export async function getSolutions(): Promise<Solution[]> {
 
 export async function getEvents(): Promise<EventItem[]> {
   return eventsData as EventItem[];
+}
+
+/** Open positions, newest first. Today a local JSON file (empty = no openings);
+    the Strapi CMS will replace it here: fetch the published job offers at build
+    time and map them to Position. */
+export async function getPositions(): Promise<Position[]> {
+  return (positionsData as unknown as Position[]).toSorted((a, b) => b.published.localeCompare(a.published));
 }
 
 export async function getWilayas(): Promise<Wilaya[]> {

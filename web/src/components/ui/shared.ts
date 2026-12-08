@@ -24,7 +24,7 @@ export const SECTION_TITLE = SECTION_TITLE_BASE;
 export const PAGE_HERO_BASE =
   "relative isolate overflow-hidden min-h-[clamp(320px,46vh,460px)] flex items-end pt-24 bg-black text-text-inv " +
   "before:content-[''] before:absolute before:inset-0 before:-z-1 before:[background:var(--hero-overlay)] rtl:before:[transform:scaleX(-1)]";
-/** Bottom padding of the banner: default, and with room for the overlapping form (Contact, CV). */
+/** Bottom padding of the banner: default, and with room for the overlapping form (Contact). */
 export const PAGE_HERO = PAGE_HERO_BASE + " pb-16";
 export const PAGE_HERO_OVERLAP = PAGE_HERO_BASE + " pb-[calc(var(--sp-9)+var(--sp-8))]";
 

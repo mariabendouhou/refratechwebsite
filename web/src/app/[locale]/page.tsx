@@ -147,8 +147,8 @@ export default async function HomePage(props: LocaleParams) {
               </p>
             </div>
             <div className={C.HERO_CTAS}>
-              <Link className={C.HERO_BTN_PRIMARY} href={`/${locale}/contact`} data-hero-cta="">
-                <span>{t("Contact Us")}</span>
+              <Link className={C.HERO_BTN_PRIMARY} href={`/${locale}/quote`} data-hero-cta="">
+                <span>{t("Get a Quote")}</span>
                 <svg className="rtl:[transform:scaleX(-1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </Link>
               <a className={C.HERO_BTN} href="https://catalogue.refratech-spa.com/" target="_blank" rel="noopener noreferrer">

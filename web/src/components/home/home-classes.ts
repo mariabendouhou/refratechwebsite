@@ -276,7 +276,7 @@ export const SX_TITLE =
   "before:content-[''] before:block before:w-10 before:h-[3px] before:mb-3 before:rounded-[2px] before:bg-red-500";
 export const SX_LEAD = "mt-2.5 text-graphite-700 text-[0.9375rem] leading-[1.6] max-w-[60ch]";
 export const SX_LEAD_ON = "mt-2.5 text-[rgba(255,255,255,0.82)] text-[0.9375rem] leading-[1.55] max-w-[52ch]";
-/** "View Details": a solid dark button (red stays for Contact Us). */
+/** "View Details": a solid dark button (red stays for Get a Quote). */
 export const SX_BTN =
   "mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-900 text-white font-heading font-medium text-sm " +
   "[transition:background-color_var(--dur-fast)] hover:bg-graphite-700 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
