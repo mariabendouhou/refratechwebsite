@@ -379,14 +379,6 @@
   "Formulaire de demande",
   "استمارة الطلب"
  ],
- "Urgent request?": [
-  "Demande urgente ?",
-  "طلب عاجل؟"
- ],
- "Call the national sales department:": [
-  "Appelez la direction commerciale nationale :",
-  "اتصل بالمديرية التجارية الوطنية:"
- ],
  "Please attach at least one file.": [
   "Veuillez joindre au moins un fichier.",
   "يرجى إرفاق ملف واحد على الأقل."
@@ -395,9 +387,9 @@
   "Veuillez confirmer les informations pour envoyer votre demande.",
   "يرجى تأكيد المعلومات لإرسال طلبك."
  ],
- "Some files were not added: wrong type or over 20 MB.": [
-  "Certains fichiers n’ont pas été ajoutés : format non accepté ou plus de 20 Mo.",
-  "لم تُضَف بعض الملفات: صيغة غير مقبولة أو حجم يتجاوز 20 ميغابايت."
+ "Some files were not added: wrong type or too large.": [
+  "Certains fichiers n’ont pas été ajoutés : format non accepté ou fichier trop volumineux.",
+  "لم تُضَف بعض الملفات: صيغة غير مقبولة أو حجم كبير جدًا."
  ],
  "You can attach up to 10 files in total.": [
   "Vous pouvez joindre 10 fichiers au total au maximum.",
@@ -882,5 +874,9 @@
  "Please specify": [
   "Précisez",
   "يرجى التحديد"
+ ],
+ "20 MB per file, 200 MB per video": [
+  "20 Mo par fichier, 200 Mo par vidéo",
+  "20 ميغابايت لكل ملف، 200 ميغابايت لكل فيديو"
  ]
 }

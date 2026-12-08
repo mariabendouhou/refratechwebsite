@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getLocale, type LocaleParams } from "@/i18n/server";
+import Link from "next/link";
+import { getLocale, pageHref, type LocaleParams } from "@/i18n/server";
 import { getTranslator, type T } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/forms/ContactForm";
@@ -87,7 +88,7 @@ function Q({ q, t }: { q: Question; t: T }) {
             </svg>
           </span>
           <span className={C.UPLOAD_TEXT}><strong>{t("Click to upload")}</strong> <span>{t("or drag and drop your files here")}</span></span>
-          <span className={C.UPLOAD_HINT} id={`${id}-hint`} translate="no">{`${q.formats}, ${t("20 MB maximum per file")}`}</span>
+          <span className={C.UPLOAD_HINT} id={`${id}-hint`} translate="no">{`${q.formats}, ${t(q.accept.includes(".mp4") ? "20 MB per file, 200 MB per video" : "20 MB maximum per file")}`}</span>
         </label>
         <ul className={CT.LIST} aria-label={label} />
         <p className={F.FIELD_ERROR} id={err} aria-live="polite" />
@@ -141,6 +142,11 @@ export default async function QuotePage(props: LocaleParams) {
               {t("This form helps us understand your company, your installation and the need you want our support for. Fields marked * are needed for the first study; leave the others empty if you don't have the information.")}
             </p>
             <form id="contactForm" noValidate>
+              {/* Anti-spam: a field people never see (bots fill it) and the time the page was ready; checked again by the API. */}
+              <div className="absolute w-px h-px overflow-hidden [clip-path:inset(50%)]" aria-hidden="true">
+                <label>Fax <input type="text" name="faxNumber" tabIndex={-1} autoComplete="off" /></label>
+              </div>
+              <input type="hidden" name="startedAt" />
               {parts.map(p => (
                 <fieldset key={p.id} className={C.STEP} id={p.id} data-part={p.title} data-show={p.show} hidden={!p.open} disabled={!p.open}>
                   <legend className={C.STEP_TITLE}>
@@ -172,7 +178,7 @@ export default async function QuotePage(props: LocaleParams) {
                     </span>
                   </label>
                   <p className={F.FIELD_ERROR} id="consent-err" aria-live="polite" />
-                  <p className={CT.HINT + " mt-3 max-w-[70ch]"}>{t("Your information is used to qualify your request and pass it to the right people at REFRATECH SPA.")}</p>
+                  <p className={CT.HINT + " mt-3 max-w-[70ch]"}>{t("Your information is used to qualify your request and pass it to the right people at REFRATECH SPA.")}{" "}<Link className="underline underline-offset-[3px] hover:text-red-deep" href={pageHref(locale, "privacy")}>{t("Privacy notice")}</Link></p>
                 </div>
               </fieldset>
               <div className={C.ACTIONS}>
@@ -202,13 +208,6 @@ export default async function QuotePage(props: LocaleParams) {
                 ))}
               </ul>
             </nav>
-            <div>
-              <h2 className={C.ASIDE_TITLE}>{t("Urgent request?")}</h2>
-              <p className={CT.URGENT}>
-                {t("Call the national sales department:")}
-                <a href="tel:+213770318916">{t("+213 (0) 770 31 89 16")}</a>
-              </p>
-            </div>
           </aside>
         </div>
       </section>
@@ -277,7 +276,7 @@ export default async function QuotePage(props: LocaleParams) {
         msg: {
           required: t("This field is required."), email: t("Please enter a valid email address."), phone: t("Please enter a valid phone number."),
           choose: t("Please select an option."), files: t("Please attach at least one file."), consent: t("Please confirm the information to send your request."),
-          rejected: t("Some files were not added: wrong type or over 20 MB."), tooMany: t("You can attach up to 10 files in total."),
+          rejected: t("Some files were not added: wrong type or too large."), tooMany: t("You can attach up to 10 files in total."),
         },
         remove: t("Remove file"), attach: t("Please attach these files to this e-mail:"), request: t("Request"),
         opening: t("Your e-mail app is opening: please attach your files before sending."),

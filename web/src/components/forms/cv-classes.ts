@@ -69,10 +69,10 @@ export const CHOICE_OPTIONS = "flex flex-wrap gap-2 lte-600:grid lte-600:grid-co
 export const PILL = "relative cursor-pointer";
 export const PILL_INPUT = "absolute opacity-0 inset-0 m-0 cursor-pointer";
 export const PILL_TEXT =
-  "inline-flex items-center gap-2 min-h-12 px-6 rounded-pill bg-white [border:var(--border-w)_solid_transparent] font-medium text-graphite-600 " +
+  "inline-flex items-center gap-2 min-h-12 px-6 rounded-pill bg-white [border:var(--border-w)_solid_var(--graphite-200)] font-medium text-graphite-600 " +
   "[transition:background_var(--dur-fast),border-color_var(--dur-fast),color_var(--dur-fast),box-shadow_var(--dur-fast)] " +
   "before:content-[''] before:size-[18px] before:rounded-[50%] before:[border:var(--border-w)_solid_var(--border)] before:bg-white before:[transition:border_var(--dur-fast),box-shadow_var(--dur-fast)] " +
-  "[:hover>&]:[background:#E8E8EC] " +
+  "[:hover>&]:[background:#E8E8EC] [:hover>input:not(:checked)+&]:[border-color:var(--graphite-400)] " +
   "[.field.is-invalid_&]:[border-color:var(--c-error)] [.field.is-invalid_&]:[background:#FEF2F2] " +
   "[input:checked+&]:[background:var(--c-white)] [input:checked+&]:[border-color:var(--c-red)] [input:checked+&]:text-text [input:checked+&]:[box-shadow:0_0_0_4px_var(--c-red-soft)] " +
   "[input:checked+&]:before:[border:5px_solid_var(--c-red)] " +

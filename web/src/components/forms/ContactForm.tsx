@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { formEndpoint, submitForm } from "@/services/forms";
-import { SHOW } from "@/content/contact-form";
+import { SHOW, MAX_VIDEO_MB, VIDEO_EXT } from "@/content/contact-form";
 import * as CT from "@/components/forms/contact-classes";
 
 export type ContactTexts = {
@@ -21,8 +21,11 @@ export type ContactTexts = {
    - Choosing "Other" opens a required "Please specify" field (data-other-for);
      the e-mail sends it as "Other: <text>".
    - File slots: several files each (picker or drag & drop), checked against
-     the slot's accept list and the size limit, MAX files in all; the list
+     the slot's accept list and the size limit (larger for videos), MAX files in all; the list
      under the slot removes one file at a time.
+   - Anti-spam: a filled hidden "faxNumber" field or a submit under 3 s after
+     the page was ready is dropped without a word (the thank-you shows, nothing
+     is sent); "startedAt" carries the start time for the API to check too.
    - Sends through services/forms.ts (one multipart POST, files under each
      slot's name). With no API, a valid form opens the visitor's e-mail app
      with the answers grouped by part and the file names to attach.
@@ -37,6 +40,9 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
     const M = tx.msg;
     const offs: (() => void)[] = [];
     const on = (el: EventTarget, ev: string, fn: EventListener) => { el.addEventListener(ev, fn); offs.push(() => el.removeEventListener(ev, fn)); };
+    const MIN_MS = 3000;
+    const started = Date.now();
+    (form.elements.namedItem("startedAt") as HTMLInputElement).value = String(started);
     const off = (el: Element) => el.matches(":disabled") || !!el.closest("[hidden]");
 
     /* ---- Files: one list per slot, kept in the input through a DataTransfer ---- */
@@ -138,7 +144,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       const files = picked.get(input)!;
       let note = "";
       for (const f of incoming) {
-        if (!ok.includes(ext(f.name)) || f.size > maxMb * 1024 * 1024) { note = M.rejected; continue; }
+        if (!ok.includes(ext(f.name)) || f.size > (VIDEO_EXT.includes(ext(f.name)) ? MAX_VIDEO_MB : maxMb) * 1024 * 1024) { note = M.rejected; continue; }
         if (files.some(x => x.name === f.name && x.size === f.size)) continue;
         if (total() >= maxFiles) { note = M.tooMany; break; }
         files.push(f);
@@ -179,6 +185,20 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
     form.querySelectorAll("[name=purpose]").forEach(r => on(r, "change", sync));
     sync();
 
+    /* Thank-you message in place of the form */
+    const showDone = () => {
+      const card = form.closest(".form-card")!;
+      const done = document.createElement("div");
+      done.className = "text-center py-12 [animation:file-in_500ms_var(--ease-out)]"; done.setAttribute("role", "status");
+      done.innerHTML = `<span class="grid place-items-center size-[72px] mt-0 mx-auto mb-6 rounded-[50%] [background:rgba(22,163,74,0.12)] text-success [&_svg]:size-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 class="text-xl mb-3"></h2><p class="text-text-muted max-w-[46ch] mx-auto"></p>`;
+      done.querySelector("h2")!.textContent = tx.doneTitle;
+      done.querySelector("p")!.textContent = tx.doneText;
+      /* hide (not remove) the React-rendered form so React's tree stays intact */
+      [...card.children].forEach(c => ((c as HTMLElement).hidden = true));
+      card.append(done);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     /* ---- Submit ---- */
     const answer = (q: HTMLElement) => {
       const ctl = q.querySelectorAll<HTMLInputElement>("input:not([type=file]), textarea, select");
@@ -209,6 +229,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
 
       const btn = form.querySelector("[type=submit]")!;
       const data = new FormData(form);
+      if (data.get("faxNumber") || Date.now() - started < MIN_MS) return showDone();
       const company = String(data.get("company") ?? "");
       const purpose = form.querySelector<HTMLInputElement>("[name=purpose]:checked")?.nextElementSibling?.textContent ?? "";
 
@@ -231,16 +252,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       status.textContent = ""; delete status.dataset.state;
       try {
         await submitForm("contact", data);
-        const card = form.closest(".form-card")!;
-        const done = document.createElement("div");
-        done.className = "text-center py-12 [animation:file-in_500ms_var(--ease-out)]"; done.setAttribute("role", "status");
-        done.innerHTML = `<span class="grid place-items-center size-[72px] mt-0 mx-auto mb-6 rounded-[50%] [background:rgba(22,163,74,0.12)] text-success [&_svg]:size-9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 class="text-xl mb-3"></h2><p class="text-text-muted max-w-[46ch] mx-auto"></p>`;
-        done.querySelector("h2")!.textContent = tx.doneTitle;
-        done.querySelector("p")!.textContent = tx.doneText;
-        /* hide (not remove) the React-rendered form so React's tree stays intact */
-        [...card.children].forEach(c => ((c as HTMLElement).hidden = true));
-        card.append(done);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showDone();
       } catch {
         status.textContent = tx.failed;
         status.dataset.state = "error";

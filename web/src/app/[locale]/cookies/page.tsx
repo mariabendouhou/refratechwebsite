@@ -5,6 +5,7 @@ import { getLocale, pageHref, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import { EMAILS } from "@/content/site";
+import { LEGAL, BODY, UPDATED } from "@/components/ui/legal-classes";
 import CookieSettingsButton from "@/components/layout/CookieSettingsButton";
 import { CONTAINER, PAGE_HERO, PAGE_HERO_MEDIA, PAGE_HERO_IMG, BREADCRUMB, PAGE_HERO_TITLE, PAGE_HERO_LEAD } from "@/components/ui/shared";
 
@@ -16,7 +17,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 const COOKIES: { name: string; provider: string; purpose: string; duration: string; type: "essential" | "consent" }[] = [
   { name: "rt-lang", provider: "REFRATECH", purpose: "Remembers the language you chose", duration: "1 year", type: "essential" },
   { name: "rt-consent", provider: "REFRATECH", purpose: "Remembers your cookie choice", duration: "6 months", type: "essential" },
-  { name: "NID, AEC, SOCS…", provider: "Google", purpose: "Show the interactive maps on the Contact page", duration: "Set by Google (up to 13 months)", type: "consent" },
+  { name: "NID, AEC, SOCS…", provider: "Google", purpose: "Show the interactive maps on the Get a Quote page", duration: "Set by Google (up to 13 months)", type: "consent" },
 ];
 
 export default async function CookiesPage(props: LocaleParams) {
@@ -86,17 +87,7 @@ export default async function CookiesPage(props: LocaleParams) {
   );
 }
 
-/* Cookie policy page (was styles/pages/legal.css): a readable single column of text.
-   The text rules sit on the column as descendant variants, as the old ones did
-   (.legal__body h2 / p / a), so they keep outranking the class on each element. */
-const LEGAL = "py-section bg-surface";
-const BODY =
-  "w-full mx-auto px-gutter max-w-[860px] rtl:[font-family:var(--font-ar)] " +
-  "[&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-heading [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h2]:text-text " +
-  "[&_h2]:before:inline-block [&_h2]:before:size-[10px] [&_h2]:before:me-3 [&_h2]:before:bg-red [&_h2]:before:rounded-[2px] [&_h2]:before:align-[0.12em] " +
-  "[&_p]:mb-4 [&_p]:leading-body [&_p]:text-text " +
-  "[&_a:not(.btn)]:text-red-deep [&_a:not(.btn)]:underline [&_a:not(.btn)]:underline-offset-[3px]";
-const UPDATED = "text-sm text-text-muted";
+/* Cookie table (the text column comes from legal-classes). */
 const TABLE_WRAP = "mt-4 mb-6 overflow-x-auto [border:var(--border-w)_solid_var(--border)] rounded-md";
 const TABLE = "w-full min-w-[640px] border-collapse text-sm";
 const CELL = "py-3 px-4 text-start align-top [border-block-end:var(--border-w)_solid_var(--border)]";

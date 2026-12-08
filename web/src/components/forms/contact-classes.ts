@@ -1,4 +1,4 @@
-/* Contact page blocks: the /cv layout and controls (./cv-classes), plus what the
+/* Get a Quote page blocks: the /cv layout and controls (./cv-classes), plus what the
    questionnaire adds: choice pills that wrap long answers (round for one answer,
    square for several), multi-file slots, and the contact details row.
    Hook classes read by the contact script: field, field__error, upload,
@@ -23,9 +23,6 @@ export const LIST = "upload__list grid gap-2 mt-2 empty:hidden m-0 p-0 [list-sty
 export const FILE = C.UPLOAD_FILE.replace(" [&[hidden]]:hidden", "").replace("py-3 px-4", "py-2 px-3");
 export const BADGE = C.UPLOAD_BADGE.replace("w-11 h-[52px]", "w-12 h-10").replace("text-xs", "text-[0.6875rem]");
 export const FILES_NOTE = "mt-4 text-sm text-text-muted";
-
-/* ---------- Aside: a phone line for urgent requests under the index ---------- */
-export const URGENT = "grid gap-1 text-[0.9375rem] text-text-muted [&_a]:font-heading [&_a]:font-semibold [&_a]:text-lg [&_a]:text-text [&_a]:w-fit [&_a:hover]:text-red-deep [&_a]:[direction:ltr]";
 
 
 /* ---------- Under the form: the home closing-section language (hairline rows, no cards) ---------- */

@@ -1147,9 +1147,9 @@
   "Nous utilisons des cookies",
   "نستخدم ملفات تعريف الارتباط"
  ],
- "REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Contact page may also set cookies.": [
-  "REFRATECH utilise uniquement les cookies nécessaires au fonctionnement du site (choix de la langue). Avec votre accord, les cartes Google Maps de la page Contact peuvent aussi déposer des cookies.",
-  "تستخدم REFRATECH فقط ملفات تعريف الارتباط الضرورية لعمل الموقع (اختيار اللغة). وبموافقتكم، قد تضع خرائط Google Maps في صفحة الاتصال ملفات تعريف ارتباط أيضًا."
+ "REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Get a Quote page may also set cookies.": [
+  "REFRATECH utilise uniquement les cookies nécessaires au fonctionnement du site (choix de la langue). Avec votre accord, les cartes Google Maps de la page Demander un devis peuvent aussi déposer des cookies.",
+  "تستخدم REFRATECH فقط ملفات تعريف الارتباط الضرورية لعمل الموقع (اختيار اللغة). وبموافقتكم، قد تضع خرائط Google Maps في صفحة طلب عرض السعر ملفات تعريف ارتباط أيضًا."
  ],
  "Cookie policy": [
   "Politique de cookies",
@@ -1231,9 +1231,9 @@
   "Mémorise votre choix concernant les cookies",
   "يتذكّر اختياركم بشأن ملفات تعريف الارتباط"
  ],
- "Show the interactive maps on the Contact page": [
-  "Afficher les cartes interactives de la page Contact",
-  "عرض الخرائط التفاعلية في صفحة الاتصال"
+ "Show the interactive maps on the Get a Quote page": [
+  "Afficher les cartes interactives de la page Demander un devis",
+  "عرض الخرائط التفاعلية في صفحة طلب عرض السعر"
  ],
  "1 year": [
   "1 an",
@@ -1370,5 +1370,53 @@
  "Get a Quote": [
   "Demander un devis",
   "اطلب عرض سعر"
+ ],
+ "Privacy notice": [
+  "Politique de confidentialité",
+  "إشعار الخصوصية"
+ ],
+ "Privacy notice - REFRATECH SPA": [
+  "Politique de confidentialité - REFRATECH SPA",
+  "إشعار الخصوصية - REFRATECH SPA"
+ ],
+ "How REFRATECH SPA handles the information you send us": [
+  "Comment REFRATECH SPA traite les informations que vous nous envoyez",
+  "كيف تعالج REFRATECH SPA المعلومات التي ترسلونها إلينا"
+ ],
+ "This is a provisional text. The final privacy notice will be published soon.": [
+  "Ce texte est provisoire. La politique de confidentialité définitive sera publiée prochainement.",
+  "هذا نص مؤقت. سيُنشر إشعار الخصوصية النهائي قريبًا."
+ ],
+ "What we collect": [
+  "Ce que nous collectons",
+  "ما نجمعه"
+ ],
+ "When you send a quote request or an application, we collect the information you enter in the form and the files you attach.": [
+  "Lorsque vous envoyez une demande de devis ou une candidature, nous collectons les informations saisies dans le formulaire et les fichiers joints.",
+  "عند إرسال طلب عرض سعر أو طلب توظيف، نجمع المعلومات التي تدخلونها في الاستمارة والملفات المرفقة."
+ ],
+ "Why we use it": [
+  "Pourquoi nous les utilisons",
+  "لماذا نستخدمها"
+ ],
+ "We use it only to handle your request, contact you about it and prepare our offer.": [
+  "Nous les utilisons uniquement pour traiter votre demande, vous contacter à son sujet et préparer notre offre.",
+  "نستخدمها فقط لمعالجة طلبكم والتواصل معكم بشأنه وإعداد عرضنا."
+ ],
+ "Who can see it": [
+  "Qui peut les consulter",
+  "من يمكنه الاطلاع عليها"
+ ],
+ "Only the REFRATECH SPA staff who handle your request.": [
+  "Uniquement le personnel de REFRATECH SPA chargé de votre demande.",
+  "موظفو REFRATECH SPA المكلّفون بطلبكم فقط."
+ ],
+ "Your rights": [
+  "Vos droits",
+  "حقوقكم"
+ ],
+ "To see, correct or delete your information, write to us at": [
+  "Pour consulter, corriger ou supprimer vos informations, écrivez-nous à",
+  "للاطلاع على معلوماتكم أو تصحيحها أو حذفها، راسلونا على"
  ]
 }

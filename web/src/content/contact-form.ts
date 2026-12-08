@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Contact page: the client needs questionnaire (REFRATECH "Questionnaire
+   Get a Quote page: the client needs questionnaire (REFRATECH "Questionnaire
    d'expression du besoin client"), as data. The page renders it, ContactForm
    validates it and turns it into the e-mail. Text is English (the translator
    key); FR and AR are in i18n/dictionaries/forms.json.
@@ -22,6 +22,9 @@ export const SHOW = { install: [...TECH, "supply"], problem: TECH };
 
 export const MAX_FILES = 10;
 export const MAX_MB = 20;
+/** Videos may be larger. */
+export const MAX_VIDEO_MB = 200;
+export const VIDEO_EXT = [".mp4", ".mov"];
 
 export const PARTS: Part[] = [
   {
