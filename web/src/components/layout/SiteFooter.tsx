@@ -10,7 +10,7 @@ import CookieSettingsButton from "./CookieSettingsButton";
 /* Minimal footer: brand + CTA · one line of links · contact strip · bottom bar
    (ported from layout.js renderFooter). Server component.
    Hairline red accent (::before) and a soft glow (::after) along the top edge. */
-export default function SiteFooter({ t, nav, homeHref, cookiesHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string }) {
+export default function SiteFooter({ t, nav, homeHref, cookiesHref, privacyHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string; privacyHref: string }) {
   const phones = [...new Map(PHONES.map(p => [p.tel, p])).values()];   // same number listed twice (national / international)
   const contact = nav[nav.length - 1];
   return (
@@ -59,6 +59,7 @@ export default function SiteFooter({ t, nav, homeHref, cookiesHref }: { t: T; na
           <p className="text-[rgba(255,255,255,0.5)]">{t(FOOTER.copyright)}</p>
           <ul className="flex flex-wrap gap-y-2 gap-x-6">
             <li><Link href={cookiesHref} className={LEGAL_LINK}>{t("Cookie policy")}</Link></li>
+            <li><Link href={privacyHref} className={LEGAL_LINK}>{t("Privacy notice")}</Link></li>
             <li><CookieSettingsButton label={t("Cookie settings")} className={LEGAL_LINK} /></li>
           </ul>
           <StandardsLockups t={t} place="footer" />

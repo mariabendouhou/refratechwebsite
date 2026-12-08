@@ -42,10 +42,10 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
         }} />
         <CertificateDialog label={t("ISO certificate")} closeLabel={t("Close")} />
         {children}
-        <SiteFooter t={t} nav={nav} homeHref={pageHref(locale, "home")} cookiesHref={pageHref(locale, "cookies")} />
+        <SiteFooter t={t} nav={nav} homeHref={pageHref(locale, "home")} cookiesHref={pageHref(locale, "cookies")} privacyHref={pageHref(locale, "privacy")} />
         <CookieBanner policyHref={pageHref(locale, "cookies")} labels={{
           title: t("We use cookies"),
-          text: t("REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Contact page may also set cookies."),
+          text: t("REFRATECH uses only the cookies needed for the site to work (language choice). With your consent, the Google Maps maps on the Get a Quote page may also set cookies."),
           policy: t("Cookie policy"), accept: t("Accept all"), refuse: t("Essential only"), close: t("Close"),
         }} />
         <SiteEffects />

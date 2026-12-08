@@ -4,3 +4,13 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+# Security headers on every page. Inline scripts and styles are allowed because
+# the static Next.js export inlines them; frame-src is for the Google Maps embeds.
+# When the forms API exists, add its origin to connect-src.
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
