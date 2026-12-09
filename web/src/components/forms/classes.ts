@@ -31,9 +31,6 @@ const CONTROL_PAD = " min-h-[62px] [padding:28px_44px_8px_16px] rtl:[padding:28p
 export const INPUT =
   CONTROL_BASE + " min-h-[calc(36px_+_var(--label-h,26px))] [padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_44px_8px_16px] " +
   "rtl:[padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_16px_8px_44px] [background:var(--c-offwhite)]";
-/** Date input (CV): no room kept for the mark at the end, the calendar icon sits there; value aligned to the start. */
-export const DATE =
-  CONTROL_BASE + " min-h-[62px] [padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_16px_8px_16px] [background:var(--c-offwhite)] [&::-webkit-date-and-time-value]:text-start";
 /** Select with its chevron (focus and invalid drop it: their background shorthand resets the image, as before; in RTL the position
     outranked hover and focus but not invalid). */
 export const SELECT =
@@ -61,10 +58,10 @@ export const LABEL_STATIC = LABEL_BASE + " [transform:translateY(-13px)_scale(0.
 /** Required mark in a label. */
 export const REQ = "text-red";
 
-/* Valid / invalid marks at the end of the field (further in beside a select's chevron or a date's calendar). */
+/* Valid / invalid marks at the end of the field (further in beside a select's chevron). */
 const ICON =
   "absolute end-[14px] top-[21px] w-5 h-5 opacity-0 [transform:scale(0.6)] [transition:opacity_var(--dur-fast),transform_var(--dur-fast)_var(--ease-out)] pointer-events-none " +
-  "[select~&]:end-10 [input[type=date]~&]:end-11";
+  "[select~&]:end-10";
 export const ICON_OK = ICON + " text-success [.field.is-valid_&]:opacity-100 [.field.is-valid_&]:[transform:none]";
 export const ICON_ERROR = ICON + " text-error [.field.is-invalid_&]:opacity-100 [.field.is-invalid_&]:[transform:none]";
 /** Error message, shown (with a shake) while the field is invalid. */

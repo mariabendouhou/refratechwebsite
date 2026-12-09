@@ -7,6 +7,13 @@ import * as C from "@/components/forms/cv-classes";
 
 /** Hint under a field or a choice title. */
 export const HINT = "mt-1.5 text-xs text-graphite-500";
+/** Part title of the quote form: the /cv one (C.STEP_TITLE), in brand red, larger and bolder so each part stands out. */
+export const STEP_TITLE = "[float:inline-start] w-full flex items-baseline gap-3 p-0 mb-6 font-heading font-semibold [font-size:clamp(1.375rem,1.1rem+1.2vw,1.75rem)] leading-[1.3] text-red";
+/** Smaller title under a part title (e.g. "Technical information"): styled like a question group title (C.CHOICE_TITLE). */
+export const PART_SUBTITLE = "clear-both block font-normal text-sm text-text-muted mb-2";
+/** Subsection at the end of a part (e.g. the problem, under "Your request"), set apart by a hairline; its title in brand red like the part titles, smaller. */
+export const SUB = "clear-both mt-8 pt-6 m-0 p-0 border-0 min-w-0 [border-top:var(--border-w)_solid_var(--graphite-200)]";
+export const SUB_TITLE = "font-heading font-semibold text-lg leading-[1.35] text-red mb-4";
 /** Text under a part title. */
 export const PART_INTRO = "clear-both text-text-muted text-[0.9375rem] leading-[1.6] max-w-[65ch] mb-5";
 

@@ -383,6 +383,18 @@
   "Veuillez joindre au moins un fichier.",
   "يرجى إرفاق ملف واحد على الأقل."
  ],
+ "Please attach at least 4 photos.": [
+  "Veuillez joindre au moins 4 photos.",
+  "يرجى إرفاق 4 صور على الأقل."
+ ],
+ "At least 4 photos": [
+  "4 photos minimum",
+  "4 صور على الأقل"
+ ],
+ "At least 1 file": [
+  "1 fichier minimum",
+  "ملف واحد على الأقل"
+ ],
  "Please confirm the information to send your request.": [
   "Veuillez confirmer les informations pour envoyer votre demande.",
   "يرجى تأكيد المعلومات لإرسال طلبك."
@@ -505,11 +517,15 @@
  ],
  "Planned shutdown or equipment availability date": [
   "Date prévue d’arrêt ou de disponibilité de l’équipement",
-  "التاريخ المتوقع لتوقف التجهيز أو إتاحته"
+  "التاريخ المتوقع لتوقف المعدات أو إتاحتها"
  ],
  "Installation & equipment": [
   "Installation et équipements",
-  "المنشأة والتجهيزات"
+  "المنشأة والمعدات"
+ ],
+ "Technical information": [
+  "Informations techniques",
+  "المعلومات التقنية"
  ],
  "Plant name and unit / workshop concerned": [
   "Nom de l’usine et unité / atelier concerné",
@@ -517,19 +533,35 @@
  ],
  "Number of pieces of equipment concerned": [
   "Nombre d’équipements concernés",
-  "عدد التجهيزات المعنية"
+  "عدد المعدات المعنية"
  ],
  "Equipment name / tag": [
   "Nom / repère (tag) de l’équipement",
-  "اسم التجهيز / رمزه (Tag)"
+  "اسم المعدة / رمزها (Tag)"
  ],
- "Equipment type and function (kiln, boiler, reactor, duct, stack, other)": [
-  "Équipement concerné : type et fonction (four, chaudière, réacteur, conduit, cheminée, autre)",
-  "التجهيز المعني: النوع والوظيفة (فرن، مرجل، مفاعل، مجرى، مدخنة، أخرى)"
+ "Equipment type": [
+  "Type d’équipement concerné",
+  "نوع المعدة المعنية"
  ],
- "Other equipment: type, tag and problem for each": [
-  "Autres équipements : type, repère et problème pour chacun",
-  "تجهيزات أخرى: النوع والرمز والمشكلة لكل منها"
+ "Kiln": [
+  "Four",
+  "فرن"
+ ],
+ "Boiler": [
+  "Chaudière",
+  "مرجل"
+ ],
+ "Reactor": [
+  "Réacteur",
+  "مفاعل"
+ ],
+ "Duct": [
+  "Conduit",
+  "مجرى"
+ ],
+ "Stack": [
+  "Cheminée",
+  "مدخنة"
  ],
  "Manufacturer, model and year of commissioning": [
   "Fabricant, modèle et année de mise en service",
@@ -539,33 +571,81 @@
   "Type de revêtement réfractaire actuel (béton, brique, fibre, autre)",
   "نوع البطانة الحرارية الحالية (خرسانة، طوب، ألياف، أخرى)"
  ],
- "Normal and maximum operating temperature": [
-  "Température normale et température maximale de fonctionnement",
-  "درجة حرارة التشغيل العادية والقصوى"
+ "Production temperature": [
+  "Température de production",
+  "درجة حرارة الإنتاج"
+ ],
+ "Maximum temperature": [
+  "Température maximale",
+  "درجة الحرارة القصوى"
  ],
  "Give the value and unit if known, e.g. °C.": [
   "Indiquez la valeur et l’unité si connues, par exemple °C.",
   "اذكر القيمة والوحدة إن كانت معروفة، مثلًا °م."
  ],
- "Equipment capacity, dimensions or volume": [
-  "Capacité, dimensions ou volume de l’équipement",
-  "سعة التجهيز أو أبعاده أو حجمه"
+ "Capacity": [
+  "Capacité",
+  "السعة"
  ],
- "Part of the equipment concerned (wall, roof, hearth, burner, duct, other)": [
-  "Partie de l’équipement concernée (paroi, voûte, sole, brûleur, conduit, autre)",
-  "الجزء المعني من التجهيز (جدار، قبة، أرضية، موقد، مجرى، أخرى)"
+ "Shape": [
+  "Forme",
+  "الهيئة"
+ ],
+ "Dimensions": [
+  "Dimensions",
+  "الأبعاد"
+ ],
+ "Structure": [
+  "Structure",
+  "الهيكل"
+ ],
+ "Part of the equipment concerned": [
+  "Partie de l’équipement concernée",
+  "الجزء المعني من المعدة"
+ ],
+ "Wall": [
+  "Paroi",
+  "جدار"
+ ],
+ "Roof": [
+  "Voûte",
+  "قبة"
+ ],
+ "Hearth": [
+  "Sole",
+  "أرضية"
+ ],
+ "Burner": [
+  "Brûleur",
+  "موقد"
  ],
  "Fuel or process used": [
   "Combustible ou procédé utilisé",
   "الوقود أو العملية المستخدمة"
  ],
+ "Natural gas": [
+  "Gaz naturel",
+  "غاز طبيعي"
+ ],
+ "Fuel oil": [
+  "Fioul lourd",
+  "فيول ثقيل"
+ ],
+ "Diesel": [
+  "Gasoil",
+  "مازوت"
+ ],
+ "Electricity": [
+  "Électricité",
+  "كهرباء"
+ ],
  "Known service conditions": [
   "Conditions de service connues",
   "ظروف التشغيل المعروفة"
  ],
- "Problem & priority": [
-  "Problème constaté et priorité",
-  "المشكلة الملاحظة والأولوية"
+ "Problem description & intervention priority": [
+  "Description du problème et priorité d’intervention",
+  "وصف المشكلة وأولوية التدخل"
  ],
  "Symptoms observed": [
   "Symptômes observés",
@@ -581,7 +661,7 @@
  ],
  "Current equipment state": [
   "État actuel de l’équipement",
-  "الحالة الراهنة للتجهيز"
+  "الحالة الراهنة للمعدة"
  ],
  "Priority level": [
   "Niveau de priorité",
@@ -607,9 +687,17 @@
   "Souhaitez-vous organiser un échange technique ou une visite de site ?",
   "هل ترغب في تنظيم لقاء تقني أو زيارة للموقع؟"
  ],
- "Contact for the visit, if different": [
-  "Personne à contacter pour organiser la visite, si différente",
-  "الشخص المكلف بتنظيم الزيارة، إن كان مختلفًا"
+ "Person organising the visit": [
+  "Personne chargée d’organiser la visite",
+  "الشخص المكلف بتنظيم الزيارة"
+ ],
+ "The contact above": [
+  "La personne de contact ci-dessus",
+  "الشخص المسؤول عن الاتصال أعلاه"
+ ],
+ "Another person": [
+  "Une autre personne",
+  "شخص آخر"
  ],
  "Photos & documents": [
   "Photos, documents et médias techniques",
@@ -617,19 +705,23 @@
  ],
  "Attach anything useful for the analysis. Photos can show the whole equipment, the damaged area and, if possible, the equipment tag.": [
   "Joignez tout élément utile à l’analyse. Les photos peuvent montrer l’équipement entier, la zone endommagée et, si possible, le repère de l’équipement.",
-  "أرفق كل ما يفيد في التحليل. يمكن أن تُظهر الصور التجهيز كاملًا والمنطقة المتضررة، ورمز التجهيز إن أمكن."
+  "أرفق كل ما يفيد في التحليل. يمكن أن تُظهر الصور المعدة كاملةً والمنطقة المتضررة، ورمز المعدة إن أمكن."
  ],
  "Equipment photos": [
   "Photos de l’équipement",
-  "صور التجهيز"
+  "صور المعدات"
  ],
  "Plans / drawings": [
   "Plans / schémas",
   "المخططات / الرسومات"
  ],
- "Specifications / data sheet": [
-  "Cahier des charges / fiche technique",
-  "دفتر الشروط / البطاقة التقنية"
+ "Specifications": [
+  "Cahier des charges",
+  "دفتر الشروط"
+ ],
+ "Refractory materials data sheet": [
+  "Fiche technique des matériaux réfractaires",
+  "البطاقة التقنية للمواد الحرارية"
  ],
  "Other files (reports, repair history, audio, video)": [
   "Autres fichiers (rapports, historique des réparations, audio, vidéo)",
@@ -637,7 +729,7 @@
  ],
  "Comment on the attachments: place photographed, date, equipment tag": [
   "Commentaire sur les pièces jointes : emplacement photographié, date, repère équipement",
-  "تعليق على المرفقات: المكان المصوَّر، التاريخ، رمز التجهيز"
+  "تعليق على المرفقات: المكان المصوَّر، التاريخ، رمز المعدة"
  ],
  "Industrial operator / plant": [
   "Exploitant industriel / usine",
@@ -801,7 +893,7 @@
  ],
  "Urgent: risk of shutdown or equipment already stopped": [
   "Urgent : risque d’arrêt ou équipement déjà arrêté",
-  "عاجل: خطر التوقف أو التجهيز متوقف بالفعل"
+  "عاجل: خطر التوقف أو المعدة متوقفة بالفعل"
  ],
  "High: intervention to plan quickly": [
   "Prioritaire : intervention à planifier rapidement",
@@ -823,6 +915,10 @@
   "Réduire les pertes thermiques / la consommation de gaz",
   "تقليل الفواقد الحرارية / استهلاك الغاز"
  ],
+ "Lower CO2 emissions": [
+  "Réduire les émissions de CO2",
+  "خفض انبعاثات ثاني أكسيد الكربون"
+ ],
  "Reduce unplanned shutdowns": [
   "Réduire les arrêts non planifiés",
   "تقليل التوقفات غير المبرمجة"
@@ -839,21 +935,33 @@
   "Recevoir un diagnostic et des recommandations",
   "الحصول على تشخيص وتوصيات"
  ],
- "Yes, a technical meeting": [
-  "Oui, échange technique",
-  "نعم، لقاء تقني"
+ "Site visit": [
+  "Visite du site",
+  "زيارة موقع"
  ],
- "Yes, a site visit": [
-  "Oui, visite de site",
-  "نعم، زيارة للموقع"
+ "Visit our company": [
+  "Visite de notre entreprise",
+  "زيارة الشركة"
  ],
- "Yes, both": [
-  "Oui, les deux",
-  "نعم، كلاهما"
+ "Set an appointment": [
+  "Fixer un rendez-vous",
+  "تحديد موعد"
  ],
- "Not for now": [
-  "Pas pour le moment",
-  "ليس في الوقت الحالي"
+ "Appointment date": [
+  "Date du rendez-vous",
+  "تاريخ الموعد"
+ ],
+ "Previous month": [
+  "Mois précédent",
+  "الشهر السابق"
+ ],
+ "Next month": [
+  "Mois suivant",
+  "الشهر التالي"
+ ],
+ "Choose a year": [
+  "Choisir une année",
+  "اختيار السنة"
  ],
  "Talk to our teams": [
   "Parlez à nos équipes",

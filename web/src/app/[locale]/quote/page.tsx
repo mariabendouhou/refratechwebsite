@@ -5,6 +5,7 @@ import { getLocale, pageHref, type LocaleParams } from "@/i18n/server";
 import { getTranslator, type T } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/forms/ContactForm";
+import DatePicker from "@/components/forms/DatePicker";
 import { FALLBACK_EMAIL } from "@/content/site";
 import { PARTS, MAX_FILES, MAX_MB, type Question } from "@/content/contact-form";
 import { CONTAINER } from "@/components/ui/shared";
@@ -39,11 +40,12 @@ const Err = () => (
 const Star = ({ t }: { t: T }) => <span className={F.REQ}>{t("*")}</span>;
 
 /** One question: a field wrapper carrying data-q (its label, for the e-mail) and the error line. */
-function Q({ q, t }: { q: Question; t: T }) {
+function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
   const id = `q-${q.name}`, err = `${id}-err`, hint = q.hint ? `${id}-hint` : undefined;
   const describedBy = [hint, err].filter(Boolean).join(" ");
   const span = q.wide ? " " + F.SPAN_2 : "";
   const label = t(q.label);
+  if (q.kind === "title") return <h4 className={CT.PART_SUBTITLE + " " + F.SPAN_2}>{label}</h4>;
   if (q.kind === "one" || q.kind === "many") {
     const other = q.options.some(([v]) => v === "other");
     return (
@@ -64,7 +66,7 @@ function Q({ q, t }: { q: Question; t: T }) {
       </div>
       {/* "Other" chosen: the visitor writes it (ContactForm shows it and makes it required) */}
       {other && (
-        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} hidden>
+        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} data-when="other" hidden>
           <input className={F.INPUT} id={`${id}-other`} name={`${q.name}Other`} type="text" placeholder=" " disabled aria-describedby={`${id}-other-err`} />
           <label className={F.LABEL} htmlFor={`${id}-other`}>{t("Please specify")} <Star t={t} /></label>
           <Ok />
@@ -72,12 +74,29 @@ function Q({ q, t }: { q: Question; t: T }) {
           <p className={F.FIELD_ERROR} id={`${id}-other-err`} aria-live="polite" />
         </div>
       )}
+      {/* An option that asks for a date (e.g. "Set an appointment"): opens the date picker, required while chosen */}
+      {q.kind === "one" && q.date && (
+        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} data-when={q.date.when} hidden>
+          <DatePicker id={`${id}-date`} name={q.date.name} locale={locale} describedBy={`${id}-date-err`} texts={{ prev: t("Previous month"), next: t("Next month"), year: t("Choose a year") }} disabled />
+          <label className={F.LABEL} htmlFor={`${id}-date`}>{t(q.date.label)} <Star t={t} /></label>
+          <Ok />
+          <Err />
+          <p className={F.FIELD_ERROR} id={`${id}-date-err`} aria-live="polite" />
+        </div>
+      )}
+      {/* An option that asks for more (e.g. "Another person": their contact details), shown and sent only while chosen */}
+      {q.kind === "one" && q.group && (
+        <fieldset className={F.SPAN_2 + " " + F.FORM_GRID + " m-0 p-0 border-0 min-w-0"} data-group-for={q.name} data-when={q.group.when} hidden disabled>
+          {q.group.questions.map(g => <Q key={g.name} q={g} t={t} locale={locale} />)}
+        </fieldset>
+      )}
       </>
     );
   }
   if (q.kind === "files") {
     return (
-      <div className={C.UPLOAD} data-q={label} data-group={q.req ? "required" : ""}>
+      <div className={C.UPLOAD} data-q={label} data-group={q.req ? "required" : ""}
+        data-min={q.min?.count} data-min-msg={q.min && t(q.min.error)}>
         <span className={CT.SLOT_TITLE} id={`${id}-t`}>{label}{q.req && <>{" "}<Star t={t} /></>}</span>
         <input className={C.UPLOAD_INPUT} id={id} name={q.name} type="file" multiple accept={q.accept} aria-labelledby={`${id}-t`} aria-describedby={`${id}-hint ${err}`} />
         <label className={CT.ZONE} htmlFor={id}>
@@ -89,6 +108,7 @@ function Q({ q, t }: { q: Question; t: T }) {
           </span>
           <span className={C.UPLOAD_TEXT}><strong>{t("Click to upload")}</strong> <span>{t("or drag and drop your files here")}</span></span>
           <span className={C.UPLOAD_HINT} id={`${id}-hint`} translate="no">{`${q.formats}, ${t(q.accept.includes(".mp4") ? "20 MB per file, 200 MB per video" : "20 MB maximum per file")}`}</span>
+          {q.min && <span className={C.UPLOAD_HINT + " font-semibold text-text"}>{t(q.min.hint)}</span>}
         </label>
         <ul className={CT.LIST} aria-label={label} />
         <p className={F.FIELD_ERROR} id={err} aria-live="polite" />
@@ -101,10 +121,11 @@ function Q({ q, t }: { q: Question; t: T }) {
       {q.kind === "area"
         ? <textarea className={F.TEXTAREA_SHORT} rows={4} placeholder={hint ? t(q.hint!) : " "} {...common} />
         : q.type === "date"
-          ? <input className={F.DATE} type="date" {...common} />
+          ? <DatePicker id={id} name={q.name} locale={locale} describedBy={describedBy} required={q.req}
+              texts={{ prev: t("Previous month"), next: t("Next month"), year: t("Choose a year") }} />
           : <input className={F.INPUT} type={q.type ?? "text"} placeholder=" " autoComplete={q.auto} min={q.type === "number" ? 1 : undefined}
               dir={q.type === "tel" || q.type === "email" ? "ltr" : undefined} {...common} />}
-      <label className={q.kind === "area" || q.type === "date" ? F.LABEL_STATIC : F.LABEL} htmlFor={id}>{label}{q.req && <>{" "}<Star t={t} /></>}</label>
+      <label className={q.kind === "area" ? F.LABEL_STATIC : F.LABEL} htmlFor={id}>{label}{q.req && <>{" "}<Star t={t} /></>}</label>
       <Ok />
       {q.req && <Err />}
       {hint && q.kind !== "area" && <p className={CT.HINT} id={hint}>{t(q.hint!)}</p>}
@@ -117,9 +138,8 @@ export default async function QuotePage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale, ["pages", "forms"]);
   const mapLabels = { notice: t("This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies."), show: t("Show the map") };
-  /* Parts that only open for some purposes start closed (nothing chosen yet). Every part keeps its number,
-     and the index always lists them all so visitors see the whole questionnaire. */
-  const parts = PARTS.map((p, i) => ({ ...p, open: !p.show, n: i + 1 }));
+  /* Every part is numbered and listed in the index; a part's subsection that only opens for some purposes starts closed. */
+  const parts = PARTS.map((p, i) => ({ ...p, open: true, n: i + 1 }));
   const confirmN = parts.length + 1;
   const index = [...parts.map(p => ({ id: p.id, title: p.title, open: p.open, n: p.n })), { id: CONFIRM[0], title: CONFIRM[1], open: true, n: confirmN }];
   return (
@@ -148,21 +168,30 @@ export default async function QuotePage(props: LocaleParams) {
               </div>
               <input type="hidden" name="startedAt" />
               {parts.map(p => (
-                <fieldset key={p.id} className={C.STEP} id={p.id} data-part={p.title} data-show={p.show} hidden={!p.open} disabled={!p.open}>
-                  <legend className={C.STEP_TITLE}>
+                <fieldset key={p.id} className={C.STEP} id={p.id} data-part={p.title}>
+                  <legend className={CT.STEP_TITLE}>
                     <span className={C.STEP_NUM + " part-num"} aria-hidden="true">{num(p.n)}</span>
                     {t(p.title)}
                   </legend>
+                  {p.subtitle && <h3 className={CT.PART_SUBTITLE}>{t(p.subtitle)}</h3>}
                   {p.intro && <p className={CT.PART_INTRO}>{t(p.intro)}</p>}
                   <div className={F.FORM_GRID}>
-                    {p.questions.map(q => <Q key={q.name} q={q} t={t} />)}
+                    {p.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} />)}
                   </div>
+                  {p.sub && (
+                    <fieldset className={CT.SUB} data-show={p.sub.show} aria-labelledby={`${p.id}-sub`} hidden disabled>
+                      <h3 className={CT.SUB_TITLE} id={`${p.id}-sub`}>{t(p.sub.title)}</h3>
+                      <div className={F.FORM_GRID}>
+                        {p.sub.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} />)}
+                      </div>
+                    </fieldset>
+                  )}
                   {p.id === "ct-files" && <p className={CT.FILES_NOTE}>{t("Up to 10 files in total.")}</p>}
                 </fieldset>
               ))}
               {/* Confirmation (law 18-07) */}
               <fieldset className={C.STEP} id={CONFIRM[0]}>
-                <legend className={C.STEP_TITLE}>
+                <legend className={CT.STEP_TITLE}>
                   <span className={C.STEP_NUM + " part-num"} aria-hidden="true">{num(confirmN)}</span>
                   {t(CONFIRM[1])}
                 </legend>

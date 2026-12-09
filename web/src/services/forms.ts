@@ -5,7 +5,7 @@
    e-mail app (mailto, same as the static site — nothing is lost).
    Later (NestJS API): set NEXT_PUBLIC_API_URL and implement
      POST {API}/forms/contact   multipart FormData (questionnaire answers; files in
-                                "photos", "plans", "specs" and "other", several per field)
+                                "photos", "plans", "specs", "datasheet" and "other", several per field)
      POST {API}/forms/cv        multipart FormData, CV PDF in the "cv" field
    ========================================================================== */
 export type FormKind = "contact" | "cv";

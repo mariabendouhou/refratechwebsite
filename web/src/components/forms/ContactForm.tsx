@@ -13,9 +13,8 @@ export type ContactTexts = {
 /* ==========================================================================
    CONTACT — the client needs questionnaire (content/contact-form.ts), attached
    to the server-rendered #contactForm.
-   - "Main purpose" opens the problem part (fieldset[data-show], see SHOW);
-     a closed part is disabled, so its fields are neither checked nor sent.
-     Every part keeps its number; the index always lists them all.
+   - "Main purpose" opens the problem subsection of "Your request" (fieldset[data-show],
+     see SHOW); closed, it is disabled, so its fields are neither checked nor sent.
    - Validation as on /cv: on blur, then live; required choice groups and file
      slots carry data-group="required".
    - Choosing "Other" opens a required "Please specify" field (data-other-for);
@@ -62,7 +61,10 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
     /* ---- Validation ---- */
     const check = (el: Ctl) => {
       const wrap = el.closest<HTMLElement>(".field")!;
-      if (el.type === "file") return wrap.dataset.group === "required" && !picked.get(el as HTMLInputElement)!.length ? M.files : "";
+      if (el.type === "file") {   // a slot may ask for more than one file (data-min)
+        const n = picked.get(el as HTMLInputElement)!.length, min = Number(wrap.dataset.min ?? 1);
+        return wrap.dataset.group === "required" && n < min ? wrap.dataset.minMsg ?? M.files : "";
+      }
       if (el.type === "radio" || el.type === "checkbox") {
         if (el.name === "consent") return (el as HTMLInputElement).checked ? "" : M.consent;
         return wrap.dataset.group === "required" && !form.querySelector(`[name="${el.name}"]:checked`) ? M.choose : "";
@@ -104,23 +106,41 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
     fields.forEach(el => {
       const group = el.type === "radio" || el.type === "checkbox" ? [...form.querySelectorAll<Ctl>(`[name="${el.name}"]`)] : [el];
       group.forEach(g => {
-        on(g, "blur", () => { if (g.type !== "radio" && g.type !== "checkbox" && g.type !== "file") { el.dataset.touched = "1"; paint(el); } });
+        on(g, "blur", e => {
+          if (g.closest(".field")!.contains((e as FocusEvent).relatedTarget as Node | null)) return;   // focus moved into the field's own picker
+          if (g.type !== "radio" && g.type !== "checkbox" && g.type !== "file") { el.dataset.touched = "1"; paint(el); }
+        });
         on(g, "input", () => { if (el.dataset.touched && g.type !== "file") paint(el); });
         on(g, "change", () => { if (g.type === "file") return; el.dataset.touched = "1"; paint(el); });
       });
     });
 
-    /* ---- "Other" answers: choosing Other opens a required text field under the choices ---- */
+    /* ---- "Other" answers: choosing Other opens a required text field under the choices
+           (data-when names the option; an appointment option opens a date picker the same way) ---- */
     form.querySelectorAll<HTMLElement>("[data-other-for]").forEach(box => {
       const name = box.dataset.otherFor!;
       const input = box.querySelector("input")!;
       const toggle = (e?: Event) => {
-        const open = !!form.querySelector(`[name="${name}"][value="other"]:checked`);
+        const open = !!form.querySelector(`[name="${name}"][value="${box.dataset.when}"]:checked`);
         if (open === !box.hidden) return;
         box.hidden = !open;
         input.required = open;
         input.disabled = !open;   // not sent while hidden
         if (open) { if (e) input.focus(); } else { input.value = ""; clear(input); }
+      };
+      form.querySelectorAll(`[name="${name}"]`).forEach(c => on(c, "change", toggle));
+      toggle();
+    });
+
+    /* ---- Groups of questions an option shows (data-group-for): enabled only while it is chosen, emptied when closed ---- */
+    form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-group-for]").forEach(box => {
+      const name = box.dataset.groupFor!;
+      const toggle = () => {
+        const open = !!form.querySelector(`[name="${name}"][value="${box.dataset.when}"]:checked`);
+        if (open === !box.hidden) return;
+        box.hidden = !open;
+        box.disabled = !open;   // not checked nor sent while hidden
+        if (!open) fields.filter(el => box.contains(el)).forEach(el => { if (el.type !== "radio" && el.type !== "checkbox") el.value = ""; clear(el); });
       };
       form.querySelectorAll(`[name="${name}"]`).forEach(c => on(c, "change", toggle));
       toggle();
@@ -169,13 +189,13 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       on(zone, "drop", e => { const fs = (e as DragEvent).dataTransfer?.files; if (fs?.length) add(input, [...fs]); });
     });
 
-    /* ---- Parts that open with the purpose (the index always lists every part) ---- */
+    /* ---- Subsections that open with the purpose ---- */
     const parts = [...form.querySelectorAll<HTMLFieldSetElement>("fieldset[id]")];
+    const subs = [...form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-show]")];
     const sync = () => {
       const purpose = (form.querySelector<HTMLInputElement>("[name=purpose]:checked")?.value) ?? "";
-      parts.forEach(p => {
-        const key = p.dataset.show as keyof typeof SHOW | undefined;
-        const open = !key || SHOW[key].includes(purpose);
+      subs.forEach(p => {
+        const open = SHOW[p.dataset.show as keyof typeof SHOW].includes(purpose);
         if (!open && !p.hidden) fields.filter(el => p.contains(el)).forEach(clear);
         p.hidden = !open; p.disabled = !open;
       });
@@ -205,7 +225,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       if (ctl[0]?.type === "radio" || ctl[0]?.type === "checkbox")
         return [...ctl].filter(c => c.checked).map(c => {
           const text = c.nextElementSibling?.textContent ?? "";
-          const other = c.value === "other" ? form.querySelector<HTMLInputElement>(`[data-other-for="${c.name}"] input`)?.value.trim() : "";
+          const other = form.querySelector<HTMLInputElement>(`[data-other-for="${c.name}"][data-when="${c.value}"] input`)?.value.trim();
           return other ? `${text}: ${other}` : text;
         }).join(", ");
       return (ctl[0]?.value ?? "").trim();
@@ -236,7 +256,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
         const names = slots.flatMap(s => (off(s) ? [] : picked.get(s)!.map(f => f.name)));
         const lines: string[] = names.length ? [tx.attach, ...names.map(x => `- ${x}`), ""] : [];
         parts.filter(p => !p.disabled && p.dataset.part).forEach(p => {
-          const rows = [...p.querySelectorAll<HTMLElement>("[data-q]")].map(q => [q.dataset.q!, answer(q)]).filter(([, v]) => v);
+          const rows = [...p.querySelectorAll<HTMLElement>("[data-q]")].filter(q => !q.closest("fieldset[disabled]")).map(q => [q.dataset.q!, answer(q)]).filter(([, v]) => v);
           if (!rows.length) return;
           lines.push(`== ${p.querySelector("legend")!.textContent!.replace(/^\d+/, "").trim()} ==`, ...rows.map(([k, v]) => `${k}: ${v}`), "");
         });
