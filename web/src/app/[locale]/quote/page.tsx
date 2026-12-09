@@ -117,10 +117,10 @@ export default async function QuotePage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale, ["pages", "forms"]);
   const mapLabels = { notice: t("This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies."), show: t("Show the map") };
-  /* Parts that only open for some purposes start closed (nothing chosen yet); numbers count the open ones. */
-  let n = 0;
-  const parts = PARTS.map(p => ({ ...p, open: !p.show, n: p.show ? 0 : ++n }));
-  const confirmN = ++n;
+  /* Parts that only open for some purposes start closed (nothing chosen yet). Every part keeps its number,
+     and the index always lists them all so visitors see the whole questionnaire. */
+  const parts = PARTS.map((p, i) => ({ ...p, open: !p.show, n: i + 1 }));
+  const confirmN = parts.length + 1;
   const index = [...parts.map(p => ({ id: p.id, title: p.title, open: p.open, n: p.n })), { id: CONFIRM[0], title: CONFIRM[1], open: true, n: confirmN }];
   return (
     <main id="main">
@@ -196,7 +196,7 @@ export default async function QuotePage(props: LocaleParams) {
               <h2 className={C.ASIDE_TITLE}>{t("Request Form")}</h2>
               <ul className={H.SX_LIST}>
                 {index.map(p => (
-                  <li key={p.id} data-for={p.id} hidden={!p.open}>
+                  <li key={p.id} data-for={p.id}>
                     <a className={C.INDEX_LINK} href={`#${p.id}`} aria-current={p.n === 1 ? "true" : "false"}>
                       <span className={H.SX_HEAD}>
                         <span className={H.SX_LINE} aria-hidden="true" />

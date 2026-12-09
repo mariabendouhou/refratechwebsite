@@ -13,9 +13,9 @@ export type ContactTexts = {
 /* ==========================================================================
    CONTACT — the client needs questionnaire (content/contact-form.ts), attached
    to the server-rendered #contactForm.
-   - "Main purpose" opens the technical parts (fieldset[data-show], see SHOW);
+   - "Main purpose" opens the problem part (fieldset[data-show], see SHOW);
      a closed part is disabled, so its fields are neither checked nor sent.
-     The parts and the index are renumbered to count the open ones.
+     Every part keeps its number; the index always lists them all.
    - Validation as on /cv: on blur, then live; required choice groups and file
      slots carry data-group="required".
    - Choosing "Other" opens a required "Please specify" field (data-other-for);
@@ -169,24 +169,15 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       on(zone, "drop", e => { const fs = (e as DragEvent).dataTransfer?.files; if (fs?.length) add(input, [...fs]); });
     });
 
-    /* ---- Parts that open with the purpose; renumber the open parts and the index ---- */
+    /* ---- Parts that open with the purpose (the index always lists every part) ---- */
     const parts = [...form.querySelectorAll<HTMLFieldSetElement>("fieldset[id]")];
-    const index = document.querySelector("[data-scrollspy]");
     const sync = () => {
       const purpose = (form.querySelector<HTMLInputElement>("[name=purpose]:checked")?.value) ?? "";
-      let n = 0;
       parts.forEach(p => {
         const key = p.dataset.show as keyof typeof SHOW | undefined;
         const open = !key || SHOW[key].includes(purpose);
         if (!open && !p.hidden) fields.filter(el => p.contains(el)).forEach(clear);
         p.hidden = !open; p.disabled = !open;
-        const li = index?.querySelector<HTMLElement>(`[data-for="${p.id}"]`);
-        if (li) li.hidden = !open;
-        if (!open) return;
-        const label = String(++n).padStart(2, "0");
-        p.querySelector(".part-num")!.textContent = label;
-        const num = li?.querySelector(".part-num");
-        if (num) num.textContent = label;
       });
     };
     form.querySelectorAll("[name=purpose]").forEach(r => on(r, "change", sync));

@@ -13,12 +13,12 @@ export type Question =
   | (Base & { kind: "one"; options: Option[] })
   | (Base & { kind: "many"; options: Option[] })
   | (Base & { kind: "files"; accept: string; formats: string });
-/** "install" / "problem": the part only opens for the purposes listed in SHOW. */
+/** "problem": the part only opens for the purposes listed in SHOW. */
 export type Part = { id: string; title: string; show?: keyof typeof SHOW; intro?: string; questions: Question[] };
 
 const TECH = ["inspection", "installation", "rehabilitation", "maintenance", "study"];
-/** Which "Main purpose" answers open the technical parts (supply needs the equipment, not the problem). */
-export const SHOW = { install: [...TECH, "supply"], problem: TECH };
+/** Which "Main purpose" answers open the problem part (installation & equipment is always open). */
+export const SHOW = { problem: TECH };
 
 export const MAX_FILES = 10;
 export const MAX_MB = 20;
@@ -29,9 +29,17 @@ export const VIDEO_EXT = [".mp4", ".mov"];
 export const PARTS: Part[] = [
   {
     id: "ct-company", title: "Your company", questions: [
+      { kind: "one", name: "language", label: "Preferred language", wide: true, options: [["fr", "French"], ["ar", "Arabic"], ["en", "English"]] },
       { kind: "text", name: "company", label: "Company name", req: true, auto: "organization" },
       { kind: "text", name: "hqAddress", label: "Head office address", req: true },
       { kind: "text", name: "siteAddress", label: "Plant address, if different", wide: true },
+      { kind: "text", name: "contactName", label: "Contact full name", req: true, auto: "name" },
+      { kind: "text", name: "position", label: "Position", req: true, auto: "organization-title" },
+      { kind: "text", name: "email", label: "Work e-mail", req: true, type: "email", auto: "email" },
+      { kind: "text", name: "mobile", label: "Mobile / direct line", req: true, type: "tel", auto: "tel" },
+      { kind: "text", name: "landline", label: "Landline", type: "tel" },
+      { kind: "text", name: "website", label: "Website or NIF" },
+      { kind: "text", name: "location", label: "Wilaya, city and site location", req: true, wide: true },
       { kind: "one", name: "profile", label: "Organisation profile", req: true, wide: true, options: [
         ["operator", "Industrial operator / plant"], ["epc", "EPC company / contractor"], ["engineering", "Engineering firm"],
         ["distributor", "Distributor / intermediary"], ["supplier", "Supplier"], ["other", "Other"],
@@ -41,14 +49,25 @@ export const PARTS: Part[] = [
       { kind: "text", name: "capacity", label: "Nominal production capacity", hint: "Product, quantity and unit: tonnes/day, tonnes/year, MW, etc." },
       { kind: "text", name: "production", label: "Current average production, if known" },
       { kind: "text", name: "lines", label: "Number of production lines or units concerned", wide: true },
-      { kind: "text", name: "contactName", label: "Contact full name", req: true, auto: "name" },
-      { kind: "text", name: "position", label: "Position", req: true, auto: "organization-title" },
-      { kind: "text", name: "email", label: "Work e-mail", req: true, type: "email", auto: "email" },
-      { kind: "text", name: "mobile", label: "Mobile / direct line", req: true, type: "tel", auto: "tel" },
-      { kind: "text", name: "landline", label: "Landline", type: "tel" },
-      { kind: "text", name: "website", label: "Website or NIF" },
-      { kind: "text", name: "location", label: "Wilaya, city and site location", req: true, wide: true },
-      { kind: "one", name: "language", label: "Preferred language", wide: true, options: [["fr", "French"], ["ar", "Arabic"], ["en", "English"]] },
+    ],
+  },
+  {
+    id: "ct-install", title: "Installation & equipment", questions: [
+      { kind: "text", name: "plant", label: "Plant name and unit / workshop concerned", wide: true },
+      { kind: "text", name: "units", label: "Number of pieces of equipment concerned", type: "number" },
+      { kind: "text", name: "tag", label: "Equipment name / tag" },
+      { kind: "text", name: "equipType", label: "Equipment type and function (kiln, boiler, reactor, duct, stack, other)", wide: true },
+      { kind: "area", name: "moreEquip", label: "Other equipment: type, tag and problem for each", wide: true },
+      { kind: "text", name: "maker", label: "Manufacturer, model and year of commissioning", wide: true },
+      { kind: "text", name: "lining", label: "Current refractory lining (castable, brick, fibre, other)", wide: true },
+      { kind: "text", name: "temperature", label: "Normal and maximum operating temperature", hint: "Give the value and unit if known, e.g. °C." },
+      { kind: "text", name: "size", label: "Equipment capacity, dimensions or volume" },
+      { kind: "text", name: "zone", label: "Part of the equipment concerned (wall, roof, hearth, burner, duct, other)", wide: true },
+      { kind: "text", name: "fuel", label: "Fuel or process used", wide: true },
+      { kind: "many", name: "conditions", label: "Known service conditions", wide: true, options: [
+        ["abrasion", "Abrasion / erosion"], ["corrosion", "Corrosion / chemical attack"], ["thermal", "Thermal shock"],
+        ["mechanical", "Vibration / mechanical stress"], ["dust", "Dust / fouling"], ["other", "Other"], ["unknown", "Not known"],
+      ] },
     ],
   },
   {
@@ -65,25 +84,6 @@ export const PARTS: Part[] = [
       ] },
       { kind: "text", name: "replyDate", label: "Wanted date for the reply or intervention", type: "date" },
       { kind: "text", name: "shutdownDate", label: "Planned shutdown or equipment availability date", type: "date" },
-    ],
-  },
-  {
-    id: "ct-install", title: "Installation & equipment", show: "install", questions: [
-      { kind: "text", name: "plant", label: "Plant name and unit / workshop concerned", req: true, wide: true },
-      { kind: "text", name: "units", label: "Number of pieces of equipment concerned", req: true, type: "number" },
-      { kind: "text", name: "tag", label: "Equipment name / tag", req: true },
-      { kind: "text", name: "equipType", label: "Equipment type and function (kiln, boiler, reactor, duct, stack, other)", req: true, wide: true },
-      { kind: "area", name: "moreEquip", label: "Other equipment: type, tag and problem for each", wide: true },
-      { kind: "text", name: "maker", label: "Manufacturer, model and year of commissioning", wide: true },
-      { kind: "text", name: "lining", label: "Current refractory lining (castable, brick, fibre, other)", wide: true },
-      { kind: "text", name: "temperature", label: "Normal and maximum operating temperature", hint: "Give the value and unit if known, e.g. °C." },
-      { kind: "text", name: "size", label: "Equipment capacity, dimensions or volume" },
-      { kind: "text", name: "zone", label: "Part of the equipment concerned (wall, roof, hearth, burner, duct, other)", wide: true },
-      { kind: "text", name: "fuel", label: "Fuel or process used", wide: true },
-      { kind: "many", name: "conditions", label: "Known service conditions", wide: true, options: [
-        ["abrasion", "Abrasion / erosion"], ["corrosion", "Corrosion / chemical attack"], ["thermal", "Thermal shock"],
-        ["mechanical", "Vibration / mechanical stress"], ["dust", "Dust / fouling"], ["other", "Other"], ["unknown", "Not known"],
-      ] },
     ],
   },
   {
