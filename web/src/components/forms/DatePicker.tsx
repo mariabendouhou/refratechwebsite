@@ -2,13 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as F from "@/components/forms/classes";
+import { isoDay, YEAR_MIN } from "@/content/quote-rules";
 
 /* A date field in the form's style, used for every date on the site: a read-only field that opens
    a month calendar under it (the month title opens a list of years, to go far back quickly).
    Days outside the range can't be picked: by default from tomorrow on; a form script may set the
    field's min / max (ISO dates, e.g. CvForm for the birth date) and the calendar follows them.
    The field keeps the date as readable text (sent as is); the form scripts validate it like any
-   field (it fires input and change), and may enable, require or clear it. */
+   field (it fires input and change), and may enable, require or clear it.
+   iso: the readable field has no name (data-name instead) and a hidden input sends the date as
+   YYYY-MM-DD under `name` (the quote form's reply and shutdown dates).
+   past: days from 1950 up to today instead (e.g. since when a problem has existed). */
 const INTL: Record<string, string> = { ar: "ar-DZ-u-nu-latn", fr: "fr-FR", en: "en-GB" };
 
 const POP = "absolute z-20 top-[calc(100%_+_6px)] start-0 w-[312px] max-w-full p-3 bg-white rounded-md shadow-md [border:var(--border-w)_solid_var(--graphite-200)]";
@@ -26,17 +30,19 @@ const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDat
 const sameDay = (a: Date | null, b: Date) => !!a && a.getTime() === b.getTime();
 const fromIso = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
-export default function DatePicker({ id, name, locale, describedBy, texts, required, disabled }: {
+export default function DatePicker({ id, name, locale, describedBy, texts, required, disabled, iso, past }: {
   id: string; name: string; locale: string; describedBy: string;
-  texts: { prev: string; next: string; year: string }; required?: boolean; disabled?: boolean;
+  texts: { prev: string; next: string; year: string }; required?: boolean; disabled?: boolean; iso?: boolean; past?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const isoInput = useRef<HTMLInputElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [years, setYears] = useState(false);   // the year list in place of the days
   const [picked, setPicked] = useState<Date | null>(null);
   const [view, setView] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
-  const [range, setRange] = useState<{ min: Date; max: Date | null }>(() => ({ min: startOfDay(new Date(Date.now() + 864e5)), max: null }));
+  const [range, setRange] = useState<{ min: Date; max: Date | null }>(() =>
+    past ? { min: new Date(YEAR_MIN, 0, 1), max: startOfDay(new Date()) } : { min: startOfDay(new Date(Date.now() + 864e5)), max: null });
   const loc = INTL[locale] ?? locale;
   const firstDay = locale === "fr" ? 1 : 0;   // Monday in French, Sunday otherwise (Algerian work week)
   const { min, max } = range;
@@ -66,6 +72,7 @@ export default function DatePicker({ id, name, locale, describedBy, texts, requi
     const el = input.current!;
     setPicked(d);
     el.value = new Intl.DateTimeFormat(loc, { weekday: max ? undefined : "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+    if (isoInput.current) isoInput.current.value = isoDay(d);
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
     setOpen(false);
@@ -101,8 +108,9 @@ export default function DatePicker({ id, name, locale, describedBy, texts, requi
 
   return (
     <>
-      <input ref={input} className={F.INPUT + " cursor-pointer"} id={id} name={name} type="text" placeholder=" " readOnly
+      <input ref={input} className={F.INPUT + " cursor-pointer"} id={id} name={iso ? undefined : name} data-name={iso ? name : undefined} type="text" placeholder=" " readOnly
         required={required} disabled={disabled} aria-haspopup="dialog" aria-describedby={describedBy} onClick={show} onFocus={show} />
+      {iso && <input ref={isoInput} type="hidden" name={name} disabled={disabled} />}
       {open && (
         <div ref={pop} className={POP} role="dialog" onMouseDown={e => e.preventDefault()} aria-label={month}>
           <div className="flex items-center justify-between mb-2">

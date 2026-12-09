@@ -1,4 +1,80 @@
 {
+ "Date of the visit": [
+  "Date de la visite",
+  "تاريخ الزيارة"
+ ],
+ "Please choose a date up to today.": [
+  "Veuillez choisir une date jusqu’à aujourd’hui.",
+  "يرجى اختيار تاريخ لا يتجاوز اليوم."
+ ],
+ "Steel type": [
+  "Type d’acier",
+  "نوع الفولاذ"
+ ],
+ "Carbon steel": [
+  "Acier au carbone",
+  "فولاذ كربوني"
+ ],
+ "Stainless steel": [
+  "Acier inoxydable",
+  "فولاذ مقاوم للصدأ"
+ ],
+ "Heat-resistant steel": [
+  "Acier réfractaire",
+  "فولاذ مقاوم للحرارة"
+ ],
+ "Low-alloy steel": [
+  "Acier faiblement allié",
+  "فولاذ منخفض السبائك"
+ ],
+ "Length × width × height, then the unit (mm, cm, dm or m), e.g. 1200 × 800 × 600 mm.": [
+  "Longueur × largeur × hauteur, puis l’unité (mm, cm, dm ou m), par exemple 1200 × 800 × 600 mm.",
+  "الطول × العرض × الارتفاع، ثم الوحدة (mm أو cm أو dm أو m)، مثلًا 1200 × 800 × 600 mm."
+ ],
+ "Please enter length × width × height and a unit (mm, cm, dm or m), e.g. 1200 × 800 × 600 mm.": [
+  "Veuillez saisir longueur × largeur × hauteur et une unité (mm, cm, dm ou m), par exemple 1200 × 800 × 600 mm.",
+  "يرجى إدخال الطول × العرض × الارتفاع ووحدة (mm أو cm أو dm أو m)، مثلًا 1200 × 800 × 600 mm."
+ ],
+ "Cylindrical": [
+  "Cylindrique",
+  "أسطواني"
+ ],
+ "Rectangular": [
+  "Rectangulaire",
+  "مستطيل"
+ ],
+ "Square": [
+  "Carré",
+  "مربّع"
+ ],
+ "Conical": [
+  "Conique",
+  "مخروطي"
+ ],
+ "Equipment": [
+  "Équipement",
+  "المعدة"
+ ],
+ "Add equipment": [
+  "Ajouter un équipement",
+  "إضافة معدة"
+ ],
+ "Remove this equipment": [
+  "Retirer cet équipement",
+  "حذف هذه المعدة"
+ ],
+ "Photos can show the whole equipment, the damaged area and, if possible, the equipment tag.": [
+  "Les photos peuvent montrer l’équipement entier, la zone endommagée et, si possible, le repère de l’équipement.",
+  "يمكن أن تُظهر الصور المعدة كاملةً والمنطقة المتضررة، ورمز المعدة إن أمكن."
+ ],
+ "Other documents": [
+  "Autres documents",
+  "وثائق أخرى"
+ ],
+ "Files about the whole request rather than one piece of equipment. Each equipment's photos and documents go in its card in part 02.": [
+  "Les fichiers qui concernent toute la demande plutôt qu’un seul équipement. Les photos et documents de chaque équipement se joignent dans sa fiche, en partie 02.",
+  "الملفات التي تخص الطلب كله لا معدة واحدة. تُرفق صور كل معدة ووثائقها في بطاقتها، في الجزء 02."
+ ],
  "REFRATECH SPA - Submit Your CV": [
   "REFRATECH SPA - Déposer votre CV",
   "REFRATECH SPA - أودِع سيرتك الذاتية"
@@ -479,14 +555,6 @@
   "Téléphone fixe",
   "الهاتف الثابت"
  ],
- "Website or NIF": [
-  "Site web ou NIF",
-  "الموقع الإلكتروني أو رقم التعريف الجبائي"
- ],
- "Wilaya, city and site location": [
-  "Wilaya, ville et localisation du site concerné",
-  "الولاية والمدينة وموقع المنشأة المعنية"
- ],
  "Preferred language": [
   "Langue de communication préférée",
   "لغة التواصل المفضلة"
@@ -531,10 +599,6 @@
   "Nom de l’usine et unité / atelier concerné",
   "اسم المصنع والوحدة / الورشة المعنية"
  ],
- "Number of pieces of equipment concerned": [
-  "Nombre d’équipements concernés",
-  "عدد المعدات المعنية"
- ],
  "Equipment name / tag": [
   "Nom / repère (tag) de l’équipement",
   "اسم المعدة / رمزها (Tag)"
@@ -563,13 +627,21 @@
   "Cheminée",
   "مدخنة"
  ],
- "Manufacturer, model and year of commissioning": [
-  "Fabricant, modèle et année de mise en service",
-  "الشركة المصنِّعة والطراز وسنة التشغيل"
+ "Current refractory lining": [
+  "Type de revêtement réfractaire actuel",
+  "نوع البطانة الحرارية الحالية"
  ],
- "Current refractory lining (castable, brick, fibre, other)": [
-  "Type de revêtement réfractaire actuel (béton, brique, fibre, autre)",
-  "نوع البطانة الحرارية الحالية (خرسانة، طوب، ألياف، أخرى)"
+ "Castable": [
+  "Béton réfractaire",
+  "خرسانة حرارية"
+ ],
+ "Brick": [
+  "Brique",
+  "طوب"
+ ],
+ "Fibre": [
+  "Fibre",
+  "ألياف"
  ],
  "Production temperature": [
   "Température de production",
@@ -578,10 +650,6 @@
  "Maximum temperature": [
   "Température maximale",
   "درجة الحرارة القصوى"
- ],
- "Give the value and unit if known, e.g. °C.": [
-  "Indiquez la valeur et l’unité si connues, par exemple °C.",
-  "اذكر القيمة والوحدة إن كانت معروفة، مثلًا °م."
  ],
  "Capacity": [
   "Capacité",
@@ -702,10 +770,6 @@
  "Photos & documents": [
   "Photos, documents et médias techniques",
   "الصور والوثائق والوسائط التقنية"
- ],
- "Attach anything useful for the analysis. Photos can show the whole equipment, the damaged area and, if possible, the equipment tag.": [
-  "Joignez tout élément utile à l’analyse. Les photos peuvent montrer l’équipement entier, la zone endommagée et, si possible, le repère de l’équipement.",
-  "أرفق كل ما يفيد في التحليل. يمكن أن تُظهر الصور المعدة كاملةً والمنطقة المتضررة، ورمز المعدة إن أمكن."
  ],
  "Equipment photos": [
   "Photos de l’équipement",
@@ -943,14 +1007,6 @@
   "Visite de notre entreprise",
   "زيارة الشركة"
  ],
- "Set an appointment": [
-  "Fixer un rendez-vous",
-  "تحديد موعد"
- ],
- "Appointment date": [
-  "Date du rendez-vous",
-  "تاريخ الموعد"
- ],
  "Previous month": [
   "Mois précédent",
   "الشهر السابق"
@@ -986,5 +1042,81 @@
  "20 MB per file, 200 MB per video": [
   "20 Mo par fichier, 200 Mo par vidéo",
   "20 ميغابايت لكل ملف، 200 ميغابايت لكل فيديو"
+ ],
+ "Website": [
+  "Site web",
+  "الموقع الإلكتروني"
+ ],
+ "NIF (tax identification number)": [
+  "NIF (numéro d’identification fiscale)",
+  "رقم التعريف الجبائي (NIF)"
+ ],
+ "Digits only.": [
+  "Chiffres uniquement.",
+  "أرقام فقط."
+ ],
+ "City": [
+  "Ville",
+  "المدينة"
+ ],
+ "Site location or plant address": [
+  "Localisation du site ou adresse de l’usine",
+  "موقع المنشأة أو عنوان المصنع"
+ ],
+ "Manufacturer": [
+  "Fabricant",
+  "الشركة المصنِّعة"
+ ],
+ "Model": [
+  "Modèle",
+  "الطراز"
+ ],
+ "Year of commissioning": [
+  "Année de mise en service",
+  "سنة التشغيل"
+ ],
+ "4 digits, e.g. 2015.": [
+  "4 chiffres, par exemple 2015.",
+  "4 أرقام، مثلًا 2015."
+ ],
+ "Whole degrees, from 0 to 2000.": [
+  "En degrés entiers, de 0 à 2000.",
+  "بالدرجات الصحيحة، من 0 إلى 2000."
+ ],
+ "°C": [
+  "°C",
+  "°م"
+ ],
+ "Please enter a web address, e.g. www.example.com.": [
+  "Veuillez saisir une adresse web, par exemple www.exemple.com.",
+  "يرجى إدخال عنوان موقع إلكتروني، مثلًا www.example.com."
+ ],
+ "Please use digits only.": [
+  "Veuillez n’utiliser que des chiffres.",
+  "يرجى استعمال الأرقام فقط."
+ ],
+ "Please enter a year from 1950 to this year.": [
+  "Veuillez saisir une année entre 1950 et l’année en cours.",
+  "يرجى إدخال سنة بين 1950 والسنة الحالية."
+ ],
+ "Please enter a whole number from 0 to 2000.": [
+  "Veuillez saisir un nombre entier entre 0 et 2000.",
+  "يرجى إدخال عدد صحيح بين 0 و2000."
+ ],
+ "Please choose a date in the calendar.": [
+  "Veuillez choisir une date dans le calendrier.",
+  "يرجى اختيار تاريخ من التقويم."
+ ],
+ "Please choose a date from today on.": [
+  "Veuillez choisir une date à partir d’aujourd’hui.",
+  "يرجى اختيار تاريخ ابتداءً من اليوم."
+ ],
+ "Please choose a wilaya from the list.": [
+  "Veuillez choisir une wilaya dans la liste.",
+  "يرجى اختيار ولاية من القائمة."
+ ],
+ "Form version": [
+  "Version du formulaire",
+  "إصدار الاستمارة"
  ]
 }
