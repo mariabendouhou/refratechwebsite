@@ -7,8 +7,34 @@ import * as C from "@/components/forms/cv-classes";
 
 /** Hint under a field or a choice title. */
 export const HINT = "mt-1.5 text-xs text-graphite-500";
+/** Part title of the quote form: the /cv one (C.STEP_TITLE), in brand red, larger and bolder so each part stands out. */
+export const STEP_TITLE = "[float:inline-start] w-full flex items-baseline gap-3 p-0 mb-6 font-heading font-semibold [font-size:clamp(1.375rem,1.1rem+1.2vw,1.75rem)] leading-[1.3] text-red";
+/** Smaller title under a part title (e.g. "Technical information"): styled like a question group title (C.CHOICE_TITLE). */
+export const PART_SUBTITLE = "clear-both block font-normal text-sm text-text-muted mb-2";
+/** Subsection at the end of a part (e.g. the problem, under "Your request"), set apart by a hairline; its title in brand red like the part titles, smaller. */
+export const SUB = "clear-both mt-8 pt-6 m-0 p-0 border-0 min-w-0 [border-top:var(--border-w)_solid_var(--graphite-200)]";
+export const SUB_TITLE = "font-heading font-semibold text-lg leading-[1.35] text-red mb-4";
 /** Text under a part title. */
 export const PART_INTRO = "clear-both text-text-muted text-[0.9375rem] leading-[1.6] max-w-[65ch] mb-5";
+
+/* ---------- Equipment cards (part 02): one bordered card per piece of equipment, then "Add equipment" ---------- */
+export const CARD = "m-0 min-w-0 scroll-mt-[calc(var(--header-top-h)+2rem)] rounded-lg p-[clamp(1rem,0.6rem+1.5vw,1.75rem)] [border:var(--border-w)_solid_var(--graphite-200)] [&[hidden]]:hidden";
+export const CARD_HEAD = "flex items-center justify-between gap-4";
+export const CARD_TITLE = "m-0 flex-1 min-w-0 font-heading font-semibold text-base leading-[1.35] text-text";
+/** The whole title is the fold button; its chevron points down when open, toward the text's end when folded. */
+export const CARD_TOGGLE =
+  "flex items-center gap-2 w-full min-w-0 text-start rounded-ctl cursor-pointer focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:4px] " +
+  "[&>svg]:size-5 [&>svg]:flex-none [&>svg]:text-text-muted [&>svg]:[transition:transform_var(--dur-fast)] " +
+  "[&[aria-expanded=false]>svg]:-rotate-90 rtl:[&[aria-expanded=false]>svg]:rotate-90";
+/** Shown under the title while the card is folded: the type, tag, manufacturer and model given, e.g. "Kiln · F1 · FLSmidth · ATOX 50". */
+export const CARD_SUMMARY = "min-w-0 truncate font-normal text-sm text-text-muted empty:hidden";
+/** Folded: the questions are only hidden by CSS (no hidden attribute), so they are still checked and sent. */
+export const CARD_BODY = "mt-5 [[data-folded]>&]:hidden";
+const CARD_BTN = "inline-flex items-center gap-2 rounded-ctl font-heading font-medium text-sm [&_svg]:size-4 [&_svg]:flex-none " +
+  "[transition:color_var(--dur-fast),border-color_var(--dur-fast)] focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px]";
+export const CARD_REMOVE = CARD_BTN + " h-9 px-2 -me-2 text-text-muted hover:text-red-deep";
+export const CARD_ADD = CARD_BTN + " justify-self-start h-11 px-5 text-text [border:var(--border-w)_dashed_var(--graphite-400)] " +
+  "hover:text-red-deep hover:[border-color:var(--red-500)] [&[hidden]]:hidden";
 
 /* ---------- Choices: one column on phones, so long answers stay readable ---------- */
 export const CHOICES = "flex flex-wrap gap-2 lte-600:grid lte-600:grid-cols-[1fr]";

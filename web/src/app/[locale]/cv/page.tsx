@@ -5,6 +5,7 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import CvForm from "@/components/forms/CvForm";
+import DatePicker from "@/components/forms/DatePicker";
 import { getPositions, getWilayas } from "@/services/content";
 import { FALLBACK_EMAIL } from "@/content/site";
 import { CONTAINER } from "@/components/ui/shared";
@@ -129,9 +130,10 @@ export default async function CvPage(props: LocaleParams) {
                   </div>
                   <div className={F.FIELD}>
                     {" "}
-                    <input className={F.DATE} id="birthDate" name="birthDate" type="date" required aria-describedby="birthDate-err" />
+                    <DatePicker id="birthDate" name="birthDate" locale={locale} describedBy="birthDate-err" required
+                      texts={{ prev: t("Previous month"), next: t("Next month"), year: t("Choose a year") }} />
                     {" "}
-                    <label className={F.LABEL_STATIC} htmlFor="birthDate">
+                    <label className={F.LABEL} htmlFor="birthDate">
                       {t("Date of Birth ")}
                       <span className={F.REQ}>{t("*")}</span>
                     </label>
