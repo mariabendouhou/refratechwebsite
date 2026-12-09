@@ -25,11 +25,15 @@ const CONTROL_BASE =
   "[.field.is-invalid_&]:[border-color:var(--c-error)] [.field.is-invalid_&]:[background:#FEF2F2] [.field.is-invalid_&]:focus:[box-shadow:0_0_0_4px_rgba(220,38,38,0.12)] " +
   "[.field.is-valid_&]:[border-color:rgba(22,163,74,0.45)]";
 const CONTROL_PAD = " min-h-[62px] [padding:28px_44px_8px_16px] rtl:[padding:28px_16px_8px_44px]";
-/** Text input. */
-export const INPUT = CONTROL_BASE + CONTROL_PAD + " [background:var(--c-offwhite)]";
+/* Room for the label: --label-h is its height on one line (26px) unless the form script measured a wrapped one
+   (ContactForm); the defaults give the original 62px field and 28px top padding. */
+/** Text input: tall enough for the label at rest, the text below the shrunk label. */
+export const INPUT =
+  CONTROL_BASE + " min-h-[calc(36px_+_var(--label-h,26px))] [padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_44px_8px_16px] " +
+  "rtl:[padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_16px_8px_44px] [background:var(--c-offwhite)]";
 /** Date input (CV): no room kept for the mark at the end, the calendar icon sits there; value aligned to the start. */
 export const DATE =
-  CONTROL_BASE + " min-h-[62px] [padding:28px_16px_8px_16px] [background:var(--c-offwhite)] [&::-webkit-date-and-time-value]:text-start";
+  CONTROL_BASE + " min-h-[62px] [padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_16px_8px_16px] [background:var(--c-offwhite)] [&::-webkit-date-and-time-value]:text-start";
 /** Select with its chevron (focus and invalid drop it: their background shorthand resets the image, as before; in RTL the position
     outranked hover and focus but not invalid). */
 export const SELECT =
@@ -38,19 +42,22 @@ export const SELECT =
   "[[dir=rtl]_.field:not(.is-invalid)_&]:[background-position:left_14px_center] disabled:cursor-not-allowed disabled:opacity-[0.55]";
 /* Textarea: taller, more room on top (LTR only: the RTL padding outranked it), its placeholder shows on focus. */
 const TEXTAREA_BASE =
-  CONTROL_BASE + " [padding:32px_44px_8px_16px] rtl:[padding:28px_16px_8px_44px] [background:var(--c-offwhite)] resize-y [&]:leading-[1.55] " +
+  CONTROL_BASE + " [padding:calc(12.5px_+_0.75_*_var(--label-h,26px))_44px_8px_16px] rtl:[padding:calc(8.5px_+_0.75_*_var(--label-h,26px))_16px_8px_44px] [background:var(--c-offwhite)] resize-y [&]:leading-[1.55] " +
   "focus:placeholder:text-graphite-300";
 /** Textarea (CV and contact messages). */
 export const TEXTAREA_SHORT = TEXTAREA_BASE + " min-h-[120px]";
 
 /* Floating label: sits in the field, shrinks above the text when the field is
-   focused or filled; always up for selects and textareas (LABEL_STATIC). */
+   focused or filled; always up for selects and textareas (LABEL_STATIC).
+   A long label wraps (never cut): between the field's start and its valid/invalid mark, or across the box
+   when always shrunk; the control makes room for it (--label-h, above). */
 const LABEL_BASE =
   "absolute start-[17px] top-5 text-base text-text-muted pointer-events-none origin-top-left rtl:origin-top-right " +
+  "max-w-[calc(100%_-_61px)] " +
   "[transition:transform_var(--dur-fast)_var(--ease-out),color_var(--dur-fast)] peer-focus:text-red-deep [.field.is-invalid_&]:text-error";
 export const LABEL =
   LABEL_BASE + " peer-focus:[transform:translateY(-13px)_scale(0.75)] peer-[:not(:placeholder-shown)]:[transform:translateY(-13px)_scale(0.75)]";
-export const LABEL_STATIC = LABEL_BASE + " [transform:translateY(-13px)_scale(0.75)]";
+export const LABEL_STATIC = LABEL_BASE + " [transform:translateY(-13px)_scale(0.75)] [&]:max-w-[calc((100%_-_34px)/0.75)]";
 /** Required mark in a label. */
 export const REQ = "text-red";
 

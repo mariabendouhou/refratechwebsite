@@ -45,6 +45,13 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
     (form.elements.namedItem("startedAt") as HTMLInputElement).value = String(started);
     const off = (el: Element) => el.matches(":disabled") || !!el.closest("[hidden]");
 
+    /* ---- Long labels wrap: each field keeps room for its label's height (--label-h, see forms/classes) ---- */
+    const labels = [...form.querySelectorAll<HTMLElement>(".field > .field__control ~ label")];
+    const fit = () => labels.forEach(l => { if (l.offsetHeight) l.parentElement!.style.setProperty("--label-h", `${l.offsetHeight}px`); });
+    const resized = new ResizeObserver(fit);   // width changes and parts opening re-measure
+    resized.observe(form);
+    offs.push(() => resized.disconnect());
+
     /* ---- Files: one list per slot, kept in the input through a DataTransfer ---- */
     const slots = [...form.querySelectorAll<HTMLInputElement>("input[type=file]")];
     const picked = new Map<HTMLInputElement, File[]>(slots.map(s => [s, []]));
