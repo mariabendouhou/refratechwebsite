@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { formEndpoint, submitForm } from "@/services/forms";
+import { birthRange } from "@/lib/birth-range";
 import type { Wilaya } from "@/types/content";
 
 export type CvTexts = {
@@ -57,12 +58,8 @@ export default function CvForm({ wilayas, ar, email, positions, tx }: { wilayas:
     on(wilayaEl, "change", fillCommunes);
 
     /* ---- Birth date: between 16 and 75 years old ---- */
-    const today = new Date();
-    const iso = (d: Date) => d.toISOString().slice(0, 10);
-    const yearsAgo = (n: number) => new Date(today.getFullYear() - n, today.getMonth(), today.getDate());
     const birth = $("birthDate");
-    birth.max = iso(yearsAgo(16));
-    birth.min = iso(yearsAgo(75));
+    ({ min: birth.min, max: birth.max } = birthRange(new Date()));
 
     /* ---- Validation ---- */
     type Ctl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
