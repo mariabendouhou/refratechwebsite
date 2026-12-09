@@ -7,7 +7,10 @@ import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/forms/ContactForm";
 import DatePicker from "@/components/forms/DatePicker";
 import { FALLBACK_EMAIL } from "@/content/site";
-import { PARTS, MAX_FILES, MAX_MB, type Question } from "@/content/contact-form";
+import { PARTS, MAX_FILES, MAX_MB, type Question, type Cards } from "@/content/contact-form";
+import { FORM_VERSION } from "@/content/quote-rules";
+import { getWilayas } from "@/services/content";
+import type { Wilaya } from "@/types/content";
 import { CONTAINER } from "@/components/ui/shared";
 import * as F from "@/components/forms/classes";
 import * as C from "@/components/forms/cv-classes";
@@ -39,13 +42,40 @@ const Err = () => (
 );
 const Star = ({ t }: { t: T }) => <span className={F.REQ}>{t("*")}</span>;
 
+/** Where a question sits in a card: its answers are sent as `${scope}[name]`; `first`: only the first card's upload slots are required. */
+type InCard = { scope: string; key: string; first: boolean };
+
 /** One question: a field wrapper carrying data-q (its label, for the e-mail) and the error line. */
-function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
-  const id = `q-${q.name}`, err = `${id}-err`, hint = q.hint ? `${id}-hint` : undefined;
-  const describedBy = [hint, err].filter(Boolean).join(" ");
+function Q({ q: q0, t, locale, wilayas, card }: { q: Question; t: T; locale: string; wilayas: Wilaya[]; card?: InCard }) {
+  const q = card && !card.first && q0.kind === "files" && q0.req ? { ...q0, req: false } : q0;
+  const nm = (n: string) => (card ? `${card.scope}[${n}]` : n);
+  const id = `q-${card ? card.key + "-" : ""}${q.name}`, err = `${id}-err`, hint = q.hint ? `${id}-hint` : undefined;
+  const unitText = q.kind === "text" ? q.num?.unit : undefined;
+  const unit = unitText ? `${id}-unit` : undefined;
+  const describedBy = [hint, unit, err].filter(Boolean).join(" ");
   const span = q.wide ? " " + F.SPAN_2 : "";
   const label = t(q.label);
-  if (q.kind === "title") return <h4 className={CT.PART_SUBTITLE + " " + F.SPAN_2}>{label}</h4>;
+  /* A subsection opened by some answers to another question (the problem, by the purpose): closed, it is disabled */
+  if (q.kind === "sub") return (
+    <fieldset className={CT.SUB + " " + F.SPAN_2} data-show={q.show} data-show-for={nm(q.on)} aria-labelledby={`${id}-t`} hidden disabled>
+      <h4 className={CT.SUB_TITLE} id={`${id}-t`}>{label}</h4>
+      <div className={F.FORM_GRID}>
+        {q.questions.map(s => <Q key={s.name} q={s} t={t} locale={locale} wilayas={wilayas} card={card} />)}
+      </div>
+    </fieldset>
+  );
+  if (q.kind === "title" && q.section) return (
+    <div className={CT.SUB + " " + F.SPAN_2}>
+      <h4 className={CT.SUB_TITLE + " mb-0"}>{label}</h4>
+      {hint && <p className={CT.HINT + " mt-1"}>{t(q.hint!)}</p>}
+    </div>
+  );
+  if (q.kind === "title") return (
+    <div className={F.SPAN_2 + (card ? " mt-4" : "")}>
+      <h4 className={CT.PART_SUBTITLE + (hint ? " mb-0" : "")}>{label}</h4>
+      {hint && <p className={CT.HINT + " mt-0"}>{t(q.hint!)}</p>}
+    </div>
+  );
   if (q.kind === "one" || q.kind === "many") {
     const other = q.options.some(([v]) => v === "other");
     return (
@@ -57,7 +87,7 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
         <div className={CT.CHOICES}>
           {q.options.map(([value, text]) => (
             <label key={value} className={C.PILL}>
-              <input className={C.PILL_INPUT} type={q.kind === "one" ? "radio" : "checkbox"} name={q.name} defaultValue={value} />
+              <input className={C.PILL_INPUT} type={q.kind === "one" ? "radio" : "checkbox"} name={nm(q.name)} defaultValue={value} />
               <span className={CT.PILL_TEXT}>{t(text)}</span>
             </label>
           ))}
@@ -66,17 +96,17 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
       </div>
       {/* "Other" chosen: the visitor writes it (ContactForm shows it and makes it required) */}
       {other && (
-        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} data-when="other" hidden>
-          <input className={F.INPUT} id={`${id}-other`} name={`${q.name}Other`} type="text" placeholder=" " disabled aria-describedby={`${id}-other-err`} />
+        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={nm(q.name)} data-when="other" hidden>
+          <input className={F.INPUT} id={`${id}-other`} name={nm(`${q.name}Other`)} type="text" placeholder=" " disabled aria-describedby={`${id}-other-err`} />
           <label className={F.LABEL} htmlFor={`${id}-other`}>{t("Please specify")} <Star t={t} /></label>
           <Ok />
           <Err />
           <p className={F.FIELD_ERROR} id={`${id}-other-err`} aria-live="polite" />
         </div>
       )}
-      {/* An option that asks for a date (e.g. "Set an appointment"): opens the date picker, required while chosen */}
+      {/* Options that ask for a date (a visit, on site or at our company): open the date picker, required while chosen */}
       {q.kind === "one" && q.date && (
-        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} data-when={q.date.when} hidden>
+        <div className={F.FIELD + " " + F.SPAN_2} data-other-for={q.name} data-when={q.date.when.join(" ")} hidden>
           <DatePicker id={`${id}-date`} name={q.date.name} locale={locale} describedBy={`${id}-date-err`} texts={{ prev: t("Previous month"), next: t("Next month"), year: t("Choose a year") }} disabled />
           <label className={F.LABEL} htmlFor={`${id}-date`}>{t(q.date.label)} <Star t={t} /></label>
           <Ok />
@@ -87,7 +117,7 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
       {/* An option that asks for more (e.g. "Another person": their contact details), shown and sent only while chosen */}
       {q.kind === "one" && q.group && (
         <fieldset className={F.SPAN_2 + " " + F.FORM_GRID + " m-0 p-0 border-0 min-w-0"} data-group-for={q.name} data-when={q.group.when} hidden disabled>
-          {q.group.questions.map(g => <Q key={g.name} q={g} t={t} locale={locale} />)}
+          {q.group.questions.map(g => <Q key={g.name} q={g} t={t} locale={locale} wilayas={wilayas} />)}
         </fieldset>
       )}
       </>
@@ -98,7 +128,7 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
       <div className={C.UPLOAD} data-q={label} data-group={q.req ? "required" : ""}
         data-min={q.min?.count} data-min-msg={q.min && t(q.min.error)}>
         <span className={CT.SLOT_TITLE} id={`${id}-t`}>{label}{q.req && <>{" "}<Star t={t} /></>}</span>
-        <input className={C.UPLOAD_INPUT} id={id} name={q.name} type="file" multiple accept={q.accept} aria-labelledby={`${id}-t`} aria-describedby={`${id}-hint ${err}`} />
+        <input className={C.UPLOAD_INPUT} id={id} name={nm(q.name)} type="file" multiple accept={q.accept} aria-labelledby={`${id}-t`} aria-describedby={`${id}-hint ${err}`} />
         <label className={CT.ZONE} htmlFor={id}>
           <span className={C.UPLOAD_ICON} aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -115,16 +145,36 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
       </div>
     );
   }
-  const common = { id, name: q.name, required: q.req, "aria-describedby": describedBy };
+  const common = { id, name: nm(q.name), required: q.req, "aria-describedby": describedBy };
+  if (q.kind === "wilaya") {
+    return (
+      <div className={F.FIELD + span} data-q={label}>
+        <select className={F.SELECT} translate="no" {...common}>
+          <option value="">{t("Select your wilaya")}</option>
+          {wilayas.map(w => <option key={w.code} value={w.code}>{`${w.code} - ${locale === "ar" ? w.ar.trim() : w.fr}`}</option>)}
+        </select>
+        <label className={F.LABEL_STATIC} htmlFor={id}>{label}{q.req && <>{" "}<Star t={t} /></>}</label>
+        <Ok />
+        <Err />
+        {hint && <p className={CT.HINT} id={hint}>{t(q.hint!)}</p>}
+        <p className={F.FIELD_ERROR} id={err} aria-live="polite" />
+      </div>
+    );
+  }
   return (
     <div className={F.FIELD + span} data-q={label}>
       {q.kind === "area"
         ? <textarea className={F.TEXTAREA_SHORT} rows={4} placeholder={hint ? t(q.hint!) : " "} {...common} />
         : q.type === "date"
-          ? <DatePicker id={id} name={q.name} locale={locale} describedBy={describedBy} required={q.req}
+          ? <DatePicker id={id} name={nm(q.name)} locale={locale} describedBy={describedBy} required={q.req} iso past={q.past}
               texts={{ prev: t("Previous month"), next: t("Next month"), year: t("Choose a year") }} />
-          : <input className={F.INPUT} type={q.type ?? "text"} placeholder=" " autoComplete={q.auto} min={q.type === "number" ? 1 : undefined}
-              dir={q.type === "tel" || q.type === "email" ? "ltr" : undefined} {...common} />}
+          : <input className={F.INPUT} type={q.type ?? "text"} placeholder=" " autoComplete={q.auto}
+              min={q.type === "number" ? (q.num?.min ?? 1) : undefined} max={q.num?.max} step={q.type === "number" ? 1 : undefined}
+              inputMode={q.numeric ? "numeric" : undefined}
+              dir={q.type === "tel" || q.type === "email" || q.type === "url" || q.numeric || q.ltr ? "ltr" : undefined} {...common} />}
+      {/* The unit at the end of a number box (°C); numbers here are at most 4 digits, so it never covers them */}
+      {unit && <span className="absolute end-11 top-[calc(8.5px_+_0.75_*_var(--label-h,26px))] leading-6 text-base text-text-muted pointer-events-none"
+        id={unit}>{t(unitText!)}</span>}
       <label className={q.kind === "area" ? F.LABEL_STATIC : F.LABEL} htmlFor={id}>{label}{q.req && <>{" "}<Star t={t} /></>}</label>
       <Ok />
       {q.req && <Err />}
@@ -134,11 +184,50 @@ function Q({ q, t, locale }: { q: Question; t: T; locale: string }) {
   );
 }
 
+/** The equipment list: `max` cards rendered up front so the form script sees every field; the first is shown,
+    "Add equipment" opens the next hidden one (disabled while hidden, so nothing in it is checked or sent),
+    "Remove" empties and hides a card; the title folds and unfolds a card. ContactForm numbers the shown cards. */
+function EquipmentCards({ c, t, locale, wilayas }: { c: Cards; t: T; locale: string; wilayas: Wilaya[] }) {
+  return (
+    <div className="clear-both grid gap-6 mt-8">
+      {Array.from({ length: c.max }, (_, i) => (
+        <fieldset key={i} className={CT.CARD} data-card={i} aria-labelledby={`card-${i}-t`} hidden={i > 0} disabled={i > 0}>
+          <div className={CT.CARD_HEAD}>
+            <h3 className={CT.CARD_TITLE} id={`card-${i}-t`}>
+              <button type="button" className={CT.CARD_TOGGLE} data-card-toggle="" aria-expanded="true" aria-controls={`card-${i}-body`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                <span className="grid min-w-0">
+                  <span data-card-name="">{t(c.title)} <span data-card-num="">{i + 1}</span></span>{" "}
+                  <span className={CT.CARD_SUMMARY} data-card-summary="" />
+                </span>
+              </button>
+            </h3>
+            {i > 0 && (
+              <button type="button" className={CT.CARD_REMOVE} data-card-remove="">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                {t(c.remove)}
+              </button>
+            )}
+          </div>
+          <div className={CT.CARD_BODY + " " + F.FORM_GRID} id={`card-${i}-body`}>
+            {c.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} wilayas={wilayas} card={{ scope: `${c.name}[${i}]`, key: `eq${i}`, first: i === 0 }} />)}
+          </div>
+        </fieldset>
+      ))}
+      <button type="button" className={CT.CARD_ADD} data-card-add="">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        {t(c.add)}
+      </button>
+    </div>
+  );
+}
+
 export default async function QuotePage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getTranslator(locale, ["pages", "forms"]);
+  const wilayas = await getWilayas();
   const mapLabels = { notice: t("This map is provided by Google Maps, which may set cookies. It loads only if you accept cookies."), show: t("Show the map") };
-  /* Every part is numbered and listed in the index; a part's subsection that only opens for some purposes starts closed. */
+  /* Every part is numbered and listed in the index. */
   const parts = PARTS.map((p, i) => ({ ...p, open: true, n: i + 1 }));
   const confirmN = parts.length + 1;
   const index = [...parts.map(p => ({ id: p.id, title: p.title, open: p.open, n: p.n })), { id: CONFIRM[0], title: CONFIRM[1], open: true, n: confirmN }];
@@ -167,6 +256,8 @@ export default async function QuotePage(props: LocaleParams) {
                 <label>Fax <input type="text" name="faxNumber" tabIndex={-1} autoComplete="off" /></label>
               </div>
               <input type="hidden" name="startedAt" />
+              {/* Which questionnaire this is (quote-rules.ts): version 1 sent no such field */}
+              <input type="hidden" name="formVersion" value={FORM_VERSION} />
               {parts.map(p => (
                 <fieldset key={p.id} className={C.STEP} id={p.id} data-part={p.title}>
                   <legend className={CT.STEP_TITLE}>
@@ -176,16 +267,9 @@ export default async function QuotePage(props: LocaleParams) {
                   {p.subtitle && <h3 className={CT.PART_SUBTITLE}>{t(p.subtitle)}</h3>}
                   {p.intro && <p className={CT.PART_INTRO}>{t(p.intro)}</p>}
                   <div className={F.FORM_GRID}>
-                    {p.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} />)}
+                    {p.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} wilayas={wilayas} />)}
                   </div>
-                  {p.sub && (
-                    <fieldset className={CT.SUB} data-show={p.sub.show} aria-labelledby={`${p.id}-sub`} hidden disabled>
-                      <h3 className={CT.SUB_TITLE} id={`${p.id}-sub`}>{t(p.sub.title)}</h3>
-                      <div className={F.FORM_GRID}>
-                        {p.sub.questions.map(q => <Q key={q.name} q={q} t={t} locale={locale} />)}
-                      </div>
-                    </fieldset>
-                  )}
+                  {p.cards && <EquipmentCards c={p.cards} t={t} locale={locale} wilayas={wilayas} />}
                   {p.id === "ct-files" && <p className={CT.FILES_NOTE}>{t("Up to 10 files in total.")}</p>}
                 </fieldset>
               ))}
@@ -306,7 +390,12 @@ export default async function QuotePage(props: LocaleParams) {
           required: t("This field is required."), email: t("Please enter a valid email address."), phone: t("Please enter a valid phone number."),
           choose: t("Please select an option."), files: t("Please attach at least one file."), consent: t("Please confirm the information to send your request."),
           rejected: t("Some files were not added: wrong type or too large."), tooMany: t("You can attach up to 10 files in total."),
+          url: t("Please enter a web address, e.g. www.example.com."), digits: t("Please use digits only."),
+          year: t("Please enter a year from 1950 to this year."), temperature: t("Please enter a whole number from 0 to 2000."),
+          date: t("Please choose a date in the calendar."), pastDate: t("Please choose a date from today on."), wilaya: t("Please choose a wilaya from the list."), futureDate: t("Please choose a date up to today."),
+          dimensions: t("Please enter length × width × height and a unit (mm, cm, dm or m), e.g. 1200 × 800 × 600 mm."),
         },
+        version: t("Form version"),
         remove: t("Remove file"), attach: t("Please attach these files to this e-mail:"), request: t("Request"),
         opening: t("Your e-mail app is opening: please attach your files before sending."),
         failed: t("Sending failed. Please try again or contact us by e-mail."),
