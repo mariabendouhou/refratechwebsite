@@ -12,6 +12,8 @@ export const SCOPE_TITLE = "text-xl mb-1";
 export const SECTION_BLOCK = "mt-6 pt-6 [border-top:var(--border-w)_solid_var(--border)] first-of-type:mt-4";
 export const SECTION_NAME = "text-md font-semibold";
 export const HELP = "text-sm text-text-muted mt-1 mb-3";
+/** Which scope an ambiguous source belongs to: a note under the help, marked by a left rule. */
+export const SCOPE_NOTE = "text-sm text-text-muted -mt-1 mb-3 ps-3 [border-inline-start:2px_solid_var(--border)]";
 
 /** One input line: a white card whose fields sit on a 4-column grid (2 under 720px, 1 under 480px),
     a footer row with the line result and the remove button. */
@@ -60,6 +62,18 @@ export const SELECT =
   CONTROL + " appearance-none [-webkit-appearance:none] cursor-pointer pe-10 truncate " +
   "[background-image:var(--select-chevron)] [background-repeat:no-repeat] [background-size:18px] [background-position:right_12px_center] " +
   "rtl:[background-position:left_12px_center]";
+/** Sector picker: pill buttons, the chosen one filled. */
+export const SECTOR_GRID = "flex flex-wrap gap-2";
+export const SECTOR_BTN =
+  "inline-flex items-center min-h-[40px] px-4 rounded-pill text-sm font-medium text-text bg-offwhite cursor-pointer " +
+  "[border:var(--border-w)_solid_var(--border)] [transition:border-color_var(--dur-fast),background-color_var(--dur-fast)] hover:[border-color:var(--c-red)] " +
+  "aria-pressed:bg-graphite-900 aria-pressed:text-text-inv aria-pressed:[border-color:var(--graphite-900)] focus-visible:outline-2 focus-visible:outline-red";
+/** Checkbox with a title and help beside it. */
+export const CHECK = "flex items-start gap-3 cursor-pointer [&>input]:mt-1 [&>input]:size-4 [&>input]:flex-none [&>input]:accent-red";
+/** Scope 3 screening: one line per category, name then status (stacked under 600px). */
+export const SCREEN_LIST = "grid mt-2 [&>li+li]:[border-top:var(--border-w)_solid_var(--border)]";
+export const SCREEN_ROW = "grid grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lte-600:grid-cols-1 items-center gap-x-4 gap-y-2 py-3";
+export const SCREEN_COUNTED = "text-sm font-semibold text-text tabular-nums";
 export const PROFILE_GRID = "grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]";
 
 export const ADD_BTN =
@@ -83,6 +97,13 @@ export const ACTION_GHOST =
 /* ---------- Report (CarbonReport) ---------- */
 /** Full-width report card under the form and results columns. */
 export const REPORT = CARD + " relative mt-8";
+/** "Download PDF": the one filled button of the report and results panel. */
+export const ACTION_PRIMARY =
+  "inline-flex items-center gap-2 min-h-[40px] px-4 rounded-pill text-sm font-semibold text-white bg-red hover:bg-red-deep cursor-pointer";
+/** PDF only: dark letterhead band with the logo and the date. */
+export const PRINT_HEAD = "hidden print:flex items-center justify-between gap-4 mb-6 px-5 py-4 rounded-md bg-graphite-900";
+/** PDF only: sources and limits under the report. */
+export const PRINT_NOTES = "hidden print:block mt-6 pt-4 text-xs text-text-muted [border-top:var(--border-w)_solid_var(--border)]";
 /** Headline tiles: total (dark) + one per scope; under 900px the total takes the first row, the scopes the second. */
 export const TILES = "grid gap-4 grid-cols-4 lte-900:grid-cols-3 lte-480:gap-2 mb-6";
 export const TILE = "min-w-0 rounded-md p-5 lte-480:p-3 bg-offwhite [border:var(--border-w)_solid_var(--border)]";

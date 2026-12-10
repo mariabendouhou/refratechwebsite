@@ -482,3 +482,84 @@
     }
   }
 }
+
+/* Carbon calculator "Download PDF": while html[data-print="co2"] is set, the
+   printout holds the report section alone. Everything that is neither the
+   report, an ancestor of it nor inside it is hidden; the ancestors lose their
+   spacing and backgrounds so the report starts at the top of page 1. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html[data-print="co2"] {
+    *:not([data-report], :has([data-report]), [data-report] *) { display: none !important; }
+    &, :has([data-report]) {
+      margin: 0 !important; padding: 0 !important; background: none !important;
+      box-shadow: none !important; position: static !important; min-height: 0 !important;
+    }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    [data-report] {
+      margin: 0; padding: 0; border: 0; box-shadow: none; overflow: visible;
+      figure, tr { break-inside: avoid; }
+      td:nth-child(2) { white-space: nowrap; }
+      h2, h3, figcaption { break-after: avoid; }
+    }
+  }
+}
+
+/* The copy of the report that "Download PDF" lays out in a hidden frame
+   (src/components/carbon/pdf.ts): no card chrome, print-only parts shown,
+   buttons and tooltips left out. */
+[data-report][data-pdf] {
+  margin: 0; padding: 0; border: 0; box-shadow: none; overflow: visible;
+  [data-pdf-show="flex"] { display: flex !important; }
+  [data-pdf-show="block"] { display: block !important; }
+  [data-pdf-hide] { display: none !important; }
+  td:nth-child(2) { white-space: nowrap; }
+}
+
+/* No scroll boxes on paper: a table that is a few pixels too wide (long Arabic
+   headings, other fonts) would otherwise be drawn with its scrollbars and cut off.
+   The table wraps its text to the page width instead. */
+:is(html[data-print="co2"] [data-report], [data-report][data-pdf]) {
+  scrollbar-width: none;
+  .overflow-x-auto { overflow: visible !important; scrollbar-width: none; }
+  table { width: 100%; max-width: 100%; }
+  th { white-space: normal; }
+}
+
+/* Colour in the PDF only, both the downloaded file and the printed fallback
+   (the page keeps its quieter look): scope cards in their scope colour, section
+   titles with a brand-red mark, dark table headers with banded rows, coloured
+   status and trends. */
+:is(html[data-print="co2"] [data-report], [data-report][data-pdf]) {
+  [data-tile] {
+    background: color-mix(in srgb, var(--sc) 9%, #fff);
+    border-color: color-mix(in srgb, var(--sc) 30%, #fff);
+    border-top: 4px solid var(--sc);
+    p:nth-child(2) { color: color-mix(in srgb, var(--sc) 80%, #000); }
+  }
+  figcaption, h3 {
+    padding-inline-start: 0.6rem;
+    border-inline-start: 4px solid var(--c-red);
+    color: var(--graphite-900);
+  }
+  footer h3 { padding-inline-start: 0; border: 0; color: var(--c-red); }
+  thead tr { background: var(--graphite-900); border: 0; }
+  thead th { color: #fff; }
+  tbody tr:nth-child(even) { background: #f6f6f8; }
+  tfoot tr { background: color-mix(in srgb, var(--c-red) 8%, #fff); }
+  tfoot td { color: var(--c-red); }
+  [data-status] {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600; line-height: 1.5;
+  }
+  [data-status="counted"] { background: #dcfce7; color: #166534; }
+  [data-status="todo"] { background: #fef3c7; color: #92400e; }
+  [data-status="na"] { background: #eef0f3; color: #475569; }
+  [data-status="none"] { background: #fee2e2; color: #991b1b; }
+  [data-trend="down"] { color: #15803d; }
+  [data-trend="up"] { color: #b91c1c; }
+  /* data quality as a traffic light: measured green, calculated amber, estimated red */
+  [data-dq="M"] { background: #16a34a !important; }
+  [data-dq="C"] { background: #f59e0b !important; }
+  [data-dq="E"] { background: #ef4444 !important; }
+}

@@ -69,6 +69,7 @@ export default function CarbonMethod({ dialogRef, L, gridNote }: {
               ))}
             </div>
             <p>{L.m2Why}</p>
+            <p>{L.m2Boundary}</p>
           </section>
 
           {/* 3. Sources */}
@@ -78,13 +79,19 @@ export default function CarbonMethod({ dialogRef, L, gridNote }: {
               <li>{L.m3Fuel}</li>
               <li>{L.m3Refrigerant}</li>
               <li>{L.m3Process}</li>
+              <li>{L.m3Binders}</li>
               <li>{L.m3Elec}
                 <ul className={C.M_LIST + " mt-2"}>
                   <li>{L.m3Lb}</li>
                   <li>{L.m3Mb}</li>
                 </ul>
               </li>
+              <li>{L.m3Heat}</li>
               <li>{L.m3Scope3}</li>
+              <li>{L.m3Supplier}</li>
+              <li>{L.m3Screening}</li>
+              <li>{L.m3Commuting}</li>
+              <li>{L.m3Travel}</li>
               <li>{L.m3Wtt}</li>
             </ul>
           </section>
@@ -100,6 +107,7 @@ export default function CarbonMethod({ dialogRef, L, gridNote }: {
               <li>{L.m4Dq}</li>
               <li>{L.m4Uncertainty}</li>
               <li>{L.m4Biogenic}</li>
+              <li>{L.m4Iso}</li>
             </ul>
           </section>
 

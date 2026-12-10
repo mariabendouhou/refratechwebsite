@@ -10,11 +10,11 @@ import { CARBON_LABELS, type CarbonLabels } from "@/components/carbon/labels";
 import library from "@/lib/carbon/factors-2026.1.json";
 
 /** English display text of the factor library units that differ from their id. */
-const UNIT_TEXT: Readonly<Record<string, string>> = { m3: "m³" };
+const UNIT_TEXT: Readonly<Record<string, string>> = { m3: "m³", "room.night": "room nights" };
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return pageMetadata(await getLocale(props), "carbon-calculator", "REFRATECH SPA - Carbon Footprint Calculator",
-    "Estimate your plant's greenhouse gas emissions (Scopes 1, 2 and 3) with the GHG Protocol method. Free, and your data stays in your browser.");
+    "Estimate your organisation's greenhouse gas emissions (Scopes 1, 2 and 3) with the GHG Protocol method, whatever your sector. Free, and your data stays in your browser.");
 }
 
 export default async function CarbonCalculatorPage(props: LocaleParams) {
@@ -38,7 +38,7 @@ export default async function CarbonCalculatorPage(props: LocaleParams) {
           </nav>
           <h1 className={PAGE_HERO_TITLE} id="page-title" data-reveal="" style={{ "--reveal-delay": "80ms" }}>{t("Carbon Footprint Calculator")}</h1>
           <p className={PAGE_HERO_LEAD} data-reveal="" style={{ "--reveal-delay": "160ms" }}>
-            {t("Estimate your plant's greenhouse gas emissions (Scopes 1, 2 and 3) with the GHG Protocol method. Free, and your data stays in your browser.")}
+            {t("Estimate your organisation's greenhouse gas emissions (Scopes 1, 2 and 3) with the GHG Protocol method, whatever your sector. Free, and your data stays in your browser.")}
           </p>
         </div>
       </section>
