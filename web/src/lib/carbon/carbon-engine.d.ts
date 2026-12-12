@@ -20,6 +20,8 @@ export type StudyLine = {
   country?: string;
   supplierEF?: number | null;
   certPct?: number;
+  /** Not read by the engine: biomass CO2 (t) of a mixed fuel counted with the visitor's biomass share. */
+  bioT?: number;
 };
 
 export type Study = {
@@ -49,7 +51,11 @@ export type Result = {
   hotspots: { section: string; t: number; pct: number }[];
 };
 
-export type Factor = { id: string; scope: number; cat: string; name: string; unit: string; kgco2e: number; gases?: Record<string, number>; region?: string; source?: string; year?: number };
+export type Factor = { id: string; scope: number; cat: string; name: string; unit: string; kgco2e: number; gases?: Record<string, number>; region?: string; source?: string; year?: number;
+  /** Biomass CO2, kg per unit, reported outside the scopes. Mixed fuels: total CO2 per unit and the default biomass share (%). */
+  co2_bio?: number; ef_total?: number; bio_pct?: number;
+  /** A per-tonne fuel whose per-GJ factor (with the fuel's own calorific value) fits a kiln better. */
+  prefer_gj?: string };
 export type Grid = { iso: string; name: string; g_per_kwh: number; basis: "lifecycle" | "generation"; td_loss_pct?: number; wtt_g_per_kwh?: number; year: number | null; source: string };
 export type Library = { version: string; factors: Factor[]; grids: Grid[]; gwp: Record<"ar5" | "ar6", Record<string, number>>; blends?: Record<string, Record<string, number>> };
 
@@ -58,5 +64,9 @@ export type Parsed = { ok: true; value: number; empty?: boolean } | { ok: false;
 declare const CarbonEngine: {
   parseNumber(input: unknown): Parsed;
   calculate(study: Study, library: Library): Result;
+  /** Linear path from the base year to the target (`pct` % below the base); null when the years or % make no sense. */
+  target(baseTotal: number, baseYear: number, targetYear: number, pct: number, cut: number | null): {
+    end: number; perYear: number; compoundPct: number; coveragePct: number | null; path: { year: number; ceiling: number }[];
+  } | null;
 };
 export default CarbonEngine;

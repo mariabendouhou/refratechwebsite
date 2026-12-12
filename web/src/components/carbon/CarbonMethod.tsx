@@ -79,6 +79,8 @@ export default function CarbonMethod({ dialogRef, L, gridNote }: {
               <li>{L.m3Fuel}</li>
               <li>{L.m3Refrigerant}</li>
               <li>{L.m3Process}</li>
+              <li>{L.m3Clinker}</li>
+              <li>{L.m3KilnFuels}</li>
               <li>{L.m3Binders}</li>
               <li>{L.m3Elec}
                 <ul className={C.M_LIST + " mt-2"}>

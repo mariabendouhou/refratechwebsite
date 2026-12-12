@@ -1,6 +1,6 @@
 {
   "version": "2026.1",
-  "note": "Factor library used by the carbon calculator page. Fuel, transport, waste and water factors: UK Government GHG Conversion Factors 2026 (region GB unless stated). Natural gas in m3: Algerian net calorific value (Algeria NID 2024) with IPCC 2006 default factors. Algerian grid: Aloe Energy 2024 generation factor (CO2 only) for Scope 2; T&D losses from the University of Blida 2019 study (611 vs 568 kg CO2/MWh) go to Scope 3 category 3. Electricity upstream (Scope 3 category 3) is derived for a gas-fired grid: 500 g/kWh x (WTT natural gas Algeria 0.33203 / combustion CO2 1.99772 kg per m3) = 83.1 g CO2e/kWh, until a published Algerian value exists. Replace with official Algerian factors when published.",
+  "note": "Factor library used by the carbon calculator page. Fuel, transport, waste and water factors: UK Government GHG Conversion Factors 2026 (region GB unless stated). Natural gas in m3: Algerian net calorific value (Algeria NID 2024) with IPCC 2006 default factors. Algerian grid: Aloe Energy 2024 generation factor (CO2 only) for Scope 2; T&D losses from the University of Blida 2019 study (611 vs 568 kg CO2/MWh) go to Scope 3 category 3. Electricity upstream (Scope 3 category 3) is derived for a gas-fired grid: 500 g/kWh x (WTT natural gas Algeria 0.33203 / combustion CO2 1.99772 kg per m3) = 83.1 g CO2e/kWh, until a published Algerian value exists. Replace with official Algerian factors when published. Fuels per GJ (cement and lime kilns): GCCA Cement CO2 and Energy Protocol defaults, CO2 only, per GJ of net calorific value, with no upstream (Scope 3 category 3) added; their biomass share is reported outside the scopes (tyres 27 %; RDF/SRF, mixed industrial and other fossil wastes 0 % unless the visitor enters the share from the fuel's analysis). Natural gas per thermie: the Sonelgaz bill's thermies are on gross calorific value (1 th = 4.1868 MJ); net = 0.9 × gross (IPCC), at the same Algerian factors as per m3.",
   "sources": [
     {
       "id": "defra2026",
@@ -25,6 +25,11 @@
     {
       "id": "ipcc",
       "name": "IPCC AR5 WG1 ch. 8 and AR6 WG1 ch. 7, 100-year GWP"
+    },
+    {
+      "id": "gcca",
+      "name": "GCCA Cement CO2 and Energy Protocol, list of constants and default CO2 emission factors (kg CO2 per GJ net calorific value; CO2 only; biomass CO2 reported outside the scopes)",
+      "url": "https://cement-co2-protocol.org/en/Content/Internet_Manual/constants.htm"
     }
   ],
   "gwp": {
@@ -114,6 +119,23 @@
       "region": "DZ"
     },
     {
+      "id": "fuel.natural-gas.th-dza",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Natural gas, Sonelgaz bill (Algeria, per thermie)",
+      "unit": "thermie",
+      "gases": {
+        "CO2": 0.211391532,
+        "CH4-fossil": 0.0000037681,
+        "N2O": 3.768e-7
+      },
+      "kgco2e": 0.21160634,
+      "wtt_id": "wtt.natural-gas.th-dza",
+      "source": "dza-nid2024",
+      "year": 2024,
+      "region": "DZ"
+    },
+    {
       "id": "fuel.gas-oil.litres",
       "scope": 1,
       "cat": "stationary",
@@ -183,7 +205,8 @@
       "wtt_id": "wtt.coal-industrial.tonnes",
       "source": "defra2026",
       "year": 2026,
-      "region": "GB"
+      "region": "GB",
+      "prefer_gj": "fuel.coal.gj-ncv"
     },
     {
       "id": "fuel.petcoke.tonnes",
@@ -195,7 +218,297 @@
       "wtt_id": "wtt.petcoke.tonnes",
       "source": "defra2026",
       "year": 2026,
-      "region": "GB"
+      "region": "GB",
+      "prefer_gj": "fuel.petcoke.gj-ncv"
+    },
+    {
+      "id": "fuel.coal.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Coal and anthracite (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 96
+      },
+      "kgco2e": 96,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.petcoke.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Petroleum coke (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 92.8
+      },
+      "kgco2e": 92.8,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.heavy-fuel-oil.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Heavy fuel oil (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 77.4
+      },
+      "kgco2e": 77.4,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.diesel.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Diesel oil (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 74.1
+      },
+      "kgco2e": 74.1,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.natural-gas.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Natural gas (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 56.1
+      },
+      "kgco2e": 56.1,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.lignite.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Lignite (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 101
+      },
+      "kgco2e": 101,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.rdf.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Refuse-derived fuel, RDF/SRF (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 83
+      },
+      "kgco2e": 83,
+      "ef_total": 83,
+      "bio_pct": 0,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.tyres.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Waste tyres (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 62.05
+      },
+      "kgco2e": 62.05,
+      "co2_bio": 22.95,
+      "ef_total": 85,
+      "bio_pct": 27,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.waste-oil.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Waste oil (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 74
+      },
+      "kgco2e": 74,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.plastics.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Waste plastics (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 75
+      },
+      "kgco2e": 75,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.solvents.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Waste solvents (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 74
+      },
+      "kgco2e": 74,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.impregnated-sawdust.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Impregnated sawdust (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 75
+      },
+      "kgco2e": 75,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.mixed-industrial-waste.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Mixed industrial waste (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 83
+      },
+      "kgco2e": 83,
+      "ef_total": 83,
+      "bio_pct": 0,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.other-fossil-waste.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Other fossil-based wastes (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 80
+      },
+      "kgco2e": 80,
+      "ef_total": 80,
+      "bio_pct": 0,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.animal-meal.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Animal meal and bone meal (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 89,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.animal-fat.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Animal fat (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 89,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.sewage-sludge.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Dried sewage sludge (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 110,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.wood.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Wood and clean sawdust (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 110,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.paper.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Paper and cardboard (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 110,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.agri-waste.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Agricultural and organic waste (per GJ, biomass)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 110,
+      "source": "gcca",
+      "region": "World"
+    },
+    {
+      "id": "fuel.other-biomass.gj-ncv",
+      "scope": 1,
+      "cat": "stationary",
+      "name": "Other biomass (per GJ)",
+      "unit": "GJ (Net CV)",
+      "gases": {
+        "CO2": 0
+      },
+      "kgco2e": 0,
+      "co2_bio": 110,
+      "source": "gcca",
+      "region": "World"
     },
     {
       "id": "vehicle.diesel-blend.litres",
@@ -438,6 +751,162 @@
       "region": "GB"
     },
     {
+      "id": "material.steel-recycled",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Steel and metals, construction (recycled)",
+      "unit": "tonnes",
+      "kgco2e": 1636.68994,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.aluminium-recycled",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Aluminium cans and foil (recycled)",
+      "unit": "tonnes",
+      "kgco2e": 993.59114,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.glass-recycled",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Glass (recycled)",
+      "unit": "tonnes",
+      "kgco2e": 823.18954,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.asphalt",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Asphalt",
+      "unit": "tonnes",
+      "kgco2e": 39.21249,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.plasterboard",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Plasterboard",
+      "unit": "tonnes",
+      "kgco2e": 120.05,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.tyres",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Tyres",
+      "unit": "tonnes",
+      "kgco2e": 3335.5719,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.mineral-oil",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Mineral oil, lubricants",
+      "unit": "tonnes",
+      "kgco2e": 1401,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.timber",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Wood, timber (primary)",
+      "unit": "tonnes",
+      "kgco2e": 269.50416,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.pvc",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "PVC (primary)",
+      "unit": "tonnes",
+      "kgco2e": 2942.43735,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.hdpe",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "HDPE (primary)",
+      "unit": "tonnes",
+      "kgco2e": 3092.8927,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.electrical-large",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Electrical items, large",
+      "unit": "tonnes",
+      "kgco2e": 3267,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.electrical-small",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Electrical items, small",
+      "unit": "tonnes",
+      "kgco2e": 5647.94563,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "material.clothing",
+      "scope": 3,
+      "cat": "material",
+      "ghgp_cat": 1,
+      "name": "Clothing, workwear",
+      "unit": "tonnes",
+      "kgco2e": 22310,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
       "id": "packaging.wood",
       "scope": 3,
       "cat": "packaging",
@@ -517,6 +986,138 @@
       "name": "Container ship average",
       "unit": "tonne.km",
       "kgco2e": 0.01612,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.van-diesel",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Van, diesel (up to 3.5 t)",
+      "unit": "tonne.km",
+      "kgco2e": 0.63511,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.hgv-artic-33t",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "HGV articulated (>33 t), average laden",
+      "unit": "tonne.km",
+      "kgco2e": 0.07835,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.hgv-refrigerated",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "HGV refrigerated, average laden",
+      "unit": "tonne.km",
+      "kgco2e": 0.12122,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.rail",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Freight train",
+      "unit": "tonne.km",
+      "kgco2e": 0.02583,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "freight.bulk-carrier",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Bulk carrier average",
+      "unit": "tonne.km",
+      "kgco2e": 0.00353,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.general-cargo",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "General cargo ship average",
+      "unit": "tonne.km",
+      "kgco2e": 0.01321,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.roro-ferry",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "RoRo ferry average (trucks, trailers)",
+      "unit": "tonne.km",
+      "kgco2e": 0.05158,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.products-tanker",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Products tanker average",
+      "unit": "tonne.km",
+      "kgco2e": 0.00902,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.chemical-tanker",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Chemical tanker average",
+      "unit": "tonne.km",
+      "kgco2e": 0.01031,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.air-short-rf",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Air freight, short haul (with RF)",
+      "unit": "tonne.km",
+      "kgco2e": 1.27835,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GLO"
+    },
+    {
+      "id": "freight.air-long-rf",
+      "scope": 3,
+      "cat": "freight",
+      "ghgp_cat": 4,
+      "name": "Air freight, long haul (with RF)",
+      "unit": "tonne.km",
+      "kgco2e": 0.89939,
       "source": "defra2026",
       "year": 2026,
       "region": "GLO"
@@ -1478,6 +2079,18 @@
       "name": "WTT natural gas (Algeria)",
       "unit": "m3",
       "kgco2e": 0.33203,
+      "source": "defra2026",
+      "year": 2026,
+      "region": "GB"
+    },
+    {
+      "id": "wtt.natural-gas.th-dza",
+      "scope": 3,
+      "cat": "wtt",
+      "ghgp_cat": 3,
+      "name": "WTT natural gas (Algeria, per thermie)",
+      "unit": "thermie",
+      "kgco2e": 0.03513422,
       "source": "defra2026",
       "year": 2026,
       "region": "GB"

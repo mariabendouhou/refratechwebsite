@@ -2,7 +2,7 @@
    Pure functions, no DOM: the form state is what the page edits and saves in
    localStorage; toStudy() turns it into the study JSON carbon-engine.js reads.
    Tested by tests/carbon/study.test.ts. */
-import CarbonEngine, { type Dq, type Library, type Result, type Study, type StudyLine } from "./carbon-engine.js";
+import CarbonEngine, { type Dq, type Factor, type Library, type Result, type Study, type StudyLine } from "./carbon-engine.js";
 
 /** Form sections, in questionnaire order. */
 export const SECTIONS = ["stationary", "vehicles", "refrigerants", "process", "binders", "elec", "heat", "materials", "supplier", "packaging", "freight", "travel", "commuting", "waste", "water", "other"] as const;
@@ -35,6 +35,14 @@ export const GASES = ["R-410A", "R-407C", "R-404A", "R-507A", "HFC-134a", "HFC-3
 /** Carbonates and their stoichiometric factor, t CO2 per t of carbonate (IPCC 2006, Vol. 3). */
 export const CARBONATES = { dolomite: 0.477, magnesite: 0.522, calcite: 0.44 } as const;
 export type Carbonate = keyof typeof CARBONATES;
+/** A process line: a carbonate fed to the kiln (input method), or the clinker made (output method). */
+export type ProcessMaterial = Carbonate | "clinker";
+/** Clinker output method (IPCC 2006 Vol. 3 eq. 2.4, GCCA protocol): t CO2 per t of CaO and of MgO in the
+    clinker, from the molar masses CO2 44.010, CaO 56.078, MgO 40.304. */
+export const CO2_PER_CAO = 44.01 / 56.078;
+export const CO2_PER_MGO = 44.01 / 40.304;
+/** The unit of the per-GJ fuel factors; a net calorific value (GJ per tonne) turns tonnes into GJ. */
+export const GJ_UNIT = "GJ (Net CV)";
 
 /** t CO2 per t of carbon burned: molar masses CO2 / C = 44 / 12. */
 export const CO2_PER_C = 44 / 12;
@@ -108,9 +116,13 @@ export type Row = {
   evidence: string;
   factorId?: string;      // factor sections
   gas?: string;           // refrigerants
-  carbonate?: Carbonate;  // process: material, carbonate content %, calcination %
-  contentPct?: string;
-  calcinationPct?: string;
+  carbonate?: ProcessMaterial;  // process: material, carbonate content %, calcination %;
+  contentPct?: string;          //   clinker: tonnes of clinker, CaO % (contentPct), MgO % from carbonates,
+  calcinationPct?: string;      //   dust (CKD) leaving the kiln system, % of clinker, counted as calcined
+  mgoPct?: string;
+  ckdPct?: string;
+  ncv?: string;           // per-GJ fuels: net calorific value, GJ per tonne (then qty is in tonnes)
+  bioPct?: string;        // mixed fuels (RDF, tyres…): biomass share of the CO2, % (from the fuel's analysis)
   supplierEF?: string;    // electricity: g CO2e/kWh, certificates %
   certPct?: string;
   kmOneWay?: string;      // commuting: qty = employees, one-way km, working days
@@ -123,9 +135,22 @@ export type Row = {
   trips?: string;         //   × 2 for a return trip × trips × travellers (passenger-km modes only),
   roundTrip?: boolean;    //   or nights × rooms for hotels. Rows saved before these fields: qty as entered.
   rooms?: string;
+  ownEF?: string;         // library sections: the visitor's own factor, kg CO2e per unit of the chosen factor
+  ownSource?: string;     //   (supplier, EPD, ADEME, a national factor), and where it comes from
 };
 
-export type OrgFields = { name: string; year: string; output: string; revenue: string; fte: string; previousTotal: string; baseYear: string; baseTotal: string };
+/** A product made on site, for the per-product (CBAM) intensities: tonnes made in the
+    year and, optionally, its share of the site's energy and process emissions (%). */
+export type Product = {
+  id: string; name: string; tonnes: string; sharePct: string;
+  precT?: string;     // CBAM precursors bought and used for it (clinker, pig iron, ferro-alloys…), tonnes,
+  precSee?: string;   //   and their embedded emissions, t CO2e per tonne (supplier's figure or EU default)
+};
+
+export type OrgFields = {
+  name: string; year: string; output: string; revenue: string; fte: string; previousTotal: string; baseYear: string; baseTotal: string;
+  targetYear: string; targetPct: string;   // reduction target: year, and % below the base year
+};
 
 /** Organisational boundary (GHG Protocol chapter 3, ISO 14064-1 clause 5.1). */
 export const CONSOLIDATION = ["operational", "financial", "equity"] as const;
@@ -150,11 +175,15 @@ export type Form = {
   gridEF: string;         // "" = Algerian grid; otherwise the visitor's own grid factor, g CO2e/kWh
   gwpSet: "ar5" | "ar6";
   scope2Method: "lb" | "mb";
+  /** What the previous-year and base-year totals cover: the same scopes as this footprint, or Scopes 1 and 2 only (as in most SECR / Bilan GES reports). */
+  refScope: "all" | "s12";
   rows: Record<SectionKey, Row[]>;
+  products: Product[];
+  planPct: Record<string, string>;   // reduction plan: the visitor's own expected saving, % by section ("" = usual value)
 };
 
 export const emptyForm = (): Form => ({
-  org: { name: "", year: String(new Date().getFullYear() - 1), output: "", revenue: "", fte: "", previousTotal: "", baseYear: "", baseTotal: "" },
+  org: { name: "", year: String(new Date().getFullYear() - 1), output: "", revenue: "", fte: "", previousTotal: "", baseYear: "", baseTotal: "", targetYear: "", targetPct: "" },
   sector: "",
   outputUnit: "tonnes",
   currency: "DZD",
@@ -165,7 +194,10 @@ export const emptyForm = (): Form => ({
   gridEF: "",
   gwpSet: "ar6",
   scope2Method: "lb",
+  refScope: "all",
   rows: Object.fromEntries(SECTIONS.map(s => [s, []])) as unknown as Record<SectionKey, Row[]>,
+  products: [],
+  planPct: {},
 });
 
 /** Chooses a sector: sets its usual output unit, shows the process sections for
@@ -243,6 +275,7 @@ export function travelQty(r: Row, unit: string | undefined, errors: FieldError[]
     library (the unit of the chosen factor) to apply its multipliers. */
 export function toStudy(form: Form, library?: Library): { study: Study; errors: FieldError[] } {
   const unitOf = new Map(library?.factors.map(f => [f.id, f.unit]));
+  const factorOf = new Map(library?.factors.map(f => [f.id, f]));
   const errors: FieldError[] = [];
   const o = form.org;
   const study: Study = {
@@ -261,6 +294,12 @@ export function toStudy(form: Form, library?: Library): { study: Study; errors: 
   };
   optNum(o.baseYear, "org.baseYear", errors);
   optNum(o.baseTotal, "org.baseTotal", errors);
+  // reduction target: a % from 0 to 100, a year after the base year (or the reporting year when there is no base year)
+  const targetPct = optNum(o.targetPct, "org.targetPct", errors);
+  if (targetPct !== undefined && targetPct > 100) errors.push({ where: "org.targetPct", error: "must be between 0 and 100" });
+  const targetYear = optNum(o.targetYear, "org.targetYear", errors);
+  const from = optNum(o.baseYear, "", []) ?? optNum(o.year, "", []);
+  if (targetYear !== undefined && from !== undefined && targetYear <= from) errors.push({ where: "org.targetYear", error: "must be after the base year" });
   // equity share approach: every line counts for the company's share only
   const share = form.consolidation === "equity" ? pct(form.equityPct, "equityPct", errors, 1) : 1;
 
@@ -291,8 +330,13 @@ export function toStudy(form: Form, library?: Library): { study: Study; errors: 
         line.fraction = pct(r.contentPct, r.id, errors, 1);
         line.calcination = pct(r.calcinationPct, r.id, errors, 1);
       } else if (def.kind === "gas") line.gas = r.gas;
-      else if (def.kind === "process") {
-        line.efStoich = CARBONATES[r.carbonate ?? "dolomite"];
+      else if (def.kind === "process" && r.carbonate === "clinker") {
+        // tonnes of clinker × (CaO × 44/56 + MgO × 44/40) × (1 + kiln dust leaving the system)
+        line.efStoich = pct(r.contentPct, r.id, errors, 0) * CO2_PER_CAO + pct(r.mgoPct, r.id, errors, 0) * CO2_PER_MGO;
+        line.fraction = 1;
+        line.calcination = 1 + pct(r.ckdPct, r.id, errors, 0);
+      } else if (def.kind === "process") {
+        line.efStoich = CARBONATES[(r.carbonate ?? "dolomite") as Carbonate];   // clinker is handled above
         line.fraction = pct(r.contentPct, r.id, errors, 1);
         line.calcination = pct(r.calcinationPct, r.id, errors, 1);
       } else if (def.kind === "elec") {
@@ -300,10 +344,38 @@ export function toStudy(form: Form, library?: Library): { study: Study; errors: 
         line.supplierEF = optNum(r.supplierEF ?? "", r.id, errors) ?? null;
         line.certPct = pct(r.certPct, r.id, errors, 0) * 100;
       }
+      // per-GJ fuels: tonnes × net calorific value (GJ/t) when one is entered
+      const factor: Factor | undefined = factorOf.get(r.factorId ?? "");
+      if (def.kind === "factor" && factor?.unit === GJ_UNIT && (r.ncv ?? "").trim() !== "") {
+        const ncv = optNum(r.ncv!, r.id, errors), q = CarbonEngine.parseNumber(line.qty);
+        if (q.ok && ncv !== undefined) line.qty = (q.empty ? 0 : q.value) * ncv;
+      }
+      // mixed fuels (RDF, tyres…): the biomass share from the fuel's analysis in place of the default;
+      // the fossil part is counted, the biomass part reported outside the scopes
+      if (def.kind === "factor" && factor?.ef_total !== undefined && !ownFactor(r) && (r.bioPct ?? "").trim() !== "" && errors.length === before) {
+        const bio = pct(r.bioPct, r.id, errors, 0), q = CarbonEngine.parseNumber(line.qty);
+        if (q.ok && errors.length === before) {
+          const gj = q.empty ? 0 : q.value;
+          line.kind = "manual";
+          line.qty = gj * factor.ef_total * (1 - bio) / 1000;
+          line.bioT = gj * factor.ef_total * bio / 1000;
+          delete line.factorId;
+        }
+      }
+      // the visitor's own factor in place of the library's: quantity in the factor's unit × kg CO2e per unit
+      if (def.kind === "factor" && ownFactor(r) && errors.length === before) {
+        const ef = optNum(r.ownEF!, r.id, errors), q = CarbonEngine.parseNumber(line.qty);
+        if (q.ok && ef !== undefined) {
+          line.kind = "manual";
+          line.qty = (q.empty ? 0 : q.value) * ef / 1000;
+          delete line.factorId;
+        }   // a bad quantity stays for the engine to report
+      }
       if (errors.length === before) {                        // a line with a bad field is not counted
         if (share !== 1) {
           const q = CarbonEngine.parseNumber(line.qty);
           if (q.ok && !q.empty) line.qty = q.value * share;    // a bad quantity is left for the engine to report
+          if (line.bioT) line.bioT *= share;
         }
         study.lines.push(line);
       }
@@ -323,15 +395,33 @@ export function libraryFor(form: Form, library: Library, errors: FieldError[] = 
 /** Form → result: toStudy, the visitor's grid, and the engine. Heat and steam
     bought is Scope 2 too, with one factor for both methods, so it is added to the
     location-based and market-based totals. */
+/** This year's total on the scopes the past-year totals cover (Form.refScope): Scopes 1 and 2
+    (Scope 2 by the chosen method), or everything counted. */
+export function comparedTotal(form: Form, result: Result): number {
+  return form.refScope === "s12" ? result.byScope[1] + (form.scope2Method === "mb" ? result.scope2.mb : result.scope2.lb) : result.total;
+}
+
+/** The part of the reduction plan's saving that falls within those scopes. */
+export function comparedSaving(form: Form, steps: { section: SectionKey; saved: number }[]): number {
+  return steps.filter(s => form.refScope !== "s12" || SECTION_DEFS[s.section].scope !== 3).reduce((a, s) => a + s.saved, 0);
+}
+
 export function calculateForm(form: Form, library: Library): {
   result: Result; errors: FieldError[]; categories: Categories; baseChangePct: number | null;
 } {
   const { study, errors } = toStudy(form, library);
   const raw = CarbonEngine.calculate(study, libraryFor(form, library, errors));
   const heat = raw.bySection.heat ?? 0;
-  const result = { ...raw, scope2: { lb: raw.scope2.lb + heat, mb: raw.scope2.mb + heat } };
+  // biomass CO2 of mixed fuels counted with the visitor's biomass share (the engine only sees their fossil part)
+  const bioT = study.lines.reduce((a, l) => a + (l.bioT ?? 0), 0);
+  const result = { ...raw, biogenic: raw.biogenic + bioT, scope2: { lb: raw.scope2.lb + heat, mb: raw.scope2.mb + heat } };
+  // changes on past years: on the same scopes as the totals entered for them
+  const now = comparedTotal(form, result);
+  const prev = CarbonEngine.parseNumber(form.org.previousTotal);
+  if (form.refScope === "s12") result.intensity = { ...result.intensity,
+    changeOnPrevPct: prev.ok && !prev.empty && prev.value > 0 ? (now - prev.value) / prev.value * 100 : null };
   const base = CarbonEngine.parseNumber(form.org.baseTotal);
-  const baseChangePct = base.ok && !base.empty && base.value > 0 ? (result.total - base.value) / base.value * 100 : null;
+  const baseChangePct = base.ok && !base.empty && base.value > 0 ? (now - base.value) / base.value * 100 : null;
   return { result, errors, categories: categoryTotals(form, result, library), baseChangePct };
 }
 
@@ -363,6 +453,124 @@ export function categoryTotals(form: Form, result: Result, library: Library): Ca
   return { ghg, iso };
 }
 
+/** A library line counted with the visitor's own factor. */
+export const ownFactor = (r: Row) => (r.ownEF ?? "").trim() !== "";
+
+/** How far the visitor's own factor is from the library's (own ÷ library), to catch
+    a factor in tonnes or grams instead of kg; null when it cannot be compared. */
+export function ownFactorRatio(r: Row, library: Library): number | null {
+  const f = library.factors.find(x => x.id === r.factorId);
+  const p = CarbonEngine.parseNumber(r.ownEF ?? "");
+  if (!f || !(f.kgco2e > 0) || !p.ok || p.empty || !(p.value > 0)) return null;
+  return p.value / f.kgco2e;
+}
+/** Own factors more than this many times above or below the library's get a warning. */
+export const OWN_FACTOR_WARN = 10;
+
+/** The lines counted with the visitor's own factor, for the report: section, the
+    library factor it replaces, the factor entered and its source. */
+export function ownFactorLines(form: Form): { id: string; section: SectionKey; factorId?: string; ef: string; source: string }[] {
+  return SECTIONS.filter(s => SECTION_DEFS[s].kind === "factor" && (form.showProcess || !PROCESS_SECTIONS.includes(s)))
+    .flatMap(s => form.rows[s].filter(r => r.qty.trim() !== "" && ownFactor(r))
+      .map(r => ({ id: r.id, section: s, factorId: r.factorId, ef: r.ownEF!.trim(), source: (r.ownSource ?? "").trim() })));
+}
+
+/** Embedded emissions of the goods made, the way the EU Carbon Border Adjustment
+    Mechanism counts them (Regulation (EU) 2023/956, Annex IV; Implementing Regulation
+    (EU) 2023/1773): direct = the site's fuels and process emissions plus heat bought
+    (heat is counted where it is used); indirect = electricity used, at the grid
+    factor (location-based). Vehicles, refrigerants and Scope 3 are outside CBAM.
+    Per tonne: shared between the products by their share of energy and process
+    emissions when every product has one, else by tonnes made. Null when there is no
+    tonnage. Whole-site average: CBAM itself asks for each production process apart.
+    Precursors (CBAM goods bought and used, e.g. clinker in cement, pig iron or
+    ferro-alloys in steel): tonnes × their embedded emissions per tonne, added to the
+    product that uses them (Implementing Regulation (EU) 2023/1773, Annex III). */
+export const CBAM_DIRECT: readonly SectionKey[] = ["stationary", "process", "binders", "heat"];
+export type CbamProduct = { id: string; name: string; tonnes: number; sharePct: number; direct: number; indirect: number; precursors: number };
+export function cbam(form: Form, result: Result): { direct: number; indirect: number; precursors: number; tonnes: number; products: CbamProduct[]; byShare: boolean } | null {
+  const direct = CBAM_DIRECT.reduce((a, s) => a + (result.bySection[s] ?? 0), 0);
+  const indirect = result.lines.filter(l => l.section === "elec").reduce((a, l) => a + (l.tLB ?? 0), 0);
+  const num = (s: string) => { const p = CarbonEngine.parseNumber(s); return p.ok && !p.empty ? p.value : NaN; };
+  const list = form.products.map(p => {
+    const pre = num(p.precT ?? "") * num(p.precSee ?? "");   // t CO2e; NaN when either is missing
+    return { ...p, t: num(p.tonnes), share: num(p.sharePct), pre: pre > 0 ? pre : 0 };
+  }).filter(p => p.t > 0);
+  const precursors = list.reduce((a, p) => a + p.pre, 0);
+  let tonnes = list.reduce((a, p) => a + p.t, 0);
+  if (!list.length) {                                      // no product list: the whole output, when it is in tonnes
+    const out = num(form.org.output);
+    if (form.outputUnit !== "tonnes" || !(out > 0)) return null;
+    tonnes = out;
+  }
+  if (direct + indirect + precursors <= 0) return null;
+  const sumShare = list.reduce((a, p) => a + (p.share > 0 ? p.share : 0), 0);
+  const byShare = list.length > 0 && list.every(p => p.share >= 0) && sumShare > 0;
+  const products = list.map(p => {
+    const share = byShare ? p.share / sumShare : p.t / tonnes;
+    return { id: p.id, name: p.name.trim(), tonnes: p.t, sharePct: share * 100, direct: direct * share / p.t, indirect: indirect * share / p.t, precursors: p.pre / p.t };
+  });
+  return { direct, indirect, precursors, tonnes, products, byShare };
+}
+
+/** The reduction target and its path: a straight line from the base year (its total,
+    or this year's when no base total is given and the base year is the reporting year;
+    the reporting year when there is no base year) down to the target in the target
+    year, the ceiling for the reporting year, the cut still needed from this year's
+    total and the share of it the reduction plan covers. Null until the target is filled in. */
+export type TargetPath = {
+  baseYear: number; baseTotal: number; targetYear: number; pct: number; end: number; perYear: number; compoundPct: number;
+  path: { year: number; ceiling: number }[]; year: number | null; total: number; ceiling: number | null; gap: number; coveragePct: number | null;
+};
+export function targetPath(form: Form, result: Result, planSaved: number): TargetPath | null {
+  const o = form.org;
+  const int = (s: string) => { const p = CarbonEngine.parseNumber(s); return p.ok && !p.empty && Number.isInteger(p.value) ? p.value : null; };
+  const num = (s: string) => { const p = CarbonEngine.parseNumber(s); return p.ok && !p.empty ? p.value : null; };
+  const year = int(o.year), targetYear = int(o.targetYear), pct = num(o.targetPct);
+  const baseYear = int(o.baseYear) ?? year;
+  const givenBase = num(o.baseTotal);
+  const now = comparedTotal(form, result);
+  const baseTotal = givenBase != null && givenBase > 0 ? givenBase : baseYear === year ? now : null;
+  if (baseYear == null || baseTotal == null || !(baseTotal > 0) || targetYear == null || pct == null) return null;
+  const t = CarbonEngine.target(baseTotal, baseYear, targetYear, pct, null);
+  if (!t) return null;
+  const ceiling = year == null || year < baseYear ? null : year >= targetYear ? t.end : t.path[year - baseYear].ceiling;
+  const gap = Math.max(0, now - t.end);
+  return { baseYear, baseTotal, targetYear, pct, end: t.end, perYear: t.perYear, compoundPct: t.compoundPct, path: t.path,
+    year, total: now, ceiling, gap, coveragePct: gap > 0 ? planSaved / gap * 100 : null };
+}
+
+/** What can usually be done about each source, and a cautious share of it that
+    such actions typically save (orders of magnitude, to be confirmed by an energy
+    audit or quotes). The page translates the action key. */
+export const LEVERS: Record<SectionKey, { action: string; pct: number }> = {
+  stationary: { action: "leverStationary", pct: 10 }, vehicles: { action: "leverVehicles", pct: 10 },
+  refrigerants: { action: "leverRefrigerants", pct: 30 }, process: { action: "leverProcess", pct: 5 },
+  binders: { action: "leverBinders", pct: 10 }, elec: { action: "leverElec", pct: 15 },
+  heat: { action: "leverHeat", pct: 10 }, materials: { action: "leverMaterials", pct: 10 },
+  supplier: { action: "leverSupplier", pct: 5 }, packaging: { action: "leverPackaging", pct: 15 },
+  freight: { action: "leverFreight", pct: 15 }, travel: { action: "leverTravel", pct: 20 },
+  commuting: { action: "leverCommuting", pct: 15 }, waste: { action: "leverWaste", pct: 30 },
+  water: { action: "leverWater", pct: 10 }, other: { action: "leverOther", pct: 5 },
+};
+
+/** The reduction plan: the `top` largest sources (the automatic upstream lines
+    follow fuels and electricity, so they are left out), each with its usual action
+    and expected saving, and the total after those savings. `own`: the visitor's
+    percentages by section (from an audit or quotes); empty or not 0–100 = the usual one. */
+export function reductionPlan(result: Result, own: Record<string, string> = {}, top = 3): {
+  steps: { section: SectionKey; t: number; pct: number; usual: number; action: string; saved: number }[]; saved: number; after: number;
+} {
+  const steps = result.hotspots.filter(h => h.t > 0 && h.section in LEVERS).slice(0, top).map(h => {
+    const lv = LEVERS[h.section as SectionKey];
+    const p = CarbonEngine.parseNumber(own[h.section] ?? "");
+    const pct = p.ok && !p.empty && p.value <= 100 ? p.value : lv.pct;
+    return { section: h.section as SectionKey, t: h.t, pct, usual: lv.pct, action: lv.action, saved: h.t * pct / 100 };
+  });
+  const saved = steps.reduce((a, s) => a + s.saved, 0);
+  return { steps, saved, after: result.total - saved };
+}
+
 /** Reads a saved or imported form; anything that is not a form gives null. */
 export function parseForm(json: unknown): Form | null {
   if (!json || typeof json !== "object") return null;
@@ -384,6 +592,15 @@ export function parseForm(json: unknown): Form | null {
     gridEF: typeof f.gridEF === "string" ? f.gridEF : "",
     gwpSet: f.gwpSet === "ar5" ? "ar5" : "ar6",
     scope2Method: f.scope2Method === "mb" ? "mb" : "lb",
-    rows: Object.fromEntries(SECTIONS.map(s => [s, Array.isArray(f.rows![s]) ? f.rows![s] : []])) as unknown as Record<SectionKey, Row[]>,
+    refScope: f.refScope === "s12" ? "s12" : "all",
+    rows: Object.fromEntries(SECTIONS.map(s => [s, Array.isArray(f.rows![s])
+      ? f.rows![s].filter(r => r && typeof r === "object" && typeof r.id === "string" && typeof r.qty === "string")
+        .map(r => ({ ...r, dq: (["M", "C", "E"] as const).includes(r.dq) ? r.dq : "E", evidence: typeof r.evidence === "string" ? r.evidence : "" }))
+      : []])) as unknown as Record<SectionKey, Row[]>,
+    products: Array.isArray(f.products) ? f.products.filter(p => p && typeof p === "object" && typeof p.id === "string")
+      .map(p => ({ id: p.id, name: String(p.name ?? ""), tonnes: String(p.tonnes ?? ""), sharePct: String(p.sharePct ?? ""),
+        ...(p.precT != null ? { precT: String(p.precT) } : {}), ...(p.precSee != null ? { precSee: String(p.precSee) } : {}) })) : [],
+    planPct: f.planPct && typeof f.planPct === "object" ? Object.fromEntries(Object.entries(f.planPct)
+      .filter(([k, v]) => k in LEVERS && typeof v === "string")) : {},
   };
 }

@@ -34,6 +34,9 @@ export const ROW_ERROR = "col-[1/-1] text-xs font-medium text-error";
 /** Small labelled control; the label stays on one line (the full text is its title). */
 export const FIELD = "grid gap-[6px] min-w-0";
 export const LABEL = "text-xs font-semibold text-text-muted truncate";
+/** Company profile: labels wrap onto two lines rather than being cut, inputs aligned at the row's bottom. */
+export const LABEL_WRAP = "text-xs font-semibold text-text-muted";
+export const PROFILE_FIELD = "grid gap-[6px] min-w-0 content-end";
 /** A label with an InfoTip beside it; anchors the tip's bubble under the label. */
 export const LABEL_ROW = "relative flex items-center gap-1 min-w-0";
 /** InfoTip "i" button: 24px target, pulled into the label's line height so rows stay aligned. */
@@ -43,7 +46,7 @@ export const TIP_BTN =
 /** InfoTip bubble, under the label. */
 export const TIP_BUBBLE =
   "absolute start-0 top-full mt-2 z-20 block w-[min(18rem,calc(100vw-2.5rem))] rounded-md px-3 py-2 " +
-  "text-xs font-normal leading-relaxed text-text-inv bg-graphite-900 [box-shadow:var(--sh-md)] whitespace-normal normal-case tracking-normal";
+  "text-xs font-normal leading-relaxed text-text-inv bg-graphite-700 [box-shadow:var(--sh-md)] whitespace-normal normal-case tracking-normal";
 export const CONTROL =
   "w-full h-11 px-3 [font:inherit] [&]:text-sm text-text bg-offwhite [border:var(--border-w)_solid_transparent] rounded-md " +
   "[transition:border-color_var(--dur-fast),background-color_var(--dur-fast),box-shadow_var(--dur-fast)] " +
@@ -67,7 +70,7 @@ export const SECTOR_GRID = "flex flex-wrap gap-2";
 export const SECTOR_BTN =
   "inline-flex items-center min-h-[40px] px-4 rounded-pill text-sm font-medium text-text bg-offwhite cursor-pointer " +
   "[border:var(--border-w)_solid_var(--border)] [transition:border-color_var(--dur-fast),background-color_var(--dur-fast)] hover:[border-color:var(--c-red)] " +
-  "aria-pressed:bg-graphite-900 aria-pressed:text-text-inv aria-pressed:[border-color:var(--graphite-900)] focus-visible:outline-2 focus-visible:outline-red";
+  "aria-pressed:bg-graphite-700 aria-pressed:text-text-inv aria-pressed:[border-color:var(--graphite-700)] focus-visible:outline-2 focus-visible:outline-red";
 /** Checkbox with a title and help beside it. */
 export const CHECK = "flex items-start gap-3 cursor-pointer [&>input]:mt-1 [&>input]:size-4 [&>input]:flex-none [&>input]:accent-red";
 /** Scope 3 screening: one line per category, name then status (stacked under 600px). */
@@ -101,13 +104,13 @@ export const REPORT = CARD + " relative mt-8";
 export const ACTION_PRIMARY =
   "inline-flex items-center gap-2 min-h-[40px] px-4 rounded-pill text-sm font-semibold text-white bg-red hover:bg-red-deep cursor-pointer";
 /** PDF only: dark letterhead band with the logo and the date. */
-export const PRINT_HEAD = "hidden print:flex items-center justify-between gap-4 mb-6 px-5 py-4 rounded-md bg-graphite-900";
+export const PRINT_HEAD = "hidden print:flex items-center justify-between gap-4 mb-6 px-5 py-4 rounded-md bg-graphite-700";
 /** PDF only: sources and limits under the report. */
 export const PRINT_NOTES = "hidden print:block mt-6 pt-4 text-xs text-text-muted [border-top:var(--border-w)_solid_var(--border)]";
 /** Headline tiles: total (dark) + one per scope; under 900px the total takes the first row, the scopes the second. */
 export const TILES = "grid gap-4 grid-cols-4 lte-900:grid-cols-3 lte-480:gap-2 mb-6";
 export const TILE = "min-w-0 rounded-md p-5 lte-480:p-3 bg-offwhite [border:var(--border-w)_solid_var(--border)]";
-export const TILE_HERO = "lte-900:col-span-3 bg-graphite-900 text-text-inv [border-color:transparent] [background:var(--graphite-900)]";
+export const TILE_HERO = "lte-900:col-span-3 bg-graphite-700 text-text-inv [border-color:transparent] [background:var(--graphite-700)]";
 export const TILE_LABEL = "flex items-center gap-1 text-xs lte-480:text-[0.65rem] whitespace-nowrap font-semibold text-text-muted";
 export const TILE_VALUE = "font-heading text-[1.75rem] lte-480:text-lg leading-tight font-semibold mt-2 tabular-nums";
 /** Colour key beside a label (identity only; text stays in text inks). */
@@ -136,7 +139,7 @@ export const TABLE =
 /** Hover / focus tooltip, above the pointer. */
 export const TOOLTIP =
   "absolute z-10 pointer-events-none -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-md px-3 py-2 text-xs whitespace-nowrap " +
-  "bg-graphite-900 text-text-inv [box-shadow:var(--sh-md)]";
+  "bg-graphite-700 text-text-inv [box-shadow:var(--sh-md)]";
 
 /* ---------- Methodology dialog (CarbonMethod) ---------- */
 /** The shared dialog sheet; full-height on phones. */
@@ -160,7 +163,7 @@ export const M_TITLE =
 export const M_LIST = "grid gap-2 ps-5 [&>li]:list-disc [&>li]:marker:text-red";
 /** The formula, set apart. */
 export const FORMULA =
-  "my-1 px-5 py-4 rounded-md bg-graphite-900 text-text-inv font-heading font-semibold text-md text-center";
+  "my-1 px-5 py-4 rounded-md bg-graphite-700 text-text-inv font-heading font-semibold text-md text-center";
 export const EXAMPLE = "px-4 py-3 rounded-md bg-offwhite [border:1px_dashed_var(--c-border)] text-text text-sm tabular-nums";
 export const SCOPE_CARD = "px-4 py-3 rounded-md bg-offwhite";
 export const WARN_NOTE = "px-4 py-3 rounded-md text-sm text-text bg-red-soft";

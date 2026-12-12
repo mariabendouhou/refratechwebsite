@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import CarbonEngine from "../../src/lib/carbon/carbon-engine.js";
 import lib from "../../src/lib/carbon/factors-2026.1.json" with { type: "json" };
-import { SECTORS, applySector, calculateForm, emptyForm, newRow, parseForm, toStudy, type Form, type Row } from "../../src/lib/carbon/study.ts";
+import {
+  SECTORS, applySector, calculateForm, cbam, emptyForm, newRow, ownFactorLines, ownFactorRatio, parseForm, reductionPlan, targetPath, comparedTotal, comparedSaving, toStudy,
+  type Form, type Row,
+} from "../../src/lib/carbon/study.ts";
 import type { Library } from "../../src/lib/carbon/carbon-engine.js";
 
 const library = lib as unknown as Library;
@@ -12,7 +15,7 @@ const near = (got: number, exp: number, tol = 0.01) => assert.ok(Math.abs(got - 
 function plant(): Form {
   const f = emptyForm();
   f.showProcess = true;
-  f.org = { name: "Test plant", year: "2025", output: "12 000", revenue: "", fte: "", previousTotal: "", baseYear: "", baseTotal: "" };
+  f.org = { name: "Test plant", year: "2025", output: "12 000", revenue: "", fte: "", previousTotal: "", baseYear: "", baseTotal: "", targetYear: "", targetPct: "" };
   f.rows.stationary = [{ ...newRow("stationary", "kiln", "fuel.natural-gas.kwh-gross-cv"), qty: "1 000 000" }];
   f.rows.process = [{ ...newRow("process", "dolo"), qty: "1000", contentPct: "90" }];
   f.rows.elec = [{ ...newRow("elec", "grid"), qty: "1000000", certPct: "20" }];
@@ -360,4 +363,325 @@ test("business travel lines saved before the new fields keep their quantity", ()
   const { study, errors } = toStudy(f, library);
   assert.equal(study.lines.length, 0);
   assert.equal(errors[0].where, "bad");
+});
+
+test("own factor: replaces the library factor on that line only, no upstream added", () => {
+  const f = emptyForm();
+  f.rows.materials = [
+    { ...newRow("materials", "own", "material.steel"), qty: "10", ownEF: "1 850", ownSource: "supplier EPD 2025" },
+    { ...newRow("materials", "lib", "material.steel"), qty: "10" },
+    { ...newRow("materials", "empty", "material.steel"), qty: "10", ownEF: "" },   // box ticked, no value: library factor
+  ];
+  f.rows.travel = [{ ...newRow("travel", "fly", "travel.flight-medium-rf"), qty: "1000", travellers: "2", ownEF: "0.2" }];
+  const { result, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const t = (id: string) => result.lines.find(l => l.id === id)!.t;
+  near(t("own"), 18.5);                                  // 10 t × 1 850 kg
+  near(t("lib"), 38.22);                                 // 10 t × 3 821.9 kg (Defra)
+  near(t("empty"), 38.22);
+  near(t("fly"), 0.8, 1e-9);                             // 1 000 km × 2 (return) × 2 travellers × 0.2 kg
+  assert.equal(result.lines.find(l => l.id === "fly")!.wtt.length, 0);
+  assert.equal(calculateForm(f, library).categories.ghg[1] > 0, true, "still counted in its category");
+  assert.deepEqual(ownFactorLines(f).map(o => [o.id, o.ef, o.source]), [["own", "1 850", "supplier EPD 2025"], ["fly", "0.2", ""]]);
+  f.rows.materials[0].ownEF = "abc";
+  assert.deepEqual(calculateForm(f, library).errors.map(e => e.where), ["own"], "a bad own factor is reported, the line left out");
+});
+
+test("CBAM view: direct = fuels + process + heat, indirect = electricity (location-based), per tonne", () => {
+  const f = plant();
+  const r = calculateForm(f, library).result;
+  const c = cbam(f, r)!;
+  near(c.direct, 182.31 + 429.3);
+  near(c.indirect, 500);
+  assert.equal(c.tonnes, 12000);
+  assert.deepEqual(c.products, []);
+  // two products, shared by tonnes, then by the share of energy and process given
+  f.products = [{ id: "a", name: "MgO-C bricks", tonnes: "9 000", sharePct: "" }, { id: "b", name: "Castables", tonnes: "3 000", sharePct: "" }];
+  let p = cbam(f, r)!;
+  assert.equal(p.byShare, false);
+  near(p.products[0].direct, 611.61 / 12000, 1e-6);
+  near(p.products[1].indirect, 500 / 12000, 1e-6);
+  f.products[0].sharePct = "50"; f.products[1].sharePct = "50";
+  p = cbam(f, r)!;
+  assert.equal(p.byShare, true);
+  near(p.products[0].direct, 611.61 * 0.5 / 9000, 1e-6);
+  near(p.products[1].direct, 611.61 * 0.5 / 3000, 1e-6);
+  // vehicles and Scope 3 are outside CBAM; no tonnage: no view
+  f.rows.vehicles = [{ ...newRow("vehicles", "dsl", "vehicle.diesel-blend.litres"), qty: "1000" }];
+  near(cbam(f, calculateForm(f, library).result)!.direct, 611.61);
+  const g = plant(); g.outputUnit = "units";
+  assert.equal(cbam(g, calculateForm(g, library).result), null);
+});
+
+test("reduction plan: the three largest sources, upstream lines left out", () => {
+  const f = plant();
+  const r = calculateForm(f, library).result;
+  const plan = reductionPlan(r);
+  assert.deepEqual(plan.steps.map(s => s.section), ["elec", "process", "stationary"]);
+  near(plan.steps[0].saved, 500 * 0.15);
+  near(plan.saved, 75 + 429.3 * 0.05 + 182.31 * 0.1);
+  near(plan.after, r.total - plan.saved);
+  assert.ok(!plan.steps.some(s => (s.section as string) === "wtt-auto"));
+});
+
+test("saved form: rows that are not rows are dropped, missing fields get defaults", () => {
+  // rows that are not rows are dropped; missing fields get defaults
+  const odd = parseForm({ org: {}, rows: { stationary: [null, { id: "x", qty: "1" }, { qty: "2" }] } })!;
+  assert.deepEqual(odd.rows.stationary, [{ id: "x", qty: "1", dq: "E", evidence: "" }]);
+  assert.deepEqual(odd.products, []);
+});
+
+test("own factor far from the library's: the ratio that triggers the unit warning", () => {
+  const row = (ownEF: string): Row => ({ ...newRow("materials", "s", "material.steel"), qty: "1", ownEF });
+  near(ownFactorRatio(row("1 850"), library)!, 1850 / 3821.94858, 1e-9);
+  near(ownFactorRatio(row("1.85"), library)!, 1.85 / 3821.94858, 1e-9);   // tonnes typed in place of kg: ÷ 2 066
+  assert.ok(ownFactorRatio(row("1.85"), library)! < 0.1);
+  assert.equal(ownFactorRatio(row(""), library), null);
+  assert.equal(ownFactorRatio(row("abc"), library), null);
+  assert.equal(ownFactorRatio({ ...row("5"), factorId: "nope" }, library), null);
+});
+
+test("CBAM precursors: tonnes × embedded emissions, added to the product that uses them", () => {
+  const f = plant();
+  const r = calculateForm(f, library).result;
+  f.products = [
+    { id: "a", name: "Cement", tonnes: "10 000", sharePct: "", precT: "2 000", precSee: "0.85" },   // bought clinker
+    { id: "b", name: "Lime", tonnes: "2 000", sharePct: "", precT: "", precSee: "0.9" },            // half-filled: ignored
+  ];
+  const c = cbam(f, r)!;
+  near(c.precursors, 1700);
+  near(c.products[0].precursors, 0.17, 1e-9);
+  assert.equal(c.products[1].precursors, 0);
+  near(c.products[0].direct, 611.61 / 12000, 1e-6);   // site emissions unchanged
+});
+
+test("reduction plan: the visitor's own percentages, bad ones fall back to the usual value", () => {
+  const r = calculateForm(plant(), library).result;
+  const plan = reductionPlan(r, { elec: "40", process: "150", stationary: "abc" });
+  assert.deepEqual(plan.steps.map(s => [s.section, s.pct, s.usual]), [["elec", 40, 15], ["process", 5, 5], ["stationary", 10, 10]]);
+  near(plan.steps[0].saved, 200);
+  assert.deepEqual(parseForm({ ...plant(), planPct: { elec: "40", nope: "1", heat: 3 } })!.planPct, { elec: "40" });
+});
+
+test("reduction target: linear path from the base year, ceiling, gap and the plan's share", () => {
+  const f = plant();
+  assert.equal(targetPath(f, calculateForm(f, library).result, 0), null);   // no target entered
+  Object.assign(f.org, { baseYear: "2020", baseTotal: "2000", targetYear: "2030", targetPct: "42" });
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const t = targetPath(f, r, 100)!;
+  near(t.end, 1160); near(t.perYear, 84);
+  assert.equal(t.path.length, 11);
+  near(t.ceiling!, 2000 - 84 * 5);   // 2025
+  near(t.gap, Math.max(0, r.total - 1160));
+  near(t.coveragePct!, 100 / t.gap * 100);
+  near(t.compoundPct, (1 - Math.pow(0.58, 1 / 10)) * 100);
+});
+
+test("reduction target: without a base year, this year's total is the base", () => {
+  const f = plant();
+  Object.assign(f.org, { targetYear: "2030", targetPct: "50" });
+  const r = calculateForm(f, library).result;
+  const t = targetPath(f, r, 0)!;
+  assert.equal(t.baseYear, 2025);
+  near(t.baseTotal, r.total); near(t.end, r.total / 2); near(t.ceiling!, r.total);
+  near(t.gap, r.total / 2);
+});
+
+test("reduction target: the year must follow the base year and the % be 0–100", () => {
+  const f = plant();
+  Object.assign(f.org, { baseYear: "2020", baseTotal: "2000", targetYear: "2020", targetPct: "120" });
+  const errs = calculateForm(f, library).errors;
+  assert.deepEqual(errs.map(e => e.where).sort(), ["org.targetPct", "org.targetYear"]);
+  assert.ok(errs.some(e => e.error === "must be after the base year"));
+  assert.equal(targetPath(f, calculateForm(f, library).result, 0), null);
+});
+
+// A real published study: Stelrad Limited (UK steel radiator plant), SECR report FY2025, Defra 2025 factors.
+// https://stelradplc.com/wp-content/uploads/2026/04/Stelrad-Limited-SECR-Report-2025.pdf (tables 8, 9 and 7)
+test("real study: Stelrad Limited SECR FY2025 is matched within 0.5 % on Scopes 1 and 2", () => {
+  const f = emptyForm();
+  f.outputUnit = "tonnes"; f.gridEF = "177"; f.gwpSet = "ar5"; f.scope2Method = "lb";
+  f.org = { ...f.org, year: "2025", output: "12410" };
+  const R = (s: Parameters<typeof newRow>[0], id: string, fid: string | undefined, x: Partial<Row>) => ({ ...newRow(s, id, fid), dq: "M" as const, ...x });
+  f.rows.stationary = [R("stationary", "gas", "fuel.natural-gas.kwh-gross-cv", { qty: "4767123" }),
+    R("stationary", "lpg", "fuel.lpg.litres", { qty: String(Math.round(47556 / 7.2594)) })];   // their kWh ÷ Defra gross CV
+  f.rows.elec = [R("elec", "grid", undefined, { qty: "5907169", certPct: "100" }), R("elec", "ev", undefined, { qty: "18161" })];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const line = new Map(r.lines.map(l => [l.id, l]));
+  const within = (ours: number, theirs: number, pct: number) => assert.ok(Math.abs(ours - theirs) <= theirs * pct / 100, `${ours} vs ${theirs}`);
+  within(line.get("gas")!.t, 872.19, 0.5);      // Defra 2025 0.18296 kg/kWh; ours is 2026
+  within(line.get("lpg")!.t, 10.20, 0.5);
+  within(line.get("grid")!.tLB!, 1045.57, 0.1);
+  assert.equal(line.get("grid")!.tMB, 0);       // 100 % renewable contracts
+  within(r.scope2.lb, 1048.78, 0.1);
+  within(r.scope2.mb, 3.21, 0.5);
+});
+
+test("past-year totals on Scopes 1 and 2 only: changes and target leave Scope 3 out", () => {
+  const f = emptyForm();
+  f.gridEF = "177"; f.org = { ...f.org, year: "2025", previousTotal: "2054.16", baseYear: "2024", baseTotal: "2054.16", targetYear: "2030", targetPct: "42" };
+  f.rows.stationary = [{ ...newRow("stationary", "gas", "fuel.natural-gas.kwh-gross-cv"), qty: "4767123" }];
+  f.rows.elec = [{ ...newRow("elec", "grid", undefined), qty: "5907169" }];
+  f.rows.freight = [{ ...newRow("freight", "out", "freight.hgv-average"), qty: "100000" }];
+  const all = calculateForm(f, library);
+  const s12 = all.result.byScope[1] + all.result.scope2.lb;
+  assert.ok(all.result.total > s12);   // Scope 3: upstream of energy and freight
+  near(all.baseChangePct!, (all.result.total - 2054.16) / 2054.16 * 100, 1e-9);
+  f.refScope = "s12";
+  const { result: r, baseChangePct } = calculateForm(f, library);
+  near(comparedTotal(f, r), s12, 1e-9);
+  near(r.intensity.changeOnPrevPct!, (s12 - 2054.16) / 2054.16 * 100, 1e-9);
+  near(baseChangePct!, (s12 - 2054.16) / 2054.16 * 100, 1e-9);
+  const plan = reductionPlan(r);
+  assert.ok(plan.steps.some(s => s.section === "freight"));
+  const saved = comparedSaving(f, plan.steps);
+  near(saved, plan.steps.filter(s => s.section !== "freight").reduce((a, s) => a + s.saved, 0), 1e-9);
+  const t = targetPath(f, r, saved)!;
+  near(t.total, s12, 1e-9); near(t.gap, s12 - 2054.16 * 0.58, 1e-9);
+  assert.equal(parseForm({ ...f, refScope: "bad" })!.refScope, "all");
+});
+
+// A second real study: Webtec Products Limited (UK hydraulic components maker), SECR FY2025, DESNZ 2025.
+// https://files.webtec.com/ESG_SECR-Report_Webtec-Products-Limited_FY2025_V1.pdf (tables 1, 3, 4 and 5, appendix)
+test("real study: Webtec Products SECR FY2025, two electricity suppliers and Scopes 1+2 change", () => {
+  const f = emptyForm();
+  f.outputUnit = "units"; f.gridEF = "177"; f.refScope = "s12";
+  f.org = { ...f.org, year: "2025", output: "30976", previousTotal: "128.67" };   // their FY2024 Scopes 1+2
+  f.rows.stationary = [{ ...newRow("stationary", "gas", "fuel.natural-gas.kwh-gross-cv"), qty: "210419" }];
+  // market-based: Yu Energy 407.1 g/kWh for 2 months, then TotalEnergies 292 g/kWh for 10
+  f.rows.elec = [{ ...newRow("elec", "grid", undefined), qty: "442034", supplierEF: String((2 * 407.1 + 10 * 292) / 12) }];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const within = (ours: number, theirs: number, pct: number) => assert.ok(Math.abs(ours - theirs) <= Math.abs(theirs) * pct / 100, `${ours} vs ${theirs}`);
+  within(r.byScope[1], 38.50, 0.5);
+  within(r.scope2.lb, 78.24, 0.1);
+  within(r.scope2.mb, 0.00586 * 30976 - 38.50 - 6.21, 1);   // from their market-based intensity
+  within(r.byScope[1] + r.scope2.lb, 116.74, 0.5);
+  within(r.intensity.changeOnPrevPct!, (116.74 - 128.67) / 128.67 * 100, 2);
+});
+
+// A real cement plant: Cementos Lemona (Spain), EMAS environmental statement 2025, EU ETS verified CO2.
+// https://www.lemona.com/archivos/202608/declaracion-ambiental-2025-cementos-lemona.pdf (sections 4.1, 4.2.1, 4.3.1.3)
+// The statement gives no CaCO3 contents: typical lab values are assumed (limestone 95 %, marl 75 %).
+test("real study: Cementos Lemona 2025, process CO2 within 2 % of the verified 507 kg per t of clinker", () => {
+  const CLK = 509749;
+  const f = emptyForm();
+  f.showProcess = true; f.outputUnit = "tonnes"; f.org = { ...f.org, year: "2025", output: String(CLK) };
+  const P = (id: string, qty: string, contentPct: string) => ({ ...newRow("process", id, undefined), qty, carbonate: "calcite" as const, contentPct, calcinationPct: "100" });
+  f.rows.process = [P("caliza", "368421", "95"), P("marga", "308127", "75"), P("filler", "205", "95")];
+  f.rows.stationary = [{ ...newRow("stationary", "coke", "fuel.petcoke.tonnes"), qty: "27919" }];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const proc = r.bySection.process!;
+  near(proc, (368421 * 0.95 + 308127 * 0.75 + 205 * 0.95) * 0.44, 1e-6);   // IPCC calcite 0.44 t CO2/t
+  assert.ok(Math.abs(proc / CLK * 1000 - 507.04) / 507.04 < 0.02, `${proc / CLK * 1000} kg/t clinker`);
+  // petcoke alone stays under their fossil combustion (208.52 kg/t clinker): the rest is the fossil part of their waste fuel
+  assert.ok(r.bySection.stationary! < 208.52 * CLK / 1000);
+});
+
+// A real Algerian plant: Sour El Ghozlane cement works (dry process), life-cycle inventory per tonne of cement.
+// https://www.researchgate.net/publication/279742602 : clinker 0.96 t, natural gas 100.13 m3, gas-oil 1.64 L,
+// electricity 106.13 kWh, CO2 766 kg per t of cement. Clinker oxides are not given: typical CaO 65 %, MgO 1.5 %.
+test("real study: Sour El Ghozlane (Algeria), scopes 1 and 2 within 1 % of 766 kg CO2 per t of cement", () => {
+  const CEM = 1000, CLK = 0.96 * CEM;
+  const f = emptyForm();
+  f.showProcess = true; f.outputUnit = "tonnes"; f.org = { ...f.org, year: "2014", output: String(CEM) };
+  const P = (id: string, qty: number, carbonate: "calcite" | "magnesite") => ({ ...newRow("process", id, undefined), qty: String(qty), carbonate, contentPct: "100", calcinationPct: "100" });
+  f.rows.process = [P("cao", CLK * 0.65 * 100.09 / 56.08, "calcite"), P("mgo", CLK * 0.015 * 84.31 / 40.30, "magnesite")];
+  f.rows.stationary = [
+    { ...newRow("stationary", "gas", "fuel.natural-gas.m3-dza"), qty: String(100.13 * CEM) },
+    { ...newRow("stationary", "go", "vehicle.diesel-blend.litres"), qty: String(1.64 * CEM) },
+  ];
+  f.rows.elec = [{ ...newRow("elec", "grid", undefined), qty: String(106.13 * CEM) }];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  near(r.bySection.process! / CLK, 0.527, 0.005);                       // t CO2 per t clinker
+  near(r.bySection.stationary!, 100.13 * CEM * 1.99975 / 1000 + 1.64 * CEM * 2.58354 / 1000);
+  const s12 = (r.byScope[1] + r.scope2.lb) / CEM * 1000;                // Algerian grid default, 500 g/kWh
+  assert.ok(Math.abs(s12 - 766) / 766 < 0.01, `${s12} kg/t cement`);
+});
+
+test("clinker output method: t clinker × (CaO × 44/56 + MgO × 44/40) × (1 + kiln dust)", () => {
+  const f = emptyForm();
+  f.showProcess = true;
+  f.rows.process = [{ ...newRow("process", "clk", undefined), carbonate: "clinker", qty: "1000", contentPct: "65", mgoPct: "1.5", ckdPct: "2" }];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  near(r.bySection.process!, 1000 * (0.65 * 44.01 / 56.078 + 0.015 * 44.01 / 40.304) * 1.02, 1e-9);
+  // empty MgO and dust count as 0; a CaO over 100 % is an error
+  f.rows.process[0] = { ...f.rows.process[0], mgoPct: "", ckdPct: "" };
+  near(calculateForm(f, library).result.bySection.process!, 1000 * 0.65 * 44.01 / 56.078, 1e-9);
+  f.rows.process[0] = { ...f.rows.process[0], contentPct: "165" };
+  assert.deepEqual(calculateForm(f, library).errors.map(e => e.where), ["clk"]);
+});
+
+test("kiln fuels per GJ: net calorific value, default biomass shares and the visitor's own share", () => {
+  const f = emptyForm();
+  const S = (id: string, fid: string, x: Partial<Row>) => ({ ...newRow("stationary", id, fid), ...x });
+  f.rows.stationary = [
+    S("coke", "fuel.petcoke.gj-ncv", { qty: "1000", ncv: "30.3" }),          // 1000 t × 30.3 GJ/t × 92.8 kg/GJ
+    S("rdf", "fuel.rdf.gj-ncv", { qty: "1000", bioPct: "60" }),              // 83 kg/GJ, 40 % fossil
+    S("tyres", "fuel.tyres.gj-ncv", { qty: "1000" }),                       // 85 kg/GJ, 27 % biomass by default
+    S("meal", "fuel.animal-meal.gj-ncv", { qty: "1000" }),                  // all biomass
+  ];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const t = (id: string) => r.lines.find(l => l.id === id)!.t;
+  near(t("coke"), 1000 * 30.3 * 92.8 / 1000, 1e-9);
+  near(t("rdf"), 83 * 0.4, 1e-9);
+  near(t("tyres"), 85 * 0.73, 1e-6);
+  near(t("meal"), 0, 1e-12);
+  near(r.biogenic, 83 * 0.6 + 85 * 0.27 + 89, 1e-6);                      // reported outside the scopes
+  near(r.byScope[3], 0, 1e-12);                                            // GCCA factors carry no upstream
+  // RDF with no share entered is counted as fully fossil
+  f.rows.stationary[1] = { ...f.rows.stationary[1], bioPct: "" };
+  near(calculateForm(f, library).result.lines.find(l => l.id === "rdf")!.t, 83, 1e-9);
+  // the fields survive a reload
+  const back = parseForm(JSON.parse(JSON.stringify(f)))!;
+  assert.equal(back.rows.stationary[0].ncv, "30.3");
+});
+
+// Cementos Lemona 2025 again, with the fuels in GJ as the statement gives them (table "Consumo de combustibles").
+// Its biomass CO2 (56 214 t "ahorro ... combustibles alternativos con parte biomasa") minus the animal meal's
+// (214 145 GJ × 89 kg/GJ) gives the CDR a biomass share of about 60 %.
+test("real study: Cementos Lemona 2025 in GJ, combustion within 3 % and the total within 2 % of EU ETS", () => {
+  const CLK = 509749;
+  const f = emptyForm();
+  f.showProcess = true; f.outputUnit = "tonnes"; f.org = { ...f.org, year: "2025", output: String(CLK) };
+  const P = (id: string, qty: string, contentPct: string) => ({ ...newRow("process", id, undefined), qty, carbonate: "calcite" as const, contentPct, calcinationPct: "100" });
+  f.rows.process = [P("caliza", "368421", "95"), P("marga", "308127", "75"), P("filler", "205", "95")];
+  const S = (id: string, fid: string, qty: string, x: Partial<Row> = {}) => ({ ...newRow("stationary", id, fid), qty, ...x });
+  const cdrBio = (56214 - 214145 * 89 / 1000) / (745654 * 83 / 1000) * 100;
+  f.rows.stationary = [
+    S("coke", "fuel.petcoke.gj-ncv", "845930"), S("fo", "fuel.heavy-fuel-oil.gj-ncv", "11474"),
+    S("cdr", "fuel.rdf.gj-ncv", "745654", { bioPct: cdrBio.toFixed(1) }), S("meal", "fuel.animal-meal.gj-ncv", "214145"),
+  ];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const comb = r.bySection.stationary!;
+  assert.ok(Math.abs(comb - 208.52 * CLK / 1000) / (208.52 * CLK / 1000) < 0.03, `combustion ${comb}`);
+  assert.ok(Math.abs(r.byScope[1] - 364756) / 364756 < 0.02, `scope 1 ${r.byScope[1]}`);
+  assert.ok(Math.abs(r.biogenic - 56214) / 56214 < 0.005, `biomass ${r.biogenic}`);
+});
+
+test("Algerian natural gas per thermie (Sonelgaz, gross CV) equals the same gas per m3", () => {
+  const f = emptyForm();
+  // 1 m3 = 35.61 MJ net = 35.61 / 0.9 MJ gross = 9.45 thermies (1 th = 4.1868 MJ)
+  const th = 35.61 / 0.9 / 4.1868 * 1000;
+  f.rows.stationary = [
+    { ...newRow("stationary", "m3", "fuel.natural-gas.m3-dza"), qty: "1000" },
+    { ...newRow("stationary", "th", "fuel.natural-gas.th-dza"), qty: String(th) },
+  ];
+  const { result: r, errors } = calculateForm(f, library);
+  assert.deepEqual(errors, []);
+  const line = (id: string) => r.lines.find(l => l.id === id)!;
+  near(line("th").t, line("m3").t, 1e-4);
+  near(line("th").wtt[0].t, line("m3").wtt[0].t, 1e-4);
+  // the per-tonne petroleum coke and coal point to their per-GJ factor, which exists
+  for (const id of ["fuel.petcoke.tonnes", "fuel.coal-industrial.tonnes"]) {
+    const gj = library.factors.find(x => x.id === id)!.prefer_gj!;
+    assert.ok(library.factors.some(x => x.id === gj), gj);
+  }
 });

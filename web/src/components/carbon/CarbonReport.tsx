@@ -1,14 +1,15 @@
 "use client";
 import { useState } from "react";
 import type { Result } from "@/lib/carbon/carbon-engine.js";
-import { GHG_CATS, SECTION_DEFS, type Categories, type Screen, type SectionKey } from "@/lib/carbon/study";
+import { GHG_CATS, SECTION_DEFS, cbam as cbamOf, reductionPlan, type Categories, type TargetPath, type Screen, type SectionKey } from "@/lib/carbon/study";
 import type { CarbonLabels } from "./labels";
 import * as C from "./classes";
 import { IconCalculator, IconDownload } from "@/components/ui/icons";
 import { LOGO_HORIZONTAL } from "@/content/site";
 
 /* The results report under the calculator: headline tiles, scope split, ranked
-   sources, both Scope 2 methods, data quality and a detail table.
+   sources, both Scope 2 methods, data quality, the CBAM intensities per tonne, a
+   reduction plan, the detail tables and the lines counted with the user's own factors.
    Colours (dataviz method, validated with validate_palette.js on #fff):
    - scopes: categorical slots 1–3 (all-pairs CVD ΔE ≥ 12.6); two sit under 3:1
      on white, so every mark has a visible label and the table repeats the data;
@@ -27,7 +28,15 @@ const trendOf = (v: number) => (v < 0 ? "down" : v > 0 ? "up" : undefined);
 const scopeOf = (section: string): Scope => (section === "wtt-auto" ? 3 : SECTION_DEFS[section as SectionKey]?.scope ?? 3);
 
 /** Full report of a calculated footprint; only rendered when there is data. */
-export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod, onPdf, pdfBusy, printDate, printNotes, categories, screening, baseChange }: {
+export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod, onPdf, pdfBusy, printDate, printNotes, categories, screening, baseChange, ownLines, cbam, plan, planPct, onPlanPct, target }: {
+  /** Lines counted with the visitor's own factor (names translated), the CBAM view (null: no tonnage), the reduction plan. */
+  ownLines: { id: string; section: string; factor: string; unit: string; ef: string; source: string }[];
+  cbam: ReturnType<typeof cbamOf>;
+  plan: ReturnType<typeof reductionPlan>;
+  /** The visitor's own expected saving by section (% text) and its setter. */
+  planPct: Record<string, string>; onPlanPct: (section: string, v: string) => void;
+  /** The reduction target and its path (null: no target entered). */
+  target: TargetPath | null;
   r: Result; L: CarbonLabels; nf: Nf; subtitle: string; sectionName: (s: string) => string; onMethod: () => void;
   /** The same total by Scope 3 category and ISO 14064-1 category, the screening answers, and the change since the base year. */
   categories: Categories; screening: Record<string, Screen>; baseChange: { label: string; value: string; trend?: string } | null;
@@ -66,6 +75,7 @@ export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod
     return sc?.status === "todo" ? { kind: "todo", text: L.screenTodo } : { kind: "none", text: L.screenNotAssessed };
   };
   const cat = (n: number) => L[`cat${n}` as keyof CarbonLabels];
+  const pre = !!cbam && cbam.precursors > 0;   // CBAM precursors entered: their own column
 
   // hover / focus tooltip: positioned in the report box
   const show = (e: React.MouseEvent | React.FocusEvent, title: string, value: string) => {
@@ -213,6 +223,117 @@ export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod
           </div>
         )}
 
+        {/* ---------- Embedded emissions per tonne, CBAM method ---------- */}
+        {cbam && (
+          <div className={C.CHART_CARD + " " + C.CHART_FULL}>
+            <h3 className={C.CHART_TITLE}>{L.cbamTitle}</h3>
+            <div className="overflow-x-auto">
+              <table className={C.TABLE}>
+                <thead><tr><th>{L.productName}</th><th className="text-end">{L.colTonnes}</th><th className="text-end">{L.cbamDirect}</th><th className="text-end">{L.cbamIndirect}</th>{pre && <th className="text-end">{L.cbamPrecursors}</th>}<th className="text-end">{pre ? L.total : L.cbamTotal}</th></tr></thead>
+                <tbody>
+                  {cbam.products.map(p => (
+                    <tr key={p.id}><td>{p.name || "—"}</td><td className="text-end tabular-nums">{nf(p.tonnes, 0)}</td>
+                      <td className="text-end tabular-nums">{nf(p.direct, 3)}</td><td className="text-end tabular-nums">{nf(p.indirect, 3)}</td>
+                      {pre && <td className="text-end tabular-nums">{nf(p.precursors, 3)}</td>}
+                      <td className="text-end tabular-nums">{nf(p.direct + p.indirect + p.precursors, 3)}</td></tr>
+                  ))}
+                </tbody>
+                <tfoot><tr><td>{L.siteAverage}</td><td className="text-end tabular-nums">{nf(cbam.tonnes, 0)}</td>
+                  <td className="text-end tabular-nums">{nf(cbam.direct / cbam.tonnes, 3)}</td><td className="text-end tabular-nums">{nf(cbam.indirect / cbam.tonnes, 3)}</td>
+                  {pre && <td className="text-end tabular-nums">{nf(cbam.precursors / cbam.tonnes, 3)}</td>}
+                  <td className="text-end tabular-nums">{nf((cbam.direct + cbam.indirect + cbam.precursors) / cbam.tonnes, 3)}</td></tr></tfoot>
+              </table>
+            </div>
+            <p className={C.SMALL_MUTED + " mt-3"}>{L.cbamUnit}. {cbam.products.length > 1 ? (cbam.byShare ? L.cbamByShare : L.cbamByMass) + " " : ""}{L.cbamNote} {L.cbamGases}</p>
+          </div>
+        )}
+
+        {/* ---------- Reduction plan: the largest sources first ---------- */}
+        {plan.steps.length > 0 && (
+          <div className={C.CHART_CARD + " " + C.CHART_FULL}>
+            <h3 className={C.CHART_TITLE}>{L.planTitle}</h3>
+            <div className="overflow-x-auto">
+              <table className={C.TABLE}>
+                <thead><tr><th>{L.source}</th><th>{L.colAction}</th><th className="text-end normal-case!">{L.tco2e}</th><th className="text-end">{L.colSaving}</th></tr></thead>
+                <tbody>
+                  {plan.steps.map(s => (
+                    <tr key={s.section}><td>{sectionName(s.section)}</td><td className="whitespace-normal!">{L[s.action as keyof CarbonLabels]}</td>
+                      <td className="text-end tabular-nums">{nf(s.t, 2)}</td><td className="text-end tabular-nums whitespace-nowrap">
+                        <span dir="ltr">−{nf(s.saved, 2)} <span className="text-text-muted hidden print:inline" data-pdf-show="inline">({nf(s.pct, 0)}%)</span></span>
+                        <span className="ms-2 inline-flex items-center gap-1 print:hidden" data-pdf-hide="">
+                          <input className={C.CONTROL + " w-16! min-w-0 min-h-9! px-2! py-1! text-end"} inputMode="decimal" value={planPct[s.section] ?? ""} placeholder={String(s.usual)}
+                            aria-label={`${L.planPctLabel}: ${sectionName(s.section)}`} onChange={e => onPlanPct(s.section, e.target.value)} />%
+                        </span>
+                      </td></tr>
+                  ))}
+                </tbody>
+                <tfoot><tr><td colSpan={2}>{L.planAfter}</td><td className="text-end tabular-nums">{nf(plan.after, 2)}</td>
+                  <td className="text-end tabular-nums whitespace-nowrap"><span dir="ltr">−{nf(plan.saved, 2)} <span className="text-text-muted">({nf(pct(plan.saved), 0)}%)</span></span></td></tr></tfoot>
+              </table>
+            </div>
+            <p className={C.SMALL_MUTED + " mt-3"}>{L.planHelp} <span className="print:hidden" data-pdf-hide="">{L.planEditHint}</span></p>
+          </div>
+        )}
+
+        {/* ---------- Reduction target: linear path from the base year ---------- */}
+        {target && (() => {
+          const tg = target, fillIn = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+          const status = tg.total <= tg.end ? { ok: true, text: fillIn(L.targetReached, { year: String(tg.year ?? "") }) }
+            : tg.ceiling == null || tg.year == null ? null
+            : tg.total <= tg.ceiling ? { ok: true, text: fillIn(L.targetOnTrack, { year: String(tg.year), ceiling: nf(tg.ceiling, 2) }) }
+            : { ok: false, text: fillIn(L.targetOffTrack, { year: String(tg.year), ceiling: nf(tg.ceiling, 2), over: nf(tg.total - tg.ceiling, 2) }) };
+          const tiles = [
+            { label: fillIn(L.targetEnd, { year: String(tg.targetYear) }), value: nf(tg.end, 2) },
+            { label: L.targetPerYear, value: nf(tg.perYear, 2) },
+            { label: fillIn(L.targetGap, { year: String(tg.year ?? tg.baseYear) }), value: nf(tg.gap, 2) },
+            ...(tg.coveragePct != null ? [{ label: L.targetCoverage, value: nf(Math.min(tg.coveragePct, 999), 0) + "%" }] : []),
+          ];
+          // chart geometry: years on x (always left to right), tonnes from 0 on y
+          const W = 900, H = 200, X0 = 56, X1 = W - 8, Y0 = 10, Y1 = H - 26;
+          const lastYear = Math.max(tg.targetYear, tg.year ?? tg.targetYear), firstYear = Math.min(tg.baseYear, tg.year ?? tg.baseYear);
+          const top = Math.max(tg.baseTotal, tg.total), step = 10 ** Math.floor(Math.log10(top)) / 2;
+          const maxY = Math.ceil(top * 1.05 / step) * step;   // a round top value
+          const x = (yr: number) => X0 + (X1 - X0) * (yr - firstYear) / Math.max(1, lastYear - firstYear);
+          const y = (t: number) => Y1 - (Y1 - Y0) * t / maxY;
+          const pts = tg.path.map(p => `${x(p.year)},${y(p.ceiling)}`).join(" ");
+          const years = [...new Set([firstYear, tg.year, lastYear].filter((v): v is number => v != null))];
+          return (
+            <div className={C.CHART_CARD + " " + C.CHART_FULL}>
+              <h3 className={C.CHART_TITLE}>{L.targetTitle}</h3>
+              <dl className={C.INTENSITY_GRID}>
+                {tiles.map(t => (
+                  <div key={t.label}><dt className="text-xs text-text-muted">{t.label}</dt><dd className="font-heading text-xl font-semibold tabular-nums mt-1">{t.value}</dd></div>
+                ))}
+              </dl>
+              {status && <p className="mt-4 text-sm font-semibold" data-target={status.ok ? "on" : "off"}>{status.ok ? "✓ " : "▲ "}{status.text}</p>}
+              <figure className="mt-4">
+                <figcaption className="text-xs text-text-muted">{L.targetPath}</figcaption>
+                <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full h-auto text-text-muted" style={{ direction: "ltr" }} role="img"
+                  aria-label={`${L.targetPath}: ${tg.baseYear} ${nf(tg.baseTotal, 2)} → ${tg.targetYear} ${nf(tg.end, 2)}${tg.year != null ? `; ${tg.year} ${nf(tg.total, 2)}` : ""}`}>
+                  {[0, maxY / 2, maxY].map(v => <line key={v} x1={X0} x2={X1} y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity={0.25} strokeWidth={1} />)}
+                  {[0, maxY / 2, maxY].map(v => <text key={v} x={X0 - 6} y={y(v) + 4} textAnchor="end" fontSize={11} fill="currentColor">{nf(v, 0)}</text>)}
+                  {years.map(yr => <text key={yr} x={x(yr)} y={H - 8} textAnchor={yr === firstYear ? "start" : yr === lastYear ? "end" : "middle"} fontSize={11} fill="currentColor">{yr}</text>)}
+                  <polyline points={pts} fill="none" stroke={DQ_COLOR.C} strokeWidth={2} strokeLinejoin="round" />
+                  {tg.path.map(p => (
+                    <circle key={p.year} cx={x(p.year)} cy={y(p.ceiling)} r={10} fill="transparent"
+                      {...hover(String(p.year), `${nf(p.ceiling, 2)} ${L.tco2e}`)} />
+                  ))}
+                  {tg.year != null && (
+                    <circle cx={x(tg.year)} cy={y(tg.total)} r={5} fill={SCOPE_COLOR[1]} stroke="#fff" strokeWidth={2}
+                      {...hover(`${L.targetActual} (${tg.year})`, `${nf(tg.total, 2)} ${L.tco2e}`)} />
+                  )}
+                </svg>
+                <ul className={C.LEGEND}>
+                  <li><span className={C.SWATCH} style={{ background: DQ_COLOR.C }} aria-hidden="true" />{L.targetPathLegend}</li>
+                  {tg.year != null && <li><span className={C.SWATCH + " rounded-full"} style={{ background: SCOPE_COLOR[1] }} aria-hidden="true" />{L.targetActual}</li>}
+                </ul>
+              </figure>
+              <p className={C.SMALL_MUTED + " mt-3"}>{fillIn(L.targetNote, { base: nf(tg.baseTotal, 2), baseYear: String(tg.baseYear), end: nf(tg.end, 2),
+                targetYear: String(tg.targetYear), pct: nf(tg.pct, 0), compound: nf(tg.compoundPct, 1) })}</p>
+            </div>
+          );
+        })()}
+
         {/* ---------- Table view (same data as the charts) ---------- */}
         <div className={C.CHART_CARD + " " + C.CHART_FULL}>
           <h3 className={C.CHART_TITLE}>{L.detailTable}</h3>
@@ -268,6 +389,24 @@ export default function CarbonReport({ r, L, nf, subtitle, sectionName, onMethod
             </table>
           </div>
         </div>
+
+        {/* ---------- Lines counted with the user's own factors ---------- */}
+        {ownLines.length > 0 && (
+          <div className={C.CHART_CARD + " " + C.CHART_FULL}>
+            <h3 className={C.CHART_TITLE}>{L.ownTitle}</h3>
+            <div className="overflow-x-auto">
+              <table className={C.TABLE}>
+                <thead><tr><th>{L.source}</th><th>{L.colReplaces}</th><th className="text-end">{L.colFactor}</th><th>{L.colFrom}</th></tr></thead>
+                <tbody>
+                  {ownLines.map(o => (
+                    <tr key={o.id}><td>{o.section}</td><td>{o.factor}</td><td className="text-end tabular-nums">{o.ef}{o.unit && <span className="text-text-muted"> /{o.unit}</span>}</td><td>{o.source}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={C.SMALL_MUTED + " mt-3"}>{L.ownNote}</p>
+          </div>
+        )}
       </div>
 
       {/* ---------- PDF only: sources and limits ---------- */}
