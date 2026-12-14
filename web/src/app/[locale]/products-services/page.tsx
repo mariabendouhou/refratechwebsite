@@ -17,7 +17,7 @@ import * as H from "@/components/industries/hero-classes";
 type Offer = { id: string; title: string; icon: string; image: string; width: number; height: number; text: string[] };
 
 const PRODUCTS: Offer[] = [
-  { id: "refractory-concrete", title: "REFRACTORY CONCRETE", icon: "bricks", image: "/assets/img/media/img-beton.jpeg", width: 1080, height: 720,
+  { id: "refractory-concrete", title: "REFRACTORY CONCRETE", icon: "bricks", image: "/assets/img/media/img-beton.webp", width: 1080, height: 720,
     text: ["Our company stands out for its expertise in the production and supply of high quality refractory concretes, developed in accordance with the technical sheets and specific requirements of each client. We guarantee both the reliability of supply and the optimal performance of our products. Committed to meeting the most rigorous standards of the different industrial sectors, we select and distribute exclusively high-end refractory concretes, offering sustainable, efficient solutions that are perfectly adapted to our partners' needs. Our constant commitment to quality, consistency and customer satisfaction is the foundation of strong and lasting relationships, based on trust, reliability and technical excellence"] },
 ];
 
@@ -39,11 +39,11 @@ const SERVICES: Offer[] = [
     text: ["Our company offers specialized maintenance services for refractory equipment and high-temperature installations, including repair, renovation, construction, and specialized mechanical maintenance. With our highly skilled teams and tailored solutions, we ensure optimal performance, reliability, and longevity of our clients’ equipment. This commitment to quality and operational rigor provides our clients with the confidence that their installations are in expert and professional hands."] },
   { id: "technical-study", title: "Technical Study", icon: "book", image: "/assets/img/solutions/technical-study-800.webp", width: 800, height: 635,
     text: ["At REFRATECH, every project is subject to a rigorous technical study, from initial analysis to final validation, ensuring reliable and compliant solutions. Our multidisciplinary expertise allows us to anticipate risks and optimize performance, safety, and durability. Each study concludes with a detailed diagnostic to assess equipment condition and recommend corrective or preventive actions, delivering customized and sustainable solutions for improved industrial performance."] },
-  { id: "rope-access", title: "Rope Access Works", icon: "rope", image: "/assets/img/media/img-ropework.jpeg", width: 768, height: 1020,
+  { id: "rope-access", title: "Rope Access Works", icon: "rope", image: "/assets/img/media/img-ropework.webp", width: 768, height: 1020,
     text: ["Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards. This method allows efficient intervention in hard-to-reach areas without the need to erect long and costly scaffolding, enabling precise inspections to detect any structural defects, identify urgent issues, and determine what can be scheduled and organized for a future shutdown. We also perform repairs and maintenance by rope access in the concerned areas, ensuring safety, stability, time savings by avoiding scaffolding installation, and long-term durability of the facilities. Ideal for the construction and industrial sectors, particularly in mechanical maintenance and refractory works, this solution combines efficiency, speed, and cost-effectiveness while minimizing operational downtime."] },
   { id: "training", title: "Technical training programs", icon: "people", image: "/assets/img/solutions/formation-800.webp", width: 800, height: 370,
     text: ["We provide free training programs for our clients, combining theory and practice to ensure best practices in handling concrete and refractory products. These sessions help prevent defects, improve performance, and extend the durability of installations, reflecting our commitment to quality, expertise, and long-term client success."] },
-  { id: "supply", title: "SUPPLY", icon: "box", image: "/assets/img/media/Furniture.jpg", width: 720, height: 960,
+  { id: "supply", title: "SUPPLY", icon: "box", image: "/assets/img/media/Furniture.webp", width: 720, height: 960,
     text: ["We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements. Our products meet the highest industry standards, ensuring reliable supply, consistent performance, and long-term durability. Quality, reliability, and customer satisfaction are at the core of our commitment, forming the basis of trusted and lasting partnerships."] },
 ];
 
@@ -174,10 +174,10 @@ const SVC =
   "[&:has(button:focus-visible)]:[outline:2px_solid_var(--c-red)] [&:has(button:focus-visible)]:[outline-offset:3px]";
 const SVC_MEDIA =
   "relative aspect-[4/3] overflow-hidden [background:var(--c-graphite-100)] " +
-  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))]";
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(52,52,60,0.55))]";
 const SVC_IMG = "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)] ";
 const SVC_NUM =
-  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(10,10,11,0.55)] " +
+  "absolute z-1 top-4 start-4 py-[2px] px-[10px] rounded-pill [background:rgba(52,52,60,0.55)] " +
   "[border:1px_solid_rgba(255,255,255,0.3)] font-heading text-xs font-semibold text-[#fff]";
 const SVC_BODY = "flex flex-col flex-1 p-6";
 const SVC_TITLE = "text-md leading-[1.3] text-text mb-3";

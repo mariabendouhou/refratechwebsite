@@ -217,8 +217,8 @@ const EVENT =
   " hover:[border-color:var(--graphite-400)] hover:[box-shadow:var(--sh-md)] " +
   " focus-visible:[border-color:var(--graphite-400)] focus-visible:[box-shadow:var(--sh-md)]";
 const EVENT_MEDIA =
-  "relative aspect-[4/3] overflow-hidden bg-graphite-800 " +
-  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(10,10,11,0.55))] after:[transition:opacity_var(--dur-med)]";
+  "relative aspect-[4/3] overflow-hidden bg-graphite-700 " +
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,transparent_60%,rgba(52,52,60,0.55))] after:[transition:opacity_var(--dur-med)]";
 const EVENT_IMG =
   "w-full h-full object-cover [transition:transform_1.2s_var(--ease-out)]  ";
 const EVENT_DATE =
@@ -226,7 +226,7 @@ const EVENT_DATE =
   "font-heading font-semibold text-xs [font-variant-numeric:tabular-nums] [box-shadow:var(--sh-sm)] " +
   "before:content-[''] before:inline-block before:w-[6px] before:h-[6px] before:rounded-[50%] before:bg-red before:me-2 before:align-middle";
 const EVENT_PHOTOS =
-  "absolute z-1 bottom-4 end-4 inline-flex items-center gap-[6px] py-1 px-[10px] rounded-pill bg-[rgba(10,10,11,0.6)] text-[#fff] " +
+  "absolute z-1 bottom-4 end-4 inline-flex items-center gap-[6px] py-1 px-[10px] rounded-pill bg-[rgba(52,52,60,0.6)] text-[#fff] " +
   "text-xs font-semibold [border:var(--border-w)_solid_var(--border-inv)] [&_svg]:size-[14px]";
 const EVENT_ARROW =
   "size-[18px] [transition:transform_var(--dur-med)_var(--ease-out)] rtl:[transform:scaleX(-1)] group-hover:[transform:translateX(4px)] rtl:group-hover:[transform:scaleX(-1)_translateX(4px)]";

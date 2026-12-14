@@ -30,11 +30,11 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-/** Text and action of one service: on the desktop photo card (`on`) or in the phone row. */
+/** Text and action of one service: on the desktop card's light-red panel (`on`) or in the phone row. */
 function Detail({ s, more, on }: { s: SolutionView; more: string; on?: boolean }) {
   return (
     <>
-      <p className={on ? C.SX_LEAD_ON : C.SX_LEAD}>{s.lead}</p>
+      {s.lead && <p className={on ? C.SX_LEAD_ON : C.SX_LEAD}>{s.lead}</p>}
       {s.items ? (
         <ul className={on ? C.SX_SUBS_ON : C.SX_SUBS}>
           {s.items.map(x => (
@@ -51,6 +51,10 @@ function Detail({ s, more, on }: { s: SolutionView; more: string; on?: boolean }
     </>
   );
 }
+
+/** The card shows each photo at about 600 px: use the 800 px copy of the solution photos
+    (assets/img/solutions/<name>-800.webp) instead of the 1920 px original. */
+const card = (src: string) => src.replace(/(assets\/img\/solutions\/[\w-]+)\.webp$/, "$1-800.webp");
 
 export default function SolutionsExplorer({ data, title, labels }: { data: SolutionView[]; title: string; labels: SolutionLabels }) {
   const [active, setActive] = useState(0);
@@ -114,10 +118,14 @@ export default function SolutionsExplorer({ data, title, labels }: { data: Solut
               {data.map((s, i) => (
                 <div key={s.dialog || s.name} className={C.SX_PANE} data-on={i === active || undefined} inert={i !== active}>
                   <div className={C.SX_CARD}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- stacked panels, each with its own photo */}
-                    <img src={s.image} alt="" decoding="async" />
-                    <h3 className={C.SX_TITLE}>{s.name}</h3>
-                    <Detail s={s} more={labels.more} on />
+                    <div className={C.SX_CARD_MEDIA}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- stacked panels, each with its own photo */}
+                      <img src={card(s.image)} alt="" loading="lazy" decoding="async" />
+                    </div>
+                    <div className={C.SX_CARD_TEXT}>
+                      <h3 className={C.SX_TITLE}>{s.name}</h3>
+                      <Detail s={s} more={labels.more} on />
+                    </div>
                   </div>
                 </div>
               ))}

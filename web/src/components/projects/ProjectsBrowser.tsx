@@ -273,45 +273,45 @@ function ProjectDialog({ dlgRef, open, labels }: {
    may reach a chip without a separator: every after: utility also writes content
    (var(--tw-content), "" by default) and would create the pseudo-element. */
 
-/** Sector bar: dark glass laid over the bottom of the hero (height --fbar-h, set on
-    <main>); on phones a plain black 2-column grid under the hero, "All" across the top. */
+/** Sector bar: see-through white (navbar white at 80%) laid over the bottom of the hero
+    (height --fbar-h, set on <main>); on phones a 2-column grid under the hero, "All" across the top. */
 const FILTERS =
-  "relative z-2 [margin-block-start:calc(-1*var(--fbar-h))] [background:rgba(17,17,20,0.88)] " +
+  "relative z-2 [margin-block-start:calc(-1*var(--fbar-h))] [background:rgba(255,255,255,0.8)] " +
   " [border-block-start:var(--border-w)_solid_var(--border-inv)] " +
   "[animation:fbar-rise_1000ms_var(--ease-out)_300ms_both] motion-reduce:[animation:none] " +
-  "lte-640:[background:var(--c-black)]";
+  "lte-640:[background:rgba(255,255,255,0.8)]";
 const FILTERS_LIST =
   "grid grid-flow-col auto-cols-[minmax(0,1fr)] lte-640:px-0 " +
-  "lte-640:grid-flow-row lte-640:grid-cols-[repeat(2,minmax(0,1fr))] lte-640:gap-px lte-640:[background:rgba(255,255,255,0.16)]";
-/** Sector tab: white icon over the label; fading separators; red line on hover; the
+  "lte-640:grid-flow-row lte-640:grid-cols-[repeat(2,minmax(0,1fr))] lte-640:gap-px lte-640:[background:rgba(52,52,60,0.12)]";
+/** Sector tab: dark icon over the dark label; fading separators; red line on hover; the
     selected sector in the red gradient. */
 const CHIP =
   "group/chip relative flex flex-col items-center [justify-content:flex-start] gap-3 min-h-[var(--fbar-h)] [padding:var(--sp-5)_var(--sp-3)_var(--sp-4)] text-center " +
-  "font-heading text-md font-medium leading-[1.2] text-[rgba(255,255,255,0.82)] [background:transparent] cursor-pointer " +
+  "font-heading text-md font-medium leading-[1.2] text-graphite-700 [background:transparent] cursor-pointer " +
   "[transition:background_var(--dur-med)_var(--ease-out),color_var(--dur-med)] " +
-  "[&_img]:size-12 [&>svg]:size-12 [&_img]:object-contain [&>svg]:object-contain [&_img]:flex-none [&>svg]:flex-none [&_img]:text-[#fff] [&>svg]:text-[#fff] " +
-  "[&_img]:[transition:transform_var(--dur-med)_var(--ease-out)] [&>svg]:[transition:transform_var(--dur-med)_var(--ease-out)] [&_img]:[filter:brightness(0)_invert(1)] " +
+  "[&_img]:size-12 [&>svg]:size-12 [&_img]:object-contain [&>svg]:object-contain [&_img]:flex-none [&>svg]:flex-none [&_img]:text-graphite-800 [&>svg]:text-graphite-800 " +
+  "[&_img]:[transition:transform_var(--dur-med)_var(--ease-out)] [&>svg]:[transition:transform_var(--dur-med)_var(--ease-out)] [&_img]:[filter:brightness(0)] [&_img]:opacity-85 " +
   "[&+&]:after:content-[''] [&+&]:after:absolute [&+&]:after:[inset-inline-start:-1px] [&+&]:after:[inset-block:22%] [&+&]:after:w-px " +
-  "[&:not([aria-pressed=true])+&:not([aria-pressed=true])]:after:[background:rgba(255,255,255,0.12)] " +
+  "[&:not([aria-pressed=true])+&:not([aria-pressed=true])]:after:[background:rgba(52,52,60,0.15)] " +
   "before:content-[''] before:absolute before:inset-x-0 before:[inset-block-start:-1px] before:h-(--accent-w) before:[background:var(--red-500)] " +
   "before:[transform:scaleX(0)] before:[transform-origin:left] rtl:before:[transform-origin:right] before:[transition:transform_var(--dur-med)_var(--ease-out)] " +
-  "hover:[background:rgba(255,255,255,0.06)] hover:text-[#fff] hover:before:[transform:scaleX(1)] " +
+  "hover:[background:rgba(52,52,60,0.04)] hover:text-graphite-900 hover:before:[transform:scaleX(1)] " +
   "  " +
-  "focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:-6px] " +
-  "[&&[aria-pressed=true]]:text-[#fff] [&&[aria-pressed=true]]:font-semibold " +
-  "[&&[aria-pressed=true]]:[background:rgba(255,255,255,0.1)] " +
+  "focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:-6px] " +
+  "[&&[aria-pressed=true]]:text-graphite-900 [&&[aria-pressed=true]]:font-semibold " +
+  "[&&[aria-pressed=true]]:[background:rgba(52,52,60,0.06)] " +
   "[&&[aria-pressed=true]]:[box-shadow:inset_0_calc(-1*var(--accent-w))_0_var(--red-500)] " +
   "[&&[aria-pressed=true]]:before:[transform:scaleX(0)] [&+&[aria-pressed=true]]:after:[background:0_0] [[aria-pressed=true]+&]:after:[background:0_0] " +
   "  " +
   "lte-960:text-sm lte-960:[&_img]:size-[38px] lte-960:[&>svg]:size-[38px] " +
   "lte-640:flex-row lte-640:text-start lte-640:min-h-[60px] lte-640:[padding:var(--sp-3)_var(--sp-4)] lte-640:gap-3 " +
-  "lte-640:[background:rgb(20,20,22)] lte-640:first:col-[1/-1] lte-640:[&+&]:after:hidden lte-640:[&_img]:size-[28px] lte-640:[&>svg]:size-[28px] " +
+  "lte-640:[background:rgba(255,255,255,0.8)] lte-640:first:col-[1/-1] lte-640:[&+&]:after:hidden lte-640:[&_img]:size-[28px] lte-640:[&>svg]:size-[28px] " +
   "lte-640:[&&[aria-pressed=true]]:[box-shadow:inset_0_calc(-1*var(--accent-w))_0_var(--red-500)] " +
   "lte-640:[&&[aria-pressed=true]_img]:[transform:none] lte-640:[&&[aria-pressed=true]>svg]:[transform:none] lte-640:[&:hover_img]:[transform:none] lte-640:[&:hover>svg]:[transform:none]";
 const CHIP_TEXT = "inline-flex items-center justify-center flex-wrap gap-2 lte-640:[justify-content:flex-start]";
 const CHIP_COUNT =
-  "min-w-[26px] h-[22px] px-[7px] rounded-pill inline-grid place-items-center [background:rgba(255,255,255,0.14)] text-[#fff] " +
-  "text-xs font-semibold tabular-nums group-aria-pressed/chip:[background:rgba(255,255,255,0.24)]";
+  "min-w-[26px] h-[22px] px-[7px] rounded-pill inline-grid place-items-center [background:rgba(52,52,60,0.1)] text-graphite-800 " +
+  "text-xs font-semibold tabular-nums group-aria-pressed/chip:[background:rgba(52,52,60,0.16)]";
 
 /* Sector groups: icon, title and count over a grid of client cards. */
 const GROUPS = "[padding-block:var(--sp-8)_var(--sp-section)]";
@@ -358,7 +358,7 @@ const CLIENT_ARROW =
   "group-focus-visible/client:[background:var(--c-red)] group-focus-visible/client:text-[#fff] group-focus-visible/client:[transform:rotate(-45deg)] lte-520:hidden";
 /** Small badge when the project has a photo gallery. */
 const CLIENT_PHOTOS =
-  "absolute top-3 end-3 inline-flex items-center gap-1 py-[2px] px-2 rounded-pill bg-black text-[#fff] text-xs font-semibold [&_svg]:size-3";
+  "absolute top-3 end-3 inline-flex items-center gap-1 py-[2px] px-2 rounded-pill bg-graphite-700 text-[#fff] text-xs font-semibold [&_svg]:size-3";
 
 /* Project dialog: one light viewer (image, caption on the picture's bottom edge, arrows
    and counter floating on it) beside a panel of white cards; stacked under 760px. */

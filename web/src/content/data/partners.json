@@ -3,7 +3,7 @@
   {
    "slug": "fives-fcb",
    "company": "Fives FCB",
-   "logo": "assets/img/catalogue/logos/logos-fives-fcb.png",
+   "logo": "assets/img/catalogue/logos/logos-fives-fcb.webp",
    "sector": "cement",
    "en": {
     "variant": "",
@@ -75,7 +75,7 @@
   {
    "slug": "cimencam",
    "company": "Cimencam",
-   "logo": "assets/img/catalogue/logos/logos-cimencam.png",
+   "logo": "assets/img/catalogue/logos/logos-cimencam.webp",
    "sector": "cement",
    "en": {
     "variant": "",
@@ -129,7 +129,7 @@
   {
    "slug": "gica",
    "company": "GICA",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "",
@@ -258,7 +258,7 @@
   {
    "slug": "gica-sme",
    "company": "GICA SME",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "SME · Hamma Bouziane",
@@ -387,7 +387,7 @@
   {
    "slug": "gica-scibs",
    "company": "GICA SCIBS",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "SCIBS · Skikda",
@@ -480,7 +480,7 @@
   {
    "slug": "gica-ecde",
    "company": "GICA ECDE",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "ECDE · Chlef",
@@ -591,7 +591,7 @@
   {
    "slug": "gica-saida",
    "company": "GICA Saïda",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Saïda",
@@ -684,7 +684,7 @@
   {
    "slug": "gica-zahana",
    "company": "GICA Zahana",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Zahana",
@@ -777,7 +777,7 @@
   {
    "slug": "gica-tebessa",
    "company": "GICA Tébessa",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Tébessa",
@@ -888,7 +888,7 @@
   {
    "slug": "gica-ain-kbira",
    "company": "GICA Aïn Kbira",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Aïn Kbira",
@@ -981,7 +981,7 @@
   {
    "slug": "gica-ain-touta",
    "company": "GICA Aïn Touta",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Aïn Touta",
@@ -1074,7 +1074,7 @@
   {
    "slug": "gica-bechar",
    "company": "GICA Béchar",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Béchar",
@@ -1167,7 +1167,7 @@
   {
    "slug": "gica-meftah",
    "company": "GICA Meftah",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Meftah",
@@ -1260,7 +1260,7 @@
   {
    "slug": "gica-adrar",
    "company": "GICA Adrar",
-   "logo": "assets/img/catalogue/logos/logos-gica.png",
+   "logo": "assets/img/catalogue/logos/logos-gica.webp",
    "sector": "cement",
    "en": {
     "variant": "Adrar",
@@ -1353,7 +1353,7 @@
   {
    "slug": "biskria-ciment",
    "company": "Biskria Ciment",
-   "logo": "assets/img/catalogue/logos/logos-biskria-ciment.png",
+   "logo": "assets/img/catalogue/logos/logos-biskria-ciment.webp",
    "sector": "cement",
    "en": {
     "variant": "",
@@ -1446,7 +1446,7 @@
   {
    "slug": "lafargeholcim-oggaz",
    "company": "LafargeHolcim Oggaz",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.webp",
    "sector": "cement",
    "en": {
     "variant": "Oggaz",
@@ -1701,7 +1701,7 @@
   {
    "slug": "lafargeholcim-cilas",
    "company": "LafargeHolcim CILAS",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.webp",
    "sector": "cement",
    "en": {
     "variant": "CILAS",
@@ -1794,7 +1794,7 @@
   {
    "slug": "lafargeholcim-msila",
    "company": "LafargeHolcim M’Sila",
-   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.png",
+   "logo": "assets/img/catalogue/logos/logos-lafargeholcim.webp",
    "sector": "cement",
    "en": {
     "variant": "M’Sila",
@@ -1887,7 +1887,7 @@
   {
    "slug": "amouda-ciment",
    "company": "Amouda Ciment",
-   "logo": "assets/img/catalogue/logos/logos-amouda-ciment.png",
+   "logo": "assets/img/catalogue/logos/logos-amouda-ciment.webp",
    "sector": "cement",
    "en": {
     "variant": "",
@@ -2325,7 +2325,7 @@
   {
    "slug": "sonatrach-gp1z",
    "company": "Sonatrach GP1Z",
-   "logo": "assets/img/catalogue/logos/logos-sonatrach.png",
+   "logo": "assets/img/catalogue/logos/logos-sonatrach.webp",
    "sector": "oil",
    "en": {
     "variant": "GP1Z",
@@ -2418,7 +2418,7 @@
   {
    "slug": "sonatrach-gp2z",
    "company": "Sonatrach GP2Z",
-   "logo": "assets/img/catalogue/logos/logos-sonatrach-gp2z.png",
+   "logo": "assets/img/catalogue/logos/logos-sonatrach-gp2z.webp",
    "sector": "oil",
    "en": {
     "variant": "GP2Z",
@@ -2523,7 +2523,7 @@
   {
    "slug": "sonatrach-raffinerie-alger",
    "company": "Sonatrach Raffinerie d’Alger",
-   "logo": "assets/img/catalogue/logos/logos-sonatrach-raffinerie-alger.png",
+   "logo": "assets/img/catalogue/logos/logos-sonatrach-raffinerie-alger.webp",
    "sector": "oil",
    "en": {
     "variant": "Raffinerie d’Alger",
@@ -2670,7 +2670,7 @@
   {
    "slug": "sonatrach-raffinerie-adrar",
    "company": "Sonatrach Raffinerie d’Adrar",
-   "logo": "assets/img/catalogue/logos/logos-sonatrach-raffinerie-adrar.png",
+   "logo": "assets/img/catalogue/logos/logos-sonatrach-raffinerie-adrar.webp",
    "sector": "oil",
    "en": {
     "variant": "Raffinerie d’Adrar",
@@ -2799,7 +2799,7 @@
   {
    "slug": "sorfert",
    "company": "SORFERT Algérie",
-   "logo": "assets/img/catalogue/logos/logos-sorfert.png",
+   "logo": "assets/img/catalogue/logos/logos-sorfert.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -2964,7 +2964,7 @@
   {
    "slug": "petrofac",
    "company": "Petrofac",
-   "logo": "assets/img/catalogue/logos/logos-petrofac.png",
+   "logo": "assets/img/catalogue/logos/logos-petrofac.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3075,7 +3075,7 @@
   {
    "slug": "aoa-el-omania-lil-asmida",
    "company": "AOA El Omania Lil Asmida",
-   "logo": "assets/img/catalogue/logos/logos-aoa-el-omania-lil-asmida.png",
+   "logo": "assets/img/catalogue/logos/logos-aoa-el-omania-lil-asmida.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3147,7 +3147,7 @@
   {
    "slug": "bonatti",
    "company": "Bonatti",
-   "logo": "assets/img/catalogue/logos/logos-bonatti.png",
+   "logo": "assets/img/catalogue/logos/logos-bonatti.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3258,7 +3258,7 @@
   {
    "slug": "fertial",
    "company": "Fertial",
-   "logo": "assets/img/catalogue/logos/logos-fertial.png",
+   "logo": "assets/img/catalogue/logos/logos-fertial.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3330,7 +3330,7 @@
   {
    "slug": "gcb",
    "company": "GCB",
-   "logo": "assets/img/catalogue/logos/logos-gcb.png",
+   "logo": "assets/img/catalogue/logos/logos-gcb.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3423,7 +3423,7 @@
   {
    "slug": "stagma",
    "company": "Stagma",
-   "logo": "assets/img/catalogue/logos/logos-stagma.png",
+   "logo": "assets/img/catalogue/logos/logos-stagma.webp",
    "sector": "oil",
    "en": {
     "variant": "",
@@ -3495,7 +3495,7 @@
   {
    "slug": "knauf",
    "company": "Knauf",
-   "logo": "assets/img/catalogue/logos/logos-knauf.png",
+   "logo": "assets/img/catalogue/logos/logos-knauf.webp",
    "sector": "gypsum",
    "en": {
     "variant": "",
@@ -3624,7 +3624,7 @@
   {
    "slug": "gyplac",
    "company": "Gyplac",
-   "logo": "assets/img/catalogue/logos/logos-gyplac.png",
+   "logo": "assets/img/catalogue/logos/logos-gyplac.webp",
    "sector": "gypsum",
    "en": {
     "variant": "",
@@ -3717,7 +3717,7 @@
   {
    "slug": "colpa",
    "company": "COLPA",
-   "logo": "assets/img/catalogue/logos/logos-colpa.png",
+   "logo": "assets/img/catalogue/logos/logos-colpa.webp",
    "sector": "gypsum",
    "en": {
     "variant": "",
@@ -3828,7 +3828,7 @@
   {
    "slug": "taouab",
    "company": "Taouab",
-   "logo": "assets/img/catalogue/logos/logos-taouab.png",
+   "logo": "assets/img/catalogue/logos/logos-taouab.webp",
    "sector": "gypsum",
    "en": {
     "variant": "",
@@ -3921,7 +3921,7 @@
   {
    "slug": "midrex",
    "company": "Midrex",
-   "logo": "assets/img/catalogue/logos/logos-midrex.png",
+   "logo": "assets/img/catalogue/logos/logos-midrex.webp",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -4032,7 +4032,7 @@
   {
    "slug": "tosyali-algerie",
    "company": "Tosyali Algérie",
-   "logo": "assets/img/catalogue/logos/logos-tosyali-algerie.png",
+   "logo": "assets/img/catalogue/logos/logos-tosyali-algerie.webp",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -4293,7 +4293,7 @@
   {
    "slug": "metal-sider",
    "company": "METAL SIDER",
-   "logo": "assets/img/catalogue/logos/logos-metal-sider.png",
+   "logo": "assets/img/catalogue/logos/logos-metal-sider.webp",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -4380,7 +4380,7 @@
   {
    "slug": "algerian-qatari-steel",
    "company": "Algerian Qatari Steel",
-   "logo": "assets/img/catalogue/logos/logos-algerian-qatari-steel.png",
+   "logo": "assets/img/catalogue/logos/logos-algerian-qatari-steel.webp",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -4491,7 +4491,7 @@
   {
    "slug": "fondal",
    "company": "Fondal",
-   "logo": "assets/img/catalogue/logos/logos-fondal.png",
+   "logo": "assets/img/catalogue/logos/logos-fondal.webp",
    "sector": "steel",
    "en": {
     "variant": "",
@@ -4584,7 +4584,7 @@
   {
    "slug": "renault",
    "company": "Renault",
-   "logo": "assets/img/catalogue/logos/logos-renault.png",
+   "logo": "assets/img/catalogue/logos/logos-renault.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4638,7 +4638,7 @@
   {
    "slug": "cevital",
    "company": "Cevital",
-   "logo": "assets/img/catalogue/logos/logos-cevital.png",
+   "logo": "assets/img/catalogue/logos/logos-cevital.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4692,7 +4692,7 @@
   {
    "slug": "algal",
    "company": "Algal+",
-   "logo": "assets/img/catalogue/logos/logos-algal.png",
+   "logo": "assets/img/catalogue/logos/logos-algal.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4746,7 +4746,7 @@
   {
    "slug": "algexpan",
    "company": "Algexpan",
-   "logo": "assets/img/catalogue/logos/logos-algexpan.png",
+   "logo": "assets/img/catalogue/logos/logos-algexpan.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4839,7 +4839,7 @@
   {
    "slug": "arab-metals",
    "company": "Arab Metals",
-   "logo": "assets/img/catalogue/logos/logos-arab-metals.png",
+   "logo": "assets/img/catalogue/logos/logos-arab-metals.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4893,7 +4893,7 @@
   {
    "slug": "e-water",
    "company": "E-Water",
-   "logo": "assets/img/catalogue/logos/logos-e-water.png",
+   "logo": "assets/img/catalogue/logos/logos-e-water.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -4947,7 +4947,7 @@
   {
    "slug": "ecferal",
    "company": "Ecferal",
-   "logo": "assets/img/catalogue/logos/logos-ecferal.png",
+   "logo": "assets/img/catalogue/logos/logos-ecferal.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5040,7 +5040,7 @@
   {
    "slug": "ghamoud-pan",
    "company": "Ghamoud Pan",
-   "logo": "assets/img/catalogue/logos/logos-ghamoud-pan.png",
+   "logo": "assets/img/catalogue/logos/logos-ghamoud-pan.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5094,7 +5094,7 @@
   {
    "slug": "eurl-lamino",
    "company": "Eurl Lamino",
-   "logo": "assets/img/catalogue/logos/logos-eurl-lamino.png",
+   "logo": "assets/img/catalogue/logos/logos-eurl-lamino.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5187,7 +5187,7 @@
   {
    "slug": "greensky",
    "company": "Greensky",
-   "logo": "assets/img/catalogue/logos/logos-greensky.png",
+   "logo": "assets/img/catalogue/logos/logos-greensky.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5274,7 +5274,7 @@
   {
    "slug": "incinerateur-bourriche",
    "company": "Incinérateur Bourriche",
-   "logo": "assets/img/catalogue/logos/logos-incinerateur-bourriche.png",
+   "logo": "assets/img/catalogue/logos/logos-incinerateur-bourriche.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5346,7 +5346,7 @@
   {
    "slug": "modelux",
    "company": "Modelux",
-   "logo": "assets/img/catalogue/logos/logos-modelux.png",
+   "logo": "assets/img/catalogue/logos/logos-modelux.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5400,7 +5400,7 @@
   {
    "slug": "orsim",
    "company": "Orsim",
-   "logo": "assets/img/catalogue/logos/logos-orsim.png",
+   "logo": "assets/img/catalogue/logos/logos-orsim.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5472,7 +5472,7 @@
   {
    "slug": "fetaflam-industries",
    "company": "Fetaflam Industries",
-   "logo": "assets/img/catalogue/logos/logos-fetaflam-industries.png",
+   "logo": "assets/img/catalogue/logos/logos-fetaflam-industries.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5526,7 +5526,7 @@
   {
    "slug": "sb-branis",
    "company": "SB Branis",
-   "logo": "assets/img/catalogue/logos/logos-sb-branis.png",
+   "logo": "assets/img/catalogue/logos/logos-sb-branis.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5598,7 +5598,7 @@
   {
    "slug": "scomeq",
    "company": "Scomeq",
-   "logo": "assets/img/catalogue/logos/logos-scomeq.png",
+   "logo": "assets/img/catalogue/logos/logos-scomeq.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5691,7 +5691,7 @@
   {
    "slug": "somemi",
    "company": "Somemi+",
-   "logo": "assets/img/catalogue/logos/logos-somemi.png",
+   "logo": "assets/img/catalogue/logos/logos-somemi.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5763,7 +5763,7 @@
   {
    "slug": "aroma",
    "company": "Aroma",
-   "logo": "assets/img/catalogue/logos/logos-aroma.png",
+   "logo": "assets/img/catalogue/logos/logos-aroma.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5835,7 +5835,7 @@
   {
    "slug": "igbs",
    "company": "IGBS",
-   "logo": "assets/img/catalogue/logos/logos-igbs.png",
+   "logo": "assets/img/catalogue/logos/logos-igbs.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5883,7 +5883,7 @@
   {
    "slug": "eppm",
    "company": "EPPM",
-   "logo": "assets/img/catalogue/logos/logos-eppm.png",
+   "logo": "assets/img/catalogue/logos/logos-eppm.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -5976,7 +5976,7 @@
   {
    "slug": "galvatube",
    "company": "SARL GALVATUBE",
-   "logo": "assets/img/catalogue/logos/logos-galvatube.png",
+   "logo": "assets/img/catalogue/logos/logos-galvatube.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -6069,7 +6069,7 @@
   {
    "slug": "oce-cablerie",
    "company": "OCE Câblerie",
-   "logo": "assets/img/catalogue/logos/logos-oce-cablerie.png",
+   "logo": "assets/img/catalogue/logos/logos-oce-cablerie.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -6162,7 +6162,7 @@
   {
    "slug": "cma",
    "company": "CMA",
-   "logo": "assets/img/catalogue/logos/logos-cma.png",
+   "logo": "assets/img/catalogue/logos/logos-cma.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -6336,7 +6336,7 @@
   {
    "slug": "handassa-afric",
    "company": "SARL HANDASSA AFRIC",
-   "logo": "assets/img/catalogue/logos/logos-handassa-afric.png",
+   "logo": "assets/img/catalogue/logos/logos-handassa-afric.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -6429,7 +6429,7 @@
   {
    "slug": "teknobrik",
    "company": "TEKNOBRIK",
-   "logo": "assets/img/catalogue/logos/logos-teknobrik.png",
+   "logo": "assets/img/catalogue/logos/logos-teknobrik.webp",
    "sector": "others",
    "en": {
     "variant": "",
@@ -6522,7 +6522,7 @@
   {
    "slug": "mondial-four-algerie",
    "company": "MONDIAL FOUR ALGÉRIE",
-   "logo": "assets/img/catalogue/logos/logos-mondial-four-algerie.png",
+   "logo": "assets/img/catalogue/logos/logos-mondial-four-algerie.webp",
    "sector": "others",
    "en": {
     "variant": "",

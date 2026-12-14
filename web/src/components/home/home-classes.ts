@@ -12,16 +12,26 @@
 
 /* ---------- Hero: one photo, the furnace ignition layers, the copy on the left ---------- */
 
-/** Dark gradient on the copy side (physical left in every language), lighter vignette top and bottom. */
+/** The banner veil (--hero-overlay: shade on the copy side and the bottom edge, as on About). */
 export const HERO =
   "hero relative isolate overflow-hidden min-h-[clamp(600px,calc(100svh-var(--header-top-h)),900px)] flex items-center bg-x-black text-x-white " +
   "py-[clamp(4rem,3rem+4vw,6.5rem)] " +
   "before:content-[''] before:absolute before:inset-0 before:-z-1 " +
-  "before:[background:linear-gradient(90deg,rgba(8,11,14,0.92)_0%,rgba(8,11,14,0.89)_44%,rgba(8,11,14,0.7)_60%,rgba(8,11,14,0.24)_78%,rgba(8,11,14,0)_90%),linear-gradient(180deg,rgba(8,11,14,0.30)_0%,rgba(8,11,14,0)_22%,rgba(8,11,14,0)_70%,rgba(8,11,14,0.50)_100%)] " +
-  "lte-1100:before:[background:linear-gradient(90deg,rgba(8,11,14,0.95)_0%,rgba(8,11,14,0.87)_45%,rgba(8,11,14,0.55)_75%,rgba(8,11,14,0.32)_100%),linear-gradient(180deg,rgba(8,11,14,0.4)_0%,rgba(8,11,14,0)_25%,rgba(8,11,14,0)_65%,rgba(8,11,14,0.7)_100%)] " +
-  "lte-760:min-h-0 lte-760:[align-items:flex-end] lte-760:pt-[7.5rem] lte-760:pb-12 " +
-  "lte-760:before:[background:linear-gradient(180deg,rgba(8,11,14,0.62)_0%,rgba(8,11,14,0.64)_30%,rgba(8,11,14,0.88)_60%,rgba(8,11,14,0.96)_100%)]";
-export const HERO_MEDIA = "hero__media absolute inset-0 -z-2 [&_img]:size-full [&_img]:max-w-none [&_img]:object-cover [&_img]:[object-position:70%_center] lte-760:[&_img]:[object-position:center_top]";
+  "before:[background:linear-gradient(0deg,rgba(10,10,11,0.45)_0%,rgba(10,10,11,0)_35%)] " +
+  "lte-760:min-h-0 lte-760:[align-items:flex-end] lte-760:pt-[7.5rem] lte-760:pb-12";
+export const HERO_MEDIA = "hero__media absolute inset-0 -z-2 [&_img]:[filter:brightness(0.92)] [&_img]:size-full [&_img]:max-w-none [&_img]:object-cover [&_img]:[object-position:70%_center] lte-760:[&_img]:[object-position:center_top]";
+/** One hero photo, stacked: the visible one fades in over 1 s. */
+export const HERO_SLIDE = "absolute inset-0 block size-full motion-safe:[transition:opacity_1s_ease]";
+/** Furnace slide: the photo's own light backdrop, the furnace whole in the space right of the
+    red panel (bottom-aligned, never cut). Phones: across the top, above the red veil. */
+export const HERO_FURNACE_BG = "[background:linear-gradient(90deg,#fdfcff_0%,#eef5ff_50%,#d6ecfe_100%)]";
+export const HERO_FURNACE =
+  "absolute right-0 bottom-0 w-auto! h-auto! max-h-[94%]! max-w-[calc(100%_-_max(46%,700px))]! object-contain! " +
+  "[mask-image:linear-gradient(90deg,transparent_0%,#000_12%),linear-gradient(180deg,transparent_0%,#000_18%)] [mask-composite:intersect] " +
+  "lte-760:top-4 lte-760:bottom-auto lte-760:left-0 lte-760:mx-auto lte-760:max-w-full! lte-760:max-h-[48%]!";
+/** Slide dots: under the photo (right of the red panel); centred on phones. */
+export const HERO_DOTS = "absolute bottom-6 z-3 flex gap-2.5 right-[calc((100%_-_max(48%,740px))/2)] translate-x-1/2 lte-760:right-1/2 lte-760:bottom-4";
+export const HERO_DOT = "block size-3 rounded-full cursor-pointer border-2 border-x-white bg-[rgba(0,0,0,0.25)] p-0 shadow-[0_0_6px_rgba(0,0,0,0.55)] transition-[background-color,transform] duration-200 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-x-white aria-[current=true]:bg-x-white";
 /** WebGL flames and canvas sparks, between the dark gradient and the copy. */
 export const HERO_LAYER = "absolute inset-0 -z-1 pointer-events-none w-full h-full";
 /** Furnace light: hero-fire-engine.js sets its opacity and the --glow-* / --floor-* positions. */
@@ -29,10 +39,19 @@ export const HERO_GLOW =
   "hero__glow " + HERO_LAYER + " opacity-0 [will-change:opacity] [mix-blend-mode:screen] " +
   "[background:radial-gradient(circle_var(--glow-r,30vw)_at_var(--glow-x,62%)_var(--glow-y,58%),rgba(255,150,50,0.34)_0%,rgba(240,90,30,0.16)_38%,rgba(237,28,46,0.05)_70%,rgba(237,28,46,0)_100%),radial-gradient(ellipse_calc(var(--glow-r,30vw)*1.1)_calc(var(--glow-r,30vw)*0.22)_at_var(--floor-x,52%)_var(--floor-y,88%),rgba(255,120,40,0.20)_0%,rgba(255,120,40,0)_100%)] " +
   "[&.is-static]:opacity-[0.45]";
+/** Dark-to-bright red panel over the copy side, its right edge cut on a slant
+    (never narrower than the copy). Phones: a red veil rising from the bottom. */
+const HERO_CUT = "[clip-path:polygon(0_0,max(58%,860px)_0,max(48%,740px)_100%,0_100%)]";
+export const HERO_PANEL =
+  "absolute inset-0 -z-1 pointer-events-none " + HERO_CUT + " " +
+  "[background:linear-gradient(120deg,rgba(74,0,6,0.97)_0%,rgba(122,0,12,0.94)_38%,rgba(163,0,15,0.91)_72%,rgba(200,0,26,0.88)_100%)] " +
+  "lte-760:[clip-path:none] lte-760:[background:linear-gradient(0deg,#5a0008_0%,rgba(122,0,12,0.92)_55%,rgba(122,0,12,0)_100%)]";
+/** Short red bar above the title. */
+export const HERO_BAR = "motion-safe:[animation:rise_var(--dur-slow)_var(--ease-out)_0ms_both] block w-[100px] h-[5px] mb-[clamp(1.25rem,1rem+1vw,2rem)] bg-[#e3000b] rounded-[1px]";
 /** Side padding = page gutter + the hero's own inset, so the copy sits well clear of the edges. */
 export const HERO_LAYOUT = "w-full max-w-[1600px] mx-auto px-[calc(var(--gutter)+clamp(0.5rem,0.2rem+3vw,4rem))] lte-760:px-gutter";
 /** Copy block, always on the physical left; the headline uses the full width. */
-export const HERO_CONTENT = "hero__content w-fit max-w-none ml-0 mr-auto lte-760:w-full";
+export const HERO_CONTENT = "hero__content w-fit max-w-[760px] ml-0 mr-auto lte-760:w-full";
 
 /** Entrance (html.hero-intro, then .hero-intro-out from hero-fire-engine.js): the copy waits
     for the ignition, then rises in, each part after its --intro-delay. */
@@ -45,35 +64,35 @@ const RISE = (ms: number) => ` motion-safe:[animation:rise_var(--dur-slow)_var(-
 /** Arabic: no negative tracking (it breaks letter joins), taller lines for the dots. */
 export const HERO_TITLE =
   INTRO + RISE(80) + " font-heading font-medium [font-size:clamp(2rem,1rem+3vw,4rem)] leading-[1.08] tracking-[-0.02em] " +
-  "mb-[clamp(1.5rem,1rem+1.6vw,2.5rem)] rtl:tracking-[0] rtl:leading-[1.38] rtl:[font-size:clamp(2.1rem,1.1rem+3vw,4rem)]";
+  "mb-[clamp(1.5rem,1rem+1.6vw,2.5rem)] rtl:tracking-[0] rtl:leading-[1.38] rtl:[font-size:clamp(2.1rem,1.1rem+3vw,4rem)] " +
+  /* French lines are longer: a smaller size keeps the title on two lines inside the red panel. */
+  "[:lang(fr)_&]:[font-size:clamp(2rem,0.6rem+2.4vw,3.1rem)]";
 export const HERO_LINE = "hero__line block";
 /** Second line: white at a lighter weight, so the red Contact button stays the one accent. */
-export const HERO_LINE_ACCENT = HERO_LINE + " font-normal text-[rgba(255,255,255,0.82)]";
+export const HERO_LINE_ACCENT = HERO_LINE + " text-x-white";
 /** Hero key words of the second line, in the logo red. */
-export const HERO_MARK = "text-red-500 font-medium";
-/** Sustainability callout: a green-tinted strip with a leaf badge, set apart from the plain copy. */
-export const HERO_ECO =
-  RISE(160) + " flex items-center gap-4 max-w-[640px] py-3 ps-3 pe-5 rounded-md " +
-  "[background:rgba(108,194,138,0.12)] [border:var(--border-w)_solid_rgba(108,194,138,0.32)] " +
-  "mb-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]";
-export const HERO_LEAF =
-  "flex-none grid place-items-center size-10 rounded-ctl [background:rgba(108,194,138,0.2)] text-[#8FD6A6] [&_svg]:size-5";
+export const HERO_MARK = "text-[#ff2a36]";
 export const HERO_LEAD =
-  "hero__lead text-[0.95rem] leading-[1.6] text-[rgba(255,255,255,0.88)]";
-export const HERO_ECO_LINK =
-  "inline-flex items-center gap-1 font-medium text-[#8FD6A6] whitespace-nowrap [transition:color_var(--dur-fast)] hover:text-x-white " +
-  "[&_svg]:size-4 rtl:[&_svg]:[transform:scaleX(-1)] focus-visible:[outline:2px_solid_var(--x-white)] focus-visible:[outline-offset:2px] rounded-[2px]";
-export const HERO_CTAS = RISE(240) + " flex flex-wrap gap-3 lte-760:flex-col lte-760:[align-items:stretch]";
+  "hero__lead" + RISE(160) + " max-w-[640px] text-[1.0625rem] leading-[1.65] text-[rgba(255,255,255,0.9)] mb-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)]";
+/** Buttons stay inside the red panel: the row is capped at the slanted edge's bottom
+    (max(48vw,740px)) minus the copy's left offset (HERO_LAYOUT padding), buttons are sized so the
+    three fit on one line in every language; on a narrower case they wrap instead of crossing onto the photo. */
+export const HERO_CTAS = RISE(240) + " flex flex-wrap gap-2.5 " +
+  "max-w-[calc(max(48vw,740px)_-_max(0px,(100vw_-_1600px)/2)_-_var(--gutter)_-_clamp(0.5rem,0.2rem+3vw,4rem))] " +
+  "lte-760:max-w-none lte-760:flex-col lte-760:[align-items:stretch]";
 /** Hero buttons: control radius, colour change on hover, small press. */
 const HERO_BTN_BASE =
-  "hero-btn inline-flex items-center justify-center gap-2 min-h-12 py-0 px-6 rounded-ctl font-text text-[0.95rem] font-medium whitespace-nowrap text-x-white " +
+  "hero-btn inline-flex items-center justify-center gap-2 min-h-12 py-0 px-[1.125rem] rounded-ctl font-text text-[0.9rem] font-medium whitespace-nowrap text-x-white " +
   "[transition:background-color_var(--dur-fast)_var(--ease-out),border-color_var(--dur-fast)_var(--ease-out),transform_var(--dur-fast)_var(--ease-out)] " +
   "[&_svg]:size-[18px] [&_svg]:flex-none active:[transform:scale(0.98)] " +
   "focus-visible:[outline:2px_solid_var(--x-white)] focus-visible:[outline-offset:2px] lte-760:w-full";
 /** Dark outlined button. */
 export const HERO_BTN =
-  HERO_BTN_BASE + " [background:rgba(8,11,14,0.4)] [border:var(--border-w)_solid_rgba(255,255,255,0.4)] hover:[background:rgba(255,255,255,0.1)] hover:[border-color:var(--x-white)]";
+  HERO_BTN_BASE + " [background:transparent] [border:var(--border-w)_solid_rgba(255,255,255,0.85)] hover:[background:rgba(255,255,255,0.1)] hover:[border-color:var(--x-white)]";
 /** Red button: Contact us. */
+/** Green button: the carbon calculator. */
+export const HERO_BTN_ECO =
+  HERO_BTN_BASE + " [background:#1f9d3a] [border:var(--border-w)_solid_#3fc15c] hover:[background:#188530]";
 export const HERO_BTN_PRIMARY =
   HERO_BTN_BASE + " [background:var(--btn)] [border:var(--border-w)_solid_var(--btn)] hover:[background:var(--btn-press)] hover:[border-color:var(--btn-press)]";
 
@@ -116,7 +135,7 @@ export const LOGO_IMG = "block max-w-none object-contain";
 /* ---------- Business figures: one chart, four stat cards, on the page background ---------- */
 
 /** Dark band (the page's one dark section below the hero): figures read like a control-room display. */
-export const FIGURES = "relative bg-graphite-950 text-[#fff] [&_h2]:text-[#fff]";
+export const FIGURES = "relative bg-graphite-700 text-[#fff] [&_h2]:text-[#fff]";
 /** Two columns: the reading (title, lead figure, stats) beside the chart; stacked under 1024px. */
 export const FIGURES_INNER =
   "relative z-1 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-[clamp(2rem,1rem+3vw,4rem)] items-stretch lte-1024:grid-cols-[1fr]";
@@ -131,7 +150,7 @@ export const FIG_LEAD_DELTA = "font-mono text-base text-[#6CC28A]";
 export const FIG_LEAD_VS = "font-text text-graphite-400";
 
 export const CHART =
-  "group/chart grid grid-cols-[40px_1fr] gap-3 h-full min-h-[420px] pt-8 px-6 pb-6 [background:var(--graphite-900)] rounded-lg " +
+  "group/chart grid grid-cols-[40px_1fr] gap-3 h-full min-h-[420px] pt-8 px-6 pb-6 [background:var(--graphite-700)] rounded-lg " +
   "lte-640:h-[340px] lte-640:pt-6 lte-640:px-3 lte-640:pb-3 lte-640:grid-cols-[24px_1fr]";
 export const CHART_AXIS = "flex flex-col justify-between pb-[32px] font-mono text-xs text-graphite-400 text-end leading-[0] [font-variant-numeric:tabular-nums]";
 export const CHART_PLOT = "relative";
@@ -197,7 +216,7 @@ export const CUTAWAY_STAGE =
   "cutaway__stage relative w-[min(100%,calc((100vh-var(--cw-top)-60px)*1000/700))] [aspect-ratio:1000/700] mx-auto " +
   "lte-1023:w-[min(100%,calc((100vh-var(--cw-top))*0.55*1000/700))] lte-767:w-[calc(100%+40px)] lte-767:mx-[-20px] " +
   "[.is-static_&]:sticky [.is-static_&]:z-2 [.is-static_&]:top-[calc(var(--header-top-h)-12px+8px)] [.is-static_&]:w-[calc(100%+40px)] [.is-static_&]:mx-[-20px] " +
-  "[.is-static_&]:[aspect-ratio:620/740] [.is-static_&]:pb-3 [.is-static_&]:bg-graphite-100 [.is-static_&]:[box-shadow:0_14px_24px_-16px_rgba(10,10,11,0.28)]";
+  "[.is-static_&]:[aspect-ratio:620/740] [.is-static_&]:pb-3 [.is-static_&]:bg-graphite-100 [.is-static_&]:[box-shadow:0_14px_24px_-16px_rgba(52,52,60,0.28)]";
 export const CUTAWAY_LABELS = "cutaway__labels absolute inset-0 pointer-events-none";
 export const CUTAWAY_PANEL = "relative lte-1023:max-w-[640px] lte-1023:mx-auto [.is-static_&]:mt-8";
 export const CUTAWAY_DOTS =
@@ -265,32 +284,36 @@ export const SX_PANE =
   "data-[on]:opacity-100 data-[on]:visible data-[on]:[transform:none] " +
   "data-[on]:[transition:opacity_var(--dur-slow)_var(--ease-out)_120ms,transform_var(--dur-slow)_var(--ease-out)_120ms,visibility_0s] " +
   "motion-reduce:[transition:none]!";
-/** Photo card with the text on it, like the fields of activity cards: bottom-up shade, red bar, small type. */
+/** Photo card (no veil over the photo): the photo above, the text below it on a light-red
+    panel, like the fields of activity cards' summary. */
 export const SX_CARD =
-  "relative isolate flex flex-col justify-end h-[min(64vh,580px)] w-full overflow-hidden rounded-lg [box-shadow:var(--sh-sm)] [background:var(--graphite-900)] text-white " +
-  "p-[clamp(1.25rem,1rem+0.8vw,1.75rem)] " +
-  "[&>img]:absolute [&>img]:inset-0 [&>img]:-z-2 [&>img]:size-full [&>img]:object-cover " +
-  "after:content-[''] after:absolute after:inset-0 after:-z-1 after:[background:linear-gradient(0deg,rgba(8,11,14,0.92)_0%,rgba(8,11,14,0.7)_40%,rgba(8,11,14,0)_72%)]";
+  "relative isolate flex flex-col h-[min(64vh,580px)] w-full overflow-hidden rounded-lg [box-shadow:var(--sh-sm)] [background:var(--graphite-700)]";
+/** The photo's own area above the panel (never under the text): it fills the full
+    width, edge to edge, with no empty bands at the sides. */
+export const SX_CARD_MEDIA = "flex-1 min-h-0 overflow-hidden [&>img]:size-full [&>img]:object-cover [&>img]:object-center";
+/** The white panel (same white as the top navbar), edge to edge across the card's bottom. */
+export const SX_CARD_TEXT =
+  "text-graphite-800 [background:rgba(255,255,255,0.96)] p-[clamp(1.25rem,1rem+0.8vw,1.75rem)]";
 export const SX_TITLE =
-  "font-heading font-semibold text-white [font-size:clamp(1.25rem,1.05rem+0.5vw,1.5rem)] leading-[1.2] [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] " +
+  "font-heading font-semibold text-graphite-900 [font-size:clamp(1.25rem,1.05rem+0.5vw,1.5rem)] leading-[1.2] " +
   "before:content-[''] before:block before:w-10 before:h-[3px] before:mb-3 before:rounded-[2px] before:bg-red-500";
 export const SX_LEAD = "mt-2.5 text-graphite-700 text-[0.9375rem] leading-[1.6] max-w-[60ch]";
-export const SX_LEAD_ON = "mt-2.5 text-[rgba(255,255,255,0.82)] text-[0.9375rem] leading-[1.55] max-w-[52ch]";
+export const SX_LEAD_ON = "mt-2.5 text-graphite-700 text-[0.9375rem] leading-[1.55] max-w-[52ch]";
 /** "View Details": a solid dark button (red stays for Get a Quote). */
 export const SX_BTN =
-  "mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-900 text-white font-heading font-medium text-sm " +
+  "mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-700 text-white font-heading font-medium text-sm " +
   "[transition:background-color_var(--dur-fast)] hover:bg-graphite-700 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
   "[&_svg]:size-4 [&_svg]:[transition:transform_var(--dur-fast)] hover:[&_svg]:[transform:translateX(3px)] rtl:[&_svg]:[transform:scaleX(-1)]";
-/** "View Details" on the photo card: a light button. */
+/** "View Details" on the light-red panel: a solid dark button. */
 export const SX_BTN_ON =
-  "mt-4 self-start inline-flex items-center gap-2 h-10 px-4 rounded-ctl bg-white text-graphite-900 font-heading font-medium text-sm " +
-  "[transition:background-color_var(--dur-fast)] hover:bg-graphite-100 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
+  "mt-4 self-start inline-flex items-center gap-2 h-10 px-4 rounded-ctl bg-graphite-700 text-white font-heading font-medium text-sm " +
+  "[transition:background-color_var(--dur-fast)] hover:bg-graphite-600 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] " +
   "[&_svg]:size-4 [&_svg]:[transition:transform_var(--dur-fast)] hover:[&_svg]:[transform:translateX(3px)] rtl:[&_svg]:[transform:scaleX(-1)]";
-/** A group's solutions on the photo card: white lines with faint dividers. */
-export const SX_SUBS_ON = "mt-3 m-0 p-0 [list-style:none] [&>li+li]:[border-top:var(--border-w)_solid_rgba(255,255,255,0.18)] max-w-[52ch]";
+/** A group's solutions on the light-red panel: dark lines with faint dividers. */
+export const SX_SUBS_ON = "mt-3 m-0 p-0 [list-style:none] [&>li+li]:[border-top:var(--border-w)_solid_rgba(52,52,60,0.12)] max-w-[52ch]";
 export const SX_SUB_ON =
-  "group/sub flex w-full items-center gap-3 py-2 text-start font-heading font-medium text-sm text-white cursor-pointer [transition:color_var(--dur-fast)] hover:text-red-400 " +
-  "[&>svg]:size-[18px] [&>svg]:flex-none [&>svg]:text-[rgba(255,255,255,0.6)] [&>svg:last-child]:ms-auto [&>svg:last-child]:size-4 " +
+  "group/sub flex w-full items-center gap-3 py-2 text-start font-heading font-medium text-sm text-graphite-900 cursor-pointer [transition:color_var(--dur-fast)] hover:text-red-500 " +
+  "[&>svg]:size-[18px] [&>svg]:flex-none [&>svg]:text-graphite-400 [&>svg:last-child]:ms-auto [&>svg:last-child]:size-4 " +
   "group-hover/sub:[&>svg:last-child]:[transform:translateX(3px)] rtl:[&>svg:last-child]:[transform:scaleX(-1)]";
 /** A group's solutions (Installation): one line each, linking to its own popup. */
 export const SX_SUBS = "mt-4 m-0 p-0 [list-style:none] [&>li+li]:[border-top:var(--border-w)_solid_var(--graphite-200)] max-w-[60ch]";

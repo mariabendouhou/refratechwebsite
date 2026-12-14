@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGUAGES, LOCALE_COOKIE, type Locale } from "@/i18n/config";
-import { LOGO_HORIZONTAL } from "@/content/site";
+import { LOGO_HORIZONTAL, LOGO_HORIZONTAL_LIGHT } from "@/content/site";
 import { IconArrow, IconChev, IconClose, IconGlobe } from "@/components/ui/icons";
 
 export type NavItem = { href: string; label: string };
@@ -167,7 +167,7 @@ export default function SiteHeader({ locale, nav, labels, menuLockups }: {
           <div className="flex items-center flex-none">
             <Link className="block rounded-[4px]" href={`/${locale}`} aria-label={labels.home}>
               {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
-              <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={181} height={36}
+              <img src={LOGO_HORIZONTAL_LIGHT} alt="REFRATECH" width={181} height={36}
                 className="h-[34px] w-auto [transition:height_var(--dur-med)_var(--ease-out)] header-scrolled:h-[30px] lte-1540:h-7 lte-1540:header-scrolled:h-7 lte-380:h-6 lte-380:header-scrolled:h-6 nav-tight:h-7" />
             </Link>
           </div>
@@ -178,7 +178,7 @@ export default function SiteHeader({ locale, nav, labels, menuLockups }: {
             </ul>
             <div className="relative lte-1024:hidden nav-collapsed:hidden" ref={langRef}>
               <button type="button" aria-expanded={langOpen} aria-controls="dd-lang" aria-label={labels.language}
-                className="group inline-flex items-center gap-2 h-10 py-0 px-3 rounded-ctl [border:var(--border-w)_solid_var(--border-inv)] text-sm font-medium text-[rgba(255,255,255,0.86)] whitespace-nowrap [transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast)] hover:[background:rgba(255,255,255,0.06)] hover:[border-color:rgba(255,255,255,0.32)] hover:text-x-white aria-expanded:[background:rgba(255,255,255,0.06)] aria-expanded:[border-color:rgba(255,255,255,0.32)] aria-expanded:text-x-white lte-1540:px-[10px] nav-tight:px-[10px]"
+                className="group inline-flex items-center gap-2 h-10 py-0 px-3 rounded-ctl [border:var(--border-w)_solid_var(--border)] text-sm font-medium text-text whitespace-nowrap [transition:background_var(--dur-fast),color_var(--dur-fast),border-color_var(--dur-fast)] hover:[background:rgba(0,0,0,0.04)] hover:[border-color:var(--x-black)] aria-expanded:[background:rgba(0,0,0,0.04)] aria-expanded:[border-color:var(--x-black)] lte-1540:px-[10px] nav-tight:px-[10px]"
                 onClick={() => setLangOpen(o => !o)}>
                 <IconGlobe className="size-[18px] flex-none" />
                 <span className="hidden" lang={cur.code} translate="no">{curName}</span>
@@ -198,8 +198,8 @@ export default function SiteHeader({ locale, nav, labels, menuLockups }: {
           </nav>
 
           <button ref={burgerRef} type="button" aria-label={labels.openMenu} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}
-            className="hidden flex-none size-11 rounded-md items-center justify-center [border:var(--border-w)_solid_var(--border-inv)] hover:[background:rgba(255,255,255,0.06)] lte-1024:inline-flex nav-collapsed:inline-flex">
-            <span className="relative block w-5 h-0.5 bg-x-white rounded-[2px] before:absolute before:start-0 before:top-[-6px] before:block before:w-5 before:h-0.5 before:bg-x-white before:rounded-[2px] after:absolute after:start-0 after:top-[6px] after:block after:w-5 after:h-0.5 after:bg-x-white after:rounded-[2px]" />
+            className="hidden flex-none size-11 rounded-md items-center justify-center [border:var(--border-w)_solid_var(--border)] hover:[background:rgba(0,0,0,0.04)] lte-1024:inline-flex nav-collapsed:inline-flex">
+            <span className="relative block w-5 h-0.5 bg-x-black rounded-[2px] before:absolute before:start-0 before:top-[-6px] before:block before:w-5 before:h-0.5 before:bg-x-black before:rounded-[2px] after:absolute after:start-0 after:top-[6px] after:block after:w-5 after:h-0.5 after:bg-x-black after:rounded-[2px]" />
           </button>
         </div>
       </header>
@@ -244,10 +244,10 @@ export default function SiteHeader({ locale, nav, labels, menuLockups }: {
    The blur is -webkit- only on purpose: that is what the production build of the old
    CSS shipped (its minifier dropped the standard property), so Chrome shows no blur.
    Restoring it is a visible change, left out of the migration. */
-const HEADER = "sticky top-0 z-(--z-header) bg-[rgba(8,11,14,0.94)] text-x-gray [&_:focus-visible]:outline-x-white [transition:box-shadow_var(--dur-med),background_var(--dur-med)] [--nav-fs:1rem] [--nav-gap:1.1rem] [--nav-pad:6px] header-scrolled:bg-[rgba(8,11,14,0.97)] header-scrolled:[box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.7)] lte-1540:[--nav-fs:0.9375rem] lte-1540:[--nav-gap:0.8rem] lte-1540:[--nav-pad:5px] lte-1300:[--nav-gap:0.5rem] lte-1100:[--nav-fs:0.875rem] lte-1100:[--nav-gap:0.35rem] lte-1100:[--nav-pad:4px] nav-tight:[--nav-fs:0.9375rem] nav-tight:[--nav-gap:0.55rem] nav-tight:[--nav-pad:5px] nav-tighter:[--nav-fs:0.875rem] nav-tighter:[--nav-gap:0.35rem] nav-tighter:[--nav-pad:4px]";
+const HEADER = "sticky top-0 z-(--z-header) bg-[rgba(255,255,255,0.96)] text-text [border-bottom:var(--border-w)_solid_var(--border)] [&_:focus-visible]:outline-x-red [transition:box-shadow_var(--dur-med),background_var(--dur-med)] [--nav-fs:1rem] [--nav-gap:1.1rem] [--nav-pad:6px] header-scrolled:bg-[rgba(255,255,255,0.98)] header-scrolled:[box-shadow:0_10px_30px_-14px_rgba(0,0,0,0.25)] lte-1540:[--nav-fs:0.9375rem] lte-1540:[--nav-gap:0.8rem] lte-1540:[--nav-pad:5px] lte-1300:[--nav-gap:0.5rem] lte-1100:[--nav-fs:0.875rem] lte-1100:[--nav-gap:0.35rem] lte-1100:[--nav-pad:4px] nav-tight:[--nav-fs:0.9375rem] nav-tight:[--nav-gap:0.55rem] nav-tight:[--nav-pad:5px] nav-tighter:[--nav-fs:0.875rem] nav-tighter:[--nav-gap:0.35rem] nav-tighter:[--nav-pad:4px]";
 
 /* Desktop link: short red underline, half on hover, full on the current page. */
-const NAV_LINK = "relative inline-flex items-center h-full px-(--nav-pad) whitespace-nowrap font-text text-(length:--nav-fs) font-medium text-[rgba(255,255,255,0.78)] [transition:color_var(--dur-fast)] hover:text-x-white aria-[current=page]:text-x-white aria-[current=page]:font-semibold after:absolute after:inset-x-(--nav-pad) after:bottom-[18px] after:h-0.5 after:bg-x-red after:rounded-[2px] after:[transform:scaleX(0)] after:[transition:transform_var(--dur-med)_var(--ease-out)] hover:after:[transform:scaleX(0.5)] aria-[current=page]:after:[transform:scaleX(1)] header-scrolled:after:bottom-[14px]";
+const NAV_LINK = "relative inline-flex items-center h-full px-(--nav-pad) whitespace-nowrap font-text text-(length:--nav-fs) font-medium text-text-muted [transition:color_var(--dur-fast)] hover:text-text aria-[current=page]:text-text aria-[current=page]:font-semibold after:absolute after:inset-x-(--nav-pad) after:bottom-[18px] after:h-0.5 after:bg-x-red after:rounded-[2px] after:[transform:scaleX(0)] after:[transition:transform_var(--dur-med)_var(--ease-out)] hover:after:[transform:scaleX(0.5)] aria-[current=page]:after:[transform:scaleX(1)] header-scrolled:after:bottom-[14px]";
 
 /* Mobile menu link; when the menu opens the links rise in one after another. */
 const MENU_LINK = "flex items-baseline gap-4 py-3 font-heading text-xl font-medium [transition-property:color,opacity,transform] [transition-duration:var(--dur-fast),var(--dur-med),var(--dur-med)] [transition-timing-function:ease,var(--ease-out),var(--ease-out)] [transition-behavior:normal,normal,normal] hover:text-x-red aria-[current=page]:text-x-red ";

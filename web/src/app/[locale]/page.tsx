@@ -5,6 +5,7 @@ import { getLocale, type LocaleParams } from "@/i18n/server";
 import { getTranslator } from "@/i18n/translate";
 import { pageMetadata } from "@/lib/metadata";
 import HeroFire from "@/components/home/HeroFire";
+import HeroSlides from "@/components/home/HeroSlides";
 import PartnersStrip from "@/components/home/PartnersStrip";
 import SolutionsExplorer from "@/components/home/SolutionsExplorer";
 import CertificatesStrip from "@/components/home/CertificatesStrip";
@@ -49,10 +50,10 @@ const SOLUTION_DIALOGS: { id: string; title: string; img: { src: string; width: 
   { id: "sol-2", title: "Refractory Brickwork", img: { src: "/assets/img/solutions/refractory-brickwork-800.webp", width: 800, height: 500 }, paras: [
     "Installing refractory bricks requires a thorough study of the chemical, mechanical, and thermal constraints, as well as proper surface preparation to ensure stability. It is essential to select high-quality, heat-resistant bricks and to lay them using correctly applied refractory mortar, allowing sufficient drying time while checking alignment and incorporating expansion joints to prevent cracking. Finally, the system must undergo a gradual temperature increase to avoid thermal shock and ensure long-term performance and durability.",
   ] },
-  { id: "sol-3", title: "Ceramic Fiber", img: { src: "/assets/img/media/img-fibre.jpeg", width: 1080, height: 720 }, paras: [
+  { id: "sol-3", title: "Ceramic Fiber", img: { src: "/assets/img/media/img-fibre.webp", width: 1080, height: 720 }, paras: [
     "Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures. They provide excellent thermal insulation while maintaining their performance in oxidizing, corrosive, or chemically aggressive environments. Thanks to these properties, ceramic fibers represent an ideal solution for industrial applications requiring energy efficiency, durability, and reliability.",
   ] },
-  { id: "sol-4", title: "Supply", img: { src: "/assets/img/media/Furniture.jpg", width: 720, height: 960 }, paras: [
+  { id: "sol-4", title: "Supply", img: { src: "/assets/img/media/Furniture.webp", width: 720, height: 960 }, paras: [
     "We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements. Our products meet the highest industrial standards, ensuring reliable supply, consistent performance, and long-term durability. Quality, reliability, and customer satisfaction are at the core of our commitment, forming the basis of trusted and lasting partnerships.",
   ] },
   { id: "sol-5", title: "Lowering CO₂ emissions", img: { src: "/assets/img/solutions/co2-emissions-800.webp", width: 800, height: 600 }, paras: [
@@ -73,7 +74,7 @@ const SOLUTION_DIALOGS: { id: string; title: string; img: { src: string; width: 
   { id: "sol-9", title: "Dry Out", img: { src: "/assets/img/solutions/dry-out-800.webp", width: 800, height: 533 }, paras: [
     "Our company has the technical capabilities to carry out the drying of refractory products in accordance with applicable industrial standards. This process allows precise control of temperature and drying time, ensuring safe commissioning, improved thermal performance, and extended service life of refractory installations. This service is part of our comprehensive offering, covering everything from technical studies and diagnostics to industrial refractory maintenance of high-temperature equipment.",
   ] },
-  { id: "sol-10", title: "Rope Access Works", img: { src: "/assets/img/media/img-ropework.jpeg", width: 768, height: 1020 }, paras: [
+  { id: "sol-10", title: "Rope Access Works", img: { src: "/assets/img/media/img-ropework.webp", width: 768, height: 1020 }, paras: [
     "Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards. This method allows efficient intervention in hard-to-reach areas without the need to erect long and costly scaffolding, enabling precise inspections to detect any structural defects, identify urgent issues, and determine what can be scheduled and organized for a future shutdown. We also perform repairs and maintenance by rope access in the concerned areas, ensuring safety, stability, time savings by avoiding scaffolding installation, and long-term durability of the facilities. Ideal for the construction and industrial sectors, particularly in mechanical maintenance and refractory works, this solution combines efficiency, speed, and cost-effectiveness while minimizing operational downtime.",
   ] },
   { id: "sol-11", title: "Inspection", img: { src: "/assets/img/solutions/inspection-800.webp", width: 800, height: 683 }, paras: [
@@ -86,10 +87,13 @@ const HERO_MARKED = /(inspection|installation|الفحص|التركيب)/;
 const markWords = (text: string) =>
   text.split(HERO_MARKED).map((part, i) => i % 2 ? <span key={i} className={C.HERO_MARK}>{part}</span> : part);
 
+/** "CO2" written with a subscript 2. */
+const co2 = (text: string) => text.replace(/CO2/g, "CO₂");
+
 const INSPECTION_STANDARDS = [
-  { alt: "ISO", logo: "/assets/img/brand/iso.png", nums: ["9001", "14001", "45001"] },
-  { alt: "API", logo: "/assets/img/brand/api.png", nums: ["936", "580"] },
-  { alt: "ASTM International", logo: "/assets/img/brand/astm.png", nums: [] },
+  { alt: "ISO", logo: "/assets/img/brand/iso.webp", nums: ["9001", "14001", "45001"] },
+  { alt: "API", logo: "/assets/img/brand/api.webp", nums: ["936", "580"] },
+  { alt: "ASTM International", logo: "/assets/img/brand/astm.webp", nums: [] },
 ];
 
 export default async function HomePage(props: LocaleParams) {
@@ -104,12 +108,7 @@ export default async function HomePage(props: LocaleParams) {
          ONE fixed photo (client-supplied refinery engineer, assets/img/hero/) — no slider.
          Copy sits on the dark left side of the photo in every language. */}
       <section className={C.HERO} aria-labelledby="hero-title">
-        <div className={C.HERO_MEDIA} aria-hidden="true">
-          <picture>
-            <source media="(max-width: 760px)" srcSet="/assets/img/hero/refinery-engineer-phone.webp" />
-            <img src="/assets/img/hero/refinery-engineer.webp" srcSet="/assets/img/hero/refinery-engineer-1100.webp 1100w, /assets/img/hero/refinery-engineer.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchPriority="high" />
-          </picture>
-        </div>
+        <HeroSlides labels={[t("Photo 1"), t("Photo 2"), t("Photo 3")]} />
         {" "}
         {/* Furnace ignition layers (assets/js/pages/hero-fire.js): WebGL flames + haze, CSS glow, canvas sparks */}
         {" "}
@@ -120,8 +119,11 @@ export default async function HomePage(props: LocaleParams) {
         <canvas className={"hero__sparks " + C.HERO_LAYER} aria-hidden="true" />
         <HeroFire />
         {" "}
+        {/* Red panel cut on a slant over the copy side */}
+        <div className={C.HERO_PANEL} aria-hidden="true" />
         <div className={C.HERO_LAYOUT}>
           <div className={C.HERO_CONTENT}>
+            <span className={C.HERO_BAR} aria-hidden="true" />
             <h1 className={C.HERO_TITLE} id="hero-title">
               {" "}
               <span className={C.HERO_LINE}>{t("Complete refractory solutions")}</span>
@@ -129,23 +131,9 @@ export default async function HomePage(props: LocaleParams) {
               <span className={C.HERO_LINE_ACCENT}>{markWords(t("from inspection to installation"))}</span>
               {" "}
             </h1>
-            {/* Sustainability callout: a tinted strip with the leaf badge and a link to the carbon calculator. */}
-            <div className={C.HERO_ECO}>
-              <span className={C.HERO_LEAF} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
-                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                </svg>
-              </span>
-              <p className={C.HERO_LEAD}>
-                {t("We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment.")}
-                {" "}
-                <Link className={C.HERO_ECO_LINK} href={`/${locale}/carbon-calculator`}>
-                  {t("Carbon Calculator")}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </Link>
-              </p>
-            </div>
+            <p className={C.HERO_LEAD}>
+              {co2(t("We are committed to minimizing CO2 emissions, in an active approach to sustainable development and respect for the environment."))}
+            </p>
             <div className={C.HERO_CTAS}>
               <Link className={C.HERO_BTN_PRIMARY} href={`/${locale}/quote`} data-hero-cta="">
                 <span>{t("Get a Quote")}</span>
@@ -158,6 +146,11 @@ export default async function HomePage(props: LocaleParams) {
                 </svg>
                 <span>{t("View catalogues")}</span>
               </a>
+              <Link className={C.HERO_BTN_ECO} href={`/${locale}/carbon-calculator`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+                <span>{t("Carbon Calculator")}</span>
+                <svg className="rtl:[transform:scaleX(-1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
             </div>
           </div>
         </div>

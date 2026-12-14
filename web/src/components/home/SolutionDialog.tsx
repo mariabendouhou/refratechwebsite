@@ -16,8 +16,8 @@ const DLG =
   "detail group " + DIALOG_BASE + " w-[min(94vw,880px)] open:flex open:flex-col";
 const SCROLL = "overflow-y-auto min-h-0";
 const BAND =
-  "relative flex-none h-[clamp(190px,30vh,300px)] bg-graphite-900 overflow-hidden [&_img]:w-full [&_img]:h-full [&_img]:object-cover " +
-  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,rgba(10,10,11,0.05)_35%,rgba(10,10,11,0.85)_100%)]";
+  "relative flex-none h-[clamp(190px,30vh,300px)] bg-graphite-700 overflow-hidden [&_img]:w-full [&_img]:h-full [&_img]:object-cover " +
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,rgba(52,52,60,0.05)_35%,rgba(52,52,60,0.85)_100%)]";
 const HEAD = "absolute z-1 inset-x-0 bottom-0 px-[clamp(1.5rem,1rem+2vw,3rem)] pb-[clamp(1.25rem,1rem+1vw,2rem)]";
 const BAR = "block w-10 h-[3px] rounded-[2px] bg-red-500 mb-3.5";
 const TITLE = "m-0 text-white font-heading font-semibold [font-size:clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-[1.12] max-w-[22ch] [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]";

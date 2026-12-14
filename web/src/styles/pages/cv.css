@@ -1,0 +1,179 @@
+/* Scoped copy of assets/css/pages/cv.css — every selector is wrapped in :where(.page-cv)
+   (zero specificity) so page styles cannot leak across client-side navigations.
+   Rules are otherwise unchanged. */
+/* ==========================================================================
+   CV PAGE — application form. Builds on contact.css (form card, floating-label
+   fields, validation states); adds numbered sections, gender pills, the PDF
+   drop zone, the consent box and the side panel.
+   ========================================================================== */
+
+:where(.page-cv) .cv__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+@media (max-width: 960px) { :where(.page-cv) .cv__grid { grid-template-columns: 1fr; } }
+
+/* ---------- Numbered sections ---------- */
+:where(.page-cv) .cv-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+:where(.page-cv) .cv-step + .cv-step { margin-block-start: var(--sp-6); padding-block-start: var(--sp-6); border-block-start: 1px dashed var(--c-border); }
+:where(.page-cv) .cv-step > * { clear: both; }
+:where(.page-cv) .cv-step__title { /* float: takes the legend out of the fieldset border, so the divider stays above it */
+  float: inline-start; width: 100%;
+  display: flex; align-items: center; gap: var(--sp-3); padding: 0;
+  margin-block-end: var(--sp-4); font-family: var(--font-head); font-weight: 600; font-size: var(--fs-md);
+  color: var(--c-text);
+}
+:where(.page-cv) .cv-step__num {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--c-red-soft); color: var(--c-red); font-size: var(--fs-xs); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+}
+
+/* native date input: keep the calendar icon clear of our validation icon */
+:where(.page-cv) input[type="date"].field__control { padding-inline-end: 16px; min-height: 62px; }
+:where(.page-cv) input[type="date"].field__control::-webkit-date-and-time-value { text-align: start; }
+:where(.page-cv) input[type="date"] ~ .field__icon { inset-inline-end: 44px; }
+:where(.page-cv) select.field__control:disabled { cursor: not-allowed; opacity: 0.55; }
+
+/* ---------- Gender pills ---------- */
+:where(.page-cv) .choice__title { display: block; font-size: var(--fs-sm); color: var(--c-text-muted); margin-block-end: var(--sp-2); }
+:where(.page-cv) .choice__title .req { color: var(--c-red); }
+:where(.page-cv) .choice__options { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+:where(.page-cv) .choice__pill { position: relative; cursor: pointer; }
+:where(.page-cv) .choice__pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+:where(.page-cv) .choice__pill span {
+  display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 0 var(--sp-5);
+  border-radius: var(--r-pill); background: var(--c-offwhite); border: 1.5px solid transparent;
+  font-weight: 500; color: var(--c-graphite-600);
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+}
+:where(.page-cv) .choice__pill span::before {
+  content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--c-graphite-300);
+  background: var(--c-white); transition: border var(--dur-fast), box-shadow var(--dur-fast);
+}
+:where(.page-cv) .choice__pill:hover span { background: #F0F0EE; }
+:where(.page-cv) .choice__pill input:checked + span { background: var(--c-white); border-color: var(--c-red); color: var(--c-text); box-shadow: 0 0 0 4px var(--c-red-soft); }
+:where(.page-cv) .choice__pill input:checked + span::before { border: 5px solid var(--c-red); }
+:where(.page-cv) .choice__pill input:focus-visible + span { outline: 2px solid var(--c-red); outline-offset: 2px; }
+:where(.page-cv) .choice.is-invalid .choice__pill span { border-color: var(--c-error); background: #FEF2F2; }
+:where(.page-cv) .choice.is-invalid .choice__title { color: var(--c-error); }
+
+/* ---------- PDF drop zone ---------- */
+:where(.page-cv) .upload__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:where(.page-cv) .upload__zone {
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center;
+  padding: var(--sp-6) var(--sp-5); border-radius: var(--r-md); cursor: pointer;
+  border: 2px dashed var(--c-graphite-200); background: var(--c-offwhite);
+  transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+:where(.page-cv) .upload__zone:hover, :where(.page-cv) .upload.is-drag .upload__zone { border-color: var(--c-red); background: var(--c-red-soft); }
+:where(.page-cv) .upload.is-drag .upload__zone { transform: scale(1.01); }
+:where(.page-cv) .upload__input:focus-visible + .upload__zone { outline: 2px solid var(--c-red); outline-offset: 3px; }
+:where(.page-cv) .upload__icon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--c-white); color: var(--c-red); box-shadow: var(--sh-sm);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+:where(.page-cv) .upload__zone:hover .upload__icon { transform: translateY(-3px); }
+:where(.page-cv) .upload__icon svg { width: 26px; height: 26px; }
+:where(.page-cv) .upload__text { font-size: var(--fs-sm); color: var(--c-text-muted); }
+:where(.page-cv) .upload__text strong { color: var(--c-red-deep); font-weight: 600; }
+:where(.page-cv) .upload__hint { font-size: var(--fs-xs); color: var(--c-graphite-400); }
+:where(.page-cv) .upload.is-invalid .upload__zone { border-color: var(--c-error); background: #FEF2F2; }
+
+:where(.page-cv) .upload__file {
+  display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md); background: var(--c-white); border: 1.5px solid rgba(22,163,74,0.45);
+  animation: file-in 360ms var(--ease-out);
+}
+:where(.page-cv) .upload__file[hidden] { display: none; }
+@keyframes file-in { from { opacity: 0; transform: translateY(6px); } }
+:where(.page-cv) .upload__badge {
+  flex: none; display: grid; place-items: center; width: 44px; height: 52px; border-radius: 8px;
+  background: var(--c-red); color: #fff; font-family: var(--font-head); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: 0.06em;
+}
+:where(.page-cv) .upload__meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+:where(.page-cv) .upload__name { font-weight: 600; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.page-cv) .upload__size { font-size: var(--fs-xs); color: var(--c-text-muted); }
+[dir="rtl"] :where(.page-cv) .upload__name, [dir="rtl"] :where(.page-cv) .upload__size { direction: ltr; text-align: right; } /* "244 KB", ellipsis at the end */
+:where(.page-cv) .upload__remove {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-graphite-100); color: var(--c-text); transition: background var(--dur-fast), color var(--dur-fast);
+}
+:where(.page-cv) .upload__remove:hover { background: var(--c-red); color: #fff; }
+:where(.page-cv) .upload__remove svg { width: 18px; height: 18px; }
+:where(.page-cv) .upload.has-file .upload__zone { display: none; }
+
+:where(.page-cv) .cv-message { margin-block-start: var(--sp-4); }
+:where(.page-cv) .cv-message textarea.field__control { min-height: 120px; }
+
+/* ---------- Consent ---------- */
+:where(.page-cv) .consent { margin-block-start: var(--sp-6); }
+:where(.page-cv) .consent__box {
+  display: flex; gap: var(--sp-3); align-items: flex-start; cursor: pointer;
+  padding: var(--sp-4); border-radius: var(--r-md); background: var(--c-offwhite); border: 1.5px solid transparent;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+:where(.page-cv) .consent__box input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+:where(.page-cv) .consent__check {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-block-start: 2px;
+  border-radius: 6px; border: 2px solid var(--c-graphite-300); background: var(--c-white); color: transparent;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+:where(.page-cv) .consent__check svg { width: 14px; height: 14px; }
+:where(.page-cv) .consent__box input:checked + .consent__check { background: var(--c-red); border-color: var(--c-red); color: #fff; }
+:where(.page-cv) .consent__box input:focus-visible + .consent__check { outline: 2px solid var(--c-red); outline-offset: 2px; }
+:where(.page-cv) .consent__text { font-size: var(--fs-sm); line-height: 1.6; color: var(--c-text-muted); }
+:where(.page-cv) .consent.is-invalid .consent__box { border-color: var(--c-error); background: #FEF2F2; }
+:where(.page-cv) .consent.is-invalid .consent__check { border-color: var(--c-error); }
+
+/* ---------- Side panel ---------- */
+:where(.page-cv) .cv-aside { display: grid; gap: var(--sp-4); position: sticky; inset-block-start: calc(var(--header-top-h, 68px) + var(--sp-5)); }
+@media (max-width: 960px) { :where(.page-cv) .cv-aside { position: static; } }
+:where(.page-cv) .cv-panel {
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); border-radius: var(--r-lg);
+  background: var(--c-white); border: 1px solid var(--c-border); box-shadow: var(--sh-sm);
+}
+:where(.page-cv) .cv-panel__eyebrow {
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase;
+  color: var(--c-red); margin-block-end: var(--sp-2);
+}
+:where(.page-cv) .cv-panel__title { font-size: var(--fs-lg); margin-block-end: var(--sp-5); }
+:where(.page-cv) .cv-perks { display: grid; gap: var(--sp-5); }
+:where(.page-cv) .cv-perks li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); align-items: start; }
+:where(.page-cv) .cv-perks__icon {
+  width: 44px; height: 44px; border-radius: var(--r-md); display: grid; place-items: center;
+  background: var(--c-red-soft); color: var(--c-red);
+  transition: background var(--dur-med), color var(--dur-med), transform var(--dur-med) var(--ease-out);
+}
+:where(.page-cv) .cv-perks li:hover .cv-perks__icon { background: var(--c-red); color: #fff; transform: rotate(-6deg); }
+:where(.page-cv) .cv-perks__icon svg { width: 22px; height: 22px; }
+:where(.page-cv) .cv-perks h3 { font-size: var(--fs-base); margin-block-end: 4px; }
+:where(.page-cv) .cv-perks p { font-size: var(--fs-sm); color: var(--c-text-muted); }
+
+:where(.page-cv) .cv-panel--dark { background: var(--c-black); border-color: transparent; color: var(--c-text-inv); position: relative; overflow: hidden; }
+:where(.page-cv) .cv-panel--dark::after {
+  content: ""; position: absolute; inset-inline-end: -60px; inset-block-start: -60px; width: 180px; height: 180px;
+  border-radius: 50%; background: radial-gradient(circle, var(--c-red-glow), transparent 70%); pointer-events: none;
+}
+:where(.page-cv) .cv-panel--dark .cv-panel__title { color: #fff; }
+:where(.page-cv) .cv-steps { display: grid; gap: var(--sp-4); counter-reset: none; position: relative; }
+:where(.page-cv) .cv-steps li { display: flex; gap: var(--sp-3); align-items: center; }
+:where(.page-cv) .cv-steps span {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-red); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-sm);
+}
+:where(.page-cv) .cv-steps p { font-size: var(--fs-sm); color: var(--c-text-inv-muted); }
+
+/* ---------- Success state ---------- */
+:where(.page-cv) .cv-done { text-align: center; padding-block: var(--sp-7); animation: file-in 500ms var(--ease-out); }
+:where(.page-cv) .cv-done__icon {
+  display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto var(--sp-5); border-radius: 50%;
+  background: rgba(22,163,74,0.12); color: var(--c-success);
+}
+:where(.page-cv) .cv-done__icon svg { width: 36px; height: 36px; }
+:where(.page-cv) .cv-done h2 { font-size: var(--fs-xl); margin-block-end: var(--sp-3); }
+:where(.page-cv) .cv-done p { color: var(--c-text-muted); max-width: 46ch; margin-inline: auto; }
+
+@media (max-width: 600px) {
+  :where(.page-cv) .choice__options { display: grid; grid-template-columns: 1fr 1fr; }
+  :where(.page-cv) .choice__pill span { justify-content: center; width: 100%; }
+}

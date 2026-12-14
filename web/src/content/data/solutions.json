@@ -137,7 +137,7 @@
   "n": "03",
   "name": "Supply",
   "icon": "box",
-  "image": "assets/img/media/Furniture.jpg",
+  "image": "assets/img/media/Furniture.webp",
   "dialog": "sol-4",
   "en": {
    "lead": "We specialize in the production and supply of high-quality refractory concretes, tailored to each client’s technical requirements.",
@@ -207,15 +207,15 @@
   "image": "assets/img/solutions/installation.webp",
   "dialog": "",
   "en": {
-   "lead": "Installation of refractory concrete, refractory bricks and ceramic fibre by our qualified teams, to the most demanding industry standards.",
+   "lead": "",
    "points": []
   },
   "fr": {
-   "lead": "Installation de béton réfractaire, de briques réfractaires et de fibre céramique par nos équipes qualifiées, selon les normes industrielles les plus exigeantes.",
+   "lead": "",
    "points": []
   },
   "ar": {
-   "lead": "تركيب الخرسانة المقاومة للحرارة والطوب الحراري وألياف السيراميك من قِبل فرقنا المؤهلة، وفق أكثر المعايير الصناعية صرامة.",
+   "lead": "",
    "points": []
   },
   "items": [
@@ -252,7 +252,7 @@
    {
     "name": "Ceramic Fiber",
     "icon": "fiber",
-    "image": "assets/img/media/img-fibre.jpeg",
+    "image": "assets/img/media/img-fibre.webp",
     "dialog": "sol-3",
     "en": {
      "lead": "Refractory ceramic fibers (RCF), composed mainly of alumina and silicates, are distinguished by their light weight, thermal stability, and exceptional resistance to high temperatures."
@@ -538,7 +538,7 @@
   "n": "09",
   "name": "Rope Access Works",
   "icon": "rope",
-  "image": "assets/img/media/img-ropework.jpeg",
+  "image": "assets/img/media/img-ropework.webp",
   "dialog": "sol-10",
   "en": {
    "lead": "Our company provides specialized rope access services carried out by certified technicians trained according to the strictest safety standards.",

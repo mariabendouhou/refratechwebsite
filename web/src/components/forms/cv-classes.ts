@@ -97,14 +97,14 @@ export const UPLOAD_HINT = "text-xs text-graphite-500";
 export const UPLOAD_FILE =
   "upload__file flex items-center gap-3 py-3 px-4 rounded-ctl bg-white [border:var(--border-w)_solid_rgba(22,163,74,0.45)] [animation:file-in_360ms_var(--ease-out)] [&[hidden]]:hidden";
 export const UPLOAD_BADGE =
-  "flex-none grid place-items-center w-11 h-[52px] rounded-ctl bg-graphite-900 text-[#fff] font-heading text-xs font-semibold";
+  "flex-none grid place-items-center w-11 h-[52px] rounded-ctl bg-graphite-700 text-[#fff] font-heading text-xs font-semibold";
 export const UPLOAD_META = "flex-1 min-w-0 grid gap-[2px]";
 export const UPLOAD_NAME =
   "upload__name font-semibold text-text whitespace-nowrap overflow-hidden text-ellipsis rtl:[direction:ltr] rtl:text-right";
 export const UPLOAD_SIZE = "upload__size text-xs text-text-muted rtl:[direction:ltr] rtl:text-right";
 export const UPLOAD_REMOVE =
   "upload__remove flex-none size-[38px] rounded-ctl grid place-items-center [background:var(--c-graphite-100)] text-text " +
-  "[transition:background_var(--dur-fast),color_var(--dur-fast)] hover:[background:var(--graphite-900)] hover:text-[#fff] [&_svg]:size-[18px]";
+  "[transition:background_var(--dur-fast),color_var(--dur-fast)] hover:[background:var(--graphite-700)] hover:text-[#fff] [&_svg]:size-[18px]";
 
 /** Consent: a plain checkbox row under a hairline. */
 export const CONSENT = "field relative mt-10 pt-8 [border-top:var(--border-w)_solid_var(--graphite-200)]";

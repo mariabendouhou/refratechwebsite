@@ -180,6 +180,8 @@
 
 /* CV: chosen-file entrance, success message. */
 @keyframes file-in { from { opacity: 0; transform: translateY(6px); } }
+/* Chat assistant: the three "typing" dots (ChatWidget.tsx). */
+@keyframes typing-dot { 0%, 60%, 100% { opacity: 0.3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 
 /* Projects: sector bar entrance, client card entrance (no fade: the logos stay visible
    if the animation is skipped), frosted-glass grain of the dialog viewer. */
@@ -207,15 +209,17 @@
      The engine sets --cw-draw / --cw-heat on the section and is-active / is-dim on the layers.
    Only the -webkit- blur on the labels, as the old build (plan §10). */
 @layer components {
+  /* Hero photo slides: the fire is drawn from the engineer photo, so it hides on the other photos. */
+  .hero.is-alt-slide :is(#hero-fire, .hero__glow, .hero__sparks, .hero__fire-video) { visibility: hidden; }
   .hero__fire-video { position: absolute; inset: auto; z-index: -1; pointer-events: none; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
 
   .cutaway__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   /* kiln line drawing */
   .cw-ln {
-    fill: none; stroke: rgba(10,10,11,0.82); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    fill: none; stroke: rgba(52,52,60,0.82); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--cw-draw, 1));
   }
-  .cw-ln--dim { stroke: rgba(10,10,11,0.3); stroke-width: 1.5; }
+  .cw-ln--dim { stroke: rgba(52,52,60,0.3); stroke-width: 1.5; }
   .cw-flame { mix-blend-mode: multiply; opacity: clamp(0, (var(--cw-draw, 1) - 0.6) * 2.5, 0.85); }
   /* realistic kiln rises slightly while it fades in (opacity is set by the engine) */
   .cw-kiln > g { translate: 0 calc((1 - var(--cw-draw, 1)) * 24px); }
@@ -225,7 +229,7 @@
 
   }
   /* isometric layers */
-  .cw-face { stroke: rgba(10,10,11,0.55); stroke-width: 1.2; stroke-linejoin: round; transition: stroke var(--dur-med); }
+  .cw-face { stroke: rgba(52,52,60,0.55); stroke-width: 1.2; stroke-linejoin: round; transition: stroke var(--dur-med); }
   .cw-layer { transition: opacity var(--dur-med) var(--ease-out); }
   .cw-layer.is-dim { opacity: 0.28; }
   .cw-layer.is-active .cw-face { stroke: var(--c-red); stroke-width: 2; }
@@ -236,7 +240,7 @@
   .cw-hot  { stroke: var(--c-red); stroke-width: 1.5; opacity: calc(0.35 + 0.65 * var(--cw-heat, 0.4)); }
   .cw-glow { mix-blend-mode: multiply; opacity: calc(var(--cw-heat, 0.4) * 0.85); }
   /* hotspots, leader lines, labels */
-  .cw-leader { stroke: rgba(10,10,11,0.65); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .cw-leader { stroke: rgba(52,52,60,0.65); stroke-width: 1.5; stroke-dasharray: 4 4; }
   .cw-hotspot { fill: var(--c-red); stroke: #fff; stroke-width: 2; }
   .cut-label {
     position: absolute; transform: translate(-50%, -100%);
@@ -402,10 +406,9 @@
   @keyframes modal-in { from { opacity: 0; transform: translateY(8px); } }
 }
 
-/* ---------- Home: fields of activity as scroll-driven photo panels (SectorPanels.tsx) ----------
-   Base (tablet, phone, reduced motion): a grid with every summary shown.
-   Desktop with motion: the section pins; JS sets --sx-inset / --sx-r on the row and
-   flex-grow / --o on each panel from the scroll position. */
+/* ---------- Home: fields of activity as photo panels (SectorPanels.tsx) ----------
+   A plain grid with every summary shown (no scroll animation, client request):
+   1 column on phones, 2 on tablets, 4 on desktop. */
 @layer components {
   .sx-scroll { padding-top: clamp(3.5rem, 2.5rem + 2.5vw, 5rem); }
   .sx-head { margin-bottom: 2rem; }
@@ -416,8 +419,8 @@
   .sx-panel { display: flex; min-width: 0; }
   .sx-panel__link {
     position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
-    min-height: 460px; padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); overflow: hidden;
-    border-radius: var(--sx-r, var(--r-lg)); background: var(--graphite-900); color: #fff; box-shadow: var(--sh-sm);
+    min-height: 460px; --sx-pad: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); padding: var(--sx-pad); overflow: hidden;
+    border-radius: var(--sx-r, var(--r-lg)); background: var(--graphite-700); color: #fff; box-shadow: var(--sh-sm);
   }
   /* --lum: 1 by default; on desktop the fields that are not open sit a little darker */
   .sx-panel__img { z-index: -2; object-fit: cover; filter: brightness(var(--lum, 1)); transition: transform 700ms var(--ease-out), filter 700ms var(--ease-out); }
@@ -430,11 +433,10 @@
   .sx-panel__link:hover::before, .sx-panel__link:focus-visible::before { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
   .sx-panel__name { transition: color var(--dur-fast); }
   @media (prefers-reduced-motion: reduce) { .sx-panel__img { transition: none; } .sx-panel__link:hover .sx-panel__img { transform: none; } }
-  /* bottom-up shade for the text */
+  /* the hero veil's bottom shade only (same colour and strength), behind the name */
   .sx-panel__link::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(0deg, rgba(8,11,14,0.88) 0%, rgba(8,11,14,0.55) 36%, rgba(8,11,14,0) 64%);
+    background: linear-gradient(0deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 45%);
   }
   .sx-panel__body { display: flex; flex-direction: column; gap: 0.625rem; }
   /* the name: large, with a short red bar above it (full length on the open panel) */
@@ -447,7 +449,23 @@
     transform-origin: left; transform: scaleX(var(--bar, 1));
   }
   [dir="rtl"] .sx-panel__name::before { transform-origin: right; }
-  .sx-panel__more { max-width: 38ch; font-size: 0.9375rem; line-height: 1.55; color: rgba(255,255,255,0.82); }
+  /* the summary: hidden; on hover (or keyboard focus) it slides up in a white panel
+     (same white as the top navbar) that runs to the card's left, right and bottom edges */
+  .sx-panel__more {
+    display: block; font-size: 0.9375rem; line-height: 1.55; color: var(--graphite-800);
+    background: rgba(255, 255, 255, 0.96);
+    margin-inline: calc(-1 * var(--sx-pad)); margin-top: -0.625rem; margin-bottom: 0;
+    max-height: 0; padding: 0 var(--sx-pad); overflow: hidden; opacity: 0;
+    transition: max-height 420ms var(--ease-out), padding 420ms var(--ease-out), margin 420ms var(--ease-out), opacity 300ms var(--ease-out);
+  }
+  .sx-panel__link:hover .sx-panel__more, .sx-panel__link:focus-visible .sx-panel__more {
+    max-height: 14rem; padding: 0.875rem var(--sx-pad) var(--sx-pad); margin-top: 0.25rem; margin-bottom: calc(-1 * var(--sx-pad)); opacity: 1;
+  }
+  /* touch screens have no hover: the summary stays shown */
+  @media (hover: none) {
+    .sx-panel__more { max-height: none; padding: 0.875rem var(--sx-pad) var(--sx-pad); margin-top: 0.25rem; margin-bottom: calc(-1 * var(--sx-pad)); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sx-panel__more { transition: opacity 150ms linear; } }
   .sx-panel__link:focus-visible { outline: 2px solid var(--red-500); outline-offset: 3px; }
 
   @media (max-width: 600px) {
@@ -457,29 +475,6 @@
   @media (min-width: 1025px) {
     .sx-panels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .sx-panel__link { min-height: 560px; }
-  }
-
-  /* Desktop with motion: pinned, full-width, scroll-driven. ~3.2 screens of scroll for 4 fields, with holds on the first and last. */
-  @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
-    .sx-scroll { height: 320vh; }
-    .sx-sticky {
-      position: sticky; top: calc(var(--header-top-h) - 12px); height: calc(100vh - var(--header-top-h) + 12px);
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .sx-panels {
-      display: flex; height: min(720px, calc(100vh - var(--header-top-h) - 7rem));
-      padding-inline: var(--sx-inset, max(var(--gutter), calc((100% - var(--container)) / 2)));
-    }
-    .sx-panel { flex: 1 1 0; --lum: calc(0.72 + 0.28 * var(--w, 1)); }
-    .sx-panel__link { min-height: 0; }
-    /* the open panel's summary unfolds below the name, which rises with it; all of it follows the scroll.
-       Fixed width so the summary never rewraps while the panel grows. */
-    .sx-panel__body { gap: calc(var(--o, 0) * 0.75rem); }
-    .sx-panel__name { --bar: calc(0.4 + var(--o, 0) * 0.6); transform: translateY(calc((1 - var(--o, 0)) * 0.5rem)); }
-    .sx-panel__more {
-      width: 34ch; max-height: calc(var(--o, 0) * 8rem); overflow: hidden;
-      opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 12px));
-    }
   }
 }
 
@@ -512,6 +507,7 @@
   margin: 0; padding: 0; border: 0; box-shadow: none; overflow: visible;
   [data-pdf-show="flex"] { display: flex !important; }
   [data-pdf-show="block"] { display: block !important; }
+  [data-pdf-show="inline"] { display: inline !important; }
   [data-pdf-hide] { display: none !important; }
   td:nth-child(2) { white-space: nowrap; }
 }
@@ -543,7 +539,7 @@
     color: var(--graphite-900);
   }
   footer h3 { padding-inline-start: 0; border: 0; color: var(--c-red); }
-  thead tr { background: var(--graphite-900); border: 0; }
+  thead tr { background: var(--graphite-700); border: 0; }
   thead th { color: #fff; }
   tbody tr:nth-child(even) { background: #f6f6f8; }
   tfoot tr { background: color-mix(in srgb, var(--c-red) 8%, #fff); }

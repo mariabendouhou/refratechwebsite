@@ -10,8 +10,8 @@ export type Cert = { alt: string; src: string; cert: string };
 
 /** Per-number certificate registry (each ISO number in the lockups opens its certificate). */
 export const ISO_CERTS: Cert[] = [
-  { alt: "ISO 9001", src: MEDIA + "media/iso_logo_1781795242_ISO_9001-2015.webp", cert: MEDIA + "media/iso/certificat-iso-en-anglais-9001-2018-page-0001.jpg" },
-  { alt: "ISO 14001", src: MEDIA + "media/iso_logo_1781795274_ISO_14001-2015.webp", cert: MEDIA + "media/iso/certificat-iso-en-anglais-14001-2015-page-0001.jpg" },
+  { alt: "ISO 9001", src: MEDIA + "media/iso_logo_1781795242_ISO_9001-2015.webp", cert: MEDIA + "media/iso/certificat-iso-en-anglais-9001-2018-page-0001.webp" },
+  { alt: "ISO 14001", src: MEDIA + "media/iso_logo_1781795274_ISO_14001-2015.webp", cert: MEDIA + "media/iso/certificat-iso-en-anglais-14001-2015-page-0001.webp" },
   { alt: "ISO 45001", src: MEDIA + "media/iso_logo_1781795309_ISO_45001-2018.webp", cert: MEDIA + "media/iso_cert_1779362701_WhatsApp_Image_2026-05-21_at_12.06.01.webp" },
   { alt: "ISO 50001", src: MEDIA + "media/iso_logo_1781795349_ISO_50001-2018.webp", cert: MEDIA + "media/iso_cert_1779363071_WhatsApp_Image_2026-05-21_at_12.05.52.webp" },
 ];
@@ -21,18 +21,20 @@ export type Standard = { alt: string; logo: string; lines: StandardLine[] };
 
 /** Standards lockups (header / mobile menu / footer): one logo + its numbers. */
 export const STANDARDS: Standard[] = [
-  { alt: "ISO", logo: "/assets/img/brand/iso.png", lines: [
+  { alt: "ISO", logo: "/assets/img/brand/iso.webp", lines: [
     { prefix: "ISO", certs: [["9001", ISO_CERTS[0]], ["14001", ISO_CERTS[1]]] },
     { prefix: "ISO", certs: [["45001", ISO_CERTS[2]], ["50001", ISO_CERTS[3]]] },
   ] },
-  { alt: "API", logo: "/assets/img/brand/api.png", lines: [
+  { alt: "API", logo: "/assets/img/brand/api.webp", lines: [
     { prefix: "API", certs: [["936", null], ["982", null]] },
     { prefix: "API", certs: [["560", null]] },
   ] },
-  { alt: "ASTM International", logo: "/assets/img/brand/astm.png", lines: [] },
+  { alt: "ASTM International", logo: "/assets/img/brand/astm.webp", lines: [] },
 ];
 
 export const LOGO_HORIZONTAL = "/assets/img/brand/refratech-horizontal-on-dark.svg";
+/** Same logo with a dark R and wordmark, for light backgrounds (the white top bar). */
+export const LOGO_HORIZONTAL_LIGHT = "/assets/img/brand/refratech-horizontal.svg";
 export const FAVICON = MEDIA + "media/logo_1788029787_NV_LOGO_REFRATECH.webp";
 
 /** Route slugs (old file name → path). "" = home. */

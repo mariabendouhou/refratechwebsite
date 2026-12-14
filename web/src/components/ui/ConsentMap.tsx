@@ -9,7 +9,7 @@ export type ConsentMapLabels = { notice: string; show: string };
 /* The placeholder fills the map frame: a dotted off-white panel, centred pin, notice and button. */
 const MAP_CONSENT =
   "absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-offwhite " +
-  "[background-image:radial-gradient(rgba(10,10,11,0.07)_1px,transparent_1px)] [background-size:18px_18px]";
+  "[background-image:radial-gradient(rgba(52,52,60,0.07)_1px,transparent_1px)] [background-size:18px_18px]";
 const MAP_CONSENT_ICON = "size-9 text-red";
 const MAP_CONSENT_TEXT = "max-w-[380px] text-sm text-text-muted leading-[1.55]";
 

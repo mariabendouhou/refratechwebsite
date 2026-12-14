@@ -5,6 +5,7 @@ import { formEndpoint, submitForm } from "@/services/forms";
 import { SHOW, MAX_VIDEO_MB, VIDEO_EXT } from "@/content/contact-form";
 import { checkQuoteField, fieldKey, QUOTE_RULES, FORM_VERSION, type FieldError } from "@/content/quote-rules";
 import * as CT from "@/components/forms/contact-classes";
+import { QUOTE_PREFILL_EVENT, QUOTE_PREFILL_KEY, type QuotePrefill } from "@/content/chat";
 
 export type ContactTexts = {
   msg: Record<"email" | "phone" | "choose" | "files" | "consent" | "rejected" | "tooMany" | FieldError, string>;
@@ -176,7 +177,7 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
       list.replaceChildren(...files.map((f, i) => {
         const li = document.createElement("li");
         li.className = CT.FILE;
-        li.innerHTML = `<span class="${CT.BADGE}" aria-hidden="true"></span><span class="flex-1 min-w-0 grid gap-[2px]"><span class="font-semibold text-text text-sm whitespace-nowrap overflow-hidden text-ellipsis [direction:ltr] rtl:text-right" translate="no"></span><span class="text-xs text-text-muted [direction:ltr] rtl:text-right" translate="no"></span></span><button type="button" class="flex-none size-[34px] rounded-ctl grid place-items-center [background:var(--c-graphite-100)] text-text [transition:background_var(--dur-fast),color_var(--dur-fast)] hover:[background:var(--graphite-900)] hover:text-[#fff] [&_svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+        li.innerHTML = `<span class="${CT.BADGE}" aria-hidden="true"></span><span class="flex-1 min-w-0 grid gap-[2px]"><span class="font-semibold text-text text-sm whitespace-nowrap overflow-hidden text-ellipsis [direction:ltr] rtl:text-right" translate="no"></span><span class="text-xs text-text-muted [direction:ltr] rtl:text-right" translate="no"></span></span><button type="button" class="flex-none size-[34px] rounded-ctl grid place-items-center [background:var(--c-graphite-100)] text-text [transition:background_var(--dur-fast),color_var(--dur-fast)] hover:[background:var(--graphite-700)] hover:text-[#fff] [&_svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
         const [badge, meta, btn] = li.children as unknown as [HTMLElement, HTMLElement, HTMLButtonElement];
         badge.textContent = ext(f.name).slice(1).toUpperCase();
         meta.children[0].textContent = f.name;
@@ -366,6 +367,28 @@ export default function ContactForm({ email, tx, maxFiles, maxMb }: { email: str
         btn.removeAttribute("aria-busy");
       }
     });
+    /* ---- Answers chosen in the chat assistant (sector, equipment, service; never contact details), read once ---- */
+    const prefill = () => {
+      let p: QuotePrefill | null = null;
+      try { p = JSON.parse(sessionStorage.getItem(QUOTE_PREFILL_KEY) ?? "null"); sessionStorage.removeItem(QUOTE_PREFILL_KEY); } catch { return; }
+      if (!p) return;
+      /* "Other" is left for the visitor: it opens a required "Please specify" box */
+      const pick = (name: string, value: string | undefined) => {
+        if (!value || value === "other" || !/^[a-z]+$/.test(value)) return;
+        const radio = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+        if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+      };
+      pick("equipment[0][equipType]", p.equipType);
+      pick("equipment[0][purpose]", p.purpose);
+      const activity = form.elements.namedItem("activity") as HTMLInputElement | null;
+      if (activity && !activity.value && typeof p.activity === "string") {
+        activity.value = p.activity.slice(0, 120);
+        activity.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    };
+    prefill();
+    on(window, QUOTE_PREFILL_EVENT, prefill);
+
     return () => offs.forEach(f => f());
   }, [email, tx, maxFiles, maxMb]);
   return null;

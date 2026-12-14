@@ -10,15 +10,17 @@ import * as C from "./home-classes";
    ASTM has no number, so its column is the mark and name alone.
    Scroll reveal (data-reveal, SiteEffects): the title, then each column in turn
    with its numbers one by one (data-reveal-item). */
+/** Same white as the top navbar; the column and number separators take that colour too, so they stay invisible. */
+const BAND_BG = "bg-[rgba(255,255,255,0.96)]";
 const COLS =
-  "m-0 p-0 [list-style:none] grid grid-cols-3 [&>li+li]:[border-inline-start:var(--border-w)_solid_var(--graphite-200)] " +
-  "lte-899:grid-cols-1 lte-899:[&>li+li]:[border-inline-start:0] lte-899:[&>li+li]:[border-top:var(--border-w)_solid_var(--graphite-200)]";
+  "m-0 p-0 [list-style:none] grid grid-cols-3 [&>li+li]:[border-inline-start:var(--border-w)_solid_rgba(255,255,255,0.96)] " +
+  "lte-899:grid-cols-1 lte-899:[&>li+li]:[border-inline-start:0] lte-899:[&>li+li]:[border-top:var(--border-w)_solid_rgba(255,255,255,0.96)]";
 const COL =
   "flex flex-col px-[clamp(1.25rem,0.5rem+2vw,3rem)] first:ps-0 last:pe-0 " +
   "lte-899:px-0 lte-899:py-8 lte-899:first:pt-0 lte-899:last:pb-0";
 const MARK = "h-14 w-auto max-w-[170px] object-contain object-left [align-self:flex-start]";
 const ORG = "mt-4 mb-6 text-text-muted text-[0.95rem] leading-[1.4] max-w-[24ch] min-h-[2.8em] lte-899:min-h-0"; // two lines, so the number lists line up
-const NUMS = "m-0 p-0 [list-style:none] [border-top:var(--border-w)_solid_var(--graphite-200)] [&>li]:[border-bottom:var(--border-w)_solid_var(--graphite-200)]";
+const NUMS = "m-0 p-0 [list-style:none] [border-top:var(--border-w)_solid_rgba(255,255,255,0.96)] [&>li]:[border-bottom:var(--border-w)_solid_rgba(255,255,255,0.96)]";
 const NUM_BASE =
   "flex w-full items-baseline gap-3 py-3 text-start [direction:ltr] font-mono text-text [font-variant-numeric:tabular-nums]";
 const NUM_LINK =
@@ -37,7 +39,7 @@ const ORG_NAME: Record<string, string> = {
 
 export default function CertificatesStrip({ t }: { t: T }) {
   return (
-    <section className={C.STATS_BAND} aria-labelledby="certs-title">
+    <section className={C.STATS_BAND + " " + BAND_BG} aria-labelledby="certs-title">
       <div className={CONTAINER}>
         <h2 className={C.STATS_TITLE} id="certs-title" data-reveal="">{t("Aligned with international standards")}</h2>
         <ul className={COLS}>

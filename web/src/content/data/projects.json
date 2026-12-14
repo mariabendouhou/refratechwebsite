@@ -3,7 +3,7 @@
   {
    "id": "cement",
    "title": "Cement Plants",
-   "icon": "media/icone-cementplant.png",
+   "icon": "media/icone-cementplant.webp",
    "projects": [
     {
      "name": "AMOUDA CIMENT",
@@ -834,7 +834,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "media/projects/project_1779202808_fives-logo.png",
+     "logo": "media/projects/project_1779202808_fives-logo.webp",
      "images": [
       "media/projects/project_gallery_1779709815_image_2026-05-25_124803296.webp"
      ],
@@ -967,7 +967,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-gica.png",
+     "logo": "catalogue/logos/logos-gica.webp",
      "images": [],
      "desc": "Supply:\n• Supply of refractory materials",
      "descEn": "Supply:\n• Supply of refractory materials",
@@ -980,7 +980,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-gica.png",
+     "logo": "catalogue/logos/logos-gica.webp",
      "images": [],
      "desc": "Supply:\n• Supply of refractory concrete",
      "descEn": "Supply:\n• Supply of refractory concrete",
@@ -1316,7 +1316,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "catalogue/logos/logos-sonatrach-gp2z.png",
+     "logo": "catalogue/logos/logos-sonatrach-gp2z.webp",
      "images": [],
      "desc": "Refractory works:\n• Rehabilitation of the insulation system of the two oil furnaces at the GP2Z complex",
      "descEn": "Refractory works:\n• Rehabilitation of the insulation system of the two oil furnaces at the GP2Z complex",
@@ -1457,7 +1457,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-sonatrach.png",
+     "logo": "catalogue/logos/logos-sonatrach.webp",
      "images": [],
      "desc": "Supply:\n• Supply of refractory concrete",
      "descEn": "Supply:\n• Supply of refractory concrete",
@@ -1469,7 +1469,7 @@
   {
    "id": "steel",
    "title": "Steel Industry",
-   "icon": "media/icone-steel.png",
+   "icon": "media/icone-steel.webp",
    "projects": [
     {
      "name": "ALGERIAN QATARI STEEL",
@@ -1610,7 +1610,7 @@
       "refractory",
       "supply"
      ],
-     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.png",
+     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.webp",
      "images": [],
      "desc": "Refractory works:\n• Furnace refractory concrete repair\n• Installation of 1.5 tonnes of refractory concrete\n• Demolition, cleaning, anchoring, formwork and concreting over 2 days (additional works)\n• Production of concrete blocks\n• Fabrication of concrete boxes for the furnace sampling doors\n\nSupply:\n• Supply of refractory concrete\n• ALFRAN TIX 84\n• 6 mm omega anchors",
      "descEn": "Refractory works:\n• Furnace refractory concrete repair\n• Installation of 1.5 tonnes of refractory concrete\n• Demolition, cleaning, anchoring, formwork and concreting over 2 days (additional works)\n• Production of concrete blocks\n• Fabrication of concrete boxes for the furnace sampling doors\n\nSupply:\n• Supply of refractory concrete\n• ALFRAN TIX 84\n• 6 mm omega anchors",
@@ -1669,7 +1669,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "catalogue/logos/logos-galvatube.png",
+     "logo": "catalogue/logos/logos-galvatube.webp",
      "images": [],
      "desc": "Refractory works:\n• Removal of the whole duct between the stack and the furnace shell, in several sections\n• Demolition of the existing concrete and lowering of each section to the ground\n• Installation of AISI 310 refractory stainless steel anchors, 8 mm diameter, at 250 mm spacing\n• Installation of a layer of insulating bricks laid with mortar\n• Refitting of the sections on both sides of the stack and shell, and connection at the expansion joint",
      "descEn": "Refractory works:\n• Removal of the whole duct between the stack and the furnace shell, in several sections\n• Demolition of the existing concrete and lowering of each section to the ground\n• Installation of AISI 310 refractory stainless steel anchors, 8 mm diameter, at 250 mm spacing\n• Installation of a layer of insulating bricks laid with mortar\n• Refitting of the sections on both sides of the stack and shell, and connection at the expansion joint",
@@ -1683,7 +1683,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.png",
+     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.webp",
      "images": [],
      "desc": "Refractory works:\n• Contract for the supply and installation of refractory concrete",
      "descEn": "Refractory works:\n• Contract for the supply and installation of refractory concrete",
@@ -1737,7 +1737,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.png",
+     "logo": "media/projects/project_1779197718_image_2026-05-19_143339454.webp",
      "images": [],
      "desc": "Refractory works:\n• MS furnace hearth repair",
      "descEn": "Refractory works:\n• MS furnace hearth repair",
@@ -1764,7 +1764,7 @@
   {
    "id": "diverse",
    "title": "Divers industries",
-   "icon": "media/icone-other.png",
+   "icon": "media/icone-other.webp",
    "projects": [
     {
      "name": "ABY INDUSTRIES",
@@ -2450,7 +2450,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-orsim.png",
+     "logo": "catalogue/logos/logos-orsim.webp",
      "images": [],
      "desc": "Supply:\n• Supply of TIX 60 refractory concrete",
      "descEn": "Supply:\n• Supply of TIX 60 refractory concrete",
@@ -2464,7 +2464,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-orsim.png",
+     "logo": "catalogue/logos/logos-orsim.webp",
      "images": [],
      "desc": "Supply:\n• Supply of SEVEN CEM 50 AM HS (refractory cement)",
      "descEn": "Supply:\n• Supply of SEVEN CEM 50 AM HS (refractory cement)",
@@ -2479,7 +2479,7 @@
       "refractory",
       "supply"
      ],
-     "logo": "catalogue/logos/logos-orsim.png",
+     "logo": "catalogue/logos/logos-orsim.webp",
      "images": [],
      "desc": "Refractory works:\n• Provision of a mechanic\n• Provision of a multi-skilled worker\n\nSupply:\n• Seven lite 50 AM HS",
      "descEn": "Refractory works:\n• Provision of a mechanic\n• Provision of a multi-skilled worker\n\nSupply:\n• Seven lite 50 AM HS",
@@ -2817,7 +2817,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-orsim.png",
+     "logo": "catalogue/logos/logos-orsim.webp",
      "images": [],
      "desc": "Supply:\n• Supply of Alfran Tix 60 refractory concrete",
      "descEn": "Supply:\n• Supply of Alfran Tix 60 refractory concrete",
@@ -2931,7 +2931,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "catalogue/logos/logos-eppm.png",
+     "logo": "catalogue/logos/logos-eppm.webp",
      "images": [],
      "desc": "Refractory works:\n• Provision of an engineer for an expert site visit, with visit report, repair procedure, materials to use and recommendations",
      "descEn": "Refractory works:\n• Provision of an engineer for an expert site visit, with visit report, repair procedure, materials to use and recommendations",
@@ -3266,7 +3266,7 @@
      "kinds": [
       "supply"
      ],
-     "logo": "catalogue/logos/logos-orsim.png",
+     "logo": "catalogue/logos/logos-orsim.webp",
      "images": [],
      "desc": "Supply:\n• Supply of:\n• B 5035A refractory concrete",
      "descEn": "Supply:\n• Supply of:\n• B 5035A refractory concrete",
@@ -3349,7 +3349,7 @@
      "kinds": [
       "refractory"
      ],
-     "logo": "catalogue/logos/logos-igbs.png",
+     "logo": "catalogue/logos/logos-igbs.webp",
      "images": [],
      "desc": "Refractory works:\n• REFRATECH intervention – details available on request",
      "descEn": "Refractory works:\n• REFRATECH intervention – details available on request",

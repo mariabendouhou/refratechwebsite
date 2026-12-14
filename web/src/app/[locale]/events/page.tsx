@@ -30,7 +30,7 @@ export default async function EventsPage(props: LocaleParams) {
       {/* ================= PAGE HERO ================= */}
       <section className={PAGE_HERO} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
-          <Image className={PAGE_HERO_IMG} src="/assets/img/media/events/studyevent1.jpg" alt="" fetchPriority="high" width={1080} height={498} loading="eager" />
+          <Image className={PAGE_HERO_IMG} src="/assets/img/media/events/studyevent1.webp" alt="" fetchPriority="high" width={1080} height={498} loading="eager" />
         </div>
         <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">

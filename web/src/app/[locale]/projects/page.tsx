@@ -23,7 +23,7 @@ export default async function ProjectsPage(props: LocaleParams) {
       {/* ================= PAGE HERO (bottom padding leaves room for the sector bar, --fbar-h) ================= */}
       <section className={PAGE_HERO_BASE + " pb-[calc(var(--sp-8)+var(--fbar-h))]"} aria-labelledby="page-title">
         <div className={PAGE_HERO_MEDIA} data-parallax="0.2" aria-hidden="true">
-          <Image className={PAGE_HERO_IMG} src="/assets/img/media/img-fibre.jpeg" alt="" fetchPriority="high" width={1080} height={720} loading="eager" />
+          <Image className={PAGE_HERO_IMG} src="/assets/img/media/img-fibre.webp" alt="" fetchPriority="high" width={1080} height={720} loading="eager" />
         </div>
         <div className={CONTAINER}>
           <nav aria-label={t("Breadcrumb")} data-reveal="">

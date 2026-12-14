@@ -57,7 +57,7 @@ export default function CookieBanner({ labels, policyHref }: { labels: CookieBan
    Focus rings are white on the dark card (they outrank the site-wide red ring). */
 const BANNER =
   "fixed inset-x-4 bottom-4 z-[calc(var(--z-menu)+10)] mx-auto max-w-[980px] max-h-[calc(100dvh-2*var(--sp-4))] overflow-y-auto overscroll-contain " +
-  "text-x-white bg-[rgba(8,11,14,0.96)] [border-inline:var(--border-w)_solid_var(--border-inv)] " +
+  "text-x-white bg-[rgba(52,52,60,0.96)] [border-inline:var(--border-w)_solid_var(--border-inv)] " +
   " rounded-lg [box-shadow:var(--sh-lg)] " +
   " [animation:cookie-in_var(--dur-med)_var(--ease-out)_both] motion-reduce:[animation:none] " +
   "[&_:focus-visible]:[outline:2px_solid_var(--x-white)] [&_:focus-visible]:[outline-offset:3px] lte-760:inset-x-3 lte-760:bottom-3";

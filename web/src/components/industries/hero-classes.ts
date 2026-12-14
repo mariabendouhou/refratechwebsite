@@ -8,14 +8,14 @@ import { DIALOG_BASE, DIALOG_CLOSE } from "@/components/ui/shared";
 
 /** Dark section filled by the photo, the text over it and the selector at the bottom. */
 export const HERO =
-  "relative isolate overflow-hidden flex flex-col min-h-[clamp(600px,calc(100svh-var(--header-top-h)),920px)] bg-black text-text-inv " +
+  "relative isolate overflow-hidden flex flex-col min-h-[clamp(600px,calc(100svh-var(--header-top-h)),920px)] bg-graphite-700 text-text-inv " +
   "before:content-[''] before:absolute before:inset-0 before:z-[-1] before:pointer-events-none rtl:before:[transform:scaleX(-1)] " +
-  "before:[background:linear-gradient(90deg,rgba(10,10,11,0.92)_0%,rgba(10,10,11,0.74)_30%,rgba(10,10,11,0.28)_62%,rgba(10,10,11,0.12)_100%),linear-gradient(0deg,rgba(10,10,11,0.88)_0%,rgba(10,10,11,0)_36%)] " +
-  "lte-640:min-h-0 lte-640:before:[background:linear-gradient(0deg,rgba(10,10,11,0.94)_0%,rgba(10,10,11,0.72)_55%,rgba(10,10,11,0.45)_100%)]";
+  "before:[background:var(--hero-overlay)] " +
+  "lte-640:min-h-0";
 export const HERO_MEDIA = "absolute inset-0 z-[-2]";
 /** Stacked photos cross-fade; the active one zooms out slowly. */
 export const HERO_IMG =
-  "absolute inset-0 w-full h-full object-cover opacity-0 [transform:scale(1.1)] [transition:opacity_900ms_var(--ease-out),transform_9s_var(--ease-out)] " +
+  "absolute inset-0 w-full h-full object-cover [filter:brightness(0.92)] opacity-0 [transform:scale(1.1)] [transition:opacity_900ms_var(--ease-out),transform_9s_var(--ease-out)] " +
   "[&.is-active]:opacity-100 [&.is-active]:[transform:scale(1)] " +
   "motion-reduce:[transform:none] motion-reduce:[&.is-active]:[transform:none] motion-reduce:[transition:opacity_200ms_linear]";
 /** Photo crop of the Products & Services hero: the products sit on its right. */
@@ -66,44 +66,43 @@ export const LINK =
   "rtl:[&_svg]:[transform:scaleX(-1)] rtl:[&:hover_svg]:[transform:scaleX(-1)_translateX(3px)] " +
   "before:content-[''] before:absolute before:[inset:-8px_0]";
 
-/* Selector: frosted bar of equal tabs, icon over the label (2 × 2 rows on phones). */
+/* Selector: see-through white bar (navbar white at 80%) of equal tabs, icon over the
+   label (2 × 2 rows on phones). Shared by Industries and Products & Services. */
 export const BAR =
-  "relative z-1 [border-block-start:var(--border-w)_solid_var(--border-inv)] [background:rgba(17,17,20,0.88)] " +
-  " " +
+  "relative z-1 [border-block-start:var(--border-w)_solid_var(--border-inv)] [background:rgba(255,255,255,0.8)] " +
   "[animation:ind-hero-rise_1000ms_var(--ease-out)_520ms_both] motion-reduce:[animation:none]";
-const SELECTOR_PHONE = " lte-640:grid-cols-[repeat(2,minmax(0,1fr))] lte-640:gap-px lte-640:[background:rgba(255,255,255,0.16)]";
+const SELECTOR_PHONE = " lte-640:grid-cols-[repeat(2,minmax(0,1fr))] lte-640:gap-px lte-640:[background:rgba(52,52,60,0.12)]";
 export const SELECTOR = "grid grid-cols-[repeat(4,minmax(0,1fr))]" + SELECTOR_PHONE;
 export const SELECTOR_PRODUCTS = "grid grid-cols-[repeat(2,minmax(0,1fr))]" + SELECTOR_PHONE;
-/** Tab: soft fading separators; red line on hover; the selected tab in the red
-    gradient with a bright bottom line and no separator beside it. */
+/** Tab: dark text on the white bar; soft fading grey separators; red line on hover;
+    the selected tab slightly shaded with a red bottom line and no separator beside it. */
 const TAB_BASE =
   "relative flex flex-col items-center justify-center gap-4 min-h-[150px] [padding:var(--sp-5)_var(--sp-4)] text-center font-heading text-lg font-medium leading-[1.2] " +
-  " text-[#fff] [background:transparent] cursor-pointer [transition:background_var(--dur-med)_var(--ease-out),color_var(--dur-med)] " +
+  " text-graphite-800 [background:transparent] cursor-pointer [transition:background_var(--dur-med)_var(--ease-out),color_var(--dur-med)] " +
   "[&+&]:[border-inline-start:1px_solid_transparent] " +
-  "[&_span]:text-[rgba(255,255,255,0.82)] [&_span]:[transition:color_var(--dur-med)] [&:hover_span]:text-[#fff] " +
+  "[&_span]:text-graphite-700 [&_span]:[transition:color_var(--dur-med)] [&:hover_span]:text-graphite-900 " +
   "before:content-[''] before:absolute before:inset-x-0 before:[inset-block-start:-1px] before:h-(--accent-w) before:[background:var(--red-500)] " +
   "before:[transform:scaleX(0)] before:[transform-origin:left] rtl:before:[transform-origin:right] before:[transition:transform_var(--dur-med)_var(--ease-out)] " +
   "[&+&]:after:content-[''] [&+&]:after:absolute [&+&]:after:[inset-inline-start:-1px] [&+&]:after:[inset-block:22%] [&+&]:after:w-px " +
-  "[&+&]:after:[background:rgba(255,255,255,0.12)] " +
-  "hover:[background:rgba(255,255,255,0.06)] hover:before:[transform:scaleX(1)] focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:-6px] " +
-  "[&&[aria-selected=true]]:font-semibold [&&[aria-selected=true]]:[background:rgba(255,255,255,0.1)] " +
-  "[&&[aria-selected=true]_span]:text-[#fff] " +
+  "[&+&]:after:[background:rgba(52,52,60,0.15)] " +
+  "hover:[background:rgba(52,52,60,0.04)] hover:before:[transform:scaleX(1)] focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:-6px] " +
+  "[&&[aria-selected=true]]:font-semibold [&&[aria-selected=true]]:[background:rgba(52,52,60,0.06)] " +
+  "[&&[aria-selected=true]_span]:text-graphite-900 " +
   "[&&[aria-selected=true]]:before:[transform:scaleX(0)] " +
   "[&&[aria-selected=true]]:after:content-[''] [&&[aria-selected=true]]:after:absolute [&&[aria-selected=true]]:after:[inset-inline:0] " +
   "[&&[aria-selected=true]]:after:[inset-block:auto_0] [&&[aria-selected=true]]:after:w-auto [&&[aria-selected=true]]:after:h-(--accent-w) [&&[aria-selected=true]]:after:[background:var(--red-500)] " +
   "[[aria-selected=true]+&&]:after:[background:0_0] " +
   "lte-960:min-h-[124px] lte-960:text-md lte-960:gap-3 short-641:min-h-[116px] short-641:gap-3 short-641:[padding-block:var(--sp-4)] " +
   "lte-640:flex-row lte-640:[justify-content:flex-start] lte-640:text-start lte-640:min-h-[68px] lte-640:[padding:var(--sp-3)_var(--sp-4)] lte-640:gap-3 " +
-  "lte-640:text-sm lte-640:[background:rgba(10,10,11,0.78)] lte-640:[&+&]:[border-inline-start-width:0] lte-640:[&+&]:[border-inline-start-style:none] lte-640:[&+&]:after:hidden " +
+  "lte-640:text-sm lte-640:[background:rgba(255,255,255,0.8)] lte-640:[&+&]:[border-inline-start-width:0] lte-640:[&+&]:[border-inline-start-style:none] lte-640:[&+&]:after:hidden " +
   "lte-640:[&&[aria-selected=true]]:after:block lte-640:[&&[aria-selected=true]]:after:h-[3px] lte-640:[&&[aria-selected=true]]:[box-shadow:none]";
-/** Industry tab: the existing red icon shown white. */
+/** Industry tab: the existing red icon shown dark, like the text. */
 export const TAB =
-  TAB_BASE + " [&_img]:size-16 [&_img]:object-contain [&_img]:[filter:brightness(0)_invert(1)] [&_img]:[transition:transform_var(--dur-med)_var(--ease-out)] " +
-  "  " +
+  TAB_BASE + " [&_img]:size-16 [&_img]:object-contain [&_img]:[filter:brightness(0)] [&_img]:opacity-85 [&_img]:[transition:transform_var(--dur-med)_var(--ease-out)] " +
   "lte-960:[&_img]:size-[50px] short-641:[&_img]:size-12 lte-640:[&_img]:size-[30px] lte-640:[&_img]:flex-none lte-640:[&&[aria-selected=true]_img]:[transform:none]";
-/** Products & Services anchor tab: white line icon. */
+/** Products & Services anchor tab: dark line icon. */
 export const TAB_PRODUCTS =
-  TAB_BASE + " no-underline [&_svg]:size-14 [&_svg]:text-[#fff] [&_svg]:flex-none [&_svg]:[transition:transform_var(--dur-med)_var(--ease-out)] " +
+  TAB_BASE + " no-underline [&_svg]:size-14 [&_svg]:text-graphite-800 [&_svg]:flex-none [&_svg]:[transition:transform_var(--dur-med)_var(--ease-out)] " +
   " lte-960:[&_svg]:size-11 short-641:[&_svg]:size-[42px] lte-640:[&_svg]:size-[28px]";
 
 /* "View Details" dialog: the industry's full description in a white card. */

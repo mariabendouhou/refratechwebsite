@@ -74,5 +74,5 @@ export const OFFICE_BAR = "flex items-start justify-between gap-4 pt-5 lte-480:f
 export const OFFICE_NAME = "font-heading font-medium text-lg text-text leading-[1.3]";
 export const OFFICE_ADDR = "mt-1 text-sm text-text-muted leading-[1.5] max-w-[44ch]";
 export const OFFICE_BTN =
-  "flex-none inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-900 text-white font-heading font-medium text-sm whitespace-nowrap " +
+  "flex-none inline-flex items-center gap-2 h-11 px-5 rounded-ctl bg-graphite-700 text-white font-heading font-medium text-sm whitespace-nowrap " +
   "[transition:background-color_var(--dur-fast)] hover:bg-graphite-700 focus-visible:[outline:2px_solid_var(--red-500)] focus-visible:[outline-offset:2px] [&_svg]:size-4 rtl:[&_svg]:[transform:scaleX(-1)]";

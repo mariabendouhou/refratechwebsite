@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAILS, FOOTER, LOGO_HORIZONTAL, PHONES, SOCIAL } from "@/content/site";
+import { EMAILS, FOOTER, PHONES, SOCIAL } from "@/content/site";
 import { IconArrow, SOCIAL_ICONS } from "@/components/ui/icons";
 import type { T } from "@/i18n/translate";
 import type { NavItem } from "./SiteHeader";
@@ -7,67 +7,62 @@ import StandardsLockups from "./StandardsLockups";
 import { CONTAINER } from "@/components/ui/shared";
 import CookieSettingsButton from "./CookieSettingsButton";
 
-/* Minimal footer: brand + CTA · one line of links · contact strip · bottom bar
-   (ported from layout.js renderFooter). Server component.
-   Hairline red accent (::before) and a soft glow (::after) along the top edge. */
-export default function SiteFooter({ t, nav, homeHref, cookiesHref, privacyHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string; privacyHref: string }) {
+/* Footer in columns (layout after the Donaldson footer): Solutions · Company ·
+   Contact · Offices, under a "Get a quote" button, then one bottom line: the standards,
+   the copyright with the legal links split by bars, and the social icons.
+   Server component. */
+export default function SiteFooter({ t, nav, cookiesHref, privacyHref }: { t: T; nav: NavItem[]; homeHref: string; cookiesHref: string; privacyHref: string }) {
   const phones = [...new Map(PHONES.map(p => [p.tel, p])).values()];   // same number listed twice (national / international)
-  const contact = nav[nav.length - 1];
+  const quote = nav[nav.length - 1];
+  const solutions = nav.slice(0, 3);   // Products & Services, Industries, Projects
+  const company = nav.slice(3, -1);    // About Us, Events, Careers
   return (
-    <footer className="relative overflow-hidden bg-x-black text-[rgba(255,255,255,0.72)] pt-[clamp(3rem,2rem+3vw,4.5rem)] pb-6 text-sm leading-[1.7] after:absolute after:top-[-220px] after:start-[calc(50%_-_360px)] after:w-[720px] after:h-[320px] after:rounded-[50%] after:pointer-events-none">
-      <div className={CONTAINER + " relative z-1"}>
-        <div className="flex items-center justify-between gap-y-6 gap-x-12 flex-wrap lte-640:flex-col lte-640:items-start">
-          <div className="flex items-center gap-6 flex-wrap lte-640:flex-col lte-640:items-start lte-640:gap-3">
-            <Link className="block rounded-[4px]" href={homeHref} aria-label={t("REFRATECH — Home")}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, sized by CSS */}
-              <img src={LOGO_HORIZONTAL} alt="REFRATECH" width={201} height={40} loading="lazy" className="h-9 w-auto" />
-            </Link>
-            <p className="font-heading text-md font-medium text-[rgba(255,255,255,0.9)]">{t(FOOTER.tagline)}</p>
-          </div>
-          <Link href={contact.href}
-            className="group inline-flex items-center gap-3 py-[6px] ps-6 pe-[6px] rounded-pill [border:var(--border-w)_solid_var(--border-inv)] font-heading font-semibold text-base text-x-white [transition:border-color_var(--dur-fast),background_var(--dur-fast)] hover:[border-color:var(--x-red)] hover:bg-[rgba(255,255,255,0.06)]">
-            <span>{contact.label}</span>
-            <IconArrow className="box-content size-[18px] p-[10px] rounded-[50%] bg-x-red text-[#fff] [transition:transform_var(--dur-med)_var(--ease-out)] rtl:[transform:scaleX(-1)] group-hover:[transform:rotate(-45deg)] rtl:group-hover:[transform:scaleX(-1)_rotate(-45deg)]" />
-          </Link>
+    <footer className="bg-x-black text-[rgba(255,255,255,0.86)] pt-[clamp(2.5rem,2rem+2vw,3.5rem)] pb-8 lte-640:pb-24 text-[0.9375rem] leading-[1.6]">
+      <div className={CONTAINER}>
+        <div className="flex mb-10">
+          <Link href={quote.href} className={QUOTE_BTN}>{quote.label} <IconArrow className="rtl:[transform:scaleX(-1)]" /></Link>
         </div>
 
-        <nav className="mt-[clamp(2rem,1.5rem+2vw,3rem)] py-6" aria-label={t("Footer")}>
-          <ul className="flex flex-wrap gap-y-2 gap-x-[clamp(1.25rem,0.5rem+2vw,2.5rem)] lte-640:grid lte-640:grid-cols-[1fr_1fr] lte-640:gap-y-3 lte-640:gap-x-4">
-            {nav.slice(0, -1).map(n => (
-              <li key={n.href}><Link href={n.href}
-                className="relative font-medium text-[0.9375rem] text-[rgba(255,255,255,0.82)] [transition:color_var(--dur-fast)] hover:text-x-white">{n.label}</Link></li>
-            ))}
-          </ul>
+        <nav aria-label={t("Footer")} className="grid grid-cols-4 gap-y-10 gap-x-10 lte-1024:grid-cols-2 lte-640:grid-cols-1">
+          <div>
+            <h2 className={HEADING}>{t("Solutions")}</h2>
+            <ul className={LIST}>{solutions.map(n => <li key={n.href}><Link href={n.href} className={LINK}>{n.label}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2 className={HEADING}>{t("Company")}</h2>
+            <ul className={LIST}>{company.map(n => <li key={n.href}><Link href={n.href} className={LINK}>{n.label}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2 className={HEADING}>{t("Contact")}</h2>
+            <ul className={LIST}>
+              {phones.map(p => <li key={p.tel}><a href={`tel:${p.tel}`} className={LINK + INFO}>{p.display}</a></li>)}
+              {EMAILS.map(e => <li key={e}><a href={`mailto:${e}`} className={LINK + INFO + " break-all"}>{e}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 className={HEADING}>{t("Offices")}</h2>
+            <address className={LIST + " not-italic"}>{FOOTER.address.map(a => <p key={a}>{t(a)}</p>)}</address>
+          </div>
         </nav>
 
-        <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-y-6 gap-x-12 py-[clamp(1.75rem,1.25rem+1.5vw,2.5rem)] lte-900:grid-cols-[1fr_1fr] lte-640:grid-cols-[1fr]">
-          <div className="lte-900:col-[1/-1]">
-            <h3 className={LABEL}>{t("Address")}</h3>
-            <address className="not-italic">{FOOTER.address.map(a => <p key={a} className="not-first:mt-1">{t(a)}</p>)}</address>
+        {/* bottom bar, one line: standards (start) · copyright and legal links (middle) · social icons (end) */}
+        <div className={BOTTOM}>
+          <div className="justify-self-start lte-1024:justify-self-center">
+            <StandardsLockups t={t} place="footer" />
           </div>
-          <div>
-            <h3 className={LABEL}>{t("Phone")}</h3>
-            <ul>{phones.map(p => <li key={p.tel}><a href={`tel:${p.tel}`} className={INFO_LINK}>{p.display}</a></li>)}</ul>
+          <div className="grid gap-3 justify-items-center text-center">
+            <p>{t(FOOTER.copyright)}</p>
+            <ul className="flex flex-wrap items-center justify-center gap-y-2">
+              <li className={LEGAL_ITEM}><Link href={privacyHref} className={LEGAL_LINK}>{t("Privacy notice")}</Link></li>
+              <li className={LEGAL_ITEM}><Link href={cookiesHref} className={LEGAL_LINK}>{t("Cookie policy")}</Link></li>
+              <li className={LEGAL_ITEM}><CookieSettingsButton label={t("Cookie settings")} className={LEGAL_LINK} /></li>
+            </ul>
           </div>
-          <div>
-            <h3 className={LABEL}>{t("E-mail")}</h3>
-            <ul>{EMAILS.map(e => <li key={e}><a href={`mailto:${e}`} className={INFO_LINK}>{e}</a></li>)}</ul>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-y-4 gap-x-8 flex-wrap pt-6 text-xs lte-640:flex-col lte-640:items-start lte-640:gap-4">
-          <p className="text-[rgba(255,255,255,0.5)]">{t(FOOTER.copyright)}</p>
-          <ul className="flex flex-wrap gap-y-2 gap-x-6">
-            <li><Link href={cookiesHref} className={LEGAL_LINK}>{t("Cookie policy")}</Link></li>
-            <li><Link href={privacyHref} className={LEGAL_LINK}>{t("Privacy notice")}</Link></li>
-            <li><CookieSettingsButton label={t("Cookie settings")} className={LEGAL_LINK} /></li>
-          </ul>
-          <StandardsLockups t={t} place="footer" />
-          <ul className="flex gap-2">
-            {SOCIAL.map(x => (
-              <li key={x.name}><a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={t(x.name)}
-                className="grid place-items-center size-9 rounded-[50%] text-[rgba(255,255,255,0.7)] [border:1px_solid_transparent] [transition:color_var(--dur-fast),border-color_var(--dur-fast),background_var(--dur-fast)] hover:text-[#fff] hover:[border-color:rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.04)] [&_svg]:size-[17px]">{SOCIAL_ICONS[x.icon]}</a></li>
-            ))}
+          <ul className="flex gap-4 justify-self-end lte-1024:justify-self-center">
+              {SOCIAL.map(x => (
+                <li key={x.name}><a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={t(x.name)}
+                  className="grid place-items-center size-9 text-x-white [transition:opacity_var(--dur-fast),transform_var(--dur-fast)] hover:opacity-80 [&_svg]:size-[26px]">{SOCIAL_ICONS[x.icon]}</a></li>
+              ))}
           </ul>
         </div>
       </div>
@@ -75,12 +70,23 @@ export default function SiteFooter({ t, nav, homeHref, cookiesHref, privacyHref 
   );
 }
 
-const LABEL = "mb-2 font-text text-xs font-semibold text-[rgba(255,255,255,0.45)]";
+/* Bottom bar, under a thin grey line: three columns on one line; the sides keep their natural width
+   (logos never squeezed) and the middle takes the rest, its legal links wrapping if French needs it;
+   tablets and phones stack them, centred. */
+const BOTTOM =
+  "grid grid-cols-[auto_1fr_auto] items-center gap-x-10 gap-y-6 mt-10 pt-8 border-0 border-t border-solid border-[rgba(255,255,255,0.12)] " +
+  "lte-1024:grid-cols-1 lte-1024:justify-items-center";
+/* Column titles: larger, white, like the reference. */
+const HEADING = "mb-5 font-heading text-[1.375rem] font-medium leading-tight text-x-white";
+/* Same red button as "Get a quote" in the top bar. */
+const QUOTE_BTN = "btn [--btn-bg:var(--x-red)] hover:[--btn-bg:var(--x-red-deep)] font-text";
+const LIST = "grid gap-3";
+const LINK = "text-[rgba(255,255,255,0.86)] tracking-[0.02em] [transition:color_var(--dur-fast)] hover:text-x-white hover:underline hover:decoration-x-red hover:underline-offset-4";
+/* Phones and e-mails stay left-to-right in Arabic. */
+const INFO = " rtl:inline-block rtl:[direction:ltr]";
 
-/* Phones and e-mails; in Arabic they stay left-to-right. */
-const INFO_LINK = "text-[rgba(255,255,255,0.86)] [transition:color_var(--dur-fast)] hover:text-x-white hover:underline hover:decoration-x-red hover:underline-offset-4 rtl:inline-block rtl:[direction:ltr]";
-
-/* Cookie policy link and "Cookie settings" button: the button reads as a link. */
+/* Legal links split by thin bars ("Privacy | Cookies | Settings"); the settings button reads as a link. */
+const LEGAL_ITEM = "pe-4 me-4 [border-inline-end:1px_solid_rgba(255,255,255,0.5)] last:pe-0 last:me-0 last:[border-inline-end:0] leading-none";
 const LEGAL_LINK =
-  "[font:inherit] text-[rgba(255,255,255,0.6)] [background:none] [border:0] p-0 cursor-pointer [transition:color_var(--dur-fast)] " +
+  "[font:inherit] text-[rgba(255,255,255,0.86)] [background:none] [border:0] p-0 cursor-pointer [transition:color_var(--dur-fast)] " +
   "hover:text-x-white hover:underline hover:decoration-x-red hover:underline-offset-4";

@@ -22,7 +22,7 @@ export const SECTION_TITLE = SECTION_TITLE_BASE;
 
 /** Inner-page banner, without its bottom padding (it differs per page: see PAGE_HERO_PB). */
 export const PAGE_HERO_BASE =
-  "relative isolate overflow-hidden min-h-[clamp(320px,46vh,460px)] flex items-end pt-24 bg-black text-text-inv " +
+  "relative isolate overflow-hidden min-h-[clamp(320px,46vh,460px)] flex items-end pt-24 bg-graphite-700 text-text-inv " +
   "before:content-[''] before:absolute before:inset-0 before:-z-1 before:[background:var(--hero-overlay)] rtl:before:[transform:scaleX(-1)]";
 /** Bottom padding of the banner: default, and with room for the overlapping form (Contact). */
 export const PAGE_HERO = PAGE_HERO_BASE + " pb-16";
@@ -56,7 +56,7 @@ export const PAGE_HERO_LEAD = "mt-4 text-lg text-[rgba(244,244,245,0.86)] max-w-
 /** The sheet: add a width and a layout. */
 export const DIALOG_BASE =
   "m-auto p-0 [border:0] rounded-lg overflow-hidden bg-white text-text [box-shadow:var(--sh-lg)] max-h-[90vh] " +
-  "backdrop:[background:rgba(10,10,11,0.8)] open:[animation:modal-in_var(--dur-med)_var(--ease-out)]";
+  "backdrop:[background:rgba(52,52,60,0.8)] open:[animation:modal-in_var(--dur-med)_var(--ease-out)]";
 /** Stage behind photos and scans. */
 export const DIALOG_MEDIA_BG = "[background:var(--graphite-100)]";
 /** Round control: close, previous, next. */
@@ -82,8 +82,8 @@ const DETAIL_RTL_TEXT = "rtl:group-open:[direction:rtl] rtl:group-open:text-righ
 
 /** Photo column (the photo fills it) with a dark fade at the bottom for the title. */
 export const DETAIL_MEDIA =
-  "detail__media relative overflow-hidden min-h-0 bg-graphite-800 lte-720:min-h-[230px] [&_img]:w-full [&_img]:h-full [&_img]:object-cover " +
-  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,rgba(10,10,11,0)_50%,rgba(10,10,11,0.9)_100%)]";
+  "detail__media relative overflow-hidden min-h-0 bg-graphite-700 lte-720:min-h-[230px] [&_img]:w-full [&_img]:h-full [&_img]:object-cover " +
+  "after:content-[''] after:absolute after:inset-0 after:[background:linear-gradient(180deg,rgba(52,52,60,0)_50%,rgba(52,52,60,0.9)_100%)]";
 
 /** Title over the photo, with its red underline. */
 export const DETAIL_TITLE =

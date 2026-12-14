@@ -39,8 +39,8 @@
      900 buttons · 700 pressed · 500 icons · 300 borders · 100 page background · 50 cards */
   --btn:          var(--red-900);
   --btn-press:    var(--red-700);
-  --btn-dark:     var(--graphite-900);
-  --btn-dark-press: var(--graphite-700);
+  --btn-dark:     var(--graphite-700);   /* no black on the site: anthracite is the darkest surface */
+  --btn-dark-press: var(--graphite-600);
   --icon:         var(--graphite-500);
   --icon-accent:  var(--red-500);
   --border:       var(--graphite-300);
@@ -56,7 +56,7 @@
   --c-red-soft:     var(--red-50);
   --c-red-glow:     transparent;   /* glows removed */
 
-  --c-black:        var(--graphite-950);
+  --c-black:        var(--graphite-700);   /* name kept; no black surfaces, anthracite instead */
   --c-graphite-900: var(--graphite-900);
   --c-graphite-800: var(--graphite-800);
   --c-graphite-700: var(--graphite-700);
@@ -77,7 +77,7 @@
 
   /* ---- Semantic (dark surfaces) ---- */
   --c-text-inv:       #F4F4F5;
-  --c-text-inv-muted: #A8A8B3; /* AA on #0A0A0B (8.6:1) */
+  --c-text-inv-muted: #BFC3C8; /* AA on #34343C (7.1:1) */
   --c-border-inv:     var(--border-inv);
 
   /* ---- Status (forms) ---- */
@@ -138,8 +138,8 @@
 
   /* ---- Image treatment (consistent across all photos) ---- */
   --img-ratio: 4 / 3;
-  --img-overlay: linear-gradient(180deg, rgba(10,10,11,0) 30%, rgba(10,10,11,0.88) 100%);
-  /* light cover (client request): shade only behind the text side + bottom edge */
+  --img-overlay: linear-gradient(180deg, rgba(52,52,60,0) 30%, rgba(52,52,60,0.88) 100%);
+  /* light cover (client request, the approved About banner): shade only behind the text side + bottom edge */
   --hero-overlay: linear-gradient(0deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 45%),
                   linear-gradient(100deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.42) 38%, rgba(10,10,11,0.08) 72%, rgba(10,10,11,0) 100%);
 
@@ -149,16 +149,16 @@
   --dur-med:  240ms;   /* panels, swaps */
   --dur-slow: 480ms;   /* the one entrance */
 
-  /* ---- Navbar (dark graphite, like the approved mockup) ---- */
-  --c-header-bg:      rgba(12, 12, 14, 0.96);
+  /* ---- Navbar (anthracite graphite-700, no black) ---- */
+  --c-header-bg:      rgba(52, 52, 60, 0.96);
   --c-header-line:    rgba(255, 255, 255, 0.08);
   --c-header-text:    rgba(244, 244, 245, 0.78);
   --c-header-strong:  #ffffff;
   --c-header-hover:   rgba(255, 255, 255, 0.08);
 
   /* ---- Navbar + Home hero: legacy names on the same two ramps ---- */
-  --x-black:     var(--graphite-950);
-  --x-charcoal:  var(--graphite-800);
+  --x-black:     var(--graphite-700);   /* name kept; anthracite, not black */
+  --x-charcoal:  var(--graphite-600);
   --x-red:       var(--red-900);
   --x-red-deep:  var(--red-700);
   --x-red-pale:  var(--red-50);

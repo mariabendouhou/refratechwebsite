@@ -60,15 +60,15 @@ export default async function AboutPage(props: LocaleParams) {
           <div className={MEDIA} data-reveal="right">
             <figure className={FRAME}>
               <div className={FRAME_IMG}>
-                <Image className={FRAME_PHOTO} src="/assets/img/media/about1.jpg" alt={t("Our Story")} loading="lazy" width={1080} height={720} />
+                <Image className={FRAME_PHOTO} src="/assets/img/media/about1.webp" alt={t("Our Story")} loading="lazy" width={1080} height={720} />
               </div>
               <div className={BADGES} aria-label={t("International standards")}>
                 <Image src="/assets/img/media/iso_logo_1781795242_ISO_9001-2015.webp" alt={t("ISO 9001")} width={1600} height={1318} loading="eager" />
                 <Image src="/assets/img/media/iso_logo_1781795274_ISO_14001-2015.webp" alt={t("ISO 14001")} width={1126} height={928} loading="eager" />
                 <Image src="/assets/img/media/iso_logo_1781795309_ISO_45001-2018.webp" alt={t("ISO 45001")} width={1600} height={1318} loading="eager" />
                 <Image src="/assets/img/media/iso_logo_1781795349_ISO_50001-2018.webp" alt={t("ISO 50001")} width={1600} height={1319} loading="eager" />
-                <Image src="/assets/img/brand/api.png" alt={t("API")} loading="lazy" width={2095} height={1162} />
-                <Image src="/assets/img/brand/astm.png" alt={t("ASTM")} loading="lazy" width={2108} height={1678} />
+                <Image src="/assets/img/brand/api.webp" alt={t("API")} loading="lazy" width={480} height={266} />
+                <Image src="/assets/img/brand/astm.webp" alt={t("ASTM")} loading="lazy" width={480} height={382} />
               </div>
             </figure>
           </div>
@@ -118,7 +118,7 @@ export default async function AboutPage(props: LocaleParams) {
           <div className={IMPACT_GRID}>
             {/* Big feature card: industrial photo, white fade */}
             <article className={FEATURE} data-reveal="">
-              <Image className={FEATURE_IMG} src="/assets/img/media/RAFFINERIE.png" alt={t("Cement plant skyline")} loading="lazy" width={612} height={408} />
+              <Image className={FEATURE_IMG} src="/assets/img/media/RAFFINERIE.webp" alt={t("Cement plant skyline")} loading="lazy" width={612} height={408} />
               <div className={FEATURE_FADE} aria-hidden="true" />
               <div className={FEATURE_BODY}>
                 {" "}

@@ -17,7 +17,7 @@ const STYLES: Record<LockupsPlace, { strip: string; lockup: string; logo: string
   },
   footer: {
     strip: "gap-3 lte-600:max-w-full",
-    lockup: "lte-600:flex-none lte-600:gap-[clamp(4px,1.3vw,7px)] lte-600:not-first:ps-[clamp(6px,2vw,11px)] lte-600:not-first:ms-[clamp(6px,2vw,11px)]",
+    lockup: "flex-none lte-600:gap-[clamp(4px,1.3vw,7px)] lte-600:not-first:ps-[clamp(6px,2vw,11px)] lte-600:not-first:ms-[clamp(6px,2vw,11px)]",
     logo: "h-[30px] opacity-55 [filter:brightness(0)_invert(1)] [transition:opacity_var(--dur-fast)] lte-600:h-[clamp(17px,5.5vw,30px)]",
     nums: "opacity-60 lte-600:text-[length:clamp(7.5px,2.35vw,11px)] lte-600:gap-[2px]",
   },
@@ -47,7 +47,7 @@ export default function StandardsLockups({ t, place }: { t: T; place: LockupsPla
         <span key={b.alt}
           className={"inline-flex items-center gap-2 whitespace-nowrap not-first:ps-3 " + s.lockup}>
           {/* eslint-disable-next-line @next/next/no-img-element -- small brand marks sized by CSS (height only) */}
-          <img className={"w-auto self-center " + s.logo} src={b.logo} alt={t(b.alt)} />
+          <img className={"w-auto self-center " + s.logo} src={b.logo} alt={t(b.alt)} loading="lazy" decoding="async" />
           {b.lines.length > 0 && (
             <span dir="ltr"
               className={"flex flex-col justify-center gap-[3px] text-[#fff] font-semibold text-[11px] leading-[1.15] [font-variant-numeric:tabular-nums] " + s.nums}>
